@@ -2,7 +2,8 @@
  * The sessions and the accounts of the readers, with the Authentication emulator (READ-01 to READ-07).
  */
 import { getAuth } from 'firebase-admin/auth';
-import { describe, expect, it } from 'vitest';
+import { BulkWriter } from 'firebase-admin/firestore';
+import { describe, expect, it, vi } from 'vitest';
 import { ProblemError } from '@mva/shared';
 import { readEvents } from '../src/firestore/events.js';
 import * as createSession from '../src/operations/create-session.js';
@@ -81,6 +82,19 @@ describe('readers', () => {
     });
     const error = await rejectionOf(forgetReader.execute({}, reader));
     expect((error as ProblemError).definition.code).toBe('READER_SESSION_INVALID');
+  });
+
+  it('READ-07: forget-reader keeps the account when an event kept its reader, and works again', async () => {
+    const reader = await session(true);
+    await searchDocuments.execute({ query: 'pluie', language: 'fr' }, reader);
+    const update = vi
+      .spyOn(BulkWriter.prototype, 'update')
+      .mockRejectedValueOnce(new Error('unavailable'));
+    const error = await rejectionOf(forgetReader.execute({}, reader));
+    expect((error as Error).message).toBe('Failed writes of Firestore: 1');
+    update.mockRestore();
+    expect(await getReaderQuota.execute({}, reader)).toMatchObject({ signedIn: true });
+    expect(await forgetReader.execute({}, reader)).toEqual({ changedEventCount: 1 });
   });
 
   it('READ-03: the day in France and its next midnight', () => {

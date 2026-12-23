@@ -14,6 +14,7 @@ import type {
   PublishedDocument,
   SheetLesson,
 } from '@mva/shared';
+import { bulkWrite } from './bulk-write.js';
 import { languageRoot } from './language-root.js';
 
 /** The fields of DEC-287, of DEC-338, of DEC-358, of DEC-359, of DEC-375, of DEC-376, and of DEC-383, absent from a document stored before them. */
@@ -106,10 +107,10 @@ export async function writeDocuments(
   written: StoredDocument[],
   removed: string[],
 ): Promise<void> {
-  const writer = getFirestore().bulkWriter();
-  for (const document of written) void writer.set(documents(language).doc(document.code), document);
-  for (const code of removed) void writer.delete(documents(language).doc(code));
-  await writer.close();
+  await bulkWrite(writer => [
+    ...written.map(document => writer.set(documents(language).doc(document.code), document)),
+    ...removed.map(code => writer.delete(documents(language).doc(code))),
+  ]);
 }
 
 /** DOC-15: replaces the list with the tiles of the documents of the state sent, with their products (DOC-18). */
