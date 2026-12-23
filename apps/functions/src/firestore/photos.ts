@@ -5,6 +5,7 @@
  */
 import { getFirestore } from 'firebase-admin/firestore';
 import type { ContentLanguage, PhotoItem, PublishedPhoto } from '@mva/shared';
+import { bulkWrite } from './bulk-write.js';
 import { languageRoot } from './language-root.js';
 
 export type StoredPhoto = PublishedPhoto & { contentDigest: string };
@@ -33,10 +34,10 @@ export async function writePhotos(
   written: StoredPhoto[],
   removedNames: string[],
 ): Promise<void> {
-  const writer = getFirestore().bulkWriter();
-  for (const photo of written) void writer.set(photos(language).doc(photo.name), photo);
-  for (const name of removedNames) void writer.delete(photos(language).doc(name));
-  await writer.close();
+  await bulkWrite(writer => [
+    ...written.map(photo => writer.set(photos(language).doc(photo.name), photo)),
+    ...removedNames.map(name => writer.delete(photos(language).doc(name))),
+  ]);
 }
 
 /** TRAV-13: replaces the list with the photos of the state sent. */
