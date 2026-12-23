@@ -3,8 +3,8 @@
  * TRAV-13, DEC-311: the document `publications/roadtrip-items` holds every road trip, so that the lists read one
  * document instead of the whole collection.
  */
-import { getFirestore } from 'firebase-admin/firestore';
 import type { ContentLanguage, PublishedRoadtrip } from '@mva/shared';
+import { bulkWrite } from './bulk-write.js';
 import { languageRoot } from './language-root.js';
 
 export type StoredRoadtrip = PublishedRoadtrip & { contentDigest: string; publishedAt: Date };
@@ -30,10 +30,10 @@ export async function writeRoadtrips(
   written: StoredRoadtrip[],
   removedCodes: string[],
 ): Promise<void> {
-  const writer = getFirestore().bulkWriter();
-  for (const roadtrip of written) void writer.set(roadtrips(language).doc(roadtrip.code), roadtrip);
-  for (const code of removedCodes) void writer.delete(roadtrips(language).doc(code));
-  await writer.close();
+  await bulkWrite(writer => [
+    ...written.map(roadtrip => writer.set(roadtrips(language).doc(roadtrip.code), roadtrip)),
+    ...removedCodes.map(code => writer.delete(roadtrips(language).doc(code))),
+  ]);
 }
 
 /** TRAV-13: replaces the list with the road trips of the state sent. */

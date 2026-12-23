@@ -4,6 +4,13 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## Unreleased
+
+### Fixed
+
+- A failed write of Firestore fails the publication or the deletion of an account that asked for it, instead of passing
+  unnoticed: the account of a reader is deleted only once their events are cleaned.
+
 ## 1.0.1 - 2026-12-23
 
 The repository starts again from a clean history: the code of the site was a proof of concept until here.

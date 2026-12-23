@@ -2,8 +2,9 @@
  * Reads and writes of the event journal: the collection `events` and its counter `counters/events`
  * (event specification).
  */
-import { getFirestore, Timestamp } from 'firebase-admin/firestore';
+import { getFirestore, Timestamp, type QueryDocumentSnapshot } from 'firebase-admin/firestore';
 import type { EventActor, EventItem, ListEventsInput, QuestionOrigin } from '@mva/shared';
+import { bulkWrite } from './bulk-write.js';
 
 export type NewEvent = {
   type: string;
@@ -80,25 +81,24 @@ async function firstPositionFrom(time: string): Promise<number | null> {
 
 /**
  * Replaces the reader of their events, empties the texts that they or the model wrote in them (READ-07), and answers
- * the number of events changed.
+ * the number of events changed. It throws when one of them kept its reader, so that the account is deleted only after.
  */
 export async function replaceEventReader(reader: string, replacement: string): Promise<number> {
   const snapshot = await events().where('payload.reader', '==', reader).get();
-  const writer = getFirestore().bulkWriter();
-  for (const document of snapshot.docs) {
-    const type = document.get('type');
-    void writer.update(document.ref, {
-      'payload.reader': replacement,
-      ...emptiedTexts(String(type), document.get('origin')),
-    });
-  }
-  await writer.close();
+  await bulkWrite(writer =>
+    snapshot.docs.map(document =>
+      writer.update(document.ref, {
+        'payload.reader': replacement,
+        ...emptiedTexts(document),
+      }),
+    ),
+  );
   return snapshot.size;
 }
 
 /** READ-07: the texts of an event of a reader. The text of a search, without its reader, stays (SITE-04). */
-function emptiedTexts(type: string, origin: unknown): Record<string, null | string | []> {
-  switch (type) {
+function emptiedTexts(event: QueryDocumentSnapshot): Record<string, null | string | []> {
+  switch (event.get('type')) {
     case 'ReaderOpinionGivenEvent': {
       return { 'payload.comment': null };
     }
@@ -113,7 +113,7 @@ function emptiedTexts(type: string, origin: unknown): Record<string, null | stri
       };
     }
     case 'KnowledgeRetrievedEvent': {
-      return origin === 'CHAT' ? { 'payload.queryText': '' } : {};
+      return event.get('origin') === 'CHAT' ? { 'payload.queryText': '' } : {};
     }
     case 'KnowledgeGapEvent': {
       return { 'payload.question': '', 'payload.gaps': [] };

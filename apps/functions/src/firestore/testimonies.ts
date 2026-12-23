@@ -4,6 +4,7 @@
  */
 import { getFirestore, type CollectionReference } from 'firebase-admin/firestore';
 import type { ContentLanguage, PublishedTestimony, PublishedTestimonyTopic } from '@mva/shared';
+import { bulkWrite } from './bulk-write.js';
 import { languageRoot } from './language-root.js';
 
 export type StoredTestimonyTopic = PublishedTestimonyTopic & {
@@ -44,13 +45,14 @@ export async function writeTestimonies(
   written: { topics: StoredTestimonyTopic[]; testimonies: StoredTestimony[] },
   removed: { topics: string[]; testimonies: string[] },
 ): Promise<void> {
-  const writer = getFirestore().bulkWriter();
-  for (const topic of written.topics) void writer.set(topics(language).doc(topic.code), topic);
-  for (const testimony of written.testimonies)
-    void writer.set(testimonies(language).doc(testimony.code), testimony);
-  for (const code of removed.topics) void writer.delete(topics(language).doc(code));
-  for (const code of removed.testimonies) void writer.delete(testimonies(language).doc(code));
-  await writer.close();
+  await bulkWrite(writer => [
+    ...written.topics.map(topic => writer.set(topics(language).doc(topic.code), topic)),
+    ...written.testimonies.map(testimony =>
+      writer.set(testimonies(language).doc(testimony.code), testimony),
+    ),
+    ...removed.topics.map(code => writer.delete(topics(language).doc(code))),
+    ...removed.testimonies.map(code => writer.delete(testimonies(language).doc(code))),
+  ]);
 }
 
 export async function readTopic(
