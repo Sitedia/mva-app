@@ -1,0 +1,68 @@
+# Node & dependencies
+node_modules/
+dist/
+build/
+.npm
+.pnpm-store
+
+# Nx
+.nx/
+.nx/cache
+
+# Next.js
+.next/
+out/
+
+# Lighthouse CI (PERF-01)
+.lighthouseci/
+next-env.d.ts
+*.tsbuildinfo
+
+# Firebase
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# OpenTofu / Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+# .terraform.lock.hcl is committed (ENV-02).
+*.tfvars
+!*.tfvars.example
+
+# Environment & secrets
+.env
+# The settings of the functions hold no secret (settings.ts).
+!apps/functions/.env
+.env*.local
+.local/
+*.secret
+*.secret.local
+.secret.local
+.secret.*
+*.pem
+*.key
+
+# Reports and logs
+coverage/
+.lighthouseci/
+test-results/
+playwright-report/
+*.log
+
+# Claude Code: settings and worktrees of the workstation. A deployment of App Hosting
+# uploads every file that isn't ignored (infra/README.md, section 4.6).
+.claude/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+
