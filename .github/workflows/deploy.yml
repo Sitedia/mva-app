@@ -32,6 +32,8 @@ env:
 jobs:
   deploy:
     name: ${{ github.ref_type == 'tag' && 'Production' || 'DEV' }}
+    # The environment `production` waits for the approval of the owner, a rule of the settings of the repository.
+    environment: ${{ github.ref_type == 'tag' && 'production' || 'dev' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:

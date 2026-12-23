@@ -4,12 +4,16 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
-## Unreleased
+## 1.0.2 - 2026-12-23
 
 ### Fixed
 
 - A failed write of Firestore fails the publication or the deletion of an account that asked for it, instead of passing
   unnoticed: the account of a reader is deleted only once their events are cleaned.
+
+### Changed
+
+- The repository is public: a deployment of the production waits for the approval of the owner.
 
 ## 1.0.1 - 2026-12-23
 
