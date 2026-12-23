@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// SEC-05, SEC-06: Storage is closed to every client. The site reads the images through its proxy with its
+// service account, and the function admin writes them through signed URLs; neither goes through these rules.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

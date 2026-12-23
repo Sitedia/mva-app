@@ -1,0 +1,212 @@
+/**
+ * Renders Markdown on the server (MD-01): CommonMark without raw HTML and without images, with links checked. The
+ * text of a chapter of an article is light Markdown under its own heading; an answer of the chat or a legal page is
+ * a whole text, whose headings are shifted under the `<h1>`. A link `produit:<code>` of a chapter opens the menu of
+ * its product (SEL-06); without its product, its words stay plain text. A link alone in its paragraph, to an article,
+ * to a kit (`kit:<code>`), or to a product, is a tile (TILE-01); links alone on lines that follow one another are tiles
+ * one under the other (DEC-250); without its article or its kit, it stays a link, or its words. A link
+ * `panorama:<name>` alone is a photo at 360 degrees (PANO-01), its words the name of the photo; the quotation after it
+ * is the box of what it shows (PANO-03). A link `video:<id>?t=<seconds>` alone is a YouTube video that plays from that
+ * moment, its words as its caption (VIDEO-10); inside a sentence, a kit, a panorama, or a video keeps only its words.
+ */
+import Box from '@mui/material/Box';
+import Link from '@mui/material/Link';
+import { Fragment, type ReactNode } from 'react';
+import Markdown, { type Components } from 'react-markdown';
+import type {
+  ArticleItem,
+  ContentLanguage,
+  PhotoItem,
+  ProductLinkItem,
+  RoadtripItem,
+  SelectionItem,
+  Shop,
+} from '@mva/shared';
+import { slugOf } from '@/articles/markdown/chapters';
+import { headingLevels } from '@/articles/markdown/heading-levels';
+import {
+  isTileOnlyLink,
+  kitCodeOf,
+  panoramaNameOf,
+  productCodeOf,
+  resolveLink,
+  videoOf,
+} from '@/articles/markdown/links';
+import { panoramaNotes } from '@/articles/markdown/panorama-notes';
+import { relationOf } from '@/articles/shops';
+import { readShops } from '@/backend/shops';
+import { ProductMenu } from '@/components/selections/product-menu';
+import { contentLanguageOf } from '@/languages/languages';
+import { requestLanguage } from '@/messages/request';
+import { articlePath, roadtripPath } from '@/navigation/paths';
+import { photoOf } from '@/components/cards/card-items';
+import { ArticleTile, KitTile, ProductTile, RoadtripTile } from './text-tile';
+import { Panorama } from './panorama';
+import { TextVideo } from './text-video';
+import { proseSx } from './prose';
+
+type HastNode = {
+  type: string;
+  tagName?: string;
+  value?: string;
+  properties?: { href?: unknown };
+  children?: HastNode[];
+};
+
+/** TILE-01: the articles, the kits, and the road trips that the tiles of a text may show. */
+export type TextTiles = {
+  articles: ArticleItem[];
+  kits: SelectionItem[];
+  roadtrips?: RoadtripItem[];
+  /** DEC-245: the photos of the author that open the sheets of the article tiles, by name. */
+  photos?: Map<string, PhotoItem>;
+};
+
+type LoneLink = { href: string; text: string };
+
+/**
+ * The links of a paragraph made of links only (a link alone on its line, or several on lines that
+ * follow one another, DEC-250), or null when the paragraph holds anything else.
+ */
+function loneLinksOf(node: HastNode | undefined): LoneLink[] | null {
+  const children = (node?.children ?? []).filter(
+    child => child.type !== 'text' || (child.value ?? '').trim() !== '',
+  );
+  if (children.length === 0) return null;
+  const links = children.map(child =>
+    child.tagName === 'a' && typeof child.properties?.href === 'string'
+      ? { href: child.properties.href, text: textOf(child) }
+      : null,
+  );
+  return links.every(link => link !== null) ? links : null;
+}
+
+function tileOf(
+  { href, text }: LoneLink,
+  tiles: TextTiles,
+  shops: Shop[],
+  productLinks: ProductLinkItem[],
+  language: ContentLanguage,
+): ReactNode {
+  const panorama = panoramaNameOf(href);
+  if (panorama) return <Panorama name={panorama} title={text} />;
+  const video = videoOf(href);
+  if (video) return <TextVideo video={video} caption={text} />;
+  const productCode = productCodeOf(href);
+  const product = productLinks.find(candidate => candidate.code === productCode);
+  if (productCode) return product ? <ProductTile product={product} shops={shops} /> : null;
+  const kitCode = kitCodeOf(href);
+  const kit = kitCode ? tiles.kits.find(candidate => candidate.code === kitCode) : undefined;
+  if (kit?.url) return <KitTile kit={kit} shops={shops} />;
+  const article = tiles.articles.find(candidate => articlePath(candidate.code) === href);
+  if (article) return <ArticleTile article={article} photo={photoOf(article, tiles.photos)} />;
+  const roadtrip = tiles.roadtrips?.find(
+    candidate => roadtripPath(candidate.code, language) === href,
+  );
+  return roadtrip ? <RoadtripTile roadtrip={roadtrip} /> : null;
+}
+
+function textOf(node: HastNode | undefined): string {
+  if (!node) return '';
+  if (node.type === 'text') return node.value ?? '';
+  return (node.children ?? []).map(child => textOf(child)).join('');
+}
+
+/** The components of the text; the `rel` of a link that leaves the site depends on its shop (AFF-01). */
+function componentsOf(
+  shops: Shop[],
+  productLinks: ProductLinkItem[],
+  tiles: TextTiles,
+  language: ContentLanguage,
+): Components {
+  return {
+    h2: ({ node, children }) => <h2 id={slugOf(textOf(node as HastNode))}>{children}</h2>,
+    a: ({ href = '', children }) => linkOf(href, children, shops, productLinks),
+    p: ({ node, children }) => {
+      const links = loneLinksOf(node as HastNode) ?? [];
+      const shown = links.map(link => tileOf(link, tiles, shops, productLinks, language));
+      // A paragraph of links becomes tiles only when each of them is one; else it stays text.
+      return shown.length === 0 || shown.some(tile => !tile) ? (
+        <p>{children}</p>
+      ) : (
+        shown.map((tile, index) => <Fragment key={index}>{tile}</Fragment>)
+      );
+    },
+  };
+}
+
+function linkOf(
+  href: string,
+  children: ReactNode,
+  shops: Shop[],
+  productLinks: ProductLinkItem[],
+): ReactNode {
+  if (isTileOnlyLink(href)) return children;
+  const code = productCodeOf(href);
+  if (code) {
+    const link = productLinks.find(candidate => candidate.code === code);
+    if (!link) return children;
+    return (
+      <ProductMenu link={link} shops={shops}>
+        {children}
+      </ProductMenu>
+    );
+  }
+  const relation = relationOf(href, shops);
+  if (!relation) return <Link href={href}>{children}</Link>;
+  return (
+    <Link component="a" href={href} target="_blank" rel={relation}>
+      {children}
+    </Link>
+  );
+}
+
+/**
+ * The Markdown of a text, without a wrapper; `shiftHeadings` puts its highest heading at `<h2>`; `productLinks`: the
+ * products linked in the text of an article (SEL-06).
+ */
+export async function MarkdownText({
+  text,
+  shiftHeadings = true,
+  productLinks = [],
+  tiles = { articles: [], kits: [] },
+}: {
+  text: string;
+  shiftHeadings?: boolean;
+  productLinks?: ProductLinkItem[];
+  /** TILE-01: the articles and the kits of the tiles of an article. */
+  tiles?: TextTiles;
+}): Promise<ReactNode> {
+  const shops = await readShops();
+  // DEC-303: a road trip tile of an English text names the English address.
+  const language = contentLanguageOf(await requestLanguage());
+  return (
+    <Markdown
+      remarkPlugins={shiftHeadings ? [headingLevels, panoramaNotes] : [panoramaNotes]}
+      urlTransform={url => resolveLink(url)}
+      disallowedElements={['img']}
+      skipHtml
+      components={componentsOf(shops, productLinks, tiles, language)}
+    >
+      {text}
+    </Markdown>
+  );
+}
+
+/** A whole text in Markdown, with the look of the prose of the site. */
+export function MarkdownContent({
+  text,
+  productLinks = [],
+  tiles,
+}: {
+  text: string;
+  /** CONV-10: the products and the kits that the cards of the text may show. */
+  productLinks?: ProductLinkItem[];
+  tiles?: TextTiles;
+}): ReactNode {
+  return (
+    <Box sx={proseSx}>
+      <MarkdownText text={text} productLinks={productLinks} {...(tiles && { tiles })} />
+    </Box>
+  );
+}

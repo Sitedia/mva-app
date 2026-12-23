@@ -1,0 +1,21 @@
+# Settings of apps/web on App Hosting. SEC-30: at most 10 instances.
+# minInstances is set for each environment, in apphosting.dev.yaml and apphosting.prod.yaml.
+# The Firebase configuration of the web app is given by App Hosting itself, at build and at run time.
+runConfig:
+  maxInstances: 10
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 1024
+env:
+  # ANA-08: the project key of PostHog is public by design (it only sends events).
+  - variable: NEXT_PUBLIC_POSTHOG_KEY
+    value: phc_vLdSSNnLnca2ZVtD4vSD8ifksmXDvFoab8kCbamJ4xWL
+    availability:
+      - BUILD
+      - RUNTIME
+  # ANA-06: the accounts whose visits are never measured, separated by commas. Read at run time only.
+  # DEC-391: a secret of Secret Manager, never a value of the repository.
+  - variable: ADMINISTRATOR_EMAILS
+    secret: ADMINISTRATOR_EMAILS
+    availability:
+      - RUNTIME

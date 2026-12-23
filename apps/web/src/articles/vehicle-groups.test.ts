@@ -1,0 +1,49 @@
+/** SEO-09 (DEC-353): the vehicle sheets of `/vehicules` grouped by brand. */
+import type { ArticleItem } from '@mva/shared';
+import { describe, expect, it } from 'vitest';
+import { vehicleGroups } from './vehicle-groups';
+
+function vehicle(title: string, brand: string | null) {
+  const item = { title, vehicle: brand === null ? null : { brand } } as ArticleItem;
+  return { item, href: `/${title}` };
+}
+
+describe('vehicleGroups', () => {
+  it('SEO-09: groups the sheets by brand, in alphabetical order, each brand by title', () => {
+    const groups = vehicleGroups(
+      [
+        vehicle('Renault Kangoo 3', 'Renault'),
+        vehicle('Dacia Jogger', 'Dacia'),
+        vehicle('Citroën Berlingo 3', 'Citroën'),
+        vehicle('Dacia Duster 3', 'Dacia'),
+      ],
+      'fr-FR',
+      'Autres modèles',
+    );
+    expect(groups.map(group => [group.id, group.title, group.isBrand])).toEqual([
+      ['citroen', 'Citroën', true],
+      ['dacia', 'Dacia', true],
+      ['renault', 'Renault', true],
+    ]);
+    expect(groups[1]?.vehicles.map(({ item }) => item.title)).toEqual([
+      'Dacia Duster 3',
+      'Dacia Jogger',
+    ]);
+  });
+
+  it('SEO-09: puts the sheets without a brand in a last group', () => {
+    const groups = vehicleGroups(
+      [vehicle('Tesla Model Y', null), vehicle('Dacia Jogger', 'Dacia')],
+      'en-GB',
+      'Other models',
+    );
+    expect(groups.map(group => [group.id, group.isBrand])).toEqual([
+      ['dacia', true],
+      ['other-models', false],
+    ]);
+  });
+
+  it('SEO-09: has no group without any sheet', () => {
+    expect(vehicleGroups([], 'fr-FR', 'Autres modèles')).toEqual([]);
+  });
+});

@@ -1,0 +1,105 @@
+# DEC-393: a push to main deploys DEV, and a tag of a version (v1.4.0) deploys the production, from the commit of the tag.
+# In order: the rules and the functions (the backend of the web), then apps/web on App Hosting. No key: the workflow signs
+# in to Google with its OIDC token, through the pool of infra/modules/ci, which accepts main on DEV and the tags on PROD.
+# To go back to an earlier version: gh workflow run deploy.yml --ref v1.3.0
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    # A tag always deploys: GitHub doesn't read these paths for it.
+    paths-ignore:
+      - 'docs/**'
+      - 'infra/**'
+      - '**/*.md'
+      - 'sonar-project.properties'
+      - '.github/dependabot.yml'
+      - '.github/workflows/ci.yml'
+  workflow_dispatch:
+
+# One deployment of an environment at a time; the next one waits instead of cancelling a deployment under way.
+concurrency:
+  group: deploy-${{ github.ref_type }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: ${{ github.ref_type == 'tag' && 'prod' || 'dev' }}
+
+jobs:
+  deploy:
+    name: ${{ github.ref_type == 'tag' && 'Production' || 'DEV' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: A version is a commit of main or of a release branch, described in the changelog
+        if: github.ref_type == 'tag'
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git branch --remotes --contains HEAD | grep -E '^ *origin/(main|release/.+)$'
+          grep -F "## ${GITHUB_REF_NAME#v} - " CHANGELOG.md
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.9.0
+
+      # No cache: the production builds from the lock file only.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - run: pnpm install --frozen-lockfile
+
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/${{ github.ref_type == 'tag' && '921633958141' || '486314178545' }}/locations/global/workloadIdentityPools/github/providers/github
+          service_account: mva-deployer@std-mva-${{ env.PROJECT }}.iam.gserviceaccount.com
+
+      - name: Rules and functions
+        run: >-
+          pnpm dlx firebase-tools@15.34.2 deploy --only firestore:rules,storage,functions
+          --project "$PROJECT" --force --non-interactive
+
+      - name: apps/web on App Hosting
+        run: >-
+          pnpm dlx firebase-tools@15.34.2 deploy --only "apphosting:mva-web-$PROJECT"
+          --project "$PROJECT" --non-interactive
+
+      # SEC-43: DEV refuses the machines of GitHub, which proves that it runs and that it is closed.
+      - name: The site answers
+        run: |
+          if [ "$PROJECT" = prod ]; then host=ma-voiture-amenagee.fr expected=200; else host=dev.ma-voiture-amenagee.fr expected=403; fi
+          answer=$(curl -s -m 60 -o /dev/null -w '%{http_code}' "https://$host/?cf=claude")
+          echo "$host answers $answer"
+          [ "$answer" = "$expected" ]
+
+  # Only a version that is online gets its release, whose notes are its section of CHANGELOG.md.
+  release:
+    name: GitHub release
+    needs: deploy
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          awk -v version="${GITHUB_REF_NAME#v}" '/^## / { found = ($2 == version); next } found' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" --verify-tag --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

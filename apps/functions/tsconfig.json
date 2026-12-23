@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "noEmit": true,
+    "incremental": false,
+    "paths": {
+      "@mva/shared": ["../../libs/shared/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts", "integration/**/*.ts", "*.config.ts"],
+  "exclude": ["node_modules", "dist"]
+}

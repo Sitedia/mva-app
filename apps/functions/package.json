@@ -1,0 +1,31 @@
+{
+  "name": "@mva/functions",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc --noEmit -p . && esbuild src/index.ts --bundle --platform=node --format=esm --target=node22 --packages=external --tsconfig=tsconfig.json --outfile=dist/index.js",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": "22"
+  },
+  "dependencies": {
+    "@google-cloud/discoveryengine": "^3.7.0",
+    "@google/genai": "^3.10.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "firebase-admin": "^14.7.0",
+    "firebase-functions": "^7.4.1",
+    "jose": "^6.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "^0.28.2",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2"
+  }
+}

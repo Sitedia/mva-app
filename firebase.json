@@ -1,0 +1,49 @@
+{
+  "apphosting": [
+    {
+      "backendId": "mva-web-dev",
+      "rootDir": "apps/web"
+    },
+    {
+      "backendId": "mva-web-prod",
+      "rootDir": "apps/web"
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": [
+    {
+      "target": "media",
+      "rules": "storage.rules"
+    },
+    {
+      "target": "default",
+      "rules": "storage.rules"
+    }
+  ],
+  "functions": [
+    {
+      "source": "apps/functions",
+      "codebase": "default",
+      "ignore": ["node_modules", ".git", "firebase-debug.log", "firebase-debug.*.log", "*.local"],
+      "predeploy": ["npm --prefix \"$RESOURCE_DIR\" run build"]
+    }
+  ],
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "functions": {
+      "port": 5001
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    },
+    "singleProjectMode": true
+  }
+}

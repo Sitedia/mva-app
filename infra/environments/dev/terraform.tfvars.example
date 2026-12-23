@@ -1,0 +1,27 @@
+# Copy to terraform.tfvars. No secret here: the client secret of the Google sign-in is read from the
+# secret GOOGLE_SIGN_IN_CLIENT_SECRET of Secret Manager (ENV-03).
+
+project_id                  = "std-mva-dev"
+project_number              = "<project number>"
+region                      = "europe-west9"
+app_hosting_region          = "europe-west4"
+app_hosting_backend_id      = "mva-web-dev"
+app_hosting_environment     = "dev"
+app_display_name            = "Ma Voiture Aménagée (DEV)"
+domain_name                 = "dev.ma-voiture-amenagee.fr"
+local_development           = true
+firestore_delete_protection = false
+
+dns_project_id   = "infra-506515"
+dns_managed_zone = "ma-voiture-amenagee-fr"
+dns_ip_address   = "<A record given by App Hosting>"
+dns_txt_records  = ["<fah-claim=... given by App Hosting>"]
+
+billing_account_id = "<billing account ID>"
+budget_amount      = 20
+
+google_client_id = "<client ID>.apps.googleusercontent.com"
+contact_email    = "<contact email>"
+
+# DEC-393
+github_refs = "refs/heads/main"

@@ -1,0 +1,38 @@
+# Changelog
+
+What each version put in production brings. The format follows [Keep a Changelog](https://keepachangelog.com), and the
+numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
+base breaks, the second for a feature, the third for a fix.
+
+## 1.0.1 - 2026-12-23
+
+The repository starts again from a clean history: the code of the site was a proof of concept until here.
+
+### Added
+
+- A README, a licence, a security policy, and this changelog.
+- Each version gets its GitHub release, with its section of the changelog.
+
+## 1.0.0 - 2026-12-23
+
+The first version with a number. The site was already online.
+
+### Added
+
+- A tag puts a version in production, and the development environment receives each merge.
+- Each pull request is checked: tests, builds, infrastructure, secrets, dependencies, SonarQube with the coverage.
+- A second key for the agents that only read.
+- The development environment only answers the addresses that are allowed.
+
+### Changed
+
+- The dependencies are updated once a month, a week after their release at the earliest.
+- The account that deploys can act as four named accounts, instead of all those of the project.
+
+### Removed
+
+- The features that nobody used: news, galleries, thumbs under the answers of the assistant.
+
+### Security
+
+- A review of the whole code before its publication: quotas, relays, and links of the answers have tighter limits.

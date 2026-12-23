@@ -1,0 +1,20 @@
+{
+  "name": "mva-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "nx run-many --target=build",
+    "test": "nx run-many --target=test",
+    "lint": "nx run-many --target=lint"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-unicorn": "^80.0.0",
+    "gts": "^7.0.0",
+    "nx": "^24.1.1",
+    "prettier": "^3.10.3",
+    "typescript": "npm:@typescript/typescript6@6.0.2"
+  }
+}

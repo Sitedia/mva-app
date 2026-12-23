@@ -1,0 +1,32 @@
+# The settings of apps/web in DEV (section 10 of the frontend specification), added to apphosting.yaml.
+# App Hosting reads this file because the backend has the environment "dev" (infra, module app_hosting). No secret.
+runConfig:
+  # DEV stops when nobody uses it, to cost nothing.
+  minInstances: 0
+env:
+  # SEC-43: the addresses that may open DEV, a secret (infra/README.md, section 4.5).
+  - variable: ALLOWED_ADDRESSES
+    secret: ALLOWED_ADDRESSES
+    availability:
+      - RUNTIME
+  - variable: SITE_URL
+    value: https://dev.ma-voiture-amenagee.fr
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: SITE_FUNCTION_URL
+    value: https://europe-west9-std-mva-dev.cloudfunctions.net/site
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: MEDIA_BUCKET
+    value: std-mva-dev-media
+    availability:
+      - BUILD
+      - RUNTIME
+  # ACC-10: the OAuth client of the Google sign-in, public by design (it identifies the site to Google).
+  - variable: NEXT_PUBLIC_GOOGLE_CLIENT_ID
+    value: 486314178545-45b0md4l00otijtga4tdi0mb7r0h8bsk.apps.googleusercontent.com
+    availability:
+      - BUILD
+      - RUNTIME

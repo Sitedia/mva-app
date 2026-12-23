@@ -1,0 +1,528 @@
+{
+  "communities": [
+    {
+      "id": "c0-bivouac-montagne",
+      "level": 0,
+      "parentId": null,
+      "title": "Saisons, montagne, hiver et sécurité sur la route en voiture aménagée",
+      "summary": "Cette communauté couvre les conditions du voyage en voiture aménagée au fil des saisons et de la route. Elle relie le choix de la destination (montagne, forêt l'été, canicule), le froid de l'hiver (duvet grand froid, neige, batterie de démarrage et booster) et la sécurité sur la route et pour la nuit (préparation, pauses, sieste, règles d'or). La montagne fait le lien : fraîcheur en été, neige et batterie fragilisée en hiver.",
+      "rating": 9,
+      "ratingExplanation": "Ces thèmes engagent la sécurité vitale (fatigue, feu de forêt, froid, neige) et concernent chaque départ en road trip.",
+      "nodeCodes": [
+        "bivouac-foret-ete",
+        "bivouac-montagne",
+        "booster-batterie-compresseur",
+        "dormir-en-canicule",
+        "drap-sac-soie-simond-mt500",
+        "economiser-batterie-de-la-voiture",
+        "mug-isotherme-decathlon-900",
+        "oreiller-camping-quechua-ultim-comfort",
+        "ou-partir-selon-saison",
+        "pause-aire-autoroute",
+        "preparer-road-trip",
+        "regles-securite-camping-voiture",
+        "rouler-dormir-neige",
+        "sac-couchage-thermobag-450",
+        "se-chauffer-en-hiver",
+        "sieste-en-voiture"
+      ],
+      "findings": [
+        {
+          "summary": "Les règles de sécurité pour dormir et rouler sont le socle de toute la communauté.",
+          "explanation": "Le guide des règles de sécurité est relié à la forêt l'été, à la canicule, à la neige, à la sieste et à la pause sur autoroute. Poste de conduite libre, voiture dans le sens du départ, loin des arbres et des cours d'eau, et jamais la nuit sur une aire d'autoroute.",
+          "nodeCodes": [
+            "regles-securite-camping-voiture",
+            "bivouac-foret-ete",
+            "dormir-en-canicule",
+            "rouler-dormir-neige",
+            "sieste-en-voiture",
+            "pause-aire-autoroute"
+          ]
+        },
+        {
+          "summary": "La montagne relie l'été et l'hiver : fraîcheur contre la canicule, neige et froid dès l'automne.",
+          "explanation": "Le guide de la montagne complète la canicule, l'hiver, la neige et la batterie. Monter en altitude rafraîchit les nuits d'été, mais demande un duvet adapté toute l'année et une météo vérifiée, car la neige peut bloquer un spot.",
+          "nodeCodes": [
+            "bivouac-montagne",
+            "dormir-en-canicule",
+            "se-chauffer-en-hiver",
+            "rouler-dormir-neige"
+          ]
+        },
+        {
+          "summary": "L'hiver se prépare par le couchage et par la voiture.",
+          "explanation": "Côté couchage, duvet grand froid, drap de sac en soie et mug isotherme, sans couverture chauffante ni moteur allumé à l'arrêt. Côté voiture, chaînes ou pneus hiver, stationnement orienté vers la sortie et batterie surveillée.",
+          "nodeCodes": [
+            "se-chauffer-en-hiver",
+            "sac-couchage-thermobag-450",
+            "drap-sac-soie-simond-mt500",
+            "mug-isotherme-decathlon-900",
+            "rouler-dormir-neige"
+          ]
+        },
+        {
+          "summary": "La batterie de démarrage est un point faible du camping en voiture, et le booster est l'assurance de repartir.",
+          "explanation": "Froid, canicule et nuits passées dans la voiture fragilisent la batterie. L'auteur garde toujours un booster avec compresseur, qui lui a servi à redémarrer d'autres voitures et à regonfler des pneus ; la préparation du road trip prévoit aussi de tester une batterie ancienne.",
+          "nodeCodes": [
+            "economiser-batterie-de-la-voiture",
+            "booster-batterie-compresseur",
+            "preparer-road-trip"
+          ]
+        },
+        {
+          "summary": "La destination se choisit selon la saison et la distance depuis chez soi.",
+          "explanation": "On peut partir toute l'année ; l'automne et l'hiver se prêtent bien au road trip, alors que les fortes chaleurs rendent les nuits pénibles. En forêt l'été, on vérifie la Météo des forêts et les restrictions préfectorales avant de choisir son spot.",
+          "nodeCodes": ["ou-partir-selon-saison", "bivouac-foret-ete", "dormir-en-canicule"]
+        },
+        {
+          "summary": "La fatigue au volant se gère par des pauses et une sieste à l'arrière du véhicule.",
+          "explanation": "Une pause toutes les deux heures environ, et une courte sieste dès les premiers signes de fatigue, à l'arrière, moteur arrêté et vitre entrouverte, avec un oreiller de camping pour le confort.",
+          "nodeCodes": [
+            "sieste-en-voiture",
+            "oreiller-camping-quechua-ultim-comfort",
+            "pause-aire-autoroute",
+            "preparer-road-trip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c0-camping-sauvage",
+      "level": 0,
+      "parentId": null,
+      "title": "Dormir dans sa voiture discrètement et en règle : spot, vitres, nuit et départ",
+      "summary": "Cette communauté couvre la nuit elle-même quand on dort dans sa voiture : rester une voiture stationnée plutôt que camper, choisir un spot à deux sorties et s'y installer, garder les vitres entrouvertes avec chaussettes pare-soleil, occultants et rideau de séparation, gérer buée, pluie, bruit et lumière, puis repartir tôt sans laisser de trace. La préparation de la voiture avant de rouler et sa charge utile ferment la boucle.",
+      "rating": 10,
+      "ratingExplanation": "C'est le cœur du sujet : la légalité, la sécurité et la discrétion de chaque nuit passée dans sa voiture.",
+      "nodeCodes": [
+        "barnum-leadzm",
+        "buee-voiture",
+        "camping-sauvage",
+        "chaise-camping-basse-decathlon-500",
+        "charge-utile-voiture",
+        "chaussettes-pare-soleil",
+        "chaussettes-pare-soleil-joyblossom",
+        "choisir-son-spot",
+        "dormir-en-ville",
+        "dormir-malgre-bruit-lumiere",
+        "dormir-sous-la-pluie",
+        "gerer-ses-dechets",
+        "installer-occultants",
+        "installer-sur-le-spot",
+        "outils-a-emporter",
+        "partir-du-spot-le-matin",
+        "philosophie-road-trip-voiture",
+        "poubelle-voiture-knodel",
+        "preparer-voiture-avant-conduite",
+        "rideau-separation",
+        "rideau-separation-fannite",
+        "tente-coffre-de-toit"
+      ],
+      "findings": [
+        {
+          "summary": "Le guide du camping sauvage est le centre de la communauté : on stationne, on ne campe pas.",
+          "explanation": "Il est relié au choix du spot, à la ville, aux occultants, au rideau, à la tente de toit, aux déchets et à la philosophie du road trip. De l'extérieur, on ne voit qu'une voiture stationnée ; les règles de stationnement et les arrêtés municipaux, à vérifier sur place, encadrent la nuit.",
+          "nodeCodes": [
+            "camping-sauvage",
+            "choisir-son-spot",
+            "dormir-en-ville",
+            "tente-coffre-de-toit",
+            "philosophie-road-trip-voiture"
+          ]
+        },
+        {
+          "summary": "Vitres entrouvertes, occultants et rideau : la nuit se passe aérée, à l'abri des regards et poste de conduite libre.",
+          "explanation": "Les chaussettes pare-soleil permettent d'aérer sans moustiques, les occultants et le rideau de séparation préservent l'intimité et l'obscurité du matin, et la buée se gère en aérant toujours, même sous la pluie. Occultants, chaussettes et rideau sont des alternatives les uns aux autres.",
+          "nodeCodes": [
+            "chaussettes-pare-soleil",
+            "installer-occultants",
+            "rideau-separation",
+            "buee-voiture",
+            "dormir-sous-la-pluie"
+          ]
+        },
+        {
+          "summary": "Le choix du spot et l'installation du soir préparent une nuit sereine.",
+          "explanation": "Deux sorties, pas d'impasse, du calme sans isolement, un repérage avant la nuit ; à l'arrivée, lit et occultants préparés tout de suite. Le bruit et la lumière se gèrent d'abord par l'emplacement, et un sécateur ou une scie dégagent un chemin étroit.",
+          "nodeCodes": [
+            "choisir-son-spot",
+            "installer-sur-le-spot",
+            "dormir-malgre-bruit-lumiere",
+            "outils-a-emporter"
+          ]
+        },
+        {
+          "summary": "On repart tôt et sans trace, avec ses déchets.",
+          "explanation": "Les déchets restent à bord dans une poubelle étanche jusqu'au prochain point de dépôt, et l'emplacement est laissé comme on l'a trouvé : la philosophie du road trip relie respect des lieux, discrétion et liberté.",
+          "nodeCodes": [
+            "partir-du-spot-le-matin",
+            "gerer-ses-dechets",
+            "poubelle-voiture-knodel",
+            "philosophie-road-trip-voiture"
+          ]
+        },
+        {
+          "summary": "Avant de rouler, on retire occultants et rideau, on arrime et on répartit le chargement.",
+          "explanation": "Le guide de préparation à la conduite demande de détacher ce qui pend aux poignées, d'arrimer le chargement, de retirer occultants et rideaux et de répartir les charges, en se référant à la documentation du véhicule. La charge utile, calculée à partir de la carte grise, doit couvrir passagers, aménagement, eau et bagages.",
+          "nodeCodes": [
+            "preparer-voiture-avant-conduite",
+            "charge-utile-voiture",
+            "rideau-separation",
+            "installer-occultants"
+          ]
+        },
+        {
+          "summary": "Barnum, chaise et tente de toit se réservent aux terrains de camping.",
+          "explanation": "Sortir du matériel autour de la voiture transforme un stationnement en camping ; le barnum est présenté pour un terrain de camping, et la tente ou le coffre de toit ajoutent du volume au prix de la discrétion et de la charge utile.",
+          "nodeCodes": [
+            "barnum-leadzm",
+            "chaise-camping-basse-decathlon-500",
+            "tente-coffre-de-toit",
+            "charge-utile-voiture"
+          ]
+        },
+        {
+          "summary": "Les produits de la communauté servent la discrétion et l'aération.",
+          "explanation": "Les chaussettes pare-soleil en maille s'enfilent sur les portières arrière, et le rideau occultant noir se fixe sans perçage aux montants de la voiture.",
+          "nodeCodes": ["chaussettes-pare-soleil-joyblossom", "rideau-separation-fannite"]
+        }
+      ]
+    },
+    {
+      "id": "c0-cuisiner-camping-voiture",
+      "level": 0,
+      "parentId": null,
+      "title": "Cuisine et repas en voiture aménagée : sans flamme, simple et compact",
+      "summary": "Cette communauté couvre toute la cuisine en voiture aménagée. Au centre, le refus de la flamme dans l'habitacle : la bouilloire électrique portable remplace le réchaud à gaz pour l'eau chaude, le café, le thé et les repas chauds, tandis que les repas sans cuisson suppriment toute préparation. Autour, que manger en road trip, la vaisselle compacte, le choix de la glacière et l'abri du hayon pour cuisiner sous la pluie.",
+      "rating": 9,
+      "ratingExplanation": "Manger chaque jour en sécurité, sans risque d'incendie ni de monoxyde de carbone, concerne tous les voyageurs.",
+      "nodeCodes": [
+        "assiette-decathlon-100",
+        "bols-pliables-flintronic",
+        "bouilloire-electrique-portable",
+        "bouilloire-vegena-500ml",
+        "cafe-the-en-voiture",
+        "choisir-glaciere",
+        "couverts-light-my-fire-spork",
+        "cuisiner-camping-voiture",
+        "cuisiner-sous-le-hayon",
+        "dangers-rechaud-gaz",
+        "glaciere-electrique-sencor-22l",
+        "glaciere-souple-decathlon-35l",
+        "gobelet-pliant-sea-to-summit-x-cup",
+        "jetboil-zip",
+        "muesli-chocolat-simond",
+        "que-manger-road-trip",
+        "repas-a-la-bouilloire",
+        "repas-lyophilise-forclaz-bolognaise",
+        "repas-sans-cuisson",
+        "sac-a-dos-glaciere-decathlon-10l",
+        "table-camping-basse-decathlon",
+        "tasse-inox-decathlon-500"
+      ],
+      "findings": [
+        {
+          "summary": "Le réchaud à gaz est le point de départ de la communauté : tous les guides de cuisine en proposent une alternative sans flamme.",
+          "explanation": "Le guide des dangers du réchaud à gaz est la cible des liens ALTERNATIVE_A de la bouilloire électrique, du café sans flamme, du repas à la bouilloire, du repas sans cuisson et de la cuisine en voiture. Incendie, monoxyde de carbone et feux interdits l'été expliquent ce choix.",
+          "nodeCodes": [
+            "dangers-rechaud-gaz",
+            "bouilloire-electrique-portable",
+            "cafe-the-en-voiture",
+            "repas-a-la-bouilloire",
+            "repas-sans-cuisson",
+            "cuisiner-camping-voiture"
+          ]
+        },
+        {
+          "summary": "La petite bouilloire de voyage est le produit le plus utilisé de la communauté.",
+          "explanation": "Elle est citée par la bouilloire électrique portable, le café du matin, le repas chaud et la cuisine sous le hayon : 500 ml, 300 W et une alimentation par station électrique. Le réchaud compact lui sert d'alternative, mais uniquement hors de la voiture.",
+          "nodeCodes": [
+            "bouilloire-vegena-500ml",
+            "jetboil-zip",
+            "bouilloire-electrique-portable",
+            "cuisiner-sous-le-hayon"
+          ]
+        },
+        {
+          "summary": "Que manger en road trip : des repas préparés à l'avance et un petit-déjeuner sans cuisson.",
+          "explanation": "Le dîner type de l'auteur enchaîne grignotage, plat, dessert, fruit et infusion ; le matin, un muesli lyophilisé qui se prépare à l'eau froide, un café et un fruit. Le guide renvoie vers la cuisine, les repas sans cuisson, le café et la glacière.",
+          "nodeCodes": [
+            "que-manger-road-trip",
+            "muesli-chocolat-simond",
+            "cuisiner-camping-voiture",
+            "repas-sans-cuisson"
+          ]
+        },
+        {
+          "summary": "Manger chaud avec de l'eau bouillante, ou manger froid, couvre tous les repas sans réchaud.",
+          "explanation": "Semoule, nouilles, purée et plats lyophilisés se préparent à la bouilloire, et pain, conserves, fromages et fruits composent des repas sans cuisson, sans flamme ni énergie consommée.",
+          "nodeCodes": [
+            "repas-a-la-bouilloire",
+            "repas-lyophilise-forclaz-bolognaise",
+            "repas-sans-cuisson"
+          ]
+        },
+        {
+          "summary": "Une vaisselle légère et pliable garde la voiture rangée.",
+          "explanation": "Bols et gobelet pliants, assiette légère, tasse en inox, couvert 3 en 1 et table basse rangée sous le matelas forment le kit de la cuisine en voiture, qui demande aussi de gérer l'eau de vaisselle et les déchets.",
+          "nodeCodes": [
+            "cuisiner-camping-voiture",
+            "bols-pliables-flintronic",
+            "gobelet-pliant-sea-to-summit-x-cup",
+            "assiette-decathlon-100",
+            "tasse-inox-decathlon-500",
+            "couverts-light-my-fire-spork",
+            "table-camping-basse-decathlon"
+          ]
+        },
+        {
+          "summary": "Le froid en voiture se garde simplement : sac à dos glacière et courses quotidiennes plutôt que glacière électrique.",
+          "explanation": "Les glacières électriques ne refroidissent que par rapport à l'ambiante et perdent leur intérêt en été ; l'auteur est passé au sac à dos glacière et fait ses courses chaque jour.",
+          "nodeCodes": [
+            "choisir-glaciere",
+            "glaciere-electrique-sencor-22l",
+            "glaciere-souple-decathlon-35l",
+            "sac-a-dos-glaciere-decathlon-10l"
+          ]
+        },
+        {
+          "summary": "Le hayon relevé abrite la préparation des repas sous une averse.",
+          "explanation": "Garé dos au vent, un break ou un ludospace offre un petit auvent ; on évite toutefois de déballer la cuisine autour de la voiture, ce qui transforme le stationnement en camping.",
+          "nodeCodes": ["cuisiner-sous-le-hayon"]
+        }
+      ]
+    },
+    {
+      "id": "c0-douche-voiture-amenagee",
+      "level": 0,
+      "parentId": null,
+      "title": "Hygiène et eau en voiture aménagée : se laver, la vaisselle, la lessive et les escales",
+      "summary": "Cette communauté couvre l'hygiène au quotidien en voiture aménagée et l'eau qui la rend possible. Avec une réserve d'eau limitée, on se lave au gant dans une bassine, on fait la vaisselle avec très peu d'eau et une éponge en silicone, et l'on lave son linge à la main ou en laverie. Les escales en camping municipal ou sur une aire de camping-car apportent douches, eau potable et services, et le bord de mer demande de dormir en retrait.",
+      "rating": 8,
+      "ratingExplanation": "L'eau et l'hygiène sont des besoins quotidiens et vitaux qui fixent l'autonomie et le confort d'un road trip.",
+      "nodeCodes": [
+        "aires-camping-car",
+        "bassine-pliante",
+        "brosse-dents-voyage-colgate",
+        "camping-municipal",
+        "chiffons-fibre-carbone-vegcoo",
+        "distributeur-eau-usb-jaxiyun",
+        "dormir-avec-un-chien",
+        "dormir-bord-de-mer",
+        "douche-voiture-amenagee",
+        "eponge-silicone-sibba",
+        "filet-plafond-mongtsamz",
+        "gestion-eau",
+        "lessive-en-voyage",
+        "sacs-sous-vide-puwowye",
+        "savon-multi-usages-pharmavoyage",
+        "serviette-microfibre-eono",
+        "tente-douche-outsunny",
+        "vaisselle-voiture"
+      ],
+      "findings": [
+        {
+          "summary": "La réserve d'eau commande toute l'hygiène en voiture.",
+          "explanation": "Le guide de la gestion de l'eau prévoit 3 litres d'eau potable par jour et par personne et 3 à 5 litres pour le reste ; la vaisselle, l'aire de camping-car et le voyage avec un chien y renvoient. On recharge en route, jamais à la rivière ou au lac.",
+          "nodeCodes": [
+            "gestion-eau",
+            "vaisselle-voiture",
+            "aires-camping-car",
+            "dormir-avec-un-chien"
+          ]
+        },
+        {
+          "summary": "La bassine pliable et le savon multi-usages sont les deux objets communs à la toilette, à la vaisselle et à la lessive.",
+          "explanation": "La bassine est utilisée par les guides de la douche, de la vaisselle et de la lessive ; le savon multi-usages par la douche et la lessive. Un seul équipement compact couvre ainsi toute l'hygiène.",
+          "nodeCodes": [
+            "bassine-pliante",
+            "savon-multi-usages-pharmavoyage",
+            "douche-voiture-amenagee",
+            "vaisselle-voiture",
+            "lessive-en-voyage"
+          ]
+        },
+        {
+          "summary": "Se laver en voiture passe par la toilette au gant, et les vraies douches par les campings ou salles de sport.",
+          "explanation": "La tente de douche et la douche à pression sont déconseillées ; serviette microfibre, brosse à dents pliable et sacs zip étanches pour le linge humide complètent le kit.",
+          "nodeCodes": [
+            "douche-voiture-amenagee",
+            "tente-douche-outsunny",
+            "serviette-microfibre-eono",
+            "brosse-dents-voyage-colgate",
+            "sacs-sous-vide-puwowye"
+          ]
+        },
+        {
+          "summary": "Les escales en camping municipal ou sur une aire de camping-car apportent douches, eau et services.",
+          "explanation": "Le camping municipal complète la douche et la lessive, avec un emplacement légal et une prise pour recharger sa station ; l'aire de camping-car, quand elle est ouverte aux voitures, donne l'eau potable et les poubelles.",
+          "nodeCodes": [
+            "camping-municipal",
+            "aires-camping-car",
+            "douche-voiture-amenagee",
+            "lessive-en-voyage"
+          ]
+        },
+        {
+          "summary": "La vaisselle et la lessive se font avec peu d'eau et sans laisser d'humidité dans la voiture.",
+          "explanation": "Éponge en silicone qui ne moisit pas, chiffons microfibres pour sécher, et linge humide jamais laissé la nuit dans la voiture, où il ajoute à la buée.",
+          "nodeCodes": [
+            "vaisselle-voiture",
+            "eponge-silicone-sibba",
+            "chiffons-fibre-carbone-vegcoo",
+            "lessive-en-voyage",
+            "filet-plafond-mongtsamz"
+          ]
+        },
+        {
+          "summary": "Le bord de mer se vit en dormant en retrait, puis en rejoignant la plage au matin.",
+          "explanation": "Le littoral est très réglementé et surveillé ; le camping municipal en est une alternative, et les villages de l'arrière-pays offrent des nuits sereines.",
+          "nodeCodes": ["dormir-bord-de-mer", "camping-municipal"]
+        },
+        {
+          "summary": "Un distributeur d'eau USB facilite l'usage d'un bidon dans la voiture.",
+          "explanation": "La petite pompe rechargeable sert l'eau sans soulever le bidon, en complément des bouteilles.",
+          "nodeCodes": ["distributeur-eau-usb-jaxiyun", "gestion-eau"]
+        }
+      ]
+    },
+    {
+      "id": "c0-optimiser-rangement-voiture",
+      "level": 0,
+      "parentId": null,
+      "title": "Aménager sa voiture simplement : rangement, minimalisme, réglementation et première nuit",
+      "summary": "Cette communauté couvre la façon d'aménager sa voiture. Elle privilégie un aménagement réversible et minimaliste (matelas sur pont de siège, sacs de sport, organisateurs) plutôt que des caissons encombrants et coûteux, et rappelle que toute transformation du véhicule relève d'une réglementation à vérifier soi-même (DREAL, VASP, contrôle technique, assureur). Elle s'ouvre sur la liste du matériel essentiel, la première nuit d'essai près de chez soi et l'écologie du voyage en voiture.",
+      "rating": 9,
+      "ratingExplanation": "Ces choix d'aménagement engagent le budget, la légalité du véhicule et la sécurité du chargement de chaque voyageur.",
+      "nodeCodes": [
+        "amenagement-reversible",
+        "amenager-voiture-loa-lld",
+        "boites-rangement-tissu-bomkee",
+        "caissons-amenagement",
+        "checklist-materiel",
+        "cout-amenagement-voiture",
+        "ecologie-voiture-amenagee",
+        "filet-rangement-sieges-soewiou",
+        "minimalisme-voiture-amenagee",
+        "optimiser-rangement-voiture",
+        "organisateur-coffre-cozary",
+        "organisateur-lateral-siege-uraqt",
+        "organisateur-pare-soleil-linkstyle",
+        "organisateur-siege-huckaboo",
+        "paniers-rangement-fyting",
+        "premiere-nuit-en-voiture",
+        "reglementation-amenagement-voiture",
+        "remplisseur-ecart-siege-yosoo",
+        "sac-a-dos-solognac-tactical-30l",
+        "sac-courses-pliable-decathlon",
+        "sac-pinces-linge-vicloon",
+        "sac-sport-pliable-decathlon-20l",
+        "trousse-double-ysjchebs"
+      ],
+      "findings": [
+        {
+          "summary": "Les caissons d'aménagement sont la cible de toutes les alternatives de la communauté.",
+          "explanation": "Le rangement optimisé, le minimalisme et le petit budget sont reliés aux caissons comme alternatives, et l'aménagement réversible et la location les complètent. Encombrants, coûteux et déplaçant les masses, les caissons laissent la place à un matelas sur pont de siège et à des sacs.",
+          "nodeCodes": [
+            "caissons-amenagement",
+            "optimiser-rangement-voiture",
+            "minimalisme-voiture-amenagee",
+            "cout-amenagement-voiture",
+            "amenagement-reversible"
+          ]
+        },
+        {
+          "summary": "Toute transformation du véhicule relève d'une réglementation à vérifier auprès des sources officielles.",
+          "explanation": "La DREAL et la norme VASP concernent la transformation d'un véhicule, et retirer les banquettes peut poser problème au contrôle technique. Ces informations sont données à titre indicatif par un particulier : chacun se renseigne auprès des sources officielles, de son assureur et du contrôle technique. L'auteur, dont l'assureur n'a pas su répondre clairement, a choisi de ne poser qu'un matelas et des sacs, et remet la voiture en configuration d'origine pour le contrôle technique.",
+          "nodeCodes": [
+            "reglementation-amenagement-voiture",
+            "minimalisme-voiture-amenagee",
+            "amenagement-reversible"
+          ]
+        },
+        {
+          "summary": "Un aménagement réversible et minimaliste garde la voiture du quotidien.",
+          "explanation": "Rien de vissé, des sacs prêts à partir et un retour à la configuration d'origine en quelques minutes : l'auteur y voit aussi une façon sobre et écologique de voyager avec ce que l'on a déjà.",
+          "nodeCodes": [
+            "amenagement-reversible",
+            "minimalisme-voiture-amenagee",
+            "ecologie-voiture-amenagee",
+            "sac-sport-pliable-decathlon-20l"
+          ]
+        },
+        {
+          "summary": "Le rangement repose sur des sacs, le dessous du pont de siège et des organisateurs.",
+          "explanation": "Le guide du rangement relie une douzaine de produits : organisateurs de coffre, de sièges et de pare-soleil, paniers autour du matelas, boîtes, trousses, sac à dos pour les objets de valeur et sac de courses pliable.",
+          "nodeCodes": [
+            "optimiser-rangement-voiture",
+            "organisateur-coffre-cozary",
+            "organisateur-siege-huckaboo",
+            "paniers-rangement-fyting",
+            "sac-a-dos-solognac-tactical-30l",
+            "boites-rangement-tissu-bomkee"
+          ]
+        },
+        {
+          "summary": "Une voiture en LOA ou en LLD se protège des micro-dégâts de l'aménagement.",
+          "explanation": "Rayures et chocs dans l'habitacle arrivent vite, surtout en roulant, et peuvent coûter cher à la restitution. L'auteur, propriétaire de sa voiture, a eu des rayures dues aux ronces et de l'eau dans les mousses des sièges, ce qu'il juge préférable de connaître avant d'aménager une voiture louée.",
+          "nodeCodes": [
+            "amenager-voiture-loa-lld",
+            "caissons-amenagement",
+            "reglementation-amenagement-voiture"
+          ]
+        },
+        {
+          "summary": "Une liste de matériel resserrée et une première nuit d'essai révèlent les vrais besoins.",
+          "explanation": "La checklist range le matériel par fonction (dormir, aérer, manger, s'éclairer, se laver, rouler en sécurité), sans rien « au cas où ». La première nuit se fait près de chez soi, vitres entrouvertes et jamais moteur allumé, pour découvrir si ce mode de voyage plaît avant d'investir.",
+          "nodeCodes": [
+            "checklist-materiel",
+            "premiere-nuit-en-voiture",
+            "cout-amenagement-voiture"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c0-toilettes-voiture-amenagee",
+      "level": 0,
+      "parentId": null,
+      "title": "Toilettes et toilette sans douche quand on dort dans sa voiture",
+      "summary": "Cette communauté répond à la question des toilettes en voiture aménagée : trouver des toilettes publiques avec Google Maps, emporter des toilettes portables pliables utilisables même dans la voiture, et les transformer en toilettes sèches avec une litière de chanvre à la place de la sciure. Les lingettes à l'eau complètent le kit pour faire sa toilette sans douche, et la pleine nature demande du papier biodégradable et de tout enterrer.",
+      "rating": 7,
+      "ratingExplanation": "Un besoin quotidien et incontournable de chaque voyageur, qui conditionne le confort et la propreté des lieux visités.",
+      "nodeCodes": [
+        "lingettes-biolane-eau",
+        "litiere-chanvre-boxio",
+        "toilettes-portables-dmtivmg",
+        "toilettes-portables-hovibu",
+        "toilettes-voiture-amenagee"
+      ],
+      "findings": [
+        {
+          "summary": "Les toilettes publiques se trouvent facilement, et des WC portables prennent le relais à l'intérieur de la voiture.",
+          "explanation": "Le guide des toilettes en voiture aménagée conseille de repérer les toilettes publiques sur Google Maps, puis de prévoir des WC portables qui s'utilisent même dans l'habitacle. Il s'appuie sur deux modèles pliables avec couvercle, qui se compactent pour le rangement.",
+          "nodeCodes": [
+            "toilettes-voiture-amenagee",
+            "toilettes-portables-hovibu",
+            "toilettes-portables-dmtivmg"
+          ]
+        },
+        {
+          "summary": "Une litière de chanvre transforme les toilettes portables en toilettes sèches sans odeur.",
+          "explanation": "La litière de chanvre remplace la sciure de bois : elle neutralise les odeurs et absorbe l'humidité sans produit chimique, sans poussière et reste compostable. Elle complète les toilettes portables conçues pour un usage avec de la sciure.",
+          "nodeCodes": ["litiere-chanvre-boxio", "toilettes-portables-hovibu"]
+        },
+        {
+          "summary": "Deux modèles de toilettes portables pliables s'offrent en alternative l'un à l'autre.",
+          "explanation": "Le premier, à hauteur réglable, s'utilise avec de la sciure ; le second, avec fond antidérapant, s'utilise avec un sac poubelle. Les deux se replient pour prendre peu de place dans la voiture.",
+          "nodeCodes": ["toilettes-portables-hovibu", "toilettes-portables-dmtivmg"]
+        },
+        {
+          "summary": "En pleine nature, on laisse le lieu propre, et les lingettes à l'eau permettent une toilette rapide sans douche.",
+          "explanation": "Le guide recommande un papier toilette biodégradable et de tout enterrer pour ne laisser aucune trace. Les lingettes à l'eau, en paquets de poche, permettent de faire sa toilette dans la voiture quand on n'a pas accès à une douche.",
+          "nodeCodes": ["toilettes-voiture-amenagee", "lingettes-biolane-eau"]
+        }
+      ]
+    }
+  ]
+}

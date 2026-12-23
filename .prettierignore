@@ -1,0 +1,18 @@
+# Package artifacts and caches
+node_modules/
+.next/
+out/
+dist/
+build/
+.nx/
+*.tsbuildinfo
+coverage/
+.lighthouseci/
+test-results/
+playwright-report/
+
+# Generated files
+next-env.d.ts
+package-lock.json
+pnpm-lock.yaml
+

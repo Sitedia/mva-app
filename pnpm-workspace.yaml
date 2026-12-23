@@ -1,0 +1,16 @@
+packages:
+  - 'apps/*'
+  - 'libs/*'
+allowBuilds:
+  '@firebase/util': true
+  nx: true
+  protobufjs: true
+  esbuild: true
+  '@google/genai': false
+  core-js: false
+# SEC-36: a version waits a day before it is installed.
+minimumReleaseAge: 1440
+# gts asks for an old tmp with a known flaw; it only runs on the workstation.
+overrides:
+  tmp: ^0.2.6
+  nx>minimatch: ^11.0.10

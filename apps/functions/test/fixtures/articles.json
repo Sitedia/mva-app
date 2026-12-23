@@ -1,0 +1,1231 @@
+{
+  "format": 2,
+  "force": false,
+  "categories": [
+    {
+      "code": "bivouac",
+      "name": "Bivouac",
+      "rank": 1
+    },
+    {
+      "code": "couchage",
+      "name": "Couchage",
+      "rank": 2
+    },
+    {
+      "code": "cuisine",
+      "name": "Cuisine",
+      "rank": 3
+    },
+    {
+      "code": "hygiene",
+      "name": "Hygiène",
+      "rank": 5
+    },
+    {
+      "code": "organisation",
+      "name": "Organisation",
+      "rank": 6
+    }
+  ],
+  "articles": [
+    {
+      "code": "buee-voiture",
+      "entities": ["buee-voiture"],
+      "type": "guide",
+      "category": "couchage",
+      "title": "Buée dans la voiture la nuit : pourquoi et comment l'éviter",
+      "description": "Vitres qui ruissellent, eau dans les portières, humidité : pourquoi la buée apparaît quand on dort dans sa voiture, et comment aérer pour l'éviter.",
+      "writtenOn": "2026-10-31",
+      "updatedOn": "2026-11-07",
+      "reviewed": false,
+      "fingerprint": "bd63ba81121b",
+      "image": {
+        "name": "buee-voiture",
+        "digest": "5518c6a567f29565df78f381858bfa7bdbc2c030997bd4b0ec380f024156e929",
+        "alt": "Vitre arrière d'une voiture couverte de buée et de gouttes de condensation au petit matin, entrouverte de quelques centimètres"
+      },
+      "product": null,
+      "related": ["chaussettes-pare-soleil", "dormir-sous-la-pluie", "installer-occultants"],
+      "chapters": [
+        {
+          "id": "pourquoi-y-a-t-il-de-la-buee-quand-on-dort-dans-sa-voiture",
+          "title": "Pourquoi y a-t-il de la buée quand on dort dans sa voiture ?",
+          "content": "Se réveiller avec des vitres couvertes de buée surprend souvent lors des premières nuits en voiture. C'est pourtant un phénomène normal quand on dort dans sa voiture : l'habitacle est un petit volume fermé, et la respiration y rejette de la vapeur d'eau tout au long de la nuit, qui finit par se condenser sur les vitres froides.\n\nContrairement à une idée reçue, la quantité de buée dépend avant tout de la météo extérieure : elle change énormément selon que l'air dehors est humide ou sec, bien plus que selon le fait de dormir seul ou à deux. Elle n'est pas non plus réservée aux nuits d'hiver : dès que l'air extérieur est frais ou humide, même en été, la condensation se forme sur le vitrage.\n\nSi des [occultants](/installer-occultants) sont posés contre les vitres, la condensation se glisse aussi entre le panneau et le vitrage. Et tout ce qui sèche dans l'habitacle la nuit, comme du linge ou une serviette humide, s'ajoute encore à la buée sur les vitres.\n\nIl ne s'agit donc ni d'un défaut de la voiture ni d'un aménagement raté. La question n'est pas d'empêcher toute condensation, mais d'en limiter la quantité et d'éviter que l'humidité ne s'installe dans la durée.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "La buée ne change pas quand on dort seul ou à deux. Par contre, ça dépend de la météo dehors, notamment si l'air est humide ou sec."
+            },
+            {
+              "type": "experience",
+              "text": "J'ai aussi de la buée en été."
+            }
+          ]
+        },
+        {
+          "id": "ou-va-l-eau-de-la-buee-portieres-tableau-de-bord-coffre",
+          "title": "Où va l'eau de la buée : portières, tableau de bord, coffre",
+          "content": "Une buée abondante ne reste pas sagement sur les vitres : lorsque les gouttes ruissellent, l'eau finit par s'infiltrer dans des recoins de la voiture qui sèchent mal et se surveillent difficilement, comme l'intérieur des portières, l'arrière du tableau de bord ou la garniture du coffre. Si l'humidité s'y stocke, elle peut créer des odeurs désagréables à moyen terme.\n\nEn revanche, tant que l'on aère sérieusement la nuit et le matin, ni les odeurs d'humidité ni la moisissure ne s'installent dans l'habitacle, et le dessous du matelas reste sec au réveil. C'est la principale raison de prendre la buée au sérieux : au-delà du confort du matin, quelques gestes simples suffisent à préserver l'intérieur de la voiture et la literie, même quand on y dort souvent.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "J'ai beaucoup de buée l'hiver : des gouttes sur le pare-brise, et un peu partout sur les autres vitres. Le plus embêtant, c'est que l'eau ruisselle le long des vitres et entre à l'intérieur des portières et derrière le tableau de bord, ou, pour la lunette arrière, dans la garniture intérieure du coffre. C'est pour ça qu'il est important d'aérer au maximum."
+            },
+            {
+              "type": "experience",
+              "text": "Je n'ai jamais eu d'odeurs d'humidité ni de moisissure, parce que je prends toutes les dispositions nécessaires pour que ça n'arrive pas."
+            },
+            {
+              "type": "experience",
+              "text": "Le dessous du matelas n'est pas humide le matin, justement parce que j'aère."
+            }
+          ]
+        },
+        {
+          "id": "entrouvrir-les-vitres-la-nuit-pour-limiter-la-buee",
+          "title": "Entrouvrir les vitres, la nuit, pour limiter la buée",
+          "content": "Le geste essentiel contre la buée est simple : toujours entrouvrir les vitres pour dormir. L'air qui se renouvelle emporte une grande partie de l'humidité avant qu'elle ne se dépose sur le vitrage. Même quand il fait froid en hiver, il convient de laisser les vitres entrouvertes d'environ un centimètre et demi.\n\nLa règle vaut par tous les temps. Même sous une forte pluie, il faut toujours garder les vitres entrouvertes, comme l'explique le guide pour [dormir sous la pluie](/dormir-sous-la-pluie). Mieux vaut aussi éviter de laisser du linge humide dans la voiture pendant la nuit : il augmente inutilement la condensation.\n\nDu côté des accessoires, inutile de compter sur les petits absorbeurs d'humidité statiques en sachet : c'est la circulation de l'air qui fait la différence, pas un sachet posé dans un coin.\n\nReste la question de la discrétion : une vitre entrouverte se remarque de l'extérieur. Les [chaussettes pare-soleil](/chaussettes-pare-soleil) règlent ce point : elles permettent d'entrouvrir les vitres sans que cela se voie, pour faire respirer l'intérieur de la voiture en toute saison, et font office de moustiquaire l'été.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Quand il fait froid, j'essaie d'entrouvrir les vitres de 1,5 cm."
+            },
+            {
+              "type": "experience",
+              "text": "Je n'ai pas essayé d'absorbeur d'humidité : en général, ces produits me semblent inefficaces, ceux qui sont statiques en tout cas, comme les sortes de sacs."
+            }
+          ]
+        },
+        {
+          "id": "le-matin-essuyer-les-vitres-et-bien-aerer",
+          "title": "Le matin : essuyer les vitres et bien aérer",
+          "content": "Au réveil, deux gestes limitent les conséquences de la buée avant de quitter le spot.\n\nLe premier est d'essuyer le pare-brise et les vitres. Un chiffon microfibre est l'outil idéal : il absorbe l'eau sans laisser de traces, et évite que les gouttes ne descendent dans les portières ou derrière le tableau de bord. La raclette, en revanche, est à éviter : elle fait couler beaucoup d'eau, précisément là où l'on ne veut pas qu'elle aille. Le lot de quatre chiffons en fibre de carbone VEGCOO de 30 x 30 cm (400 g/m², lavables en machine) permet d'enlever la buée des vitres le matin sans laisser de traces, et sert aussi à essuyer la vaisselle.\n\nLe second geste est de bien aérer le matin en ouvrant grand les portières quelques minutes, tout en ouvrant le duvet pour qu'il s'aère lui aussi, afin que l'habitacle sèche et que l'humidité ne s'installe pas dans la voiture.\n\nEn démarrant la voiture, le chauffage se charge du pare-brise : mieux vaut le laisser désembuer complètement avant de partir, pour rouler avec une bonne visibilité.\n\nCes réflexes ne prennent que quelques minutes et s'intègrent naturellement à la routine du matin avant de reprendre la route.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Pour enlever la buée, j'ouvre tout simplement toutes les portières 10 minutes avant de prendre la route."
+            },
+            {
+              "type": "product",
+              "name": "VEGCOO Chiffons en fibre de carbone 30 x 30 cm - lot de 4",
+              "brand": "VEGCOO",
+              "url": "https://link.amazon/B09ZvMTXr",
+              "sheet": null
+            }
+          ]
+        }
+      ],
+      "sources": []
+    },
+    {
+      "code": "camping-sauvage",
+      "entities": ["camping-sauvage"],
+      "type": "guide",
+      "category": "bivouac",
+      "title": "Dormir dans sa voiture : stationner sans faire de camping sauvage",
+      "description": "Camping sauvage, stationnement abusif, arrêtés municipaux, riverains : ce que disent les textes et comment dormir dans sa voiture en restant discret.",
+      "writtenOn": "2026-10-31",
+      "updatedOn": "2026-11-06",
+      "reviewed": false,
+      "fingerprint": "09c31d753e12",
+      "image": {
+        "name": "camping-sauvage",
+        "digest": "82734c25ba9871d4ca37a33ada19ea33ff346d0a1528e2e8fbf42a2054d0e684",
+        "alt": "Break fermé garé seul sur un parking de montagne au bord d'un lac des Pyrénées à l'heure bleue, sans aucun matériel déballé autour"
+      },
+      "product": null,
+      "related": ["installer-occultants", "rideau-separation"],
+      "chapters": [
+        {
+          "id": "dormir-dans-sa-voiture-est-ce-du-camping-sauvage",
+          "title": "Dormir dans sa voiture, est-ce du camping sauvage ?",
+          "content": "C'est la première question que se posent ceux qui veulent dormir dans leur voiture : passer la nuit sur un parking ou dans une rue, est-ce camper ?\n\nLe Code de l'urbanisme pose le cadre du camping. Son article R111-32 indique que le camping est librement pratiqué « hors de l'emprise des routes et voies publiques », avec l'accord de celui qui a la jouissance du sol, et sous réserve de l'opposition du propriétaire. Autrement dit, camper librement suppose d'être en dehors des routes et voies publiques, sur un terrain dont l'occupant est d'accord.\n\nUne voiture garée sur une place de stationnement relève, elle, des règles du stationnement. Toute la question est donc de savoir à quoi ressemble ce que l'on fait : une voiture fermée, sans rien autour, passe pour une voiture stationnée ; une voiture entourée de matériel donne l'image du camping.\n\nCes textes nationaux ne disent pas tout. Les communes peuvent ajouter leurs propres règles, et c'est souvent sur place, devant un panneau, que se joue la différence entre une nuit tranquille et un réveil difficile.\n\nCes informations sont données à titre indicatif : elles peuvent être inexactes ou dépassées, et il revient à chacun de les vérifier (texte officiel sur Légifrance, mairie, panneaux sur place).",
+          "blocks": []
+        },
+        {
+          "id": "combien-de-temps-peut-on-rester-gare-au-meme-endroit",
+          "title": "Combien de temps peut-on rester garé au même endroit ?",
+          "content": "Le stationnement a aussi ses limites dans le temps. Le Code de la route, à son article R417-12, encadre le stationnement abusif : sur la voie publique, une voiture ne peut pas rester stationnée plus de 7 jours au même endroit, ou moins si un arrêté municipal le prévoit.\n\nPour un voyage en voiture aménagée, cette règle compte surtout quand on reste plusieurs nuits au même endroit. Une nuit ou deux sur une place ne pose pas cette question ; une semaine sans bouger, si. Le risque est alors d'être verbalisé pour stationnement abusif, sans même avoir rien déballé.\n\nLa durée de 7 jours est un plafond, pas une garantie. Une commune peut fixer une durée plus courte : avant de prolonger son séjour au même endroit, mieux vaut lire les panneaux et se renseigner sur les règles locales.\n\nEn itinérance, l'habitude de changer de spot régulièrement évite la question.\n\nCes informations sont données à titre indicatif : elles peuvent être inexactes ou dépassées, et il revient à chacun de les vérifier (texte officiel sur Légifrance, mairie, panneaux sur place).",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Je reste souvent deux nuits d'affilée au même endroit ; sinon, j'aime bien changer de spot."
+            }
+          ]
+        },
+        {
+          "id": "tente-de-toit-chaise-materiel-ce-qui-donne-l-image-du-camping",
+          "title": "Tente de toit, chaise, matériel : ce qui donne l'image du camping",
+          "content": "De l'extérieur, la différence entre stationner et camper se voit au premier coup d'œil. Ouvrir la tente de toit, sortir une chaise ou déballer du matériel autour de la voiture donne l'image du camping. Une voiture fermée, elle, passe pour une voiture stationnée comme les autres.\n\nLa tente de toit est le cas le plus visible. Une fois dépliée, elle n'a rien de discret, et la déplier sur un parking expose à une amende pour camping sauvage, comme l'explique le guide sur la tente et le coffre de toit.\n\nLe reste du matériel suit la même logique. Une table, une chaise ou une cuisine installées à côté de la voiture transforment une place de parking en emplacement de camping, aux yeux des passants.\n\nUne chaise basse ultra compacte, qui tient dans une housse de 38 x 13 x 12 cm, ou un barnum pliant de 2 x 2 m trouvent donc leur place sur un terrain de camping. Le barnum, en particulier, ajoute un abri à côté de la voiture au camping ; hors d'un terrain de camping, l'installer revient à camper.\n\nPour profiter de l'aménagement de sa voiture, le plus sûr est donc de tout garder à l'intérieur : de l'extérieur, on ne doit voir qu'une voiture stationnée. Le lit, le rangement et la vie à bord se passent dans l'habitacle, et rien ne dépasse de la carrosserie.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Ma petite chaise est vraiment très intéressante : elle prend très peu de place, je la range à côté de la roue de secours dans le Duster. Son inconvénient, c'est qu'il faut la monter et la démonter."
+            },
+            {
+              "type": "experience",
+              "text": "Nous avons sorti le barnum une seule fois, sur un camping autorisé : il a été vraiment très utile."
+            },
+            {
+              "type": "experience",
+              "text": "D'après ce que je sais, sortir le barnum sur l'espace public ou dans une forêt publique s'assimilerait à du camping sauvage, avec le risque qu'un riverain prévienne la gendarmerie ou qu'un garde forestier le voie : je ne le sors que sur un camping."
+            },
+            {
+              "type": "product",
+              "name": "Quechua Chaise basse de camping ultra compacte 500",
+              "brand": "Quechua",
+              "url": "https://www.decathlon.fr/p/chaise-basse-de-camping-pliante-et-ultra-compacte-500-m-vert/375910/c311c1m8975150",
+              "sheet": null
+            },
+            {
+              "type": "product",
+              "name": "LEADZM Barnum pliant pop-up 2 x 2 m avec 4 parois",
+              "brand": "LEADZM",
+              "url": "https://link.amazon/B0f8FlCqo",
+              "sheet": null
+            }
+          ]
+        },
+        {
+          "id": "parkings-fermes-la-nuit-et-zones-interdites-les-arretes-municipaux",
+          "title": "Parkings fermés la nuit et zones interdites : les arrêtés municipaux",
+          "content": "Au-delà des textes nationaux, les communes ont leur mot à dire. Des arrêtés municipaux peuvent fermer un parking la nuit, ou interdire toute une zone aux camping-cars.\n\nCes règles s'affichent le plus souvent à l'entrée des parkings : horaires de fermeture, barrières, panneaux d'interdiction. Prendre le temps de les lire en arrivant évite bien des mauvaises surprises, comme une barrière fermée au moment de repartir.\n\nIl arrive que la légalité d'un arrêté soit discutable. Même dans ce cas, mieux vaut le respecter : ce n'est pas au moment de chercher un endroit pour dormir que l'on conteste une règle locale, et le risque d'être verbalisé reste réel.\n\nÊtre en voiture plutôt qu'en camping-car ne dispense pas de lire ces panneaux : une fermeture de nuit concerne tous les véhicules qui se garent sur le parking. Près des grands sites touristiques où les parkings sont payants ou fermés la nuit, une place régulière dans un village voisin ou une escale dans un camping municipal offrent une alternative simple et légale.\n\nCes informations sont données à titre indicatif : elles peuvent être inexactes ou dépassées, et il revient à chacun de les vérifier (texte officiel sur Légifrance, mairie, panneaux sur place).",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "J'ai constaté au lac d'Oô, dans les Pyrénées, des panneaux d'interdiction de stationnement posés par la municipalité : des communes ferment maintenant leurs parkings la nuit, et des zones entières sont interdites aux camping-cars."
+            },
+            {
+              "type": "experience",
+              "text": "En Bretagne, j'ai voulu dormir sur le parking du Mont-Saint-Michel, mais tout est touristique et trop cher. Au final, je suis allé dans le village le plus proche du site où il était permis de se garer. J'ai dormi sur place et je suis parti à pied jusqu'au Mont-Saint-Michel : ça m'a rajouté 1 km de marche à l'aller, mais je n'ai rien payé, hormis la visite de la basilique tout en haut."
+            }
+          ]
+        },
+        {
+          "id": "rester-discret-pour-eviter-les-conflits-avec-les-riverains",
+          "title": "Rester discret pour éviter les conflits avec les riverains",
+          "content": "La réglementation n'est pas la seule raison de rester discret. Les riverains comptent aussi : certains supportent mal de voir des véhicules s'installer pour la nuit près de chez eux, et un conflit peut gâcher une soirée bien plus sûrement qu'un panneau.\n\nLa discrétion est le meilleur moyen de les éviter. Une voiture fermée, garée normalement, sans matériel autour, ne ressemble pas à un camping-car installé pour la nuit, et n'attire pas l'attention des voisins.\n\nAvant de choisir un spot, les témoignages laissés par d'autres voyageurs, dans l'application Park4Night par exemple, sont une source précieuse. Ils signalent souvent ce qu'aucun panneau ne dit : un voisinage hostile, un passage nocturne, un lieu où l'on a été dérangé. Les lire avant de s'installer permet de renoncer à temps, et de chercher un endroit plus calme.\n\nC'est l'un des grands atouts de la voiture aménagée face aux véhicules plus voyants : elle se fond dans le décor, là où un camping-car se remarque de loin.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "J'ai déjà renoncé à me garer sur un spot, non pas pour un problème de réglementation, mais parce que les témoignages laissés sur le spot parlaient d'un riverain qui criait sur les personnes en camping-car. C'est là que la discrétion de la voiture prend tout son intérêt."
+            },
+            {
+              "type": "experience",
+              "text": "Aucun riverain ne m'a jamais fait de remarque, mais j'ai vu des témoignages de conflits sur les réseaux sociaux."
+            }
+          ]
+        },
+        {
+          "id": "occultants-et-rideau-une-voiture-qui-ressemble-a-une-voiture-stationnee",
+          "title": "Occultants et rideau : une voiture qui ressemble à une voiture stationnée",
+          "content": "Pour que la voiture garde l'allure d'un véhicule stationné, l'intérieur doit rester invisible. Deux équipements simples s'en chargent.\n\nLes [occultants](/installer-occultants) se posent contre les vitres arrière et la lunette. Ils protègent l'intérieur des regards, cachent la lumière du matin et, s'ils sont bien choisis, ne laissent rien deviner du couchage ni des affaires. Mieux vaut éviter les surfaces en aluminium visibles de l'extérieur, qui se remarquent.\n\nLe [rideau de séparation](/rideau-separation) prend le relais à l'avant. Tendu derrière les sièges avant, il cache l'arrière aménagé sans rien poser sur le pare-brise, et laisse le poste de conduite libre. Vu de dehors, l'avant de la voiture a l'air normal : des sièges vides, rien de plus.\n\nEnsemble, ils permettent de profiter de l'aménagement de sa voiture la nuit, sans rien montrer qui ressemble à du camping. Ils se retirent avant de reprendre la route.",
+          "blocks": []
+        }
+      ],
+      "sources": [
+        "Code de l'urbanisme, article R111-32 : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031721244",
+        "Code de la route, article R417-12 (stationnement abusif) : https://www.legifrance.gouv.fr/codes/id/LEGIARTI000006842300/"
+      ]
+    },
+    {
+      "code": "chaussettes-pare-soleil",
+      "entities": ["chaussettes-pare-soleil"],
+      "type": "guide",
+      "category": "bivouac",
+      "title": "Chaussettes pare-soleil : aérer sa voiture la nuit sans être vu",
+      "description": "Moustiquaire, aération l'hiver, discrétion, pose en 3 minutes : tout savoir sur les chaussettes pare-soleil pour dormir dans sa voiture, et leurs limites.",
+      "writtenOn": "2026-10-31",
+      "updatedOn": "2026-11-06",
+      "reviewed": false,
+      "fingerprint": "41ec3558f0d2",
+      "image": {
+        "name": "chaussettes-pare-soleil",
+        "digest": "3eb0aff1d4c077fcd9436eb1024ba0e3ea0383392a84de111a0fa57b48e3c975",
+        "alt": "Chaussettes pare-soleil en filet noir enfilées sur les portières arrière d'un break garé en lisière de forêt au crépuscule, vitre entrouverte"
+      },
+      "product": null,
+      "related": [
+        "buee-voiture",
+        "dormir-sous-la-pluie",
+        "installer-occultants",
+        "rideau-separation"
+      ],
+      "chapters": [
+        {
+          "id": "a-quoi-servent-les-chaussettes-pare-soleil",
+          "title": "À quoi servent les chaussettes pare-soleil ?",
+          "content": "Les chaussettes pare-soleil s'enfilent sur les portières de la voiture. Leur premier rôle est simple : elles font office de moustiquaire. Une fois en place, on peut entrouvrir les vitres pour la nuit sans laisser entrer les moustiques et les insectes.\n\nElles ont un deuxième atout, moins connu : elles rendent l'ouverture des vitres invisible de l'extérieur. Vitres entrouvertes, la voiture garde l'allure d'un véhicule stationné comme les autres, et l'intérieur reste à l'abri des regards. Elles empêchent même la bruine d'entrer par la vitre.\n\nAutre bonne nouvelle, elles s'adaptent à toutes les voitures : inutile de chercher un modèle sur mesure pour sa citadine, son break ou son ludospace. Et comme elles sont très peu chères, c'est un équipement très accessible pour se lancer dans le camping en voiture aménagée.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "L'été, au bord d'un lac ou en forêt, les moustiques restent vraiment dehors. C'est vraiment agréable, parce que sinon on se fait envahir par les moustiques et souvent on est obligé de quitter le spot."
+            }
+          ]
+        },
+        {
+          "id": "aerer-sa-voiture-en-hiver-vitres-entrouvertes",
+          "title": "Aérer sa voiture en hiver, vitres entrouvertes",
+          "content": "On associe volontiers les chaussettes pare-soleil à l'été et aux moustiques. Elles ont pourtant toute leur place dans une voiture aménagée en hiver.\n\nQuand on dort dans sa voiture, il faut toujours entrouvrir les vitres, surtout à deux. La buée est un phénomène normal dans un habitacle où l'on dort. Bien aérer le matin évite aussi que l'humidité ne s'installe dans la voiture.\n\nLe problème, en hiver comme ailleurs, c'est qu'une vitre entrouverte se remarque. Les chaussettes pare-soleil règlent la question : l'aération ne se voit plus depuis la rue ou le parking.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "C'est l'hiver qu'ils font la différence pour moi : ils me permettent d'entrouvrir les vitres et de faire respirer un peu l'intérieur de la voiture."
+            }
+          ]
+        },
+        {
+          "id": "rester-discret-quand-on-dort-dans-sa-voiture",
+          "title": "Rester discret quand on dort dans sa voiture",
+          "content": "La discrétion est l'un des grands atouts des chaussettes pare-soleil : elles protègent l'intérieur de la voiture des regards extérieurs.\n\nCette protection a toutefois une condition : ne pas éclairer l'intérieur de la voiture la nuit. Une lampe allumée derrière les chaussettes rend l'habitacle visible depuis l'extérieur, et tout l'intérêt de la discrétion disparaît. Le soir, mieux vaut donc limiter l'éclairage intérieur.\n\nBien utilisées, elles permettent de profiter de sa voiture aménagée sans attirer l'attention.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "C'est un accessoire indispensable pour mes road trips, j'ai de la luminosité à l'arrière, et personne ne sait que je suis dans le véhicule"
+            }
+          ]
+        },
+        {
+          "id": "installer-les-chaussettes-pare-soleil-pour-un-road-trip",
+          "title": "Installer les chaussettes pare-soleil pour un road trip",
+          "content": "La pose est rapide : il faut environ 3 minutes pour mettre ou enlever les chaussettes pare-soleil. Rien n'oblige donc à les laisser toute l'année sur la voiture.\n\nEn roulant, elles réduisent la visibilité à l'arrière et dans les angles morts. Avant de prendre la route avec les chaussettes en place, le plus sûr est de vérifier auprès de son assureur ce que prévoit son contrat. Cette information est donnée à titre indicatif : elle peut être inexacte, et seul son assureur peut dire ce que couvre son contrat.\n\nUn dernier réflexe à prendre : comme on ne voit pas bien si les vitres sont ouvertes ou fermées à travers les chaussettes, on peut oublier de les fermer en quittant le véhicule. Avant de s'éloigner, un coup d'œil sur les vitres s'impose.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Je ne les installe que quand je pars en road trip, et je les garde quand je roule, seulement sur les vitres arrière."
+            }
+          ]
+        },
+        {
+          "id": "les-limites-forte-chaleur-et-pluie",
+          "title": "Les limites : forte chaleur et pluie",
+          "content": "Les chaussettes pare-soleil ont leurs limites, et mieux vaut les connaître avant de partir.\n\nPar forte chaleur, elles bloquent le vent léger : l'air ne circule plus dans la voiture et l'on a vite la sensation d'étouffer. En période de canicule, par temps calme, mieux vaut donc les retirer la nuit pour laisser l'air frais entrer par les vitres entrouvertes.\n\nIl faut aussi distinguer la bruine de la pluie. Si les chaussettes arrêtent la bruine, il ne faut pas compter sur elles dès qu'il pleut vraiment : quand il pleut, mieux vaut poser un chiffon microfibre au-dessus des commandes d'ouverture des vitres, sur la portière, pour absorber l'eau qui traverse la maille. Il faut malgré tout continuer à entrouvrir les vitres pour dormir, même par forte pluie, comme le rappelle le guide pour [dormir dans sa voiture sous la pluie](/dormir-sous-la-pluie).",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Par forte chaleur, il n'y a pas de parade : c'est pour ça que je n'aime pas faire des road trips quand il fait très chaud en été. Je préfère l'automne et l'hiver."
+            },
+            {
+              "type": "experience",
+              "text": "Je croyais qu'ils allaient me protéger de la pluie, mais l'eau passait quand même à travers et coulait sur les commandes des portières."
+            }
+          ]
+        },
+        {
+          "id": "bien-choisir-ses-chaussettes-pare-soleil",
+          "title": "Bien choisir ses chaussettes pare-soleil",
+          "content": "Toutes les chaussettes pare-soleil ne vieillissent pas de la même façon. Le défaut le plus visible est la décoloration : laissées en permanence sur la portière, elles deviennent grises et donnent un aspect sale à la voiture. Au moment de l'achat, mieux vaut choisir des chaussettes qui ne se décolorent pas rapidement.\n\nAutre point à surveiller : les scratchs collés sur la portière ont tendance à se défaire quand il fait chaud. Pour y remédier durablement, il suffit de remplacer les scratchs d'origine qui se décollent par un morceau pris sur un rouleau de scratch adhésif.\n\nLeur prix très bas reste un argument fort : c'est l'un des rares équipements de la voiture aménagée que l'on peut s'offrir sans réfléchir.\n\nUn modèle en maille de nylon double couche, vendu par deux pour les portières arrière, permet de monter et de descendre la vitre sans retirer la chaussette, et se lave en machine.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Sur mon Dacia Duster 3, elles se sont décolorées en un mois."
+            },
+            {
+              "type": "experience",
+              "text": "Pour les scratchs qui se décollent, j'utilise un rouleau de scratch adhésif."
+            },
+            {
+              "type": "product",
+              "name": "Joyblossom Chaussettes pare-soleil pour vitres arrière - lot de 2",
+              "brand": "Joyblossom",
+              "url": "https://link.amazon/B04TD0kuo",
+              "sheet": null
+            }
+          ]
+        },
+        {
+          "id": "les-occultants-une-autre-solution-pour-la-discretion",
+          "title": "Les occultants, une autre solution pour la discrétion",
+          "content": "Pour occulter complètement les vitres, les [occultants](/installer-occultants) sont une autre solution. Ceux des constructeurs sont sur mesure, mais chers. On peut aussi les fabriquer soi-même avec des panneaux souples d'isolant thermique, coupés à la forme des vitres et fixés avec des ventouses. Attention aux surfaces en aluminium, qui ne sont pas discrètes.\n\nÀ l'avant, un [rideau de séparation](/rideau-separation) derrière les sièges est préférable aux occultants sur le pare-brise, car le poste de conduite doit toujours rester libre.\n\nChaussettes et occultants ne s'excluent pas : les premières servent à aérer et à rester discret, les seconds à occulter complètement les vitres quand le besoin s'en fait sentir.",
+          "blocks": []
+        }
+      ],
+      "sources": []
+    },
+    {
+      "code": "choisir-glaciere",
+      "entities": ["choisir-glaciere"],
+      "type": "guide",
+      "category": "cuisine",
+      "title": "Quelle glacière choisir pour dormir dans sa voiture ?",
+      "description": "Glacière électrique, souple ou sac à dos : avantages, limites et bruit la nuit, pour bien choisir sa glacière en voiture aménagée, ou s'en passer.",
+      "writtenOn": "2026-10-31",
+      "updatedOn": "2026-11-06",
+      "reviewed": false,
+      "fingerprint": "6154d8a8e452",
+      "image": {
+        "name": "choisir-glaciere",
+        "digest": "70e477292c973635401324d5afc635bdc3f38bd59ab40193b91d3dd02e6ab1e2",
+        "alt": "Glacière souple et sac à dos isotherme posés dans le coffre ouvert d'un break au bord d'un lac en été"
+      },
+      "product": null,
+      "related": [],
+      "chapters": [
+        {
+          "id": "quelle-glaciere-choisir-pour-un-road-trip-en-voiture",
+          "title": "Quelle glacière choisir pour un road trip en voiture ?",
+          "content": "Garder ses aliments au frais est l'une des premières questions que l'on se pose avant de partir dormir dans sa voiture. Trois grandes familles de glacières s'offrent à vous : la glacière électrique, souple ou rigide, la glacière souple sans électricité, et la glacière sac à dos.\n\nLe bon choix dépend surtout de votre façon de voyager. Si vous pouvez faire vos courses chaque jour, une glacière simple suffit largement : elle n'a besoin de garder au frais que les produits du jour. Si vous partez loin des commerces plusieurs jours de suite, la question du froid devient plus importante, mais elle a aussi ses limites dans une voiture.\n\nAvant d'acheter, il faut garder en tête une règle valable pour toutes les glacières : dès qu'on l'ouvre, la température remonte vite. Une glacière bien remplie et peu ouverte garde mieux le froid qu'une glacière que l'on ouvre à chaque envie.\n\nL'encombrement compte aussi. Dans une voiture aménagée, chaque litre de rangement se prend sur l'espace pour dormir ou pour ranger ses affaires. Une glacière imposante, difficile à sortir et à déplacer, finit souvent par gêner plus qu'elle ne sert.\n\nLes chapitres suivants passent en revue chaque type de glacière, avec ses avantages et ses limites, pour vous aider à choisir celle qui correspond à votre road trip, ou à décider de vous en passer.",
+          "blocks": []
+        },
+        {
+          "id": "glaciere-electrique-ce-qu-il-faut-savoir-avant-d-acheter",
+          "title": "Glacière électrique : ce qu'il faut savoir avant d'acheter",
+          "content": "La glacière électrique paraît la solution évidente pour garder ses aliments au frais en voiture. Elle demande pourtant quelques précautions d'usage, et ses performances ont des limites.\n\nLa glacière électrique souple est pratique à caler à l'arrière de la voiture. Elle est en revanche bruyante et imposante. Les modèles rigides sont plus silencieux, et certains s'alimentent par un port USB.\n\nPour bien fonctionner, une glacière électrique branchée sur secteur doit tourner la nuit entière pour emmagasiner le froid. En voyage, elle se branche sur la prise allume-cigare pendant la conduite : encore faut-il penser à le faire à chaque trajet.\n\nLe froid produit reste modeste. En été, une glacière électrique ne descend qu'à environ 18 degrés sous la température ambiante : au-delà de 25 degrés dehors, elle devient inutile pour conserver des produits frais.\n\nLa nuit pose un autre problème : le bruit. Dans un habitacle où l'on dort, le ronronnement d'une glacière électrique gêne vite le sommeil, et on finit par la débrancher, ce qui lui fait perdre une partie de son intérêt.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "par oubli ou par manque de temps, je branchais rarement ma glacière électrique sur l'allume-cigare pendant la conduite"
+            }
+          ]
+        },
+        {
+          "id": "les-limites-d-une-glaciere-electrique-rigide-en-voiture",
+          "title": "Les limites d'une glacière électrique rigide en voiture",
+          "content": "La glacière électrique rigide a des qualités : elle est silencieuse et solide. Mais dans une voiture aménagée, son format pose problème au quotidien.\n\nElle est encombrante, toujours compliquée à mettre dans le véhicule, à sortir et à déplacer. Ses poignées sont souvent fragiles, alors qu'elles sont très sollicitées quand on la sort de la voiture plusieurs fois par jour.\n\nUn modèle comme la glacière électrique Sencor SCM 1122 illustre bien ce format. Elle se branche sur la prise allume-cigare 12 V pour garder aliments et boissons au frais en roulant. Elle fonctionne sans compresseur, grâce à une isolation en cyclopentane, et son fabricant annonce un refroidissement d'environ 18 à 20 °C sous la température ambiante. Ses 22 litres s'ouvrent par l'avant, et elle dispose d'une grande poignée intégrée.\n\nSa limite est son poids : c'est une glacière rigide, lourde à porter jusqu'au coffre ou jusqu'au lieu du repas.\n\nAvant d'acheter une glacière électrique rigide, mieux vaut donc mesurer la place disponible dans la voiture, et se demander combien de fois par jour il faudra la déplacer.",
+          "blocks": [
+            {
+              "type": "product",
+              "name": "Sencor SCM 1122 - Glacière électrique 12 V 22 L",
+              "brand": "Sencor",
+              "url": "https://www.darty.com/nav/achat/ref/MC354314051.html",
+              "sheet": null
+            }
+          ]
+        },
+        {
+          "id": "la-glaciere-souple-sans-electricite-et-pliable",
+          "title": "La glacière souple, sans électricité et pliable",
+          "content": "La glacière souple sans électricité est une solution plus simple. Elle ne consomme rien, ne fait aucun bruit la nuit, et ne demande pas de penser à la brancher à chaque trajet.\n\nLa glacière souple Quechua 500 Fresh de 35 litres garde ses aliments au frais pendant 17 heures sans pain de glace. Elle mesure 43 x 33 x 43 cm et, surtout, elle se dégonfle et se plie après usage : un vrai atout dans une voiture où la place est comptée.\n\nSa grande ouverture zippée facilite l'accès aux aliments, et elle dispose de trois poches, d'un séparateur et d'un fond amovible pour la nettoyer. Avec 1,6 kg, une bandoulière et deux poignées, elle se transporte facilement de la voiture au lieu du repas.\n\nComme toute glacière, elle garde mieux le froid quand on l'ouvre peu. Elle convient bien à ceux qui font leurs courses régulièrement et veulent conserver les produits frais de la journée.",
+          "blocks": [
+            {
+              "type": "product",
+              "name": "Quechua Glacière souple 500 Fresh 35 litres",
+              "brand": "Quechua",
+              "url": "https://www.decathlon.fr/p/glaciere-500-fresh-35-litres-de-camping-conservation-au-frais-17-heures/310516/c193m8970961",
+              "sheet": null
+            }
+          ]
+        },
+        {
+          "id": "la-glaciere-sac-a-dos-legere-et-suffisante",
+          "title": "La glacière sac à dos, légère et suffisante",
+          "content": "La glacière sac à dos est une alternative légère et pratique aux glacières classiques. Elle se porte sur le dos, prend peu de place dans la voiture, et suit le voyageur quand il mange un peu loin du véhicule.\n\nLe sac à dos glacière Quechua 100 de 10 litres pèse 300 g et garde au frais pendant 5 heures sans pain de glace. Ses bretelles réglables et son dos moussé le rendent confortable à porter, et il dispose d'une poche filet et de deux poches zippées. Quand il ne sert pas, des sangles permettent de le compacter pour le ranger.\n\nCe format convient à un usage simple : emporter le repas du jour au frais, pour un pique-nique ou une balade, et conserver les denrées fraîches jusqu'au lendemain matin avant de les consommer. Pour beaucoup de voyageurs, c'est largement suffisant, surtout quand on fait ses courses régulièrement.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "j'ai arrêté les glacières électriques : une glacière sac à dos est largement suffisante"
+            },
+            {
+              "type": "experience",
+              "text": "J'ai eu une glacière souple, que j'ai fait reprendre tout de suite, puis une glacière rigide, qui était trop lourde. Maintenant, je garde la glacière sac à dos."
+            },
+            {
+              "type": "experience",
+              "text": "Dans la glacière sac à dos, les produits frais tiennent la nuit. Après, il faut les consommer rapidement."
+            },
+            {
+              "type": "product",
+              "name": "Quechua Sac à dos glacière 100 - 10 litres",
+              "brand": "Quechua",
+              "url": "https://www.decathlon.fr/p/sac-a-dos-glaciere-100-10-litres-isotherme-et-compact/309903/c309m8913657",
+              "sheet": null
+            }
+          ]
+        },
+        {
+          "id": "se-passer-de-glaciere-faire-ses-courses-chaque-jour",
+          "title": "Se passer de glacière : faire ses courses chaque jour",
+          "content": "La dernière solution est la plus simple : ne pas emporter de glacière du tout, ou presque. Quand on peut faire ses courses chaque jour, une glacière simple suffit, et l'on peut même s'en passer.\n\nFaire une halte quotidienne dans un commerce permet de compléter son stock au fil du voyage. On n'achète que ce que l'on mangera dans la journée, et la question de la conservation au frais disparaît presque.\n\nCette façon de voyager libère de la place dans la voiture, évite le bruit d'une glacière électrique la nuit, et supprime la contrainte de la brancher pendant la conduite. Elle demande seulement d'organiser son itinéraire pour croiser régulièrement un commerce.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "de plus en plus, je ne prends plus de glacière en road trip, je passe chaque jour dans une épicerie pour compléter mon stock d'eau et de nourriture"
+            }
+          ]
+        }
+      ],
+      "sources": []
+    },
+    {
+      "code": "dormir-sous-la-pluie",
+      "entities": ["dormir-sous-la-pluie"],
+      "type": "guide",
+      "category": "couchage",
+      "title": "Dormir dans sa voiture sous la pluie : vitres, bruit et humidité",
+      "description": "Vitres entrouvertes, bruit sur le toit, buée, habits mouillés : comment bien dormir dans sa voiture quand il pleut, sans infiltration d'eau.",
+      "writtenOn": "2026-10-31",
+      "updatedOn": "2026-11-01",
+      "reviewed": false,
+      "fingerprint": "ff4ebd018437",
+      "image": {
+        "name": "dormir-sous-la-pluie",
+        "digest": "35a2ad1699ddf49d10645a0a13e096766a97a45250c84ce23bc9dc218a3f0e03",
+        "alt": "Voiture garée la nuit sous une forte pluie en lisière de forêt, gouttes sur le toit et vitres arrière légèrement entrouvertes"
+      },
+      "product": null,
+      "related": ["buee-voiture", "chaussettes-pare-soleil"],
+      "chapters": [
+        {
+          "id": "dormir-dans-sa-voiture-quand-il-pleut-un-vrai-plaisir",
+          "title": "Dormir dans sa voiture quand il pleut : un vrai plaisir",
+          "content": "La pluie n'a rien d'une raison d'annuler une nuit en voiture. Bien installé à l'abri, on profite du bruit de l'averse au chaud, et l'ambiance a même un charme particulier.\n\nElle a aussi un avantage concret : il y a moins d'activité humaine sur les spots quand il pleut. Les parkings et les lieux de passage se vident, et la nuit est souvent plus calme qu'un soir de beau temps.\n\nQuelques précautions permettent d'en profiter pleinement : garder les vitres entrouvertes malgré l'averse, s'attendre au bruit et à la buée, et organiser l'intérieur pour qu'il reste sec et propre.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "J'aime beaucoup dormir dans la voiture quand il pleut dehors, mais je reste vigilant à garder l'intérieur de la voiture propre. Je garde également ma veste de pluie à portée de main."
+            }
+          ]
+        },
+        {
+          "id": "faut-il-entrouvrir-les-vitres-de-sa-voiture-sous-la-pluie",
+          "title": "Faut-il entrouvrir les vitres de sa voiture sous la pluie ?",
+          "content": "Oui : même sous une forte pluie, il faut toujours garder les vitres entrouvertes. Dormir vitres fermées, c'est accepter que l'air ne se renouvelle plus dans l'habitacle, ce qui n'est jamais une bonne idée.\n\nUne vitre entrouverte peut toutefois laisser entrer un peu d'eau. Le risque principal est l'infiltration au niveau des vitres ouvertes, et l'eau qui coule alors sur la portière atteint vite les commandes électriques d'ouverture des vitres. Pour les protéger, il suffit de poser un chiffon microfibre juste au-dessus des commandes : il absorbe les gouttes au fur et à mesure. Le lot de quatre chiffons en microfibre et fibre de carbone VEGCOO de 30 x 30 cm (400 g/m², lavables en machine) remplit très bien ce rôle le soir, avant de servir le lendemain matin à essuyer la buée sur le vitrage.\n\nLes [chaussettes pare-soleil](/chaussettes-pare-soleil) ne suffisent pas à arrêter une vraie averse : elles retiennent la bruine, mais pas la pluie, et l'eau finit par traverser la maille. Elles restent utiles pour garder les vitres entrouvertes sans que cela se voie de l'extérieur, à condition de protéger les commandes des portières avec un chiffon.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "J'ai déjà eu de l'eau sur les commandes des vitres, heureusement sans dégâts. Depuis, je pose des chiffons microfibres au-dessus des commandes, pour absorber l'eau qui entrerait par les vitres."
+            },
+            {
+              "type": "product",
+              "name": "VEGCOO Chiffons en fibre de carbone 30 x 30 cm - lot de 4",
+              "brand": "VEGCOO",
+              "url": "https://link.amazon/B09ZvMTXr",
+              "sheet": null
+            }
+          ]
+        },
+        {
+          "id": "bruit-et-buee-a-quoi-s-attendre-par-forte-pluie",
+          "title": "Bruit et buée : à quoi s'attendre par forte pluie",
+          "content": "Une forte pluie s'entend dans une voiture : le bruit sur le toit est l'un des inconvénients des nuits pluvieuses, et il peut surprendre les premières fois. Il est en général passager, et l'on finit souvent par s'endormir avec.\n\nLe matin, la buée est souvent abondante après une nuit de pluie. L'air extérieur est chargé d'humidité, et l'habitacle aussi. Le guide sur la [buée dans la voiture](/buee-voiture) explique comment aérer et essuyer les vitres au réveil pour éviter que l'eau ne s'installe.\n\nUne nuit pluvieuse bien préparée se passe donc sans mauvaise surprise : un peu de bruit, un peu de buée, et un intérieur qui reste au sec.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "J'ai vécu des nuits sous une forte pluie : beaucoup de bruit sur le toit, mais c'est en général passager. Beaucoup de buée le matin, mais aucune infiltration d'eau."
+            },
+            {
+              "type": "experience",
+              "text": "J'aime bien le bruit de la pluie sur le toit, alors je le laisse."
+            }
+          ]
+        },
+        {
+          "id": "garder-l-interieur-de-la-voiture-sec-et-propre",
+          "title": "Garder l'intérieur de la voiture sec et propre",
+          "content": "Quand il pleut, l'eau entre moins par les vitres que par ceux qui montent dans la voiture. Chaussures sales, vêtements mouillés, eau de pluie : l'intérieur se salit vite, et l'humidité s'invite dans l'habitacle à chaque aller-retour.\n\nLe plus simple est de prévoir une place pour les affaires mouillées, à l'écart du couchage, sans encombrer le poste de conduite : la voiture doit pouvoir reprendre la route à tout moment, même au milieu de la nuit.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "L'eau entrait surtout avec mes habits et mes chaussures mouillés, quand je sortais de la voiture et que j'y revenais."
+            },
+            {
+              "type": "experience",
+              "text": "Je pose mes vestes et mes pulls mouillés sur les sièges avant : ils sont faciles à retirer si je dois prendre la route rapidement. Mes chaussures vont dans un sac plastique, que je pose sur le cache-bagages du coffre."
+            }
+          ]
+        },
+        {
+          "id": "que-faire-le-soir-dans-la-voiture-quand-il-pleut-dehors",
+          "title": "Que faire le soir dans la voiture quand il pleut dehors ?",
+          "content": "Quand l'averse oblige à rentrer tôt dans l'habitacle, la soirée se passe tout entière à l'intérieur. C'est là que l'organisation du soir prend toute son importance : une fois le lit prêt et les affaires mouillées rangées à l'avant ou dans le coffre, l'arrière de la voiture devient un petit salon tranquille à l'abri des intempéries.\n\nLecture, mots fléchés, vidéos ou ordinateur portable permettent de profiter pleinement de ces longues soirées au sec, bercé par le crépitement des gouttes sur la carrosserie.\n\nEt si le mauvais temps s'installe plusieurs jours d'affilée pendant un road trip, faire escale une nuit dans un camping municipal offre une parenthèse bienvenue : la voiture y occupe un petit emplacement légal, sans branchement ni vidange, et l'on y trouve une douche chaude, des sanitaires abrités, une prise électrique pour recharger sa station électrique ainsi que de quoi faire sécher ses vêtements et sa literie avant de reprendre la route. Mieux vaut simplement vérifier les dates d'ouverture du camping, car beaucoup ferment hors saison.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Les soirées de pluie, dans la voiture : mots fléchés, lecture, PC portable, vidéos YouTube."
+            }
+          ]
+        }
+      ],
+      "sources": []
+    },
+    {
+      "code": "douche-voiture-amenagee",
+      "entities": ["douche-voiture-amenagee"],
+      "type": "guide",
+      "category": "hygiene",
+      "title": "Comment se laver quand on dort dans sa voiture ?",
+      "description": "Toilette à la bassine, lingettes, salle de sport : comment se laver en voiture aménagée, et pourquoi éviter douche à pression et tente de douche.",
+      "writtenOn": "2026-10-31",
+      "updatedOn": "2026-11-06",
+      "reviewed": false,
+      "fingerprint": "e7ae92adb512",
+      "image": {
+        "name": "douche-voiture-amenagee",
+        "digest": "3b5e8c23e48f2dedca1d87fb11446649805dc7435062e6be3731a5763adbf314",
+        "alt": "Bassine pliable d'eau fumante, gant de toilette et savon posés sur le seuil du coffre ouvert d'une voiture au petit matin"
+      },
+      "product": null,
+      "related": ["rideau-separation"],
+      "chapters": [
+        {
+          "id": "comment-se-doucher-quand-on-dort-dans-sa-voiture",
+          "title": "Comment se doucher quand on dort dans sa voiture ?",
+          "content": "Se laver est l'une des premières inquiétudes de ceux qui découvrent la voiture aménagée. Sans salle de bain, sans eau courante, comment rester propre plusieurs jours de suite ?\n\nLa réponse est plus simple qu'il n'y paraît : une toilette avec un gant et une bassine d'eau suffit pour se laver dans la voiture. Pas besoin d'une douche portable ni d'un équipement compliqué. Avec un peu d'eau tiède, un savon adapté et une serviette qui sèche vite, on se lave complètement en quelques minutes.\n\nÀ côté de cette toilette à la bassine, d'autres solutions complètent la routine : les lingettes pour les soirs où l'on manque de temps, les douches des salles de sport ou des campings pour une vraie douche de temps en temps.\n\nLe rythme de chacun varie selon la saison et les envies. La toilette du matin a l'avantage de mettre en forme pour la journée, avec de l'eau très chaude en hiver, et parfois simplement de l'eau froide en été ; celle du soir permet de se coucher propre dans son duvet.",
+          "blocks": []
+        },
+        {
+          "id": "la-toilette-au-gant-et-a-la-bassine-etape-par-etape",
+          "title": "La toilette au gant et à la bassine, étape par étape",
+          "content": "La toilette à la bassine demande peu de matériel : une bassine pliable, un gant, un savon et un peu d'eau.\n\nPour se laver à l'abri des regards, on pose les occultants et l'on tire le [rideau de séparation](/rideau-separation) derrière les sièges avant : l'arrière de la voiture devient un petit coin toilette.\n\nTout se prépare avant de commencer : la serviette, la trousse de toilette, le savon, la bassine et une tenue propre. On fait ensuite chauffer l'eau à la bouilloire électrique, posée bien stable, on se lave, puis l'on range tout le matériel. La toilette se fait le matin, et parfois aussi le soir quand il fait chaud.\n\nUne bassine pliable se replie à plat et ne prend presque pas de place. La bassine pliable Yzpklhw de 2,7 L sert aussi bien à la toilette qu'à la vaisselle ; son fond antidérapant la garde stable, et sa poignée percée permet de la suspendre pour la faire sécher.\n\nPour avoir une eau à bonne température, il suffit de faire bouillir un demi-litre d'eau à la bouilloire, de le verser dans la bassine pliable et d'ajouter un demi-litre d'eau froide. Un litre d'eau tiède suffit pour se laver au gant, avec un savon concentré : un atout quand la réserve d'eau de la voiture est comptée.\n\nPour faire chauffer l'eau sans flamme, une petite bouilloire de voyage convient bien. La bouilloire Vegena de 500 ml fait bouillir l'eau en 5 à 7 minutes avec ses 300 W, pour environ 25 à 30 Wh par chauffe. Elle demande cependant une alimentation électrique avec une prise 220V qui délivre suffisamment de puissance, comme une station électrique portable d'au moins 500 W.\n\nLe savon multi-usages Pharmavoyage est pratique pour cette toilette : un seul flacon de 100 ml, à l'huile essentielle de lavande, sert à se laver, à se laver les cheveux, à laver son linge et sa vaisselle.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Le savon de Decathlon est vraiment très bien : il est très concentré, pratique, et il sent bon."
+            },
+            {
+              "type": "experience",
+              "text": "Ma bassine pliable est un super produit : ses dimensions sont parfaites pour la toilette avec un gant."
+            },
+            {
+              "type": "product",
+              "name": "Yzpklhw Bassine pliable 2,7 L",
+              "brand": "Yzpklhw",
+              "url": "https://link.amazon/B0d4VRt9Y",
+              "sheet": null
+            },
+            {
+              "type": "product",
+              "name": "Vegena Bouilloire Électrique De Voyage",
+              "brand": "Vegena",
+              "url": "https://link.amazon/B0hVT9OUa",
+              "sheet": null
+            },
+            {
+              "type": "product",
+              "name": "Pharmavoyage Savon multi-usages pour le camping 100 ml",
+              "brand": "Pharmavoyage",
+              "url": "https://www.decathlon.fr/p/savon-multi-usages-pour-le-camping/X8598405/m8598405",
+              "sheet": null
+            }
+          ]
+        },
+        {
+          "id": "les-lingettes-la-solution-rapide-du-soir",
+          "title": "Les lingettes, la solution rapide du soir",
+          "content": "Les soirs où l'on manque de temps ou d'eau, les lingettes nettoyantes offrent une toilette rapide, sans bassine ni eau à faire chauffer.\n\nLes lingettes à l'eau Biolane permettent de faire sa toilette dans sa voiture sans eau, quand on n'a pas accès à une douche : rapides, pratiques, et elles sentent bon. Le lot de 240 lingettes se présente en 24 paquets de poche de 10, faciles à glisser dans un vide-poche ou un sac. Formulées à 99 % d'ingrédients d'origine naturelle pour les peaux sensibles, elles sont fabriquées en France.\n\nC'est la solution rapide du soir, avant de se coucher. Elles ne remplacent pas complètement une vraie toilette, mais elles permettent de se coucher propre après une journée de route ou de randonnée.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Les lingettes, c'est vraiment très pratique : pour me laver les mains quand je jette les déchets, pour une toilette rapide, ou pour me rincer et me rafraîchir le visage."
+            },
+            {
+              "type": "product",
+              "name": "Biolane Lingettes à l'eau H2O - 240 lingettes pocket",
+              "brand": "Biolane",
+              "url": "https://link.amazon/B02XYygg6",
+              "sheet": null
+            }
+          ]
+        },
+        {
+          "id": "ou-prendre-une-vraie-douche-pendant-un-road-trip",
+          "title": "Où prendre une vraie douche pendant un road trip ?",
+          "content": "De temps en temps, une vraie douche fait du bien. Deux solutions permettent de se laver confortablement pendant un road trip.\n\nLes douches des salles de sport sont accessibles avec un abonnement. C'est une solution pratique quand une salle se trouve près du spot où l'on passe la nuit : on profite d'une douche chaude, et parfois d'une séance de sport.\n\nLes douches des campings sont l'autre option, payante. Elles conviennent à ceux qui passent de toute façon par un camping, mais elles s'accordent moins bien avec une façon de voyager libre et gratuite.\n\nEntre deux nuits sur des spots, une escale dans un camping municipal est un bon compromis : elle offre une douche chaude et une prise électrique, et une voiture n'y occupe qu'un petit emplacement, sans branchement ni vidange. C'est l'occasion de se doucher après plusieurs jours de toilette au gant. Beaucoup de campings municipaux ferment hors saison : mieux vaut vérifier leurs dates d'ouverture avant d'y compter.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "J'utilise les douches de la salle de sport Basic-Fit. Sinon, je trouve des douches dans les campings uniquement."
+            }
+          ]
+        },
+        {
+          "id": "douche-a-pression-et-tente-de-douche-pourquoi-les-eviter",
+          "title": "Douche à pression et tente de douche : pourquoi les éviter",
+          "content": "Deux équipements reviennent souvent dans les listes de matériel : la douche portable avec mise en pression et la tente de douche. Mieux vaut pourtant les éviter dans une voiture aménagée.\n\nLa douche portable à pression présente un risque concret : un dégât des eaux dans la voiture si son robinet s'ouvre pendant le transport. L'eau se répand alors dans l'habitacle, souvent là où on ne la voit pas.\n\nQuant à la tente de douche, mieux vaut s'en passer aussi. La sortir donne l'image du camping et peut exposer à une amende pour camping sauvage, comme l'explique le guide pour [stationner sans faire de camping sauvage](/camping-sauvage). Et quand on est seul à l'intérieur, on ne voit pas ce qui se passe autour de la voiture. Cette information sur le camping sauvage est donnée à titre indicatif : elle peut être inexacte ou dépassée, et il revient à chacun de la vérifier auprès de la mairie ou dans les textes officiels.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "j'ai eu 2 dégâts des eaux avec une douche portable à pression : le robinet s'est ouvert pendant le rangement, et j'avais une flaque d'eau derrière le siège conducteur"
+            },
+            {
+              "type": "experience",
+              "text": "J'ai acheté une tente de douche, mais je ne l'ai jamais utilisée : dans les campings, il y a déjà des douches publiques."
+            }
+          ]
+        },
+        {
+          "id": "la-trousse-de-toilette-pour-la-voiture",
+          "title": "La trousse de toilette pour la voiture",
+          "content": "Une trousse de toilette compacte complète la routine. Quelques objets suffisent, à condition de bien les choisir.\n\nLa serviette en microfibre Eono retient quatre fois son poids en eau et sèche plus vite qu'une serviette en coton. Livrée avec une housse en EVA, elle existe en cinq tailles, de 30 x 60 cm à 100 x 200 cm.\n\nLe kit de voyage Colgate réunit une brosse à dents pliable à brins souples et un mini dentifrice de 20 ml, qui tiennent dans la trousse de toilette.\n\nLe miroir de poche Redamancy, vendu par deux, mesure 8,5 x 5 cm. Sa coque en alliage d'aluminium protège le miroir, et son couvercle sert de support pour le poser.\n\nEnfin, quelques sacs fermés gardent le linge sale à part en attendant de le laver. Les sacs sous vide PUWOWYE, vendus par 12 (6 de 60 x 40 cm et 6 de 50 x 35 cm), s'utilisent sans pompe : on ferme le double zip, puis on roule le sac pour chasser l'air et réduire le volume. Leur film transparent laisse voir le contenu, et ils sont réutilisables.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Je mets mon linge sale dans un sac zip étanche, pour éviter les mauvaises odeurs pendant la suite du road trip. En rentrant chez moi, il suffit de vider le sac dans le lave-linge."
+            },
+            {
+              "type": "experience",
+              "text": "Ma brosse à dents pliable a l'avantage d'être petite."
+            },
+            {
+              "type": "experience",
+              "text": "J'ai rangé ma brosse à dents sans la laisser sécher : elle a moisi."
+            },
+            {
+              "type": "experience",
+              "text": "Je fais sécher la serviette soit sur l'appui-tête passager, soit sur un crochet que je fixe à l'arrière de la voiture. Et quand la serviette et le gant sont humides et que je sais que je vais rentrer, je les mets dans les sacs de rangement zip étanches."
+            },
+            {
+              "type": "product",
+              "name": "Eono Serviette en microfibre à séchage rapide",
+              "brand": "Eono",
+              "url": "https://link.amazon/B0d1Lsw2f",
+              "sheet": null
+            },
+            {
+              "type": "product",
+              "name": "Colgate Kit brosse à dents pliable et dentifrice de voyage",
+              "brand": "Colgate",
+              "url": "https://link.amazon/B044tSMK7",
+              "sheet": null
+            },
+            {
+              "type": "product",
+              "name": "Redamancy Miroir de poche pliant 8,5 x 5 cm - lot de 2",
+              "brand": "Redamancy",
+              "url": "https://link.amazon/B04d1HXvZ",
+              "sheet": null
+            },
+            {
+              "type": "product",
+              "name": "PUWOWYE Sacs sous vide de voyage sans pompe - lot de 12",
+              "brand": "PUWOWYE",
+              "url": "https://link.amazon/B07jkEc1M",
+              "sheet": null
+            }
+          ]
+        }
+      ],
+      "sources": []
+    },
+    {
+      "code": "gestion-eau",
+      "entities": ["gestion-eau"],
+      "type": "guide",
+      "category": "organisation",
+      "title": "Combien d'eau emporter pour dormir dans sa voiture ?",
+      "description": "Eau potable, toilette, vaisselle : combien de litres d'eau emporter par jour en voiture aménagée, et pourquoi préférer les bouteilles au grand jerrican.",
+      "writtenOn": "2026-10-31",
+      "updatedOn": "2026-11-06",
+      "reviewed": false,
+      "fingerprint": "fd3e746aeada",
+      "image": null,
+      "product": null,
+      "related": [],
+      "chapters": [
+        {
+          "id": "combien-d-eau-emporter-pour-dormir-dans-sa-voiture",
+          "title": "Combien d'eau emporter pour dormir dans sa voiture ?",
+          "content": "L'eau est la ressource la plus importante d'un road trip en voiture aménagée. Il en faut pour boire, mais aussi pour se laver, faire la vaisselle et rincer tout ce qui doit l'être. Sans réserve suffisante, on passe ses journées à chercher un point d'eau.\n\nUn repère simple aide à prévoir : emporter 3 litres d'eau potable par jour et par personne, pour boire. Cette eau-là est réservée à la boisson et ne sert à rien d'autre.\n\nIl faut y ajouter 3 à 5 litres d'eau par jour pour tout le reste : la toilette, la vaisselle, le rinçage. Ce volume varie selon ses habitudes : une toilette à la bassine matin et soir consomme plus qu'une toilette aux lingettes. De même, la vaisselle en voiture se fait avec très peu d'eau, à l'aide d'une éponge en silicone, d'une bassine et de chiffons microfibres pour sécher.\n\nAu total, une personne a donc besoin de 6 à 8 litres d'eau par jour. Si l'on voyage avec un chien, sa gamelle s'ajoute aux réserves quotidiennes du bord. Pour plusieurs jours d'autonomie, le volume grimpe vite : cette approche sobre reste au cœur de l'écologie de la voiture aménagée, qui habitue à économiser chaque litre transporté.\n\nPour limiter le volume embarqué d'un coup, le guide pour [choisir sa glacière](/choisir-glaciere) rappelle qu'une halte quotidienne dans un commerce permet de renouveler ses produits frais en même temps que son stock d'eau.",
+          "blocks": []
+        },
+        {
+          "id": "bouteilles-ou-jerrican-comment-stocker-son-eau-en-voiture",
+          "title": "Bouteilles ou jerrican : comment stocker son eau en voiture ?",
+          "content": "Pour stocker son eau, le grand jerrican paraît la solution évidente. Il a pourtant un défaut majeur dans une voiture : il est très lourd, difficile à transporter et à ranger. Chaque litre pesant un kilogramme, une réserve de plusieurs jours pèse vite sur le bilan global : l'eau compte à part entière dans la charge utile de la voiture et le poids total autorisé en charge inscrit sur la carte grise, surtout à bord d'une citadine.\n\nLes bouteilles de 1,5 litre ou de 3 litres se transportent et se rangent mieux qu'un grand jerrican. Elles se glissent dans les recoins de l'habitacle, par exemple au sol devant la banquette arrière, ce qui abaisse et centre les masses lourdes dans le véhicule. Elles se portent facilement jusqu'au point de remplissage, et l'on peut en sortir une seule pour la journée. Une bouteille entamée se finit vite, ce qui limite aussi les questions de conservation.\n\nRépartir son eau en plusieurs bouteilles permet enfin de séparer clairement l'eau potable réservée à la boisson de celle destinée à la toilette et à la vaisselle.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Je prends des bouteilles d'eau en plastique de 3 litres ou de 1,5 litre plutôt qu'un bidon : c'est beaucoup plus facile à déplacer."
+            },
+            {
+              "type": "experience",
+              "text": "Je range mes bouteilles à l'arrière, là où l'on met ses pieds, devant la banquette. J'essaie de prendre 5 litres par jour, et ça me permet de tenir 2 à 3 jours."
+            }
+          ]
+        },
+        {
+          "id": "ou-remplir-ses-bouteilles-d-eau-pendant-un-road-trip",
+          "title": "Où remplir ses bouteilles d'eau pendant un road trip ?",
+          "content": "Avec 6 à 8 litres d'eau par jour et par personne, la réserve s'épuise vite. Savoir où la recharger est donc aussi important que de savoir combien en emporter.\n\nLes magasins sont la solution la plus simple : une halte pour les courses permet de racheter des packs ou de grandes bouteilles. Les robinets des cimetières permettent aussi de refaire le plein gratuitement, tout comme les fontaines publiques que l'on trouve dans les parcs et les centres-bourgs. Les bornes de service des aires de camping-car ouvertes aux véhicules de loisirs offrent également un point d'eau potable appréciable lors d'un arrêt technique.\n\nQuand on passe chez un proche, c'est l'occasion de remplir toutes ses bouteilles avant de reprendre la route. Et en cas d'urgence, il est toujours possible de sonner chez quelqu'un pour demander de l'eau : la plupart des habitants rendent volontiers ce service.\n\nDeux précautions s'imposent toutefois avec les points d'eau publics. D'abord, avant de boire l'eau d'un robinet public, il faut vérifier qu'elle est bien indiquée potable ; à défaut, elle ne servira que pour la toilette ou la vaisselle. Ensuite, un point d'eau repéré sur une carte ou une application mobile peut s'avérer hors service ou coupé pour l'hiver : il faut toujours garder assez d'eau d'avance pour rejoindre le point suivant sans se retrouver à sec.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Je suis tombé sur des robinets d'eau signalés sur OsmAnd et sur Google Maps qui étaient fermés : on ne pouvait plus les utiliser."
+            }
+          ]
+        },
+        {
+          "id": "peut-on-boire-l-eau-d-une-riviere-ou-d-un-lac",
+          "title": "Peut-on boire l'eau d'une rivière ou d'un lac ?",
+          "content": "En pleine nature, un torrent ou un plan d'eau limpide paraît une réserve à portée de main. Mieux vaut pourtant s'abstenir totalement d'en consommer, ni même s'en servir pour le lavage des ustensiles : en road trip en France métropolitaine, une source d'eau potable contrôlée n'est jamais très loin, qu'il s'agisse d'un commerce, d'une fontaine publique, d'un cimetière ou d'un habitant.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Je ne récupère jamais d'eau de rivière pour ma consommation, même avec une paille filtrante : d'après ce que je sais, les pailles filtrantes ne filtrent pas les métaux lourds."
+            },
+            {
+              "type": "experience",
+              "text": "Faire bouillir l'eau d'une rivière, ou utiliser des pastilles désinfectantes, je le réserve aux situations de survie."
+            },
+            {
+              "type": "experience",
+              "text": "Je n'ai jamais utilisé l'eau d'une rivière ou d'un lac pour rincer ma vaisselle : je considère que c'est trop risqué, et je le déconseille."
+            }
+          ]
+        },
+        {
+          "id": "un-distributeur-d-eau-usb-pour-se-servir-sans-soulever-le-bidon",
+          "title": "Un distributeur d'eau USB pour se servir sans soulever le bidon",
+          "content": "Pour ceux qui préfèrent malgré tout emporter un gros bidon, un distributeur d'eau électrique permet de se servir sans avoir à le soulever à chaque utilisation.\n\nLe distributeur Jaxiyun permet de puiser l'eau d'un bidon d'une simple pression sur un bouton. Sa pompe de 4 W se recharge en USB et propose un mode continu. Il s'adapte aux bidons de 2 à 5 gallons, et il est fabriqué en plastique ABS avec un tube en silicone alimentaire, sans BPA.\n\nPratique à l'usage, il n'est pas pour autant minimaliste : c'est un appareil électrique de plus à recharger pendant le voyage, et il tient mal en place sur le goulot de certaines bouteilles.",
+          "blocks": [
+            {
+              "type": "product",
+              "name": "Jaxiyun Distributeur d'eau électrique rechargeable USB",
+              "brand": "Jaxiyun",
+              "url": "https://link.amazon/B0atfRVY5",
+              "sheet": null
+            }
+          ]
+        }
+      ],
+      "sources": []
+    },
+    {
+      "code": "installer-occultants",
+      "entities": ["installer-occultants"],
+      "type": "guide",
+      "category": "bivouac",
+      "title": "Occultants de voiture : se cacher, dormir dans le noir, isoler",
+      "description": "Occultants du constructeur ou faits maison, lumière du matin, aluminium, angle mort : bien choisir et installer ses occultants pour dormir dans sa voiture.",
+      "writtenOn": "2026-10-31",
+      "updatedOn": "2026-11-07",
+      "reviewed": false,
+      "fingerprint": "865ea30d8a8f",
+      "image": {
+        "name": "installer-occultants",
+        "digest": "2e250b3a6e095542d73825521cb9752c908315bcdd80b376ee3e561b3f9e119b",
+        "alt": "Petit SUV garé au crépuscule en lisière de forêt dans les Pyrénées, vitres arrière couvertes d'occultants noirs, intérieur éteint"
+      },
+      "product": null,
+      "related": [
+        "buee-voiture",
+        "camping-sauvage",
+        "chaussettes-pare-soleil",
+        "rideau-separation"
+      ],
+      "chapters": [
+        {
+          "id": "a-quoi-servent-les-occultants-quand-on-dort-dans-sa-voiture",
+          "title": "À quoi servent les occultants quand on dort dans sa voiture ?",
+          "content": "Les occultants sont des panneaux que l'on pose contre les vitres de la voiture pour la nuit. Ils remplissent deux rôles principaux : protéger l'intérieur des regards extérieurs et cacher la lumière du soleil au lever du jour.\n\nLe premier rôle est la discrétion : vue de dehors, la voiture ressemble à une voiture stationnée, et personne ne voit le couchage ni les affaires.\n\nLe second rôle est souvent sous-estimé avant la première nuit : couper la lumière de l'aube. Aux beaux jours, le soleil se lève très tôt et éclaire immédiatement l'habitacle à travers le vitrage ; des occultants bien opaques permettent de prolonger sa nuit au lieu d'être réveillé dès les premières lueurs.\n\nCertains modèles en isolant multicouche ajoutent une isolation thermique pour limiter le froid qui traverse les vitres. Là où les nuits restent douces, cette isolation n'est toutefois pas indispensable : des occultants pensés d'abord pour arrêter la lumière suffisent largement.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "L'été, sans occultants, la lumière me réveillerait à partir de 6 h du matin."
+            },
+            {
+              "type": "experience",
+              "text": "Je n'utilise pas d'occultants thermiques : là où je vais, il ne fait pas assez froid pour en avoir besoin. Les miens servent seulement à cacher la lumière."
+            }
+          ]
+        },
+        {
+          "id": "occultants-du-constructeur-ou-faits-maison-lesquels-choisir",
+          "title": "Occultants du constructeur ou faits maison : lesquels choisir ?",
+          "content": "Deux grandes voies s'offrent à ceux qui veulent occulter les vitres de leur voiture.\n\n### Les occultants du constructeur\n\nCertains constructeurs proposent des occultants faits sur mesure pour leurs modèles. Leur atout principal est l'ajustement : ils épousent la forme des vitres et arrêtent très bien la lumière. Leur défaut est le prix : ils coûtent cher, et c'est un vrai budget à prévoir dans l'aménagement.\n\n### Les occultants faits maison\n\nL'autre voie consiste à les fabriquer soi-même, avec des panneaux souples d'isolant thermique coupés à la forme des vitres. Des ventouses insérées dans l'isolant les maintiennent contre le vitrage. C'est la voie la moins chère, et elle apporte en prime l'isolation du froid.\n\n### Le critère qui compte : la lumière\n\nQuel que soit le choix, un point mérite d'être vérifié avant l'achat : l'occultant doit vraiment arrêter la lumière. Un modèle bas de gamme peut la laisser passer, et perdre ainsi une bonne partie de son intérêt, le soir pour la discrétion comme le matin pour le sommeil.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "J'utilise les occultants du constructeur sur mon Dacia Duster 3 : ils couvrent toutes les vitres. Ils m'ont coûté cher, mais ils en valent vraiment la peine : ils sont très bien faits, et surtout ils cachent très bien la luminosité."
+            }
+          ]
+        },
+        {
+          "id": "des-occultants-discrets-attention-a-l-aluminium",
+          "title": "Des occultants discrets : attention à l'aluminium",
+          "content": "Beaucoup d'occultants, du commerce ou faits maison, ont une face en aluminium. C'est un aspect que l'on voit souvent sur les parkings, et il n'a rien d'un problème en soi.\n\nIl a pourtant un inconvénient pour qui cherche la discrétion : une surface en aluminium se remarque de l'extérieur. Elle peut laisser penser que quelqu'un dort dans la voiture, ou qu'elle est pleine de matériel. Dans les deux cas, la voiture attire l'attention, ce que l'on cherche justement à éviter.\n\nPour que la voiture garde l'allure d'un véhicule stationné comme les autres, mieux vaut donc éviter les surfaces en aluminium visibles depuis l'extérieur.",
+          "blocks": []
+        },
+        {
+          "id": "quand-poser-et-ou-ranger-ses-occultants",
+          "title": "Quand poser et où ranger ses occultants ?",
+          "content": "Les occultants s'intègrent à une routine simple, celle de l'arrivée sur le spot et du départ le matin. Leur pose comme leur retrait ne prennent qu'environ trois minutes pour l'ensemble des vitres.\n\nLe plus confortable est de préparer son lit et de poser les occultants dès l'arrivée sur le spot, plutôt qu'au dernier moment. On s'installe ainsi tant qu'il fait encore jour, sans chercher ses affaires à la lampe, et la voiture est prête pour la nuit bien avant le coucher.\n\nAu réveil, en retirant les panneaux, il est courant de trouver des gouttelettes d'humidité derrière chaque panneau posé sur le vitrage froid. Le guide sur la [buée dans la voiture](/buee-voiture) détaille comment aérer et essuyer les vitres avant de partir.\n\nReste la question du rangement, l'un de leurs inconvénients : des panneaux de la taille des vitres prennent de la place dans une voiture. Les ranger à plat sous le matelas est une solution pratique : ils ne prennent aucune place utile et restent à portée de main pour le soir suivant.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Il me faut 3 minutes pour poser ou retirer tous mes occultants."
+            },
+            {
+              "type": "experience",
+              "text": "Je les stocke à plat sous le matelas. Je les installe en arrivant sur mon spot, et je les retire vers 22 h ou 23 h, quand il fait nuit et qu'il n'y a plus d'activité autour."
+            },
+            {
+              "type": "experience",
+              "text": "Le matin, j'ai de la condensation entre les occultants et les vitres."
+            }
+          ]
+        },
+        {
+          "id": "la-nuit-voir-dehors-et-bien-choisir-son-spot",
+          "title": "La nuit : voir dehors et bien choisir son spot",
+          "content": "Les occultants ont une limite que l'on découvre souvent à l'usage : s'ils empêchent de voir l'intérieur depuis l'extérieur, ils empêchent aussi de voir dehors depuis l'intérieur. La nuit, on ne sait plus ce qui se passe autour de la voiture.\n\nPour garder un œil sur les alentours, rien n'oblige à les laisser en place toute la nuit : les retirer permet de voir autour de soi.\n\nLes occultants ne remplacent pas non plus le choix du lieu. Ils cachent l'intérieur de la voiture, mais ils ne rassurent pas quand il y a du passage tout autour. Un spot calme reste la première condition d'une bonne nuit ; les occultants viennent ensuite.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "La nuit, on ne me voit pas de l'extérieur, mais moi non plus je ne vois pas ce qui se passe dehors. J'ai pris l'habitude de les enlever pendant la nuit pour voir autour de moi."
+            },
+            {
+              "type": "experience",
+              "text": "Une nuit sur un parking, j'avais mis les occultants et j'entendais des personnes tout autour de la voiture : je n'étais pas vraiment rassuré. Le problème ne venait pas des occultants, mais du spot que j'avais choisi. Je suis resté sur le spot, puisque la personne était bienveillante."
+            }
+          ]
+        },
+        {
+          "id": "toujours-retirer-les-occultants-avant-de-rouler",
+          "title": "Toujours retirer les occultants avant de rouler",
+          "content": "Les occultants sont un équipement de stationnement, jamais de conduite. Avant de prendre la route, ils doivent tous être retirés.\n\nLa raison est la visibilité : en place sur les vitres, ils créent des angles morts. Au moment de changer de voie ou de s'insérer, le conducteur ne voit plus ce qui arrive à côté de lui, et le risque d'accident devient réel.\n\nL'assurance est l'autre question à se poser : pour savoir ce que prévoit son contrat en cas d'accident avec des occultants en place, le plus sûr est de vérifier auprès de son assureur. Cette information est donnée à titre indicatif : elle peut être inexacte, et seul son assureur peut dire ce que couvre son contrat.\n\nLe réflexe est simple à prendre : les occultants se retirent et se rangent avant de démarrer, sans exception.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Je les ai laissés une fois en roulant : sur un changement de voie, j'ai failli entrer en collision avec une autre voiture à cause de l'angle mort qu'ils créaient."
+            },
+            {
+              "type": "experience",
+              "text": "D'après ce que je sais, il faut se méfier côté assurance : en cas d'accident avec les occultants en place, je pense que l'assureur pourrait réduire l'indemnisation, puisque le conducteur n'avait pas les moyens d'assurer sa sécurité et celle des autres."
+            }
+          ]
+        },
+        {
+          "id": "le-pare-brise-et-l-aeration-rideau-de-separation-et-chaussettes-pare-soleil",
+          "title": "Le pare-brise et l'aération : rideau de séparation et chaussettes pare-soleil",
+          "content": "Le pare-brise et les vitres avant sont les plus difficiles à occulter. Un [rideau de séparation](/rideau-separation) tendu derrière les sièges avant est préférable aux occultants sur le pare-brise : le poste de conduite reste libre, on peut regarder rapidement à l'avant, et l'arrière de la voiture devient une chambre fermée.\n\nLes occultants ont un autre point faible : une vitre couverte se prête mal à l'aération. Les [chaussettes pare-soleil](/chaussettes-pare-soleil) répondent à ce besoin sur les vitres arrière : elles protègent aussi des regards, tout en permettant d'entrouvrir les vitres la nuit pour faire respirer l'intérieur de la voiture.\n\nLes trois équipements se combinent selon les nuits : occultants quand il faut une obscurité complète, chaussettes quand l'aération compte, rideau à l'avant pour garder le poste de conduite libre.",
+          "blocks": []
+        }
+      ],
+      "sources": []
+    },
+    {
+      "code": "premiere-nuit-en-voiture",
+      "entities": ["premiere-nuit-en-voiture"],
+      "type": "guide",
+      "category": "bivouac",
+      "title": "Comment réussir sa première nuit dans sa voiture ?",
+      "description": "Faire un essai près de chez soi, matériel minimum, aération des vitres et routine du soir : tous les conseils pour réussir sa première nuit en voiture.",
+      "writtenOn": "2026-11-01",
+      "updatedOn": "2026-11-07",
+      "reviewed": false,
+      "fingerprint": "11925631a294",
+      "image": null,
+      "product": null,
+      "related": [],
+      "chapters": [
+        {
+          "id": "pourquoi-faire-sa-premiere-nuit-d-essai-pres-de-chez-soi",
+          "title": "Pourquoi faire sa première nuit d'essai près de chez soi ?",
+          "content": "Avant de dépenser des centaines d'euros en matériel ou de se lancer dans un grand voyage à l'autre bout de la France, la démarche la plus sage consiste à passer une toute première nuit d'essai à moins d'une demi-heure ou d'une heure de son domicile.\n\nCe test grandeur nature présente deux avantages majeurs. D'abord, il enlève toute pression : si un oubli matériel, une douleur au dos ou une météo capricieuse gâche la soirée, il suffit de reprendre le volant pour rentrer dormir chez soi en quelques dizaines de minutes. Ensuite, une seule nuit passée à l'arrière de son véhicule révèle immédiatement si ce mode de voyage nous plaît et met en lumière les vrais besoins propres à sa voiture : la longueur exacte disponible pour s'allonger, la pente de la banquette rabattue, la gestion de la lumière matinale ou encore la sensation de fraîcheur.\n\nPour mettre toutes les chances de son côté lors de ce baptême, mieux vaut choisir une nuit de printemps ou d'automne aux températures clémentes, ni caniculaire ni glaciale.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "ma toute première nuit s'est passée à peu près normalement, puisque j'avais tout prévu en amont ; le confort était assez sommaire, et c'est ce sur quoi j'ai travaillé ensuite"
+            }
+          ]
+        },
+        {
+          "id": "le-materiel-minimum-pour-essayer-sans-se-ruiner",
+          "title": "Le matériel minimum pour essayer sans se ruiner",
+          "content": "Nul besoin d'un aménagement définitif ni de caissons en bois coûteux pour tester une première nuit dans sa voiture : on part avec l'état d'esprit d'un bivouac léger en tente, en se concentrant sur une liste resserrée d'indispensables rangés dans quelques sacs souples de sport.\n\nPour dormir, un simple matelas liseuse pliable en trois — peu coûteux et facile à recouper — posé sur une surface mise à plat grâce à un pont de siège arrière ou à une mousse comblant la marche du coffre, un bon sac de couchage adapté à la saison et un vrai oreiller de camping suffisent à passer une première nuit, comme l'explique le guide pour choisir son matelas et sa literie. Du linge de lit noir (drap-housse et taie d'oreiller) aide déjà à garder le couchage discret à travers les vitres.\n\nOn y ajoute des occultants à faces noires et un rideau de séparation pour préserver son intimité et couper la lueur de l'aube, des bouchons d'oreilles et un masque de nuit, une lampe frontale rechargeable en USB pour garder les mains libres le soir sans jamais solliciter les plafonniers de la voiture, une petite batterie externe pour le téléphone, une réserve d'eau potable en bouteilles, une trousse de toilette avec une serviette microfibre ou des lingettes, un sac poubelle ainsi que la trousse de secours, le gilet et le triangle de sécurité, et enfin un repas préparé à l'avance qui ne demande aucune cuisson.",
+          "blocks": []
+        },
+        {
+          "id": "choisir-le-spot-s-installer-avant-la-nuit-et-aerer-l-habitacle",
+          "title": "Choisir le spot, s'installer avant la nuit et aérer l'habitacle",
+          "content": "Le bon déroulement de cette première expérience tient surtout à l'anticipation en fin d'après-midi. En suivant les repères pour choisir son spot, on sélectionne un endroit calme mais non isolé — par exemple en lisière d'un petit village paisible — doté d'au moins deux sorties dégagées et dépourvu de lampadaire juste au-dessus du toit.\n\nArriver bien avant le coucher du soleil permet de vérifier les panneaux à l'entrée, de tester l'horizontalité du sol et d'appliquer la routine pour s'installer sur son spot le soir : on gare la voiture le nez orienté vers la sortie sans rien déballer à l'extérieur, on prépare son lit et ses occultants tant qu'il fait encore clair, et l'on veille à laisser le poste de conduite entièrement libre avec la clé de contact à sa place fixe.\n\nAu moment de se glisser dans le duvet, deux règles de sécurité sont absolues : d'une part, on garde toujours deux vitres légèrement entrouvertes d'un centimètre, même par nuit fraîche, afin de renouveler l'air et d'évacuer l'humidité de la respiration ; d'autre part, on ne dort jamais avec le moteur allumé pour faire tourner le chauffage ou la climatisation, à cause du risque mortel d'intoxication par les gaz d'échappement.\n\nLe lendemain matin, au retour à la maison, prendre cinq minutes pour noter sur un carnet tout ce qui a bien fonctionné et tout ce qui a gêné fournit le meilleur cahier des charges possible pour améliorer son confort lors des sorties suivantes.",
+          "blocks": []
+        }
+      ],
+      "sources": []
+    },
+    {
+      "code": "rideau-separation",
+      "entities": ["rideau-separation"],
+      "type": "guide",
+      "category": "bivouac",
+      "title": "Rideau de séparation en voiture : le noir et la discrétion",
+      "description": "Derrière les sièges avant, le rideau de séparation remplace les occultants du pare-brise, garde le noir le matin et cache vos affaires. Pose et sécurité.",
+      "writtenOn": "2026-10-31",
+      "updatedOn": "2026-11-06",
+      "reviewed": false,
+      "fingerprint": "1a1cbf4e0a8f",
+      "image": {
+        "name": "rideau-separation",
+        "digest": "08d06700b5c357c6de6c47abd67542e9192ef0c091e4861e94d736b496ccdbf4",
+        "alt": "Main qui abaisse un rideau de séparation noir tendu derrière les sièges avant d'une voiture, laissant voir le lever du jour par le pare-brise"
+      },
+      "product": null,
+      "related": [
+        "camping-sauvage",
+        "chaussettes-pare-soleil",
+        "douche-voiture-amenagee",
+        "installer-occultants",
+        "toilettes-voiture-amenagee"
+      ],
+      "chapters": [
+        {
+          "id": "pourquoi-un-rideau-de-separation-plutot-que-des-occultants-a-l-avant",
+          "title": "Pourquoi un rideau de séparation plutôt que des occultants à l'avant ?",
+          "content": "Pour dormir dans sa voiture à l'abri des regards, le premier réflexe est d'occulter toutes les vitres, pare-brise compris. À l'avant, c'est pourtant la solution la moins pratique. Le rideau de séparation propose une autre logique : au lieu de couvrir le pare-brise et les vitres avant, on tend un rideau juste derrière les sièges avant, et l'arrière de la voiture devient une chambre fermée.\n\nCe choix a une conséquence importante : le poste de conduite reste dégagé. Aucun panneau à décoller du pare-brise, aucun pare-soleil calé contre le volant : on peut reprendre le volant à tout moment sans rien démonter à l'avant. Le guide sur les occultants arrive à la même conclusion : pour le pare-brise, mieux vaut un rideau derrière les sièges qu'un occultant posé dessus.\n\nLe rideau ne remplace pas pour autant toute l'occultation. Les vitres latérales arrière et la lunette restent à couvrir avec des occultants, du commerce ou fabriqués avec des panneaux d'isolant. Le rideau se charge seulement de la partie la plus pénible à occulter : l'avant.\n\nIl garde enfin un avantage que les occultants n'ont pas : on peut regarder rapidement à l'avant du véhicule sans rien défaire, par exemple pour vérifier ce qui se passe dehors avant de sortir.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "J'utilise le rideau de séparation depuis plus d'un an, parce qu'installer les occultants à l'avant était vraiment compliqué, et qu'ils bouchaient la place conducteur, alors qu'elle doit toujours rester libre quand on dort dans la voiture."
+            }
+          ]
+        },
+        {
+          "id": "garder-le-noir-le-matin-et-rester-discret-la-nuit",
+          "title": "Garder le noir le matin et rester discret la nuit",
+          "content": "Quand on dort dans sa voiture, le premier ennemi du sommeil n'est pas toujours le bruit : c'est la lumière du jour. Dès l'aube, elle entre par les vitres et peut fortement écourter la nuit. L'été, quand le jour se lève très tôt, le réveil arrive bien avant l'heure prévue.\n\nUn rideau de séparation au tissu opaque règle une bonne partie du problème. Tendu derrière les sièges avant, il arrête la lumière qui entre par le pare-brise et les vitres avant, et l'arrière reste dans l'obscurité. Associé aux occultants des vitres arrière, il transforme l'habitacle en vraie chambre noire.\n\nLa nuit, le même rideau joue un rôle de discrétion. Vu de l'extérieur, l'avant de la voiture a l'air normal : un poste de conduite vide, des sièges, rien de plus. C'est précisément ce que l'on cherche en bordure de ville ou sur un parking, là où l'on préfère que personne ne devine une présence à bord.\n\nLe rideau n'est pas pour autant obligatoire chaque nuit. Dans un endroit isolé, sans personne autour, on peut très bien le retirer pour garder la vue tout autour de la voiture, notamment pendant les longues nuits d'hiver. C'est l'un des intérêts d'un équipement qui se pose et s'enlève en deux minutes : on l'adapte au lieu, soir après soir.\n\nCôté confort, le rideau ne crée ni condensation ni chaleur : on gagne l'obscurité sans rien perdre du reste.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Je le mets surtout en bordure des villes ou sur un parking. Quand il n'y a personne autour, je l'enlève : l'hiver, la nuit, ça me permet de voir tout autour de la voiture."
+            },
+            {
+              "type": "experience",
+              "text": "Je n'ai aucun problème de condensation, de chaleur ni de luminosité avec mon rideau."
+            }
+          ]
+        },
+        {
+          "id": "installer-un-rideau-derriere-les-sieges-avant-sans-percer",
+          "title": "Installer un rideau derrière les sièges avant sans percer",
+          "content": "L'installation d'un rideau de séparation ne demande ni outil ni perçage. Le rideau se fixe avec des crochets placés au-dessus des ceintures de sécurité avant, de chaque côté de l'habitacle, et la voiture reste intacte. Pour une voiture du quotidien, que l'on veut rendre à son usage normal le lendemain matin, c'est un vrai avantage.\n\n### Un élastique plutôt qu'une corde\n\nSi le rideau est tendu par une corde, la remplacer par un élastique change son usage sur deux points :\n\n- **le siège conducteur peut s'incliner** : l'élastique s'allonge au lieu de bloquer le dossier, ce qui laisse régler le siège comme on le souhaite, rideau en place ;\n- **on peut regarder à l'avant d'une main** : il suffit de baisser le rideau pour jeter un œil par le pare-brise, puis de le relâcher pour qu'il se remette en position, sans mouvement visible de l'extérieur.\n\n### Avant de choisir l'emplacement des crochets\n\nAvant de fixer quoi que ce soit, il faut vérifier dans la notice du véhicule l'emplacement des airbags, et choisir l'endroit des crochets en conséquence. La documentation du constructeur fait foi sur ce point, pas les habitudes des autres voyageurs.\n\n### Pose et rangement\n\nUne fois les crochets en place, poser ou enlever le rideau prend environ deux minutes. Plié, il tient dans un compartiment de portière : il ne prend aucune place dans le coffre, déjà bien rempli quand on voyage en voiture aménagée.\n\n### Quel rideau choisir ?\n\nUn rideau universel suffit : le rideau de séparation FANNITE, par exemple, est un tissu occultant noir de 140 x 80 cm, fixé aux montants de la voiture par des crochets métalliques et tendu par une corde, qu'il vaut mieux remplacer par un élastique pour pouvoir incliner le siège conducteur. Il se plie, se lave et se range sans difficulté.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "J'ai remplacé la corde par une simple corde élastique : avec la corde d'origine, je n'arrivais pas à incliner mon siège conducteur vers l'arrière. Maintenant la corde élastique s'allonge quand j'incline le siège, et je peux tirer le rideau vers le bas pour jeter un coup d'œil à l'avant : dès que je le lâche, il reprend sa place."
+            },
+            {
+              "type": "product",
+              "name": "FANNITE Rideau de séparation de voiture occultant 140 x 80 cm",
+              "brand": "FANNITE",
+              "url": "https://link.amazon/B0enOu9qs",
+              "sheet": null
+            }
+          ]
+        },
+        {
+          "id": "ranger-ses-affaires-hors-de-vue-quand-on-laisse-la-voiture",
+          "title": "Ranger ses affaires hors de vue quand on laisse la voiture",
+          "content": "Le rideau de séparation ne sert pas qu'à dormir. La journée, quand on part en randonnée, en visite ou faire des courses, il garde le contenu de l'arrière hors de vue : couchage, sacs, caissons de rangement, glacière.\n\nC'est un complément naturel des occultants. À l'arrière, ce sont eux qui masquent l'aménagement ; à l'avant, c'est le rideau qui prend le relais, sans rien poser sur le pare-brise ni sur les vitres avant. Ensemble, ils ne laissent rien voir de l'aménagement depuis l'extérieur.\n\nCette discrétion a deux intérêts. Le premier est de ne pas exposer ses affaires aux regards des passants. Le second est de garder à la voiture l'apparence d'une voiture ordinaire, stationnée comme les autres, ce qui compte aussi quand on revient y dormir le soir.\n\nComme le rideau se pose en deux minutes, l'habitude se prend vite : on le tend en partant, on le retire en reprenant la route, et l'arrière reste à l'abri des regards entre les deux.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "La journée, je m'en sers pour cacher mes affaires : il complète les occultants de l'arrière, et je ne peux pas laisser les occultants à l'avant quand je quitte la voiture. C'est très discret, on a l'impression qu'il n'y a rien dans la voiture."
+            }
+          ]
+        },
+        {
+          "id": "toujours-retirer-le-rideau-avant-de-prendre-la-route",
+          "title": "Toujours retirer le rideau avant de prendre la route",
+          "content": "Le rideau de séparation est un équipement de stationnement, pas de conduite. Avant de reprendre le volant, il doit être décroché entièrement, et pas seulement poussé sur le côté.\n\nDeux raisons justifient cette règle. La première est la visibilité : même ouvert et repoussé vers l'arrière, un rideau bouge pendant le trajet et peut masquer une partie des angles morts, au moment même où l'on en a besoin pour changer de voie ou s'insérer.\n\nLa seconde tient à ses fixations. Selon l'endroit où elles sont accrochées, elles peuvent se trouver près des airbags du véhicule. Seule la notice du constructeur indique où se trouvent les airbags et ce qui peut gêner leur déploiement. Dans le doute, le plus simple est de ne jamais rouler avec le rideau en place.\n\nCe geste fait partie d'une routine plus large avant chaque départ : détacher ce qui est accroché au-dessus des portières, retirer tous les occultants et les rideaux, arrimer le chargement et répartir les charges. Le guide sur la préparation de la voiture avant de prendre la route détaille cette liste. Comme le rideau se range en quelques secondes dans un compartiment de portière, l'enlever ne coûte presque rien.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Il m'est arrivé de rouler avec le rideau ouvert, repoussé à l'arrière : il bouge un peu et me cache parfois les angles morts."
+            },
+            {
+              "type": "experience",
+              "text": "D'après ce que je sais, les fixations de mon rideau sont au-dessus des airbags : s'ils se déclenchent, le rideau peut faire des dégâts ou les empêcher de fonctionner. C'est pour ça que je l'enlève entièrement avant de rouler."
+            }
+          ]
+        },
+        {
+          "id": "rideau-ou-occultants-deux-solutions-complementaires",
+          "title": "Rideau ou occultants : deux solutions complémentaires",
+          "content": "Faut-il choisir entre un rideau de séparation et des occultants ? Pas vraiment : les deux se partagent le travail.\n\nLes [occultants](/installer-occultants) couvrent les vitres latérales arrière et la lunette. Ceux des constructeurs sont faits sur mesure, mais chers ; on peut aussi les fabriquer soi-même avec des panneaux souples d'isolant thermique, coupés à la forme des vitres et fixés avec des ventouses. Un point d'attention : les surfaces en aluminium ne sont pas discrètes.\n\nLe rideau, lui, s'occupe de l'avant. Il évite d'occulter le pare-brise et les vitres avant, garde le poste de conduite libre et coupe l'habitacle en deux. Très peu cher, sans perçage et facile à ranger, c'est un équipement simple pour commencer à dormir dans sa voiture avec un minimum d'intimité.\n\nSelon les nuits, on combine les deux librement : tout en place dans un lieu fréquenté, moins d'équipement quand l'endroit est isolé. Pour aérer sans perdre en discrétion, les [chaussettes pare-soleil](/chaussettes-pare-soleil) complètent l'ensemble sur les vitres arrière.",
+          "blocks": []
+        }
+      ],
+      "sources": []
+    },
+    {
+      "code": "se-chauffer-en-hiver",
+      "entities": ["se-chauffer-en-hiver"],
+      "type": "guide",
+      "category": "couchage",
+      "title": "Dormir dans sa voiture en hiver sans avoir froid",
+      "description": "Duvet ou couette, couverture chauffante, bouillote, mode Camping, neige : comment bien dormir au chaud dans sa voiture en hiver, sans prendre de risque.",
+      "writtenOn": "2026-10-31",
+      "updatedOn": "2026-11-07",
+      "reviewed": false,
+      "fingerprint": "05bec1442287",
+      "image": {
+        "name": "se-chauffer-en-hiver",
+        "digest": "d02e45d46e42f0cdc02b79b04c1fc8b7703d7091a9d57e74ea4badcf94cd24f2",
+        "alt": "Voiture garée la nuit sur un parking de montagne enneigé, vitres légèrement entrouvertes, sous la neige qui tombe"
+      },
+      "product": null,
+      "related": [],
+      "chapters": [
+        {
+          "id": "comment-ne-pas-avoir-froid-en-dormant-dans-sa-voiture-en-hiver",
+          "title": "Comment ne pas avoir froid en dormant dans sa voiture en hiver ?",
+          "content": "Dormir dans sa voiture en hiver est tout à fait possible, et peut même être très agréable. Une condition s'impose toutefois : le froid n'est pas à prendre à la légère, et il faut s'assurer que l'on est bien équipé avant de tenter l'aventure.\n\nLe risque est réel : sans équipement adapté, une nuit froide expose à l'hypothermie.\n\nBien équipé, en revanche, on dort au chaud même par une nuit à 0 °C. Tout repose sur le couchage, et d'abord sur le choix entre duvet et couette.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "J'ai passé une nuit froide en hiver au lac de Bethmale pendant une grosse averse de neige : il faisait 0 °C dehors, avec du vent. Avec ma compagne, nous avions un duvet -15 °C, nous n'avons pas eu besoin de la bouillotte, et la nuit s'est très bien passée, comme si nous avions dormi en tente."
+            }
+          ]
+        },
+        {
+          "id": "duvet-ou-couette-pour-dormir-dans-sa-voiture-en-hiver",
+          "title": "Duvet ou couette pour dormir dans sa voiture en hiver ?",
+          "content": "La réponse est claire : en hiver, le duvet l'emporte. Il protège mieux du froid qu'une couette, car il ajoute une couche protectrice sous le corps.\n\nLa couette est plutôt une mauvaise idée en hiver, à cause du pont thermique sous le matelas : le froid passe par-dessous, et on n'arrive pas à se réchauffer. Une couette d'hiver 2 places pose aussi un problème de taille : elle est en général trop grande pour la voiture, et finit roulée en boule.\n\nPour le choix du duvet, mieux vaut viser large : préférer un duvet 0 °C, voire -15 °C. Un duvet prévu pour des températures plus basses que celles attendues garde de la marge pour les nuits plus froides que prévu. Un sac de couchage momie grand froid, donné pour des températures en dessous de -5 °C, répond à ce besoin.\n\nUn drap de sac en soie glissé dans le duvet garde celui-ci propre et ajoute environ 1,5 à 2 °C, pour seulement 110 g.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Le drap de sac en soie est bien, mais il peut être contraignant à l'usage."
+            },
+            {
+              "type": "experience",
+              "text": "Je ne porte pas de bonnet : comme en bivouac, je préfère un duvet dans lequel je me sens bien."
+            },
+            {
+              "type": "product",
+              "name": "City Guard Thermobag Outdoor 450 - Sac de couchage grand froid",
+              "brand": "City Guard",
+              "url": "https://link.amazon/B09PHDFSH",
+              "sheet": null
+            },
+            {
+              "type": "product",
+              "name": "Simond Drap de sac en soie MT500",
+              "brand": "Simond",
+              "url": "https://www.decathlon.fr/p/drap-de-sac-de-trekking-en-soie-mt500/323651/c227m8578334",
+              "sheet": null
+            }
+          ]
+        },
+        {
+          "id": "couettes-et-couvertures-chauffantes-a-eviter-en-voiture",
+          "title": "Couettes et couvertures chauffantes : à éviter en voiture",
+          "content": "Les couettes et couvertures chauffantes paraissent une solution évidente pour l'hiver. Elles sont pourtant à éviter dans une voiture.\n\nLa première raison est l'énergie : elles consomment de l'électricité, une ressource comptée quand on dort dans sa voiture. La seconde est la sécurité : le risque d'incendie, d'autant plus sérieux dans un habitacle étroit, au milieu du couchage.\n\nUn bon duvet n'a aucun de ces inconvénients : il ne consomme rien, et il n'expose à aucun risque d'incendie.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "plusieurs témoignages d'acheteurs, sur les sites de vente en ligne, signalent un risque d'incendie avec les couvertures chauffantes"
+            }
+          ]
+        },
+        {
+          "id": "la-bouilloire-et-la-bouillote-une-solution-de-secours",
+          "title": "La bouilloire et la bouillote, une solution de secours",
+          "content": "Quand le froid se fait sentir, une bouilloire est une solution de secours précieuse. Elle permet de se préparer une boisson chaude, ou de remplir une bouillote à glisser dans le duvet.\n\nUne bouilloire électrique portable fait bouillir de l'eau même à l'intérieur de la voiture, sans aucune flamme. Son circuit électrique reste un risque : on la choisit bien et on ne la fait jamais chauffer contre le couchage. Elle fait aussi office de thermos.\n\nPour que la boisson reste chaude, un mug isotherme en inox à double paroi la garde au chaud pendant 2 heures, avec un capot vissable étanche.\n\nAvec un duvet adapté, la bouillote reste souvent inutile ; mais elle est rassurante à avoir sous la main lors d'une nuit plus froide que prévu.",
+          "blocks": [
+            {
+              "type": "product",
+              "name": "Quechua Mug 900 isotherme 0,35 L en inox",
+              "brand": "Quechua",
+              "url": "https://www.decathlon.fr/p/mug-900-isotherme-0-35l-en-inox-pour-le-camping-la-randonnee-trekking-beige/358432/c394c274m8916959",
+              "sheet": null
+            }
+          ]
+        },
+        {
+          "id": "grand-froid-et-neige-moteur-a-l-arret-mode-camping-et-depart-de-nuit",
+          "title": "Grand froid et neige : moteur à l'arrêt, mode Camping et départ de nuit",
+          "content": "Par grand froid, la tentation est parfois de laisser tourner le moteur en stationnement pour profiter du chauffage de l'habitacle. C'est pourtant interdit par la réglementation, hors nécessité technique comme un démarrage à froid : la nuit, on compte sur son duvet et sa literie, pas sur le moteur thermique de la voiture. Cette information réglementaire est donnée à titre indicatif : elle peut être inexacte ou dépassée, et il revient à chacun de la vérifier dans les textes officiels.\n\nCertaines voitures électriques proposent en revanche un mode camping qui maintient le chauffage toute la nuit sur la batterie de traction, comme le mode Camping de Tesla : il maintient la température de l'habitacle et alimente les appareils électroniques, véhicule à l'arrêt.\n\nLa neige demande, elle, une vigilance particulière en montagne. Une forte chute de neige peut se confondre avec la pluie, au bruit sur le toit. Quand il neige fortement, mieux vaut ne pas attendre le matin pour redescendre : on risque de rester coincé sur le spot. Pour pouvoir repartir sans difficulté, on se gare toujours orienté vers la sortie, sur un axe qui sera déneigé, en gardant le poste de conduite libre. Et après une chute de neige, on vérifie que le pot d'échappement est bien dégagé avant de démarrer.\n\nPouvoir partir vite en pleine nuit suppose aussi d'être prêt soi-même : des vêtements et des chaussures à portée de main évitent de perdre du temps à s'habiller dans le froid et dans le noir.",
+          "blocks": [
+            {
+              "type": "experience",
+              "text": "Cette nuit-là, nous croyions qu'il pleuvait, mais c'était de la neige qui tombait fortement sur le toit. Nous avons dû reprendre le volant à 3 h du matin pour redescendre dans la vallée : sinon, nous serions restés coincés sur le spot."
+            },
+            {
+              "type": "experience",
+              "text": "Pour dormir, je m'habille comme si je devais sortir de la voiture : si je dois sortir en urgence, je suis déjà prêt. Mes chaussures sont toujours prêtes, au-dessus du cache-bagages du coffre."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "Tesla, manuel du conducteur du Model S (2012-2020), utilisation des commandes de climatisation (mode Camping) : https://www.tesla.com/ownersmanual/2012_2020_models/fr_fr/GUID-4F3599A1-20D9-4A49-B4A0-5261F957C096.html",
+        "Réponse ministérielle à la question écrite n° 26565, JO de l'Assemblée nationale du 27 octobre 2020, p. 7541 (arrêté du 12 novembre 1963, article 2 ; Code de la route, article R318-1) : https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE26565"
+      ]
+    },
+    {
+      "code": "toilettes-voiture-amenagee",
+      "entities": ["toilettes-voiture-amenagee"],
+      "type": "guide",
+      "category": "hygiene",
+      "title": "Toilettes en voiture aménagée : les solutions en road trip",
+      "description": "Toilettes publiques, bars, campings, WC portables à litière, kit de pleine nature : comment faire pour les toilettes quand on dort dans sa voiture.",
+      "writtenOn": "2026-10-31",
+      "updatedOn": "2026-11-06",
+      "reviewed": false,
+      "fingerprint": "29a04f06d7ae",
+      "image": {
+        "name": "toilettes-voiture-amenagee",
+        "digest": "45a3283edbe4a6373970f3f4d51bdd50518134f66faa7169b67c5af0f4fb005d",
+        "alt": "Petit kit de pleine nature avec mini-pelle, rouleau de papier toilette et paquet de lingettes dans un sac zip, posé sur le coffre d'une voiture"
+      },
+      "product": null,
+      "related": ["rideau-separation"],
+      "chapters": [
+        {
+          "id": "comment-faire-pour-les-toilettes-quand-on-dort-dans-sa-voiture",
+          "title": "Comment faire pour les toilettes quand on dort dans sa voiture ?",
+          "content": "C'est une question que tout le monde se pose avant de partir, sans toujours oser la formuler : comment faire pour les toilettes quand on dort dans sa voiture ? Pas de salle de bain à bord, et pas toujours de toilettes à proximité du spot.\n\nLa réponse tient en plusieurs solutions complémentaires. En journée, les toilettes publiques, les bars et les restaurants couvrent l'essentiel des besoins. Les campings offrent des toilettes à proximité, moyennant paiement. Pour la nuit ou les situations sans autre solution, des toilettes portables peuvent s'utiliser même à l'intérieur de la voiture. Et pour la pleine nature, un petit kit permet de faire face à tout, en laissant le lieu propre.\n\nCombiner ces solutions évite de se retrouver pris au dépourvu. Les chapitres suivants détaillent chacune d'elles.",
+          "blocks": []
+        },
+        {
+          "id": "ou-trouver-des-toilettes-pendant-un-road-trip",
+          "title": "Où trouver des toilettes pendant un road trip ?",
+          "content": "En journée, trouver des toilettes est rarement un problème, à condition de savoir où chercher.\n\nLes toilettes publiques se trouvent facilement sur Google Maps : une simple recherche autour de sa position affiche les plus proches. Attention toutefois : certaines toilettes publiques, dans les parcs par exemple, ferment en dehors de la période estivale. Mieux vaut donc garder toujours son kit sur soi, même quand on pense trouver des toilettes sur place.\n\nLes bars et les restaurants sont la solution idéale. Leurs toilettes sont accessibles en contrepartie d'une consommation sur place : un café le matin ou en fin de journée permet d'en profiter.\n\nSur la route, les aires d'autoroute ont des toilettes accessibles : un arrêt pratique pendant les longs trajets.\n\nLes campings permettent aussi d'avoir des toilettes à proximité, mais c'est une solution payante.\n\nOrganiser ses pauses autour de ces lieux, en particulier avant de rejoindre le spot pour la nuit, réduit beaucoup les situations délicates.",
+          "blocks": []
+        },
+        {
+          "id": "des-toilettes-portables-a-utiliser-dans-la-voiture",
+          "title": "Des toilettes portables à utiliser dans la voiture",
+          "content": "Pour les situations où il n'y a pas d'autre solution, par exemple sur un parking, des WC portables peuvent s'utiliser même à l'intérieur de la voiture. Mieux vaut les réserver à ces cas-là, garder le sac fermé à bord et le déposer dès que possible dans un point d'apport volontaire ou dans la poubelle la plus proche : celles des aires ou des supermarchés, jamais celles des particuliers ni au pied d'un conteneur plein, car rien n'alimente davantage l'hostilité envers les voyageurs que des sacs de déchets abandonnés, comme le rappelle le guide pour gérer ses déchets en voyage.\n\nLes toilettes portables pliables HOVIBU se prêtent bien à cet usage. Leur hauteur se règle de 7,4 à 34,3 cm : repliées, elles prennent peu de place dans la voiture. Elles pèsent 1,75 kg, sont fabriquées en plastique qui se nettoie avec un détergent, et disposent d'un couvercle. Des toilettes réglables en hauteur sont très pratiques à l'usage : chacun choisit la hauteur qui lui convient, et elles s'utilisent dans la voiture comme en dehors.\n\nLes toilettes portables pliables DMTIVMG sont une autre option, à sortir dans la voiture ou à côté. Elles s'ouvrent et se compactent pour le rangement, ont un couvercle et un fond antidérapant, et s'utilisent avec un sac poubelle. Elles mesurent 30 x 31,5 x 27 cm pour 1,47 kg, en plastique PP, avec une hauteur d'utilisation fixe.\n\nPour en faire des toilettes sèches, il suffit d'y verser de la litière. La litière de chanvre BOXIO Hemp remplace la sciure de bois : elle neutralise les odeurs et absorbe l'humidité, sans produit chimique. Sans poussière, compostable et sans parfum, elle se vend en sac de 5,6 L de 550 g. Une petite quantité de litière suffit à chaque usage, et le sac se range facilement sous le plancher du coffre, à côté de la roue de secours.",
+          "blocks": [
+            {
+              "type": "product",
+              "name": "HOVIBU Toilettes portables pliables avec couvercle",
+              "brand": "HOVIBU",
+              "url": "https://link.amazon/B00XvNO6h",
+              "sheet": null
+            },
+            {
+              "type": "product",
+              "name": "DMTIVMG Toilettes portables pliables avec couvercle",
+              "brand": "DMTIVMG",
+              "url": "https://link.amazon/B05krCVGo",
+              "sheet": null
+            },
+            {
+              "type": "product",
+              "name": "BOXIO Hemp - Litière de chanvre pour toilettes sèches 5,6 L",
+              "brand": "BOXIO",
+              "url": "https://link.amazon/B07MjGyf6",
+              "sheet": null
+            }
+          ]
+        },
+        {
+          "id": "la-nuit-sur-un-spot-sans-toilettes",
+          "title": "La nuit, sur un spot sans toilettes",
+          "content": "La nuit, les toilettes publiques et les bars sont fermés, et le spot n'a pas toujours de toilettes à proximité. Deux solutions restent possibles.\n\nLa première consiste à utiliser des toilettes pliables, dans la voiture. Des toilettes sèches pliables, utilisées derrière le [rideau de séparation](/rideau-separation), évitent de sortir la nuit sous la pluie : on reste au sec et à l'abri des regards, sans quitter l'habitacle.\n\nLa seconde consiste à reprendre la voiture jusqu'à un endroit discret dans la nature, avec son kit pour la pleine nature.",
+          "blocks": []
+        },
+        {
+          "id": "le-kit-pour-la-pleine-nature",
+          "title": "Le kit pour la pleine nature",
+          "content": "En randonnée ou loin de tout, un petit kit permet de faire face aux situations en pleine nature. Il se compose de quelques objets simples : des lingettes nettoyantes, une mini-pelle et du papier toilette biodégradable. Le tout se range dans une sacoche à porter en bandoulière ou en sac banane, pour l'avoir toujours avec soi. Le jour où aucune toilette n'est accessible, ce kit porté en bandoulière permet de faire face sans stress.\n\nLes lingettes à l'eau Biolane trouvent leur place dans ce kit : leurs paquets de poche de 10 lingettes se glissent facilement dans la sacoche.\n\nDans la nature, la règle est de laisser le lieu propre : utiliser du papier toilette biodégradable, et tout enterrer avec la mini-pelle.",
+          "blocks": [
+            {
+              "type": "product",
+              "name": "Biolane Lingettes à l'eau H2O - 240 lingettes pocket",
+              "brand": "Biolane",
+              "url": "https://link.amazon/B02XYygg6",
+              "sheet": null
+            }
+          ]
+        }
+      ],
+      "sources": []
+    }
+  ]
+}

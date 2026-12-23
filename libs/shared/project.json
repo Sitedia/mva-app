@@ -1,0 +1,15 @@
+{
+  "name": "shared",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/shared/src",
+  "targets": {
+    "build": {
+      "command": "tsc --noEmit -p .",
+      "options": {
+        "cwd": "libs/shared"
+      },
+      "outputs": ["{workspaceRoot}/libs/shared/dist"]
+    }
+  }
+}

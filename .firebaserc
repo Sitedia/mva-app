@@ -1,0 +1,29 @@
+{
+  "projects": {
+    "default": "std-mva-dev",
+    "dev": "std-mva-dev",
+    "prod": "std-mva-prod"
+  },
+  "targets": {
+    "std-mva-dev": {
+      "storage": {
+        "media": [
+          "std-mva-dev-media"
+        ],
+        "default": [
+          "std-mva-dev.firebasestorage.app"
+        ]
+      }
+    },
+    "std-mva-prod": {
+      "storage": {
+        "media": [
+          "std-mva-prod-media"
+        ],
+        "default": [
+          "std-mva-prod.firebasestorage.app"
+        ]
+      }
+    }
+  }
+}

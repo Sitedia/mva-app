@@ -1,0 +1,159 @@
+/*
+ * The base of every page that the theme of MUI doesn't give (DS-01, DEC-334): the block of the page between the bar and
+ * the footer, the shimmer of an image that loads, the ripple of a partner link, the transitions between pages, the menu
+ * and the window of Léo. The colors, the fonts, and the components are in `src/theme/theme.tsx`.
+ */
+
+/* NAV-07: the bar stays at the top of the screen (64 px); a scroll to an anchor stops under it. */
+html {
+  scroll-padding-top: 84px;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* DS-06: the block of the full width that holds the page, between the bar and the footer. */
+.page-frame {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Motion (DS-06, DS-07). */
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* IMG-02: an image that loads shimmers in its place. */
+.image-loading {
+  background: linear-gradient(
+    90deg,
+    var(--mui-palette-background-fill) 0%,
+    var(--mui-palette-divider) 50%,
+    var(--mui-palette-background-fill) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* DEC-271: while Léo writes an answer, the fixed field shimmers, so that a reader who asked by a chip sees, wherever
+   they are in the page, that the answer is coming (DEC-274: twice slower than the shimmer of an image, calm over a wait
+   of 8 to 60 seconds). */
+.field-thinking {
+  background: linear-gradient(
+    90deg,
+    var(--mui-palette-background-paper) 0%,
+    var(--mui-palette-background-fill) 50%,
+    var(--mui-palette-background-paper) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 150ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .field-thinking {
+    animation: none;
+  }
+}
+
+/* DS-06: the transitions between pages (React ViewTransition): the old page fades out, and the new one opens as a
+   window does, a fade with a short rise (window-open, below). */
+::view-transition-group(*) {
+  animation: none;
+}
+
+::view-transition-old(*) {
+  animation: page-leave 120ms ease-in forwards;
+}
+
+::view-transition-new(*) {
+  animation: window-open 260ms ease-out;
+}
+
+/* The bar and the footer, outside the content of the page, stay still. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* DEC-235: while the field of a conversation is fixed at the bottom of the screen, it carries the notices and the page
+   has no footer. DEC-313: a field in the page (a sheet, a document, DEC-292) keeps the footer under it. */
+body:has([data-conversation-page]) .site-footer {
+  display: none;
+}
+
+/* NAV-02, DEC-333: the menu, the window of Léo and the checklist are dialogs. Closed, they take no place; open over the whole screen,
+   the page behind them doesn't scroll. DEC-334: they cover its scroll bar with their own, at the same place, so that
+   nothing moves sideways when they open (`windowSx`, `menuSx`). */
+[data-full-screen]:not([open]) {
+  display: none;
+}
+
+html:has([data-full-screen]:modal) {
+  overflow: hidden;
+}
+
+/* DS-08: the slideshow (a dialog of MUI) holds the page as the windows do. */
+html:has([data-slideshow]) {
+  overflow: hidden;
+}
+
+/* DEC-334: while a window fades in, the scroll bar of the page stays under its own, until it is opaque. */
+html:has([data-window]:modal),
+html:has([data-slideshow]) {
+  animation: keep-scroll-bar 260ms;
+}
+
+@keyframes keep-scroll-bar {
+  from,
+  to {
+    overflow-y: scroll;
+  }
+}
+
+/* DEC-334: the windows over the whole screen, Léo and the checklist. */
+[data-window][open] {
+  animation: window-open 260ms ease-out;
+}
+
+@keyframes window-open {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

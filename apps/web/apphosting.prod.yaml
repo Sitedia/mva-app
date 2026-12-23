@@ -1,0 +1,48 @@
+# The settings of apps/web in PROD (section 10 of the frontend specification), added to apphosting.yaml.
+# App Hosting reads this file because the backend has the environment "prod" (infra, module app_hosting). No secret.
+runConfig:
+  # PROD keeps one instance warm, so that a visitor never waits for a cold start.
+  minInstances: 1
+  # IMG-08 (2026-11-16): two processors in PROD, for the server rendering and the static images that the optimizer still
+  # encodes; DEV keeps one (apphosting.yaml).
+  cpu: 2
+  # DEC-325 (2026-12-12): the instances of 1 GiB ran out of memory and restarted, 52 times on 2026-12-11, with errors
+  # 5xx for the readers and the robots; DEV keeps 1 GiB (apphosting.yaml).
+  memoryMiB: 2048
+  # DEC-384 (2026-12-22): a robot reading three pages per second kept one instance at 80 requests at once, each waiting
+  # up to 60 seconds, before Cloud Run opened another; DEV keeps 80 (apphosting.yaml).
+  concurrency: 10
+env:
+  # SEC-43: production is open to everyone; without this line, the site would refuse every visitor.
+  - variable: ALLOWED_ADDRESSES
+    value: '*'
+    availability:
+      - RUNTIME
+  - variable: SITE_URL
+    value: https://ma-voiture-amenagee.fr
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: SITE_FUNCTION_URL
+    value: https://europe-west9-std-mva-prod.cloudfunctions.net/site
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: MEDIA_BUCKET
+    value: std-mva-prod-media
+    availability:
+      - BUILD
+      - RUNTIME
+  # ACC-10: the OAuth client of the Google sign-in, public by design (it identifies the site to Google).
+  - variable: NEXT_PUBLIC_GOOGLE_CLIENT_ID
+    value: 921633958141-v1772bni480vi7j0274renag37045t1j.apps.googleusercontent.com
+    availability:
+      - BUILD
+      - RUNTIME
+  # ANA-14: the measurement ID of the Google Analytics property of the project, public by design (it only sends hits).
+  # PROD only: DEV has no Google Analytics.
+  - variable: NEXT_PUBLIC_GA_MEASUREMENT_ID
+    value: G-M5C25JZL0Q
+    availability:
+      - BUILD
+      - RUNTIME

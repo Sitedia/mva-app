@@ -1,0 +1,18 @@
+{
+  "recommendations": [
+    // Runs the Nx targets of the monorepo.
+    "nrwl.angular-console",
+    // Applies .editorconfig.
+    "editorconfig.editorconfig",
+    // ESLint integration for TypeScript, Next.js, and Cloud Functions.
+    "dbaeumer.vscode-eslint",
+    // Code formatting via Prettier.
+    "esbenp.prettier-vscode",
+    // Validates YAML files (knowledge entities, GitHub workflows, Nx configs).
+    "redhat.vscode-yaml",
+    // Checks spelling in code and documentation with cspell.json.
+    "streetsidesoftware.code-spell-checker",
+    // OpenTofu / Terraform syntax highlighting and linting.
+    "hashicorp.terraform"
+  ]
+}

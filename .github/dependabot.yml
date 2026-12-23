@@ -1,0 +1,41 @@
+# One pull request a month for the small updates of each ecosystem, and one for each major version. A version waits a week
+# before it is proposed, a major one a month: a flawed or hijacked release is usually withdrawn within days. This delay
+# doesn't hold for a security update, which pnpm still refuses during its first day (`minimumReleaseAge`, SEC-36).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: 'chore(deps)'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: 'chore(ci)'
+
+  - package-ecosystem: opentofu
+    directories: ['/infra/environments/*']
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      providers:
+        patterns: ['*']
+    commit-message:
+      prefix: 'chore(infra)'

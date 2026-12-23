@@ -1,0 +1,17 @@
+# The search for secrets (ci.yml), with the rules of gitleaks. The two exceptions are public by design: see SECURITY.md.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "The key of the Firebase web app of DEV, which every browser receives"
+condition = "AND"
+regexTarget = "line"
+regexes = ['''NEXT_PUBLIC_FIREBASE_CONFIG=''']
+paths = ['''^apps/web/\.env\.development$''']
+
+[[allowlists]]
+description = "The digest of the key of the tests"
+condition = "AND"
+regexTarget = "line"
+regexes = ['''ADMIN_KEY_DIGEST: ''']
+paths = ['''^apps/functions/vitest\.config\.ts$''']
