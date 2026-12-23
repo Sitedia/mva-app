@@ -155,7 +155,7 @@ Nx runs without its daemon (`"useDaemonProcess": false` in `nx.json`, rule 12).
 - **Merge by squash,** then delete the branch: one pull request is one commit
   of `main`.
 - **A merge into `main` deploys DEV, and a tag `v<major>.<minor>.<patch>`
-  deploys the production** (DEC-393). An agent merges or sets a tag only when
+  deploys the production** (DEC-393), once the owner approves it on GitHub (DEC-394). An agent merges or sets a tag only when
   the developer asks for it, and a tag only on a commit already seen on DEV.
   A pull request adds the section of the version to `CHANGELOG.md` first,
   written for a reader. Before a tag, `site` has no peak of requests; after it, Léo answers and `site`
