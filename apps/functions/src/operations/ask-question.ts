@@ -152,7 +152,7 @@ export async function execute(input: AskQuestionInput, caller: Caller): Promise<
   // CHAT-35: the lists are known before the generation, so that the text may name them. CONV-04: in a conversation,
   // the lists of the entities of the article come first, and none already put forward comes back. DEC-254: the
   // products that the anchors use bring the lists that hold them.
-  const listed = await readAnswerSelections([
+  const { showrooms, selections: listed } = await readAnswerLists([
     ...(conversation ? conversation.entities : []),
     ...anchors,
     ...linkedProducts(retrieval),
@@ -165,7 +165,7 @@ export async function execute(input: AskQuestionInput, caller: Caller): Promise<
     retrieval,
     'SITE',
     startedAt,
-    selections,
+    { showrooms, selections },
     conversation,
     input.lighterModel === true,
     input.language ?? 'fr',
@@ -347,7 +347,7 @@ export async function composeAnswer(
   retrieval: Retrieval,
   origin: ChatOrigin,
   now: Date,
-  selections: SelectionItem[],
+  { showrooms, selections }: AnswerLists,
   conversation: (ConversationContext & { shown: string[] }) | null = null,
   // CHAT-08, DEC-259: the question asked again after a refusal for the quota of CHAT_MODEL uses the lighter model.
   isLighter = false,
@@ -361,7 +361,7 @@ export async function composeAnswer(
 > {
   // The products and the rules are read together: the reader waits for the answer (DEC-254).
   const [candidates, stored] = await Promise.all([
-    readProductCandidates(retrieval.knowledge),
+    readProductCandidates(retrieval.knowledge, showrooms),
     readComplianceRules(),
   ]);
   // CONV-05: a product already put forward in the conversation is never put forward again.
@@ -412,7 +412,7 @@ export async function composeAnswer(
         rulesInPlay: rulesInPlayCodes,
         cause: checked.refused,
         chatModel: isLighter ? settings.chatFallbackModel : settings.chatModel,
-        promptVersion: CHAT_PROMPT_VERSION,
+        promptVersion: conversation ? CONVERSATION_PROMPT_VERSION : CHAT_PROMPT_VERSION,
         rulesFingerprint,
         chatOrigin: origin,
         ...(reader && { reader }),
@@ -679,10 +679,20 @@ export async function readAnswerVideos(
   }));
 }
 
+/** The lists of an answer, and the published showrooms they come from, read once a question. */
+type AnswerLists = {
+  showrooms: Awaited<ReturnType<typeof readShowrooms>>;
+  selections: SelectionItem[];
+};
+
 /** CHAT-34, CHAT-35: the lists of an answer, read before its generation, so that its text may name them. */
-export async function readAnswerSelections(anchors: string[]): Promise<SelectionItem[]> {
-  const { selections } = await readShowrooms('fr');
-  return selectionItemsOf(answerSelections(anchors, selections), selections);
+export async function readAnswerLists(anchors: string[]): Promise<AnswerLists> {
+  const showrooms = await readShowrooms('fr');
+  const { selections } = showrooms;
+  return {
+    showrooms,
+    selections: selectionItemsOf(answerSelections(anchors, selections), selections),
+  };
 }
 
 /**
@@ -726,12 +736,12 @@ function linkedProducts(retrieval: Pick<Retrieval, 'knowledge'>): string[] {
  * author, DEC-145), without a repeat. A product that the site doesn't publish has no purchase link, so it is never a
  * candidate (DEC-193).
  */
-async function readProductCandidates(knowledge: RetrievedKnowledge): Promise<SelectionProduct[]> {
+async function readProductCandidates(
+  knowledge: RetrievedKnowledge,
+  showrooms: AnswerLists['showrooms'],
+): Promise<SelectionProduct[]> {
   const documents = [...new Set(knowledge.rerankedChapters.map(chapter => chapter.document))];
-  const [showrooms, ofArticles] = await Promise.all([
-    readShowrooms('fr'),
-    readProductLinkCodesOfArticles(documents),
-  ]);
+  const ofArticles = await readProductLinkCodesOfArticles(documents);
   const published = publishedProducts(showrooms);
   const codes = new Set([
     ...linkedProducts({ knowledge }),

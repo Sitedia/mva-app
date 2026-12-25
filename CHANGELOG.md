@@ -4,6 +4,23 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## Unreleased
+
+### Fixed
+
+- A category renamed in the knowledge base is renamed in the translated sheets too.
+- After a refusal of Google for its quota, the chat starts no other call.
+- The journal of a refused answer names the instructions of the conversation that wrote it.
+- `list-events` accepts all its types with both actors.
+
+### Changed
+
+- The chat reads the published lists of products once a question, not twice.
+
+### Security
+
+- The public web key of Firebase only serves to sign in.
+
 ## 1.1.1 - 2026-12-25
 
 ### Changed

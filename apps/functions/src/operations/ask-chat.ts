@@ -6,7 +6,7 @@
 import { askChatInput, type AskChatAnswer, type AskChatInput } from '@mva/shared';
 import { retrieveForChat } from '../knowledge/retrieve-for-chat.js';
 import { useChatCeiling } from '../readers/use-quota.js';
-import { composeAnswer, readAnswerSelections } from './ask-question.js';
+import { composeAnswer, readAnswerLists } from './ask-question.js';
 
 export const inputSchema = askChatInput;
 
@@ -24,8 +24,8 @@ export async function execute(input: AskChatInput): Promise<AskChatAnswer> {
     chapterCutoffRatio: 0.3,
   });
   // CHAT-35: the same lists as under an answer of the site, so that the bench checks the same text.
-  const selections = await readAnswerSelections(retrieval.anchorScores.map(anchor => anchor.code));
-  const answered = await composeAnswer(input.question, retrieval, 'ADMIN', now, selections);
+  const lists = await readAnswerLists(retrieval.anchorScores.map(anchor => anchor.code));
+  const answered = await composeAnswer(input.question, retrieval, 'ADMIN', now, lists);
   if ('refused' in answered) throw answered.refused;
   const { rulesFingerprint: _fingerprint, ...compliance } = answered.compliance;
   return {

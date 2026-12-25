@@ -8,7 +8,7 @@ export type HedgedOutcome = { failure: string; transient: boolean; cause: string
 /**
  * Runs `call`, then once more after each of the `pauses` (milliseconds, counted from the start) as long as no call has
  * succeeded. A transient failure starts the next call at once. A failure that another call can't repair (a timeout, a
- * refused answer) ends the wait; a refusal for quota starts nothing, but the calls still running may succeed.
+ * refused answer) ends the wait; after a refusal for quota nothing starts any more, but the calls still running may succeed.
  */
 export function hedgedCalls<T extends object, F extends HedgedOutcome>(
   call: (signal: AbortSignal) => Promise<T | F>,
@@ -19,6 +19,7 @@ export function hedgedCalls<T extends object, F extends HedgedOutcome>(
     let running = 0;
     let started = 0;
     let isOver = false;
+    let isQuotaRefused = false;
     const timers: NodeJS.Timeout[] = [];
 
     function finish(end: () => void): void {
@@ -31,7 +32,7 @@ export function hedgedCalls<T extends object, F extends HedgedOutcome>(
 
     async function start(rank: number): Promise<void> {
       // A call already started early, after a failure, isn't started again by its timer.
-      if (isOver || rank < started) return;
+      if (isOver || isQuotaRefused || rank < started) return;
       started = rank + 1;
       running += 1;
       let outcome: T | F;
@@ -42,8 +43,9 @@ export function hedgedCalls<T extends object, F extends HedgedOutcome>(
         return;
       }
       running -= 1;
+      if (isFailure(outcome) && outcome.cause === 'quota') isQuotaRefused = true;
       if (!isFailure(outcome) || !outcome.transient) finish(() => resolve(outcome));
-      else if (outcome.cause !== 'quota' && started <= pauses.length) void start(started);
+      else if (!isQuotaRefused && started <= pauses.length) void start(started);
       else if (running === 0) finish(() => resolve(outcome));
     }
 

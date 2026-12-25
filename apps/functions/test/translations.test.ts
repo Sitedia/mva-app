@@ -88,6 +88,25 @@ describe('publish-translations', () => {
     expect(items[0]).toMatchObject({ language: 'en', source: sent[0]?.code });
   });
 
+  it('TRANS-01: a renamed category writes its sheets again', async () => {
+    const french = publication();
+    await publishArticles.execute(publishArticles.inputSchema.parse(french), caller);
+    const [sheet] = guides();
+    if (!sheet) throw new Error('The fixture holds a guide.');
+    await publish(translations([sheet]));
+    const categories = french.categories.map(category =>
+      category.code === sheet.category ? { ...category, name: 'Renamed' } : category,
+    );
+    await publishArticles.execute(
+      publishArticles.inputSchema.parse({ ...french, categories }),
+      caller,
+    );
+    const second = await publish(translations([sheet]));
+    expect(second.changed).toHaveLength(2);
+    const read = await getTranslation.execute({ language: 'en', code: `en-${sheet.code}` });
+    expect(read).toMatchObject({ categoryName: 'Renamed' });
+  });
+
   it('TRANS-04, DEC-396: lists one language; a language no longer sent leaves the list', async () => {
     await publishArticles.execute(publishArticles.inputSchema.parse(publication()), caller);
     const both = translations(guides().slice(0, 2), true);

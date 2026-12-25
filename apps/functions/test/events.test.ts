@@ -37,6 +37,19 @@ describe('events', () => {
     expect(second.items[0]?.occurredAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
   });
 
+  it('EVT-11: the most types with both actors, which filter nothing', async () => {
+    await appendEvent(event('KnowledgeRetrievedEvent', 'SITE'));
+    await appendEvent(event('KnowledgeRetrievedEvent', 'ADMINISTRATOR'));
+    const others = 'ABCDEFGHIJKLMNOPQRS'.split('').map(letter => `Other${letter}Event`);
+    const journal = await listEvents.execute(
+      listEvents.inputSchema.parse({
+        types: ['KnowledgeRetrievedEvent', ...others],
+        actors: ['SITE', 'ADMINISTRATOR'],
+      }),
+    );
+    expect(journal.items.map(item => item.position)).toEqual([1, 2]);
+  });
+
   it('EVT-11: reads from the start when after is absent', async () => {
     await appendEvent(event('FirstEvent', 'ADMINISTRATOR'));
     const journal = await readEvents({ limit: 100 });

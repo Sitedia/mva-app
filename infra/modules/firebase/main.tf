@@ -15,6 +15,14 @@ resource "google_apikeys_key" "web_key" {
     browser_key_restrictions {
       allowed_referrers = var.allowed_referrers
     }
+
+    # The site uses this public key to sign in only: its account calls, and the renewal of its session.
+    api_targets {
+      service = "identitytoolkit.googleapis.com"
+    }
+    api_targets {
+      service = "securetoken.googleapis.com"
+    }
   }
 
   depends_on = [google_firebase_project.default]
