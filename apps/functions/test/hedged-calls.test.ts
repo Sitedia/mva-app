@@ -71,6 +71,15 @@ describe('hedgedCalls (LLM-06, DEC-379)', () => {
     expect(await run(beside.call)).toEqual({ outcome: { text: 'a' }, waited: 6000 });
   });
 
+  it('starts nothing after a refusal for quota, neither by a timer nor after another failure', async () => {
+    const late = calls([20_000, { text: 'a' }], [300, quota]);
+    expect(await run(late.call)).toEqual({ outcome: { text: 'a' }, waited: 20_000 });
+    expect(late.call).toHaveBeenCalledTimes(2);
+    const failed = calls([5000, error], [300, quota]);
+    expect(await run(failed.call)).toEqual({ outcome: error, waited: 5000 });
+    expect(failed.call).toHaveBeenCalledTimes(2);
+  });
+
   it('ends on a timeout: the reader never waits longer than the first call may last', async () => {
     const { call } = calls([30_000, timeout], [40_000, error], [40_000, error]);
     expect(await run(call)).toEqual({ outcome: timeout, waited: 30_000 });

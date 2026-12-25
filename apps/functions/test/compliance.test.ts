@@ -8,7 +8,11 @@ import { ProblemError, toProblem, type ComplianceRule } from '@mva/shared';
 import { readComplianceRules } from '../src/firestore/compliance-rules.js';
 import { readAnswer } from '../src/firestore/answers.js';
 import { readEvents } from '../src/firestore/events.js';
-import { CHAT_INSTRUCTIONS } from '../src/knowledge/chat-prompt.js';
+import {
+  CHAT_INSTRUCTIONS,
+  CHAT_PROMPT_VERSION,
+  CONVERSATION_PROMPT_VERSION,
+} from '../src/knowledge/chat-prompt.js';
 import {
   ensureWarnings,
   hasPersonalDataInAnswer,
@@ -244,6 +248,19 @@ describe('the checks of every answer', () => {
       expect(refused.items[0]?.payload).not.toHaveProperty('complianceModel');
     });
   }
+
+  it('CONF-08: a refusal keeps the version of the instructions that wrote it', async () => {
+    await loadKnowledge();
+    draftAnswer(PERSONAL);
+    await refusal(askQuestion.execute({ question: QUESTION }, visitor));
+    draftAnswer(PERSONAL);
+    await refusal(askQuestion.execute({ question: QUESTION, conversation: [] }, visitor));
+    const { items } = await readEvents({ limit: 10, types: ['ChatComplianceRefusedEvent'] });
+    expect(items.map(item => item.payload['promptVersion'])).toEqual([
+      CHAT_PROMPT_VERSION,
+      CONVERSATION_PROMPT_VERSION,
+    ]);
+  });
 
   it('CONF-08: a refused answer expires with the answers of the chat', async () => {
     await loadKnowledge();

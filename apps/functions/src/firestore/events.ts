@@ -54,7 +54,9 @@ export async function readEvents(
   const end = input.occurredBefore ? await firstPositionFrom(input.occurredBefore) : null;
   if (end !== null) query = query.where('position', '<', end);
   if (input.types && input.types.length > 0) query = query.where('type', 'in', input.types);
-  if (input.actors && input.actors.length > 0) query = query.where('actor', 'in', input.actors);
+  // One actor only: both together filter nothing, and with 16 types they pass the 30 combinations of Firestore.
+  const [actor, ...otherActors] = new Set(input.actors);
+  if (actor && otherActors.length === 0) query = query.where('actor', '==', actor);
   // One more event than the page tells whether a next page exists.
   const snapshot = await query
     .orderBy('position')

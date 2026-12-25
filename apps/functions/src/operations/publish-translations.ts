@@ -40,12 +40,12 @@ export async function execute(
   const frenchItems = await readAllArticleItems();
   const categories = new Map(frenchItems.map(item => [item.category, item.categoryName]));
   const sent: StoredTranslation[] = input.languages.flatMap(({ articles }) =>
-    articles.map(article => ({
-      ...article,
-      categoryName: categories.get(article.category) ?? article.category,
-      contentDigest: digestOf(article),
-      publishedAt: now,
-    })),
+    articles.map(article => {
+      const categoryName = categories.get(article.category) ?? article.category;
+      // The name is in the digest, so that a renamed category writes its sheets again.
+      const contentDigest = digestOf({ ...article, categoryName });
+      return { ...article, categoryName, contentDigest, publishedAt: now };
+    }),
   );
   const keyOf = (item: StoredTranslation) => translationKey(item.language, item.code);
   const stored = await readTranslationDigests();
