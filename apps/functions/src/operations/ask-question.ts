@@ -765,10 +765,9 @@ async function inLanguage(
   language: Language,
 ): Promise<Pick<Answered, 'warnings' | 'products'> & { selections: SelectionItem[] }> {
   if (language === 'fr') return { ...answered, selections };
-  const { items, glossaries } = await readTranslationPublication();
-  const glossary = glossaries.find(item => item.language === language);
+  const { items, glossary } = await readTranslationPublication(language);
   if (!glossary) return { ...answered, selections };
-  const slugs = translatedSlugs(items, language);
+  const slugs = translatedSlugs(items);
   return {
     warnings: answered.warnings.map(warning => warningInLanguage(warning, glossary, slugs)),
     products: answered.products.map(product => productInLanguage(product, glossary)),

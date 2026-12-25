@@ -39,7 +39,10 @@ export const site = onRequest(
     region: settings.region,
     serviceAccount: settings.functionsServiceAccount,
     secrets: [visitorDigestSecret, administratorEmails],
+    minInstances: settings.siteMinInstances,
     maxInstances: settings.siteMaxInstances,
+    // DEC-397: 80 by default, which filled the one processor of an instance long before Cloud Run opened another.
+    concurrency: 20,
     timeoutSeconds: 60,
     memory: '512MiB',
     // SEC-03: Cloud Run refuses any caller but the service account of apps/web.

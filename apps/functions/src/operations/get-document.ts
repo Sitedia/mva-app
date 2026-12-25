@@ -96,10 +96,9 @@ async function warningsInLanguage(
   warnings: AnswerWarning[],
 ): Promise<AnswerWarning[]> {
   if (language === 'fr' || warnings.length === 0) return warnings;
-  const { items, glossaries } = await readTranslationPublication();
-  const glossary = glossaries.find(item => item.language === language);
+  const { items, glossary } = await readTranslationPublication(language);
   if (!glossary) return warnings;
-  const slugs = translatedSlugs(items, language);
+  const slugs = translatedSlugs(items);
   return warnings.map(warning => warningInLanguage(warning, glossary, slugs));
 }
 

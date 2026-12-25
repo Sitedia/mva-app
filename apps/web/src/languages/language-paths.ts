@@ -40,15 +40,11 @@ export function translationPath(language: ForeignLanguage, code: string): string
   return `/${language}/${code}`;
 }
 
-/** DEC-303: the translated slug of each French sheet of a language, by the code of the French sheet. */
+/** DEC-303: the slug of each translated sheet of one language, by the code of its French sheet. */
 export type SheetSlugs = ReadonlyMap<string, string>;
 
-export function sheetSlugsOf(
-  language: ForeignLanguage,
-  translations: TranslationItem[],
-): SheetSlugs {
-  const items = translations.filter(item => item.language === language);
-  return new Map(items.map(item => [item.source, item.code]));
+export function sheetSlugsOf(translations: TranslationItem[]): SheetSlugs {
+  return new Map(translations.map(item => [item.source, item.code]));
 }
 
 /**

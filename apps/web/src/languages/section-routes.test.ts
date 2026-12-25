@@ -55,9 +55,8 @@ describe('detailCodeOf (DEC-303)', () => {
 describe('sheetPath (DEC-303)', () => {
   const translations = [
     { language: 'en', code: 'the-mattress', source: 'matelas' },
-    { language: 'de', code: 'die-matratze', source: 'matelas' },
   ] as TranslationItem[];
-  const slugs = sheetSlugsOf('en', translations);
+  const slugs = sheetSlugsOf(translations);
 
   it('leads to the English sheet of a French code, else to the French sheet', () => {
     expect(sheetPath('en', 'matelas', slugs)).toBe('/en/the-mattress');

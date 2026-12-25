@@ -163,8 +163,8 @@ async function gearSheetOf(
     const guide = guides.find(item => item.code === GEAR_SHEET);
     return guide ? { article: guide } : null;
   }
-  const translations = await listTranslations();
-  const sheet = translations.find(item => item.language === language && item.source === GEAR_SHEET);
+  const translations = await listTranslations(language);
+  const sheet = translations.find(item => item.source === GEAR_SHEET);
   return sheet ? { article: sheet, href: translationPath(language, sheet.code) } : null;
 }
 

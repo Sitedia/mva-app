@@ -6,6 +6,7 @@ import { getApps, initializeApp } from 'firebase-admin/app';
 import { beforeEach, vi } from 'vitest';
 import { forgetComplianceRules } from '../src/firestore/compliance-rules.js';
 import { forgetFacetIndex } from '../src/firestore/facets.js';
+import { forgetTranslationPublications } from '../src/firestore/translations.js';
 import * as fakeClients from './fake-clients.js';
 
 if (!process.env['FIRESTORE_EMULATOR_HOST']) {
@@ -25,6 +26,7 @@ beforeEach(async () => {
   // CONF-02: the rules of a test never leak into the next one through the cache of the chat.
   forgetComplianceRules();
   forgetFacetIndex();
+  forgetTranslationPublications();
   const host = process.env['FIRESTORE_EMULATOR_HOST'] ?? '';
   await fetch(`http://${host}/emulator/v1/projects/demo-mva/databases/(default)/documents`, {
     method: 'DELETE',

@@ -11,10 +11,8 @@ import type {
 } from '@mva/shared';
 
 /** The slug of each translated sheet of a language, by the code of its French sheet. */
-export function translatedSlugs(items: TranslationItem[], language: string): Map<string, string> {
-  return new Map(
-    items.filter(item => item.language === language).map(item => [item.source, item.code]),
-  );
+export function translatedSlugs(items: TranslationItem[]): Map<string, string> {
+  return new Map(items.map(item => [item.source, item.code]));
 }
 
 type NamedProduct = { code: string; label: string | null; phrase: string };

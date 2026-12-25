@@ -16,6 +16,8 @@ const environmentSchema = z.object({
   RANKING_MODEL: z.string().min(1),
   CHAT_MODEL: z.string().min(1),
   CHAT_FALLBACK_MODEL: z.string().min(1),
+  // DEC-397: the instances of `site` that stay ready without a request; each one is billed.
+  SITE_MIN_INSTANCES: z.coerce.number().int().min(0).max(10),
   SITE_MAX_INSTANCES: positiveInteger,
   CHAT_VISITOR_QUOTA: positiveInteger,
   CHAT_READER_QUOTA: positiveInteger,
@@ -59,6 +61,7 @@ function readSettings() {
     chatModel: environment.CHAT_MODEL,
     // CHAT-08, DEC-259: the lighter model of a question asked again after a refusal for the quota of CHAT_MODEL.
     chatFallbackModel: environment.CHAT_FALLBACK_MODEL,
+    siteMinInstances: environment.SITE_MIN_INSTANCES,
     siteMaxInstances: environment.SITE_MAX_INSTANCES,
     quotas: {
       CHAT: { visitor: environment.CHAT_VISITOR_QUOTA, reader: environment.CHAT_READER_QUOTA },

@@ -63,9 +63,9 @@ async function frenchVehicles(): Promise<Vehicle[]> {
 }
 
 async function translatedVehicles(language: ForeignLanguage): Promise<Vehicle[]> {
-  const sheets = await listTranslations();
+  const sheets = await listTranslations(language);
   return sheets
-    .filter(item => item.language === language && item.contentType === 'vehicle')
+    .filter(item => item.contentType === 'vehicle')
     .map(item => ({ item, href: translationPath(language, item.code) }));
 }
 

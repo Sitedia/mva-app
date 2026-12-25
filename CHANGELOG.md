@@ -4,6 +4,13 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## Unreleased
+
+### Changed
+
+- The translated pages hold under a burst of a robot: the function `site` reads the list of the translations by language,
+  keeps it in memory for a minute, and opens a new instance earlier; one instance stays ready in production.
+
 ## 1.0.2 - 2026-12-23
 
 ### Fixed
