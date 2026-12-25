@@ -4,7 +4,7 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
-## Unreleased
+## 1.1.2 - 2026-12-25
 
 ### Fixed
 
@@ -12,6 +12,7 @@ base breaks, the second for a feature, the third for a fix.
 - After a refusal of Google for its quota, the chat starts no other call.
 - The journal of a refused answer names the instructions of the conversation that wrote it.
 - `list-events` accepts all its types with both actors.
+- The translations of every page are published at once again, now that the pages cite more sources.
 
 ### Changed
 
