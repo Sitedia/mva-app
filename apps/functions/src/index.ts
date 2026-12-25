@@ -24,7 +24,8 @@ export const admin = onRequest(
     // SEC-30: one instance bounds the cost of a runaway script.
     maxInstances: 1,
     timeoutSeconds: 300,
-    memory: '512MiB',
+    // DEC-404: the translations arrive in one request, which passed 512 MiB once read.
+    memory: '1GiB',
     invoker: 'public',
   },
   (request, response) =>
