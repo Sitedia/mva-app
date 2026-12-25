@@ -11,12 +11,13 @@ import { pageTitle } from '@/seo/page-title';
 import { openGraphOf, twitterOf } from '@/seo/open-graph';
 import { breadcrumbList, type BreadcrumbItem } from '@/seo/breadcrumb-json-ld';
 import { methodData, reviewNodes } from '@/seo/method-json-ld';
-import { photoObject } from '@/seo/photo-json-ld';
+import { illustrationObject, photoObject } from '@/seo/photo-json-ld';
 import { markdownAlternate } from '@/seo/markdown-path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ContentLanguage, ForeignLanguage, GetArticleAnswer } from '@mva/shared';
-import { neighboursOf, numberedTitle } from '@/articles/sheets';
+import { bedDrawingPath, bedDrawingPaths } from '@/articles/bed-drawings';
+import { SHEETS_AFTER_CAR, neighboursOf, numberedTitle } from '@/articles/sheets';
 import { readShops } from '@/backend/shops';
 import { readSheetSlugs } from '@/backend/translations';
 import { getTestimonyTopic } from '@/backend/testimonies';
@@ -135,6 +136,7 @@ export async function ArticlePage({
   ]);
   const list = listOf(article, language, messages);
   const testimonies = articleTestimonies(article, topic, messages, content, slugs);
+  const caption = article.contentType === 'vehicle' && illustrationCaption(article, messages);
   return (
     <DetailPage
       // DEC-239: no breadcrumb on the site.
@@ -149,6 +151,7 @@ export async function ArticlePage({
       // DEC-253, DEC-334: the signature of the author under the date of a sheet of the path.
       {...(article.order !== null && { signature: <AuthorLine /> })}
       photo={<ArticleHeader article={article} />}
+      {...(caption && { caption })}
       structuredData={structuredData(article, messages, translation)}
     >
       <ArticleBody
@@ -178,6 +181,7 @@ export async function ArticlePage({
               <VehicleSizes
                 sizes={article.vehicleSizes}
                 name={article.label ?? article.title}
+                drawingPath={index => bedDrawingPath(language, article.code, index)}
                 messages={messages}
               />
             )}
@@ -220,10 +224,13 @@ export async function ArticlePage({
       <WriteLine language={language} text={authorMessagesOf(language).sheetLine} />
       <NextReads
         language={language}
-        // DEC-271: a model of car, out of the path, leads to its sheets 1 and 36.
-        orders={article.order === null ? [36, 1] : neighboursOf(article.order)}
-        // DEC-358: the lessons that deepen the sheet; a model of car, out of the path, gets lessons drawn at random.
-        lessons={{ sheet: translation?.source ?? article.code }}
+        // DEC-399: a sheet of the path leads to its lessons, a model of car to the cars around it.
+        {...(article.order === null
+          ? { orders: SHEETS_AFTER_CAR, car: translation?.source ?? article.code }
+          : {
+              orders: neighboursOf(article.order),
+              lessons: { sheet: translation?.source ?? article.code },
+            })}
       />
       {/* DEC-333: the article is the context of the window of Léo. */}
       <LeoPage articleCode={translation?.source ?? article.code} />
@@ -251,6 +258,19 @@ function listOf(
         back: text.vehicles.back,
       }
     : { href: homePathOf(language), back: text.article.back };
+}
+
+/**
+ * DEC-400: under the illustration of a model of car, what it shows, and that an AI made it. A translated sheet has its
+ * title for the text of its illustration: it isn't said twice.
+ */
+function illustrationCaption(article: GetArticleAnswer, messages: Messages): string | undefined {
+  if (article.photo || !article.image) return undefined;
+  const { madeByAi } = messages.article;
+  const { alt } = article.image;
+  return alt === article.title
+    ? `${madeByAi.charAt(0).toUpperCase()}${madeByAi.slice(1)}.`
+    : `${alt} (${madeByAi}).`;
 }
 
 /**
@@ -287,10 +307,11 @@ async function ArticleHeader({ article }: { article: GetArticleAnswer }) {
 function structuredImageOf(
   article: GetArticleAnswer,
   siteUrl: string,
-): object | string | undefined {
+  siteName: string,
+): object | undefined {
   if (article.photo) return photoObject(article.photo, siteUrl);
   const header = headerImageOf(article);
-  return header ? `${siteUrl}${header.url}` : undefined;
+  return header ? illustrationObject(header, siteUrl, siteName) : undefined;
 }
 
 // TAG-01, DEC-282: an Article (with ImageObject metadata for author photos) and its BreadcrumbList.
@@ -303,7 +324,11 @@ function structuredData(
   const language = translation?.language ?? 'fr';
   const path = pagePathOf(article.code, translation);
   const url = `${siteUrl}${path}`;
-  const image = structuredImageOf(article, siteUrl);
+  const header = structuredImageOf(article, siteUrl, messages.site.name);
+  const images = [
+    ...(header ? [header] : []),
+    ...bedDrawingPaths(article, language).map(drawing => `${siteUrl}${drawing}`),
+  ];
   const crumbs: BreadcrumbItem[] = [{ name: messages.site.name, path: homePathOf(language) }];
   if (article.contentType === 'vehicle') {
     crumbs.push({
@@ -324,7 +349,7 @@ function structuredData(
         url,
         mainEntityOfPage: url,
         inLanguage: messages.site.locale,
-        ...(image && { image }),
+        ...(images.length > 0 && { image: images.length === 1 ? images[0] : images }),
         datePublished: parisDateTime(article.writtenOn),
         dateModified: parisDateTime(article.updatedOn),
         author: authorOf(siteUrl, messages, staticPathOf(language, 'about')),

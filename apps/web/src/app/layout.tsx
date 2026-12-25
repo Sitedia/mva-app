@@ -59,6 +59,8 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [...siteOpenGraph(messages.site).images],
     },
     twitter: { card: 'summary_large_image' },
+    // DEC-400: a search engine may show the images of the site in large; a page that says its own robots replaces it.
+    robots: { 'max-image-preview': 'large' },
     // A phone must not turn the numbers and the dates of a page into links.
     formatDetection: { telephone: false, date: false, address: false, email: false },
     appleWebApp: { capable: true, title: installedName.shortName, statusBarStyle: 'default' },

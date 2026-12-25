@@ -1,31 +1,70 @@
 /**
- * The icons of the profiles of the site (DEC-356, DEC-369): Instagram and YouTube, each a round link that opens the profile in a new tab,
- * in the menu, the footer and « Qui suis-je ? ». Never in the bar of the pages, so that the reader isn't sent off the
- * site while reading.
+ * The profiles of the site (DEC-356, DEC-369, DEC-398), each a link that opens the profile in a new tab: buttons with
+ * the name of the network under the introduction of the home page, at the foot of every page and on « Qui suis-je ? »,
+ * and wide icons in the menu. Never in the bar of the pages nor in a text, so that the reader isn't sent off the site
+ * while reading.
  */
+import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import SvgIcon from '@mui/material/SvgIcon';
 import { PROFILES } from '@/seo/profiles';
 
-export function SocialLinks({ label, size = 18 }: { label: string; size?: number }) {
+type Profile = (typeof PROFILES)[number];
+
+export function SocialLinks({ label }: { label: string }) {
   return (
-    <Stack direction="row" role="group" aria-label={label} sx={{ gap: 0.5, ml: -1 }}>
+    <Stack direction="row" role="group" aria-label={label} sx={rowSx}>
+      {PROFILES.map(profile => (
+        <Button
+          key={profile.name}
+          {...linkOf(profile)}
+          variant="outlined"
+          color="inherit"
+          startIcon={<ProfileIcon profile={profile} />}
+          sx={{ minHeight: 48, px: 2, color: 'text.primary', fontSize: 15 }}
+        >
+          {profile.name}
+        </Button>
+      ))}
+    </Stack>
+  );
+}
+
+/** The icons alone, where the names have no room (the menu). */
+export function SocialIcons({ label }: { label: string }) {
+  return (
+    <Stack direction="row" role="group" aria-label={label} sx={{ ml: -1 }}>
       {PROFILES.map(profile => (
         <IconButton
           key={profile.name}
-          href={profile.url}
-          target="_blank"
-          rel="me noopener noreferrer"
+          {...linkOf(profile)}
           aria-label={profile.name}
           title={profile.name}
-          sx={{ color: 'inherit' }}
+          sx={{ width: 48, height: 48, color: 'inherit' }}
         >
-          <SvgIcon sx={{ fontSize: size }}>
-            <path d={profile.shape} />
-          </SvgIcon>
+          <ProfileIcon profile={profile} />
         </IconButton>
       ))}
     </Stack>
   );
 }
+
+function ProfileIcon({ profile }: { profile: Profile }) {
+  return (
+    <SvgIcon sx={{ '&&': { fontSize: 28 } }}>
+      <path d={profile.shape} />
+    </SvgIcon>
+  );
+}
+
+function linkOf(profile: Profile) {
+  return {
+    href: profile.url,
+    target: '_blank',
+    rel: 'me noopener noreferrer',
+    'data-mva-social': profile.name,
+  };
+}
+
+const rowSx = { flexWrap: 'wrap', justifyContent: 'center', gap: 1.5 } as const;

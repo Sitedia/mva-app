@@ -218,6 +218,7 @@ export const messages: Messages = {
       `Video online on ${new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Do not copy: the guide on ${subject} explains why`,
     gear: 'Kits to get equipped',
+    madeByAi: 'AI-generated image',
     nextTitle: 'Keep reading',
     back: 'Back to the practical guides',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -566,6 +567,7 @@ export const messages: Messages = {
   },
   footer: {
     linksLabel: 'Information about the site',
+    followTitle: 'Follow the adventure',
     followLabel: 'Follow Ma Voiture Aménagée',
     photoTerms: 'Photo terms',
     legal: 'Legal notice',

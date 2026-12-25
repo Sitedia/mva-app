@@ -91,7 +91,7 @@ function payloadOf(previousPath: string | null, now: number): PageVisitedPayload
     endOfText: false,
     sections: [],
     gear: null,
-    clicks: { continue: [], ask: 0, followUp: 0, internalLinks: [] },
+    clicks: { continue: [], ask: 0, followUp: 0, internalLinks: [], social: [] },
     interactions: 0,
   };
 }

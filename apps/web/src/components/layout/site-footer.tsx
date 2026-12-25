@@ -1,7 +1,7 @@
 /**
  * The footer of every page (NAV-03, DEC-334), small and grey under a line: the name of the site, the sentence of the
- * Amazon Associates programme (AFF-03, DEC-204), the links of its legal pages, the profiles of the site (DEC-356), and the copyright. « Gérer les cookies » is
- * in the privacy notice (ANA-08).
+ * Amazon Associates programme (AFF-03, DEC-204), the links of its legal pages, and the copyright, after the
+ * profiles of the site in wide buttons (DEC-356, DEC-398). « Gérer les cookies » is in the privacy notice (ANA-08).
  */
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
@@ -25,6 +25,13 @@ export async function SiteFooter() {
     // DEC-235: `site-footer` lets a page in conversation hide it (theme.css), its fixed field saying the same.
     <Box component="footer" className="site-footer" sx={{ mt: { xs: 8, sm: 12 } }}>
       <Container>
+        {/* DEC-398: the profiles of the site, in wide buttons, after what there is to read. */}
+        <Stack spacing={2} sx={{ pb: 5, alignItems: 'center' }}>
+          <Typography component="p" sx={{ fontSize: 18, fontWeight: 500 }}>
+            {text.followTitle}
+          </Typography>
+          <SocialLinks label={text.followLabel} />
+        </Stack>
         {/* DEC-333: air under the links, so that the floating button of Léo never hides the last ones. */}
         <Stack
           spacing={1.5}
@@ -59,7 +66,6 @@ export async function SiteFooter() {
               </Link>
             ))}
           </Stack>
-          <SocialLinks label={text.followLabel} />
           <Typography variant="inherit">{text.copyright(new Date().getFullYear())}</Typography>
         </Stack>
       </Container>

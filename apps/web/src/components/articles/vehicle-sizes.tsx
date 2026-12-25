@@ -22,19 +22,31 @@ import {
 import type { Messages } from '@/messages/fr';
 import { VehicleDrawing } from './vehicle-drawing';
 
-type Properties = { sizes: Sizes; name: string; messages: Messages };
+type Properties = {
+  sizes: Sizes;
+  name: string;
+  /** The address of the drawing of a setup, by its place among the setups. */
+  drawingPath: (index: number) => string;
+  messages: Messages;
+};
 
-export function VehicleSizes({ sizes, name, messages }: Properties) {
+export function VehicleSizes({ sizes, name, drawingPath, messages }: Properties) {
   const text = messages.vehicleSizes;
   const { configurations, common } = blocksOf(sizes);
   return (
     <Box component="aside" data-mva-section="cotes" sx={boxSx}>
       {(configurations.length > 0 || common) && <h3>{text.title(name)}</h3>}
-      {configurations.map(layout => (
+      {configurations.map((layout, index) => (
         <Stack key={setupName(layout, text)} spacing={1}>
           <h4>{setupName(layout, text)}</h4>
           {layout.drawing && (
-            <VehicleDrawing layout={layout} drawing={layout.drawing} messages={messages} />
+            <VehicleDrawing
+              layout={layout}
+              drawing={layout.drawing}
+              car={name}
+              path={drawingPath(index)}
+              messages={messages}
+            />
           )}
           {layout.rows.length > 0 && <Rows table={layout} name={name} messages={messages} />}
         </Stack>

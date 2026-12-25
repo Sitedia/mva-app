@@ -1,11 +1,10 @@
 /**
- * DEC-334: « Continuer la lecture », the sheets of the path to read after a page, as in the list of the home page:
- * under a sheet, sheet 36 first, then the previous and the next. DEC-299: on a translated page, the translated sheets.
- * DEC-358: after them, the lessons of the sheet of the page that show a product, 10 at most, completed at random up to 5
- * (DOC-19).
+ * DEC-334, DEC-399: « Continuer la lecture », five pages at most to read after a page, always the same ones: the sheets
+ * asked for, the cars around a model of car, then the lessons of the subject (DOC-19). DEC-299: on a translated page,
+ * the translated sheets.
  */
-import type { Language } from '@mva/shared';
-import { sheetsOfPath } from '@/articles/sheets';
+import type { ArticleItem, Language, TranslationItem } from '@mva/shared';
+import { carsAround, sheetsOfPath } from '@/articles/sheets';
 import { listAllArticles } from '@/backend/articles';
 import { listSheetLessons } from '@/backend/documents';
 import { listTranslations } from '@/backend/translations';
@@ -18,28 +17,31 @@ import { contentLanguageOf } from '@/languages/languages';
 import { messagesOf } from '@/messages/all';
 import { articlePath } from '@/navigation/paths';
 
-/**
- * DOC-19: the sheet whose lessons follow the sheets (its French code; the code of the page out of the path, which draws
- * its lessons at random), and the lesson of the page, never listed.
- */
+/** DOC-19: the sheet whose lessons follow the sheets (its French code), and the lesson of the page, never listed. */
 type Lessons = { sheet: string; except?: string };
 
 export async function NextReads({
   language,
   orders,
   lessons,
+  car,
 }: {
   language: Language;
   orders: number[];
-  lessons: Lessons;
+  lessons?: Lessons;
+  /** The French code of the model of car of the page, whose neighbours are listed. */
+  car?: string;
 }) {
   const content = contentLanguageOf(language);
   const [sheets, photos, sheetLessons] = await Promise.all([
     sheetsOf(language),
     listPhotos(true, content),
-    listSheetLessons(lessons.sheet, lessons.except, content),
+    lessons ? listSheetLessons(lessons.sheet, lessons.except, content) : [],
   ]);
-  const reads = sheetsOfPath(sheets, orders);
+  const reads: (ArticleItem | TranslationItem)[] = [
+    ...sheetsOfPath(sheets, orders),
+    ...(car ? carsAround(sheets, car, frenchCodeOf) : []),
+  ];
   if (reads.length === 0 && sheetLessons.length === 0) return null;
   const photosByName = new Map(photos.items.map(photo => [photo.name, photo]));
   return (
@@ -65,6 +67,10 @@ export async function NextReads({
 }
 
 /** The guides in French; the translated sheets of the language otherwise. */
-async function sheetsOf(language: Language) {
+async function sheetsOf(language: Language): Promise<(ArticleItem | TranslationItem)[]> {
   return language === 'fr' ? listAllArticles('guide') : listTranslations(language);
+}
+
+function frenchCodeOf(sheet: ArticleItem | TranslationItem): string {
+  return 'source' in sheet ? sheet.source : sheet.code;
 }

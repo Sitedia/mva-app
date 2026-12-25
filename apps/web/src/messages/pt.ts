@@ -219,6 +219,7 @@ export const messages: Messages = {
       `Vídeo disponível a ${new Intl.DateTimeFormat('pt-PT', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Não reproduzir: a ficha sobre ${subject} explica porquê`,
     gear: 'Kits para se equipar',
+    madeByAi: 'imagem gerada por IA',
     nextTitle: 'Continuar a leitura',
     back: 'Voltar às fichas práticas',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -576,6 +577,7 @@ export const messages: Messages = {
   },
   footer: {
     linksLabel: 'Informações sobre o site',
+    followTitle: 'Siga a aventura',
     followLabel: 'Seguir a Ma Voiture Aménagée',
     photoTerms: 'Condições das fotos',
     legal: 'Informações legais',

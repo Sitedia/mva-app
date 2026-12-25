@@ -7,12 +7,17 @@
 const PROXY_COUNT = 2;
 
 export function visitorAddressOf(headers: Pick<Headers, 'get'>): string | null {
+  const address = wholeAddressOf(headers);
+  return address ? networkOf(address) : null;
+}
+
+/** The same address, whole: only to compare it with the networks of the robots (ANA-15). */
+export function wholeAddressOf(headers: Pick<Headers, 'get'>): string | null {
   const addresses = (headers.get('x-forwarded-for') ?? '')
     .split(',')
     .map(address => address.trim())
     .filter(Boolean);
-  const address = addresses.at(-1 - PROXY_COUNT) ?? addresses[0];
-  return address ? networkOf(address) : null;
+  return addresses.at(-1 - PROXY_COUNT) ?? addresses[0] ?? null;
 }
 
 /** One connection holds a whole /64 of IPv6 addresses: its first four groups identify the visitor. */

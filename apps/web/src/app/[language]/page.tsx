@@ -17,6 +17,7 @@ import { listPhotos } from '@/backend/travels';
 import { articleCard } from '@/components/cards/card-items';
 import { localNumber } from '@/components/chat/french-number';
 import { ListPage } from '@/components/layout/list-page';
+import { SocialLinks } from '@/components/layout/social-links';
 import { translationPath } from '@/languages/language-paths';
 import { contentLanguageOf, homePathOf } from '@/languages/languages';
 import { messagesOf } from '@/messages/all';
@@ -82,7 +83,10 @@ export default async function TranslatedHomePage({ params, searchParams }: Prope
         activeStage ? (
           <p>{messages.articles.stageIntro(activeStage.name, shown.length)}</p>
         ) : (
-          <Intro messages={messages} count={sheets.length} />
+          <>
+            <Intro messages={messages} count={sheets.length} />
+            <SocialLinks label={messages.footer.followLabel} />
+          </>
         )
       }
       filters={activeStage && stageFilters(stages, activeStage, language)}

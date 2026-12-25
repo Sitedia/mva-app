@@ -22,6 +22,7 @@ import * as publishShowrooms from '../operations/publish-showrooms.js';
 import * as publishTestimonies from '../operations/publish-testimonies.js';
 import * as publishTranslations from '../operations/publish-translations.js';
 import * as publishTravels from '../operations/publish-travels.js';
+import * as recordAmazonEarnings from '../operations/record-amazon-earnings.js';
 import { retrieveForTool } from './retrieve-for-tool.js';
 
 const ADMINISTRATOR: Caller = { actor: 'ADMINISTRATOR' };
@@ -193,6 +194,17 @@ export function registerWriteTools(server: McpServer): void {
       inputSchema: ingestFacets.inputSchema,
     },
     async input => toToolResult(() => ingestFacets.execute(input, ADMINISTRATOR)),
+  );
+  server.registerTool(
+    'record-amazon-earnings',
+    {
+      description:
+        'Tells PostHog the earnings of the Amazon Associates programme, day by day, as Amazon says them today: the ' +
+        'server sends only the difference with what it already sent. The days come from the register of the corpus, ' +
+        'by `revenue.py command` of the skill amazon-revenue. `alreadySent` keeps them as sent without sending them.',
+      inputSchema: recordAmazonEarnings.inputSchema,
+    },
+    async input => toToolResult(() => recordAmazonEarnings.execute(input)),
   );
   server.registerTool(
     'ask-chat',

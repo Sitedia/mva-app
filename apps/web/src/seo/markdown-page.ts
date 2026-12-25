@@ -327,7 +327,7 @@ function markdownTable(table: Table, car: string, messages: Messages): string {
   ].join('\n');
 }
 
-const LINK = /\[([^\]]*)\]\(([^)\s]+)\)/g;
+const LINK = /\[([^[\]]*)\]\(([^)\s[]+)\)/g;
 const LONE_LINK = /^\[([^\]]*)\]\(([^)\s]+)\)$/;
 
 /** The text of a chapter: its tiles become lines, its links whole addresses. */

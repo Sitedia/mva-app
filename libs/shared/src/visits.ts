@@ -128,6 +128,9 @@ const gear = z.strictObject({
 
 const continueReason = z.enum(CONTINUE_REASONS);
 
+export const SOCIAL_NETWORKS = ['YouTube', 'Instagram', 'Facebook'] as const;
+const socialNetworks = z.array(z.enum(SOCIAL_NETWORKS)).max(50);
+
 export const pageVisitedPayload = z.strictObject({
   ...pageFields,
   entry: z.boolean(),
@@ -157,6 +160,8 @@ export const pageVisitedPayload = z.strictObject({
     ask: smallCount,
     followUp: smallCount,
     internalLinks: z.array(sitePath).max(50),
+    /** DEC-398: the profiles of the site opened, by their network. */
+    social: socialNetworks.default([]),
   }),
   interactions: smallCount,
   /** VISIT-07, DEC-200: absent from the page, shown folded, or opened at least once; none from an older browser. */

@@ -28,6 +28,7 @@ import {
   type GetDocumentAnswer,
   type Shop,
 } from '@mva/shared';
+import { sheetsAfterLesson } from '@/articles/sheets';
 import { ArticleBody, QuoteLine } from '@/components/articles/article-body';
 import { HeaderImage } from '@/components/articles/header-image';
 import { KitTile } from '@/components/articles/text-tile';
@@ -251,11 +252,10 @@ export async function DocumentPage({
         />
       </Folds>
       <LegalNotice />
-      {/* The sheet that the document deepens, then the next one of the path. */}
+      {/* DEC-399: the sheet that the document deepens, the complete gear list, then the lessons that follow it. */}
       <NextReads
         language={language}
-        orders={[document.pillar.order, document.pillar.order + 1]}
-        // DEC-358: the other lessons of its sheet.
+        orders={sheetsAfterLesson(document.pillar.order)}
         lessons={{ sheet: document.pillar.slug, except: document.code }}
       />
       {/* DEC-333, DOC-14: the document is the context of the window of Léo. */}

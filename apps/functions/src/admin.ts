@@ -19,6 +19,7 @@ import * as publishShowrooms from './operations/publish-showrooms.js';
 import * as publishTestimonies from './operations/publish-testimonies.js';
 import * as publishTranslations from './operations/publish-translations.js';
 import * as publishTravels from './operations/publish-travels.js';
+import * as recordAmazonEarnings from './operations/record-amazon-earnings.js';
 
 const MAX_BODY_BYTES = 20 * 1024 * 1024;
 
@@ -32,6 +33,7 @@ const routes: Record<string, Operation> = {
   '/commands/publish-testimonies': publishTestimonies,
   '/commands/publish-documents': publishDocuments,
   '/commands/publish-translations': publishTranslations,
+  '/commands/record-amazon-earnings': recordAmazonEarnings,
   '/queries/list-events': listEvents,
 };
 

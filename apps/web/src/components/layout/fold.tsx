@@ -30,12 +30,23 @@ type Properties = {
   id?: string;
   /** « warning »: its title and its number in the color of a warning (« Sécurité »). */
   tone?: 'warning';
+  /** METH-03: open when the page opens, which the measure doesn't count as a gesture of the reader. */
+  isOpenAtFirst?: boolean;
   /** Its lines, each a `FoldLine`. */
   children: ReactNode;
 };
 
-export function Fold({ title, count, panel, measure, id, tone, children }: Properties) {
-  const [isOpen, setOpen] = useState(false);
+export function Fold({
+  title,
+  count,
+  panel,
+  measure,
+  id,
+  tone,
+  isOpenAtFirst = false,
+  children,
+}: Properties) {
+  const [isOpen, setOpen] = useState(isOpenAtFirst);
 
   useEffect(() => {
     if (!id) return;

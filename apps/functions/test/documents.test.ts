@@ -5,8 +5,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   DOCUMENTS_PAGE_SIZE,
-  MAX_SHEET_LESSONS,
-  MIN_SHEET_LESSONS,
   ProblemError,
   type ContentLanguage,
   type PublishDocumentsInput,
@@ -14,12 +12,7 @@ import {
 } from '@mva/shared';
 import { readContextPage } from '../src/articles/context-page.js';
 import { forgetComplianceRules } from '../src/firestore/compliance-rules.js';
-import {
-  readAllDocumentItems,
-  readDocument,
-  readVideoPagesShowing,
-  writeDocuments,
-} from '../src/firestore/documents.js';
+import { readDocument, readVideoPagesShowing, writeDocuments } from '../src/firestore/documents.js';
 import { readAnswerVideos } from '../src/operations/ask-question.js';
 import { readEvents } from '../src/firestore/events.js';
 import * as getDocument from '../src/operations/get-document.js';
@@ -27,7 +20,6 @@ import * as ingestComplianceRules from '../src/operations/ingest-compliance-rule
 import * as listDocumentDates from '../src/operations/list-document-dates.js';
 import * as listDocuments from '../src/operations/list-documents.js';
 import * as listSheetLessons from '../src/operations/list-sheet-lessons.js';
-import { sheetLessonsOf } from '../src/operations/list-sheet-lessons.js';
 import * as publishDocuments from '../src/operations/publish-documents.js';
 import * as searchDocuments from '../src/operations/search-documents.js';
 import { loadKnowledge, publishSelections, rejectionOf, selection } from './fixtures.js';
@@ -585,83 +577,85 @@ describe('list-document-dates', () => {
 });
 
 describe('list-sheet-lessons', () => {
-  it('DOC-18: the lessons of a sheet that show a product, in their order, with the photo of their product', async () => {
+  const sheet = 'dormir-sous-la-pluie';
+  const codesOf = async (except?: string) => {
+    const input = { language: 'fr' as const, sheet, ...(except && { except }) };
+    const { items } = await listSheetLessons.execute(input);
+    return items.map(item => item.code);
+  };
+
+  it('DOC-18: under a sheet, the first lesson of its subject, then the first other one with a product', async () => {
     const [product] = selection('Amazon').products;
     if (!product) throw new Error('The fixture of a list holds a product.');
     const photo = { name: 'sac-de-couchage', path: 'photos/a/sac-de-couchage.webp', alt: 'Un sac' };
     const otherSheet = { slug: 'choisir-matelas', order: 12, label: 'Le matelas' };
-    const many = Array.from({ length: 11 }, (_, index) =>
-      documentOf(`lecon-${String(index + 10)}`, index + 10),
-    );
     await publish({
       force: false,
       documents: [
-        documentOf('lecon-photo', 2, {
+        documentOf('lecon-cachee', 0, { indexable: false }),
+        documentOf('lecon-vehicule', 1, { vehicle: true }),
+        documentOf('temoignages-pluie', 2, { kind: 'temoignages' }),
+        documentOf('lecon-ailleurs', 3, { pillar: otherSheet }),
+        documentOf('lecon-un', 4, { products: [] }),
+        documentOf('lecon-deux', 5, { products: [] }),
+        documentOf('lecon-photo', 6, {
           products: [
             { ...product, selections: [] },
             { ...product, code: 'sac', photo, selections: [] },
           ],
         }),
-        documentOf('lecon-page', 1),
-        documentOf('lecon-sans-produit', 0, { products: [] }),
-        documentOf('temoignages-pluie', 3, { kind: 'temoignages' }),
-        documentOf('lecon-ailleurs', 4, { pillar: otherSheet }),
-        documentOf('lecon-cachee', 5, { indexable: false }),
-        documentOf('lecon-vehicule', 6, { vehicle: true }),
-        ...many,
       ],
     });
-    const answer = await listSheetLessons.execute({
-      language: 'fr',
-      sheet: 'dormir-sous-la-pluie',
-      except: 'lecon-page',
-    });
-    expect(answer.items.map(item => item.code)).toEqual([
-      'lecon-photo',
-      ...many.slice(0, MAX_SHEET_LESSONS - 1).map(item => item.code),
-    ]);
-    expect(answer.items[0]).toEqual({
+    const answer = await listSheetLessons.execute({ language: 'fr', sheet });
+    expect(answer.items.map(item => item.code)).toEqual(['lecon-un', 'lecon-photo']);
+    expect(answer.items[1]).toEqual({
       code: 'lecon-photo',
       name: 'Le document lecon-photo',
       description: 'La description de lecon-photo.',
       photo,
       pagePhoto: null,
     });
-    expect(answer.items[1]?.photo).toBeNull();
   });
 
-  it('DOC-18: fewer than 5 lessons of the sheet are completed by a draw of the hour, never a car, a theme, nor the page', async () => {
-    const otherSheet = { slug: 'choisir-matelas', order: 12, label: 'Le matelas' };
-    const others = Array.from({ length: 8 }, (_, index) =>
-      documentOf(`autre-${String(index)}`, 10 + index, {
-        pillar: otherSheet,
-        products: [],
-        photo: 'photo-de-tete',
-      }),
-    );
+  it('DOC-18: under a lesson, the two that follow it, the first ones after the last, then the testimonies', async () => {
+    const lesson = (code: string, rank: number) => documentOf(code, rank, { products: [] });
     await publish({
       force: false,
       documents: [
-        documentOf('lecon-propre', 1),
-        documentOf('lecon-page', 2),
-        documentOf('lecon-vehicule', 3, { vehicle: true, pillar: otherSheet }),
-        documentOf('temoignages-matelas', 4, { kind: 'temoignages', pillar: otherSheet }),
-        ...others,
+        lesson('un', 0),
+        lesson('deux', 1),
+        lesson('trois', 2),
+        lesson('quatre', 3),
+        documentOf('temoignages-pluie', 4, { kind: 'temoignages' }),
       ],
     });
-    const list = await readAllDocumentItems('fr');
-    const input = { sheet: 'dormir-sous-la-pluie', except: 'lecon-page' };
-    const noon = new Date('2026-12-19T12:10:00Z');
-    const drawn = sheetLessonsOf(list, input, noon);
-    expect(drawn).toHaveLength(MIN_SHEET_LESSONS);
-    expect(drawn[0]?.code).toBe('lecon-propre');
-    const codes = drawn.slice(1).map(item => item.code);
-    expect(codes.every(code => code.startsWith('autre-'))).toBe(true);
-    expect(new Set(codes).size).toBe(MIN_SHEET_LESSONS - 1);
-    expect(drawn[1]?.pagePhoto).toBe('photo-de-tete');
-    // The same hour draws the same lessons, so that the page stays the same within it.
-    const later = sheetLessonsOf(list, input, new Date('2026-12-19T12:50:00Z'));
-    expect(later.map(item => item.code)).toEqual(drawn.map(item => item.code));
+    expect(await codesOf()).toEqual(['un', 'deux']);
+    expect(await codesOf('un')).toEqual(['deux', 'trois', 'temoignages-pluie']);
+    expect(await codesOf('quatre')).toEqual(['un', 'deux', 'temoignages-pluie']);
+    expect(await codesOf('temoignages-pluie')).toEqual(['un', 'deux']);
+  });
+
+  it('DEC-399: from a sheet, a robot that follows the lessons reaches every one of its subject', async () => {
+    const codes = Array.from({ length: 9 }, (_, index) => `lecon-${String(index)}`);
+    await publish({
+      force: false,
+      documents: [
+        ...codes.map((code, index) => documentOf(code, index)),
+        documentOf('temoignages-pluie', 9, { kind: 'temoignages' }),
+      ],
+    });
+    const reached = await codesOf();
+    for (let index = 0; index < reached.length; index += 1) {
+      const next = await codesOf(reached[index]);
+      reached.push(...next.filter(code => !reached.includes(code)));
+    }
+    expect(new Set(reached)).toEqual(new Set([...codes, 'temoignages-pluie']));
+  });
+
+  it('DOC-18: a subject without a lesson lists none', async () => {
+    await publish(documents());
+    const answer = await listSheetLessons.execute({ language: 'fr', sheet: 'sans-lecon' });
+    expect(answer.items).toEqual([]);
   });
 });
 

@@ -66,8 +66,15 @@ describe('withSiteLinks (SEC-39)', () => {
     ['Allez sur www.evil.example/x', 'Allez sur'],
     ['[a][1]\n\n[1]: https://evil.example', '[a][1]'],
     ['![x](https://evil.example/x.png)', 'x'],
+    ['[![x](/x.png)](//evil.example)', '[x'],
   ])('keeps the words of %j', (text, expected) => {
     expect(withSiteLinks(text)).toBe(expected);
+  });
+
+  it('reads a long text written to slow it down at once', () => {
+    const start = performance.now();
+    for (const piece of ['[', '](', '[a](', '![']) withSiteLinks(piece.repeat(20_000));
+    expect(performance.now() - start).toBeLessThan(1000);
   });
 
   it('keeps the pages and the cards of the site', () => {

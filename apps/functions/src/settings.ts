@@ -35,6 +35,8 @@ const environmentSchema = z.object({
   QUESTION_RETENTION_DAYS: positiveInteger,
   VISIT_RETENTION_DAYS: positiveInteger,
   BLOCKED_EMAIL_DOMAINS: z.string().default(''),
+  // EARN-04: the key of the project of PostHog, public by design, on production only.
+  POSTHOG_KEY: z.string().trim().default(''),
 });
 
 function readSettings() {
@@ -79,6 +81,7 @@ function readSettings() {
     mcpResource: environment.MCP_RESOURCE,
     mcpAuthorizationServer: environment.MCP_AUTHORIZATION_SERVER.trim(),
     questionRetentionDays: environment.QUESTION_RETENTION_DAYS,
+    postHogKey: environment.POSTHOG_KEY,
     // EVT-12, VISIT-05: the measures of the audience are kept 25 months at most.
     visitRetentionDays: environment.VISIT_RETENTION_DAYS,
     // READ-08: the domains of throwaway addresses, refused at sign-in.

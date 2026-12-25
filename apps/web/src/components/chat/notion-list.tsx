@@ -1,6 +1,6 @@
 'use client';
 /**
- * METH-03: the names of the notions of a page, each a question to Léo: the first 20, then the others on a tap.
+ * METH-03: the names of the notions of a page, each a question to Léo: the first 5, then the others on a tap.
  * Every name is in the HTML of the server, the others hidden, so that the search engines read them all; each is a button,
  * never a link: nothing to follow, and no question to Léo from a robot (DEC-378).
  */
@@ -10,7 +10,7 @@ import { FoldLine } from '@/components/layout/fold';
 import { useMessages } from '@/messages/messages-provider';
 import { NotionQuestion } from './notion-question';
 
-const SHOWN_NOTIONS = 20;
+const SHOWN_NOTIONS = 5;
 
 export function NotionList({ names }: { names: string[] }) {
   const { method: text } = useMessages();

@@ -11,6 +11,7 @@ export * from './codes';
 export * from './contact';
 export * from './conversation';
 export * from './documents';
+export * from './earnings';
 export * from './error-codes';
 export * from './gear-list';
 export * from './facets';

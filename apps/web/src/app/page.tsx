@@ -18,6 +18,7 @@ import { sheetsInOrder } from '@/articles/sheets';
 import { stageFilters, stagesOf } from '@/articles/stages';
 import { articleCard } from '@/components/cards/card-items';
 import { ListPage } from '@/components/layout/list-page';
+import { SocialLinks } from '@/components/layout/social-links';
 import { messages } from '@/messages/fr';
 import { categoryPath } from '@/navigation/paths';
 import { JsonLd } from '@/seo/json-ld';
@@ -74,7 +75,10 @@ export default async function HomePage({ searchParams }: Properties) {
   const intro = activeStage ? (
     <p>{messages.articles.stageIntro(activeStage.name, shown.length)}</p>
   ) : (
-    <HomeIntro count={pillars.length} />
+    <>
+      <HomeIntro count={pillars.length} />
+      <SocialLinks label={messages.footer.followLabel} />
+    </>
   );
   const after = activeStage ? (
     <StageStructuredData stage={activeStage} language="fr" />

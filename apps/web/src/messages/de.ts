@@ -221,6 +221,7 @@ export const messages: Messages = {
     videoCaution: (subject: string) =>
       `⚠ Nicht nachmachen: Der Ratgeber zu ${subject} erklärt, warum`,
     gear: 'Sets zum Ausrüsten',
+    madeByAi: 'KI-generiertes Bild',
     nextTitle: 'Weiterlesen',
     back: 'Zurück zu den Ratgebern',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -577,6 +578,7 @@ export const messages: Messages = {
   },
   footer: {
     linksLabel: 'Informationen zur Website',
+    followTitle: 'Folge dem Abenteuer',
     followLabel: 'Ma Voiture Aménagée folgen',
     photoTerms: 'Bedingungen für Fotos',
     legal: 'Impressum',

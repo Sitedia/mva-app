@@ -226,6 +226,7 @@ export const messages: Messages = {
     videoCaution: (subject: string) =>
       `⚠ Nie powtarzaj tego: karta o temacie „${subject}” wyjaśnia dlaczego`,
     gear: 'Zestawy do wyposażenia się',
+    madeByAi: 'obraz wygenerowany przez AI',
     nextTitle: 'Czytaj dalej',
     back: 'Wróć do poradników',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -576,6 +577,7 @@ export const messages: Messages = {
   },
   footer: {
     linksLabel: 'Informacje o stronie',
+    followTitle: 'Śledź przygodę',
     followLabel: 'Obserwuj Ma Voiture Aménagée',
     photoTerms: 'Warunki korzystania ze zdjęć',
     legal: 'Nota prawna',

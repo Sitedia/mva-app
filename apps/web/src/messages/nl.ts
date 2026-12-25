@@ -220,6 +220,7 @@ export const messages: Messages = {
       `Video online op ${new Intl.DateTimeFormat('nl-NL', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Niet nadoen: de fiche over ${subject} legt uit waarom`,
     gear: 'Kits om je uit te rusten',
+    madeByAi: 'door AI gemaakte afbeelding',
     nextTitle: 'Verder lezen',
     back: 'Terug naar de fiches',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -572,6 +573,7 @@ export const messages: Messages = {
   },
   footer: {
     linksLabel: 'Informatie over de site',
+    followTitle: 'Volg het avontuur',
     followLabel: 'Volg Ma Voiture Aménagée',
     photoTerms: "Voorwaarden voor de foto's",
     legal: 'Juridische informatie',
