@@ -16,7 +16,7 @@ import { appendEvent } from '../firestore/events.js';
 import {
   readTranslationDigests,
   translationKey,
-  writeTranslationPublication,
+  writeTranslationPublications,
   writeTranslations,
   type StoredTranslation,
 } from '../firestore/translations.js';
@@ -57,13 +57,18 @@ export async function execute(
     });
   }
   await writeTranslations(changes.written, changes.removed);
-  await writeTranslationPublication(
-    {
-      items: sent.map(item => translationItemOf(item)),
-      glossaries: input.languages.map(({ articles: _articles, ...glossary }) => glossary),
-    },
-    now,
+  const publications = new Map(
+    input.languages.map(({ articles: _articles, ...glossary }) => [
+      glossary.language,
+      {
+        items: sent
+          .filter(item => item.language === glossary.language)
+          .map(item => translationItemOf(item)),
+        glossary,
+      },
+    ]),
   );
+  await writeTranslationPublications(publications, now);
   if (hasChanges(changes)) {
     await appendEvent({
       type: 'TranslationsPublishedEvent',

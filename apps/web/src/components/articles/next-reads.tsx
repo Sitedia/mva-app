@@ -66,7 +66,5 @@ export async function NextReads({
 
 /** The guides in French; the translated sheets of the language otherwise. */
 async function sheetsOf(language: Language) {
-  if (language === 'fr') return listAllArticles('guide');
-  const translations = await listTranslations();
-  return translations.filter(item => item.language === language);
+  return language === 'fr' ? listAllArticles('guide') : listTranslations(language);
 }

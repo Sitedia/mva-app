@@ -15,6 +15,7 @@ import {
 import {
   productLinkInLanguage,
   selectionInLanguage,
+  translatedSlugs,
   warningInLanguage,
 } from '../articles/in-language.js';
 import { withoutRetired } from '../articles/retired-fields.js';
@@ -30,7 +31,7 @@ export async function execute(input: GetTranslationInput): Promise<GetTranslatio
   const translation = await readTranslation(input.language, input.code);
   if (!translation) throw new ProblemError(ERROR_CODES.TRANSLATION_NOT_FOUND, input);
   const [publication, photos, safety, { selections }, topic] = await Promise.all([
-    readTranslationPublication(),
+    readTranslationPublication(input.language),
     readShownPhotos(
       translation.source,
       translation.photo ? [translation.photo] : [],
@@ -47,11 +48,15 @@ export async function execute(input: GetTranslationInput): Promise<GetTranslatio
       ? readTopicOfArticle(input.language, translation.source)
       : undefined,
   ]);
-  const items = publication.items.filter(item => item.language === input.language);
-  const glossary: TranslationGlossary = publication.glossaries.find(
-    item => item.language === input.language,
-  ) ?? { language: input.language, stages: {}, products: [], selections: [], rules: [] };
-  const slugs = new Map(items.map(item => [item.source, item.code]));
+  const { items } = publication;
+  const glossary: TranslationGlossary = publication.glossary ?? {
+    language: input.language,
+    stages: {},
+    products: [],
+    selections: [],
+    rules: [],
+  };
+  const slugs = translatedSlugs(items);
   const {
     categoryName,
     contentDigest: _digest,

@@ -94,11 +94,11 @@ can't call.
 
 ## 9. Cost
 
-| ID     | Requirement                                                                                                                                                                            |
-| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SEC-30 | `admin` runs at most 1 instance. `site` runs at most 10 instances in DEV and 30 in PROD, from a setting of the environment. App Hosting runs at most 10 instances.                     |
-| SEC-31 | Each environment has a monthly budget with alerts at 50%, 80%, and 100%, and at 100% of the forecast, managed by OpenTofu.                                                             |
-| SEC-32 | The spend caps of the services (Vertex AI, Cloud Run, Cloud Functions) are set by hand in the console, since no provider sets them ([infrastructure guide](../../../infra/README.md)). |
+| ID     | Requirement                                                                                                                                                                                                 |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SEC-30 | `admin` runs at most 1 instance. `site` runs at most 10 instances in DEV and 30 in PROD, from a setting of the environment, each with 20 requests at once (DEC-397). App Hosting runs at most 10 instances. |
+| SEC-31 | Each environment has a monthly budget with alerts at 50%, 80%, and 100%, and at 100% of the forecast, managed by OpenTofu.                                                                                  |
+| SEC-32 | The spend caps of the services (Vertex AI, Cloud Run, Cloud Functions) are set by hand in the console, since no provider sets them ([infrastructure guide](../../../infra/README.md)).                      |
 
 ## 10. Supply chain
 

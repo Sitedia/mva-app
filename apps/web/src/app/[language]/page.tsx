@@ -104,9 +104,9 @@ export default async function TranslatedHomePage({ params, searchParams }: Prope
 
 /** The translated sheets of the path, in its order, without those of the models of car. */
 async function readSheets(language: ForeignLanguage): Promise<TranslationItem[]> {
-  const translations = await listTranslations();
+  const translations = await listTranslations(language);
   return translations
-    .filter(item => item.language === language && item.order !== null)
+    .filter(item => item.order !== null)
     .toSorted((first, second) => (first.order ?? 1000) - (second.order ?? 1000));
 }
 

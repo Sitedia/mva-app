@@ -32,6 +32,7 @@ export default defineConfig({
       RANKING_MODEL: 'test-ranking',
       CHAT_MODEL: 'test-chat',
       CHAT_FALLBACK_MODEL: 'test-chat-lighter',
+      SITE_MIN_INSTANCES: '0',
       SITE_MAX_INSTANCES: '1',
       CHAT_VISITOR_QUOTA: '2',
       CHAT_READER_QUOTA: '4',

@@ -62,10 +62,11 @@ export const translationItem = articleItem.extend({
 });
 export type TranslationItem = z.infer<typeof translationItem>;
 
-export const listTranslationsInput = z.strictObject({});
+/** DEC-396: one language, or every language without it. */
+export const listTranslationsInput = z.strictObject({ language: foreignLanguage.optional() });
 export type ListTranslationsInput = z.infer<typeof listTranslationsInput>;
 
-/** TRANS-04: the translated sheets of every language, for the lists, the hreflang links and the sitemaps. */
+/** TRANS-04: the translated sheets, for the lists, the hreflang links and the sitemaps. */
 export const listTranslationsAnswer = z.object({ items: z.array(translationItem) });
 export type ListTranslationsAnswer = z.infer<typeof listTranslationsAnswer>;
 

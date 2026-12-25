@@ -88,6 +88,19 @@ describe('publish-translations', () => {
     expect(items[0]).toMatchObject({ language: 'en', source: sent[0]?.code });
   });
 
+  it('TRANS-04, DEC-396: lists one language; a language no longer sent leaves the list', async () => {
+    await publishArticles.execute(publishArticles.inputSchema.parse(publication()), caller);
+    const both = translations(guides().slice(0, 2), true);
+    await publish(both);
+    const german = await listTranslations.execute({ language: 'de' });
+    expect(german.items.map(item => item.language)).toEqual(['de', 'de']);
+
+    await publish({ ...both, languages: both.languages.slice(0, 1) });
+    expect(await listTranslations.execute({ language: 'de' })).toEqual({ items: [] });
+    const all = await listTranslations.execute({});
+    expect(all.items).toHaveLength(2);
+  });
+
   it('TRANS-03: refuses to remove more than a tenth without force, and an unknown format', async () => {
     const sent = guides();
     await publish(translations(sent, true));
