@@ -53,7 +53,7 @@ infra/
 
 ### 4.1 Workstation
 
-- OpenTofu 1.9 or later, Google Cloud SDK, Firebase CLI 14 or later,
+- OpenTofu 1.13 (`winget upgrade OpenTofu.Tofu`), Google Cloud SDK, Firebase CLI 14 or later,
   Node.js 22, pnpm 10.
 - Sign in, and set the quota project (required by the API keys API):
 
