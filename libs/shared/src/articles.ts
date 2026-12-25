@@ -310,7 +310,8 @@ export const publishedArticle = z.strictObject({
   photos: z.array(kebabCode).max(MAX_ARTICLE_PHOTOS).default([]),
   video: pageVideo.nullable().default(null),
   chapters: z.array(chapter).max(50),
-  sources: z.array(z.string().min(1).max(1000)).max(100),
+  // DEC-403: as many as the facts ask for.
+  sources: z.array(z.string().min(1).max(1000)),
 });
 export type PublishedArticle = z.infer<typeof publishedArticle>;
 

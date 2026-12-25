@@ -72,6 +72,21 @@ function safetyRule(
 }
 
 describe('publish-articles', () => {
+  it('DEC-403: a sheet keeps every one of its sources', async () => {
+    const sources = Array.from(
+      { length: 250 },
+      (_, index) => `Source ${index} : https://a.fr/${index}`,
+    );
+    const input = publication();
+    await publish({
+      ...input,
+      articles: input.articles.map(article => ({ ...article, sources })),
+    });
+    const [first] = input.articles;
+    const read = await getArticle.execute({ code: first?.code ?? '' });
+    expect(read.sources).toHaveLength(250);
+  });
+
   it('PUB-02, PUB-06: adds, changes, removes, and leaves the others', async () => {
     const first = await publish(publication());
     expect(first.added).toHaveLength(12);
