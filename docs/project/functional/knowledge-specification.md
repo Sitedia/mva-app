@@ -100,6 +100,19 @@ the corpus sends them again. The answer lists the codes that existed.
 `KnowledgeDeletedEvent` is appended with these codes. The command is run by
 the author, by hand or with the tool `delete-knowledge`, when an entity leaves the corpus.
 
+### 3.2 bis Command `record-amazon-earnings`
+
+`POST /commands/record-amazon-earnings`, with `stores` (each its `store`, `FR/<tracking id>`, and its `days`) and
+`alreadySent`. The administrator key is required. Amazon has no interface to read these figures: the author's agent reads
+them on the page of the programme, and this command alone tells them to PostHog.
+
+| ID      | Requirement                                                                                                                                                                                                                                                                                                 |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| EARN-01 | A day holds the sums that Amazon shows (clicks, items, amounts, earnings), never an order nor a person.                                                                                                                                                                                                     |
+| EARN-02 | Amazon corrects its figures for some days: the command keeps in `earnings` what PostHog already holds, and sends as `amazon_earnings` only the difference, negative after a return, so that the sum of the events is the last figure of Amazon. A batch that failed leaves again with the same identifiers. |
+| EARN-03 | The event is dated of the day of the earnings, under the emitter `amazon-partenaires`, without a person; the days older than three days leave apart, as historical.                                                                                                                                         |
+| EARN-04 | Without `POSTHOG_KEY` (DEV), nothing is sent nor kept. `alreadySent` keeps the days as sent without sending them, for those that PostHog held before the command.                                                                                                                                           |
+
 ### 3.3 Command `ingest-communities`
 
 `POST /commands/ingest-communities` with `{ "communities": [ … ] }`, as

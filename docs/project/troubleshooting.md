@@ -271,7 +271,7 @@ prevented instead, and needs no entry.
 ### A server event sent with `after` never reaches PostHog
 
 - **Symptom:** a route handler of `apps/web` sends an event to PostHog with
-  `after` of Next.js (`crawler_file_read`, ANA-15): production answers
+  `after` of Next.js (`crawler_file_read`, since then `crawler_read`, ANA-15): production answers
   200, no error is logged, and PostHog receives no event (2026-12-20).
 - **Cause:** on Cloud Run (App Hosting), the processor is allocated only
   while a request is answered; the work that `after` starts once the answer

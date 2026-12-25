@@ -16,11 +16,13 @@ first answer within a week. There is no bug bounty.
 
 An answer of the assistant that is only wrong isn't a vulnerability.
 
-Three values of this repository look like secrets and are public by design:
+Four values of this repository look like secrets and are public by design:
 
 - `apps/web/public/28f2b42a788b520c73775a4434147f59.txt`, the key of [IndexNow](https://www.indexnow.org), which the
   protocol asks a site to publish;
 - the key of the Firebase web app in `apps/web/.env.development`, which names the project and gives no right;
+- the project key of PostHog in `apps/web/apphosting.yaml` and `apps/functions/.env.std-mva-prod`, which every browser
+  receives and which only sends events;
 - the digest of the administrator key in `apps/functions/vitest.config.ts`, which only the tests use.
 
 ## Rules for a test

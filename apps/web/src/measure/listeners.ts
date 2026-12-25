@@ -8,7 +8,7 @@
  * kept in the page view by the panel itself (`Fold`), and the opening of a product menu (VISIT-08) is sent by
  * `ProductPopover`.
  */
-import { CONTINUE_REASONS, type ProductLinkClickedPayload } from '@mva/shared';
+import { CONTINUE_REASONS, SOCIAL_NETWORKS, type ProductLinkClickedPayload } from '@mva/shared';
 import { productPlaceOf } from './context';
 import {
   currentPageView,
@@ -82,6 +82,9 @@ function countClick(target: Element, page: OpenPageView): void {
   const kind = target.closest<HTMLElement>('[data-mva-click]')?.dataset['mvaClick'];
   if (kind === 'ask') clicks.ask += 1;
   else if (kind === 'follow-up') clicks.followUp += 1;
+  const social = target.closest<HTMLElement>('[data-mva-social]')?.dataset['mvaSocial'];
+  const network = SOCIAL_NETWORKS.find(name => name === social);
+  if (network && clicks.social.length < 50) clicks.social.push(network);
   // The link of a list of the menu of a product is a click of a list, not a link of the text.
   const link = target.closest<HTMLAnchorElement>(
     // ANN-06: the button of an announcement is a link of the page too.

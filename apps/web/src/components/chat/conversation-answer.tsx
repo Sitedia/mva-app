@@ -18,7 +18,7 @@ import { splitQuestion } from './split-question';
 import { WriteToAuthor } from './write-to-author';
 
 // CONV-10: a card of the text, a link to a kit or a product alone on its line.
-const CARD_LINE = /^\s*\[[^\]]+\]\((?:kit|produit):([a-z0-9-]+)\)\s*$/gm;
+const CARD_LINE = /^\[[^\]]+\]\((?:kit|produit):([a-z0-9-]+)\)$/;
 
 export async function ConversationAnswer({
   answer,
@@ -39,7 +39,7 @@ export async function ConversationAnswer({
     selections: kits.filter(kit => kit.products.some(item => item.code === product.code)),
   }));
   // CONV-10: the cards stand where the text places them, as in an article; the ones it didn't place follow it.
-  const placed = new Set([...body.matchAll(CARD_LINE)].map(match => match[1]));
+  const placed = new Set(body.split('\n').map(line => CARD_LINE.exec(line.trim())?.[1]));
   return (
     <Stack spacing={2}>
       <MarkdownContent text={body} productLinks={products} tiles={{ articles: [], kits }} />

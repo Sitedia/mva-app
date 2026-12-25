@@ -164,11 +164,9 @@ export const MAX_GAPS = 3;
 /** CONV-08: one plain line of a few words, without a question mark or a final period; empty when it isn't one. */
 export function cleanReply(reply: unknown): string {
   if (typeof reply !== 'string') return '';
-  const cleaned = reply
-    .replaceAll(/[\s#*_`<>[\]"«»]+/g, ' ')
-    .trim()
-    .replace(/[.!…]+$/, '')
-    .trim();
+  let cleaned = reply.replaceAll(/[\s#*_`<>[\]"«»]+/g, ' ').trim();
+  while (/[.!…]$/.test(cleaned)) cleaned = cleaned.slice(0, -1);
+  cleaned = cleaned.trim();
   const isReply =
     cleaned.length > 0 && cleaned.length <= MAX_REPLY_LENGTH && !cleaned.includes('?');
   return isReply ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1) : '';

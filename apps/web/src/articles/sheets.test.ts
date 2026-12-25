@@ -1,7 +1,14 @@
 /** DEC-253: the number of a sheet of the path in its visible title. DEC-334: the sheets to read after a page. */
 import { describe, expect, it } from 'vitest';
 import type { ArticleItem } from '@mva/shared';
-import { neighboursOf, numberedTitle, sheetsInOrder, sheetsOfPath } from './sheets';
+import {
+  carsAround,
+  neighboursOf,
+  numberedTitle,
+  sheetsAfterLesson,
+  sheetsInOrder,
+  sheetsOfPath,
+} from './sheets';
 
 function item(code: string, order: number | null, contentType = 'guide') {
   return { code, order, contentType } as ArticleItem;
@@ -42,14 +49,14 @@ describe('sheetsOfPath (DEC-334)', () => {
   ];
   const codes = (orders: number[]) => sheetsOfPath(sheets, orders).map(sheet => sheet.code);
 
-  it('gives sheet 36 first, then the previous sheet and the next one', () => {
-    expect(codes(neighboursOf(2))).toEqual(['gear', 'a', 'c']);
-    expect(codes(neighboursOf(40))).toEqual(['gear', 's39', 's41']);
+  it('gives sheet 36 first, then the next sheet and the previous one', () => {
+    expect(codes(neighboursOf(2))).toEqual(['gear', 'c', 'a']);
+    expect(codes(neighboursOf(40))).toEqual(['gear', 's41', 's39']);
   });
 
   it('does not repeat sheet 36 on sheets 35, 36, or 37', () => {
     expect(codes(neighboursOf(35))).toEqual(['gear']);
-    expect(codes(neighboursOf(36))).toEqual(['s35', 's37']);
+    expect(codes(neighboursOf(36))).toEqual(['s37', 's35']);
     expect(codes(neighboursOf(37))).toEqual(['gear', 's38']);
   });
 
@@ -57,7 +64,40 @@ describe('sheetsOfPath (DEC-334)', () => {
     expect(codes(neighboursOf(1))).toEqual(['gear', 'b']);
   });
 
+  it('gives the sheet that a lesson deepens, then sheet 36, once', () => {
+    expect(codes(sheetsAfterLesson(3))).toEqual(['c', 'gear']);
+    expect(codes(sheetsAfterLesson(36))).toEqual(['gear']);
+  });
+
   it('keeps the order asked, without the models of car', () => {
     expect(codes([3, 1])).toEqual(['c', 'a']);
+  });
+});
+
+describe('carsAround (DEC-399)', () => {
+  const cars = ['renault-kangoo-2', 'audi-a4', 'dacia-duster-3', 'dacia-jogger'].map(code =>
+    item(code, null, 'vehicle'),
+  );
+  const around = (code: string, list = cars) =>
+    carsAround([item('sheet', 1), ...list], code, car => car.code).map(car => car.code);
+
+  it('gives the cars before and after, the last one leading back to the first', () => {
+    expect(around('dacia-duster-3')).toEqual(['audi-a4', 'dacia-jogger']);
+    expect(around('audi-a4')).toEqual(['renault-kangoo-2', 'dacia-duster-3']);
+    expect(around('renault-kangoo-2')).toEqual(['dacia-jogger', 'audi-a4']);
+  });
+
+  it('never gives the car itself, nor the same one twice', () => {
+    expect(around('audi-a4', cars.slice(1, 2))).toEqual([]);
+    expect(around('audi-a4', cars.slice(1, 3))).toEqual(['dacia-duster-3']);
+    expect(around('unknown')).toEqual([]);
+  });
+
+  it('links every car of the site from one to the next', () => {
+    const reached = ['audi-a4'];
+    for (let index = 0; index < reached.length; index += 1) {
+      reached.push(...around(reached[index] ?? '').filter(code => !reached.includes(code)));
+    }
+    expect(reached).toHaveLength(cars.length);
   });
 });

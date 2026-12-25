@@ -8,12 +8,14 @@
 import { isForeignLanguage } from '@mva/shared';
 import { NextResponse, type NextRequest } from 'next/server';
 import { LANGUAGE_COOKIE, LANGUAGE_HEADER, languageOfPath } from '@/languages/languages';
+import { tellPageRead } from '@/seo/crawler-files';
 import {
   MARKDOWN_ROUTE,
   MARKDOWN_VIA_HEADER,
   markdownTargetOf,
   shouldAnswerMarkdown,
 } from '@/seo/markdown-path';
+import { withoutEnd } from '@/text/without-end';
 import { relay } from './relay';
 import { refuseStranger } from './visitors-filter';
 
@@ -45,6 +47,9 @@ export function proxy(request: NextRequest): NextResponse {
 
   const markdown = markdownRewrite(request);
   if (markdown) return markdown;
+
+  // ANA-15: the files of the robots, whose names have an extension, tell their own reads.
+  if (!request.nextUrl.pathname.includes('.')) tellPageRead(request);
 
   const nonce = btoa(crypto.randomUUID());
   const policy = contentSecurityPolicy(nonce);
@@ -101,7 +106,7 @@ function canonicalRedirect(request: NextRequest): NextResponse | null {
 function trailingSlashRedirect(request: NextRequest): NextResponse | null {
   const { pathname, search } = request.nextUrl;
   if (pathname.length <= 1 || !pathname.endsWith('/')) return null;
-  const clean = pathname.replace(/\/+$/, '') || '/';
+  const clean = withoutEnd(pathname, /\//) || '/';
   const target = new URL(`${clean}${search}`, request.url);
   return NextResponse.redirect(target, 301);
 }

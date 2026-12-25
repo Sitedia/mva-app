@@ -72,6 +72,7 @@ describe('mcp', () => {
       'publish-testimonies',
       'publish-translations',
       'publish-travels',
+      'record-amazon-earnings',
       'retrieve',
     ]);
     await client.close();

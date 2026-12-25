@@ -30,7 +30,7 @@ import { BarLine, roundSx } from './bar-line';
 import { Icon } from './icon';
 import { LanguageSelector } from './language-selector';
 import { SchemeButton } from './scheme-button';
-import { SocialLinks } from './social-links';
+import { SocialIcons } from './social-links';
 import { SCREEN_WIDTH } from './screen-width';
 
 type Properties = { entries: NavigationEntry[]; signedIn: boolean; name: string };
@@ -93,7 +93,7 @@ export function SiteMenu({ entries, signedIn, name }: Properties) {
           <Stack direction="row" sx={toolsSx}>
             <LanguageSelector />
             <SchemeButton />
-            <SocialLinks label={messages.footer.followLabel} size={20} />
+            <SocialIcons label={messages.footer.followLabel} />
           </Stack>
         </Container>
       </Box>

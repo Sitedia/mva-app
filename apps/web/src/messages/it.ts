@@ -220,6 +220,7 @@ export const messages: Messages = {
       `Video online il ${new Intl.DateTimeFormat('it-IT', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Da non imitare: la scheda su ${subject} spiega perché`,
     gear: 'Kit per attrezzarsi',
+    madeByAi: 'immagine generata dall’IA',
     nextTitle: 'Continua a leggere',
     back: 'Torna alle schede pratiche',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -578,6 +579,7 @@ export const messages: Messages = {
   },
   footer: {
     linksLabel: 'Informazioni sul sito',
+    followTitle: 'Segui l’avventura',
     followLabel: 'Segui Ma Voiture Aménagée',
     photoTerms: 'Condizioni delle foto',
     legal: 'Note legali',

@@ -35,3 +35,20 @@ export function photoObject(
     acquireLicensePage: terms,
   };
 }
+
+/** DEC-400: the `ImageObject` of an illustration, which says that an AI made it, never the credit of a photo. */
+export function illustrationObject(
+  image: { url: string; width: number; height: number; alt: string },
+  siteUrl: string,
+  siteName: string,
+): object {
+  return {
+    '@type': 'ImageObject',
+    contentUrl: `${siteUrl}${image.url}`,
+    width: image.width,
+    height: image.height,
+    name: image.alt,
+    creditText: siteName,
+    digitalSourceType: 'https://schema.org/TrainedAlgorithmicMediaDigitalSource',
+  };
+}

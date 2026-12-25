@@ -4,6 +4,7 @@
  */
 import type { PageMethod } from '@mva/shared';
 import { addressParts } from '@/articles/markdown/addresses';
+import { withoutEnd } from '@/text/without-end';
 
 export function methodData(method: PageMethod | null, sources: string[]): object {
   const [main, ...others] = (method?.notions ?? []).map(name => ({ '@type': 'Thing', name }));
@@ -35,7 +36,7 @@ export function reviewNodes(
 /** A source as the corpus writes it, « <name> : <address> »: one citation by address, none without an address. */
 function citationsOf(source: string): object[] {
   const parts = addressParts(source);
-  const name = (parts.find(part => !part.url)?.text ?? '').replace(/[\s:(–—-]+$/u, '').trim();
+  const name = withoutEnd(parts.find(part => !part.url)?.text ?? '', /[\s:(–—-]/u).trim();
   return parts
     .filter(part => part.url)
     .map(part => ({ '@type': 'CreativeWork', ...(name && { name }), url: part.url }));

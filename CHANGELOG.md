@@ -4,6 +4,25 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## 1.1.0 - 2026-12-25
+
+### Added
+
+- YouTube, Instagram, and Facebook in wide buttons, on the home page, at the foot of every page, and in the menu.
+- The drawing of a bed is an image of its own, which a search of images can find, and the illustration of each model of
+  car says what it shows and that an AI made it.
+- The robots that read the site are told to PostHog as they pass, named by the networks they publish; the earnings of
+  Amazon go through a command of the server.
+
+### Changed
+
+- « Continuer la lecture » shows five pages at most, always the same ones, all about the subject of the page.
+- « Méthode utilisée » is open, on its first five notions.
+
+### Security
+
+- Seven regular expressions that a text written on purpose could slow down are replaced.
+
 ## 1.0.3 - 2026-12-25
 
 ### Changed

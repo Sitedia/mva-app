@@ -49,7 +49,13 @@ function pageVisit(): RecordVisitInput {
       shown: [{ code: 'bouilloire-vegena-500ml', circle: 'near', position: 1 }],
       row: { length: 5, initial: 1, furthest: 3, scrolled: true, swipes: 2 },
     },
-    clicks: { continue: ['same-topic'], ask: 0, followUp: 0, internalLinks: ['/eau'] },
+    clicks: {
+      continue: ['same-topic'],
+      ask: 0,
+      followUp: 0,
+      internalLinks: ['/eau'],
+      social: ['YouTube'],
+    },
     interactions: 12,
   };
 }

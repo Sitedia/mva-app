@@ -234,11 +234,6 @@ export type DocumentDate = z.infer<typeof documentDate>;
 export const listDocumentDatesAnswer = z.object({ items: z.array(documentDate) });
 export type ListDocumentDatesAnswer = z.infer<typeof listDocumentDatesAnswer>;
 
-/** DOC-18, DEC-358: the lessons listed under a page in « Continuer la lecture », at most. */
-export const MAX_SHEET_LESSONS = 10;
-/** DOC-18, DEC-358: the lessons listed under a page at least, the missing ones drawn at random among the others. */
-export const MIN_SHEET_LESSONS = 5;
-
 export const listSheetLessonsInput = z.strictObject({
   language: contentLanguage,
   /** The numbered sheet whose lessons are listed (its French code, the slug of `pillar`). */

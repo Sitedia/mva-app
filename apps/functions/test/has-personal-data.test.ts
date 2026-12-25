@@ -33,4 +33,11 @@ describe('hasPersonalData', () => {
   ])('lets « %s » pass', text => {
     expect(hasPersonalData(text)).toBe(false);
   });
+
+  it('reads a long text written to slow it down at once', () => {
+    const start = performance.now();
+    expect(hasPersonalData('a'.repeat(50_000))).toBe(false);
+    expect(hasPersonalData(`${'a.'.repeat(25_000)}@`)).toBe(false);
+    expect(performance.now() - start).toBeLessThan(500);
+  });
 });

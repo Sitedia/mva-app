@@ -87,7 +87,7 @@ export async function AboutPage({ language }: { language: Language }) {
           {text.contactTitle}
         </Button>
         <Typography>{text.followText}</Typography>
-        <SocialLinks label={messages.footer.followLabel} size={22} />
+        <SocialLinks label={messages.footer.followLabel} />
       </Stack>
       <JsonLd
         data={{

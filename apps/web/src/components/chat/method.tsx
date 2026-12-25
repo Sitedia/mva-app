@@ -55,7 +55,13 @@ export async function MethodPanel({ method }: { method: PageMethod | null }) {
   if (!method) return null;
   const { method: text } = await requestMessages();
   return (
-    <Fold title={text.panel} count={method.notions.length} panel="method" measure="method">
+    <Fold
+      title={text.panel}
+      count={method.notions.length}
+      panel="method"
+      measure="method"
+      isOpenAtFirst
+    >
       <Typography component="li" sx={introSx}>
         {text.panelIntro(method.notions.length)}
       </Typography>
