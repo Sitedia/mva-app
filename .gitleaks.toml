@@ -20,5 +20,5 @@ paths = ['''^apps/functions/vitest\.config\.ts$''']
 description = "The project key of PostHog, which every browser receives and which only sends events"
 condition = "AND"
 regexTarget = "line"
-regexes = ['''^POSTHOG_KEY=phc_''']
+regexes = ['''POSTHOG_KEY=phc_''']
 paths = ['''^apps/functions/\.env\.std-mva-prod$''']
