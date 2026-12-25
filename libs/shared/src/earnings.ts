@@ -12,7 +12,8 @@ const dayEarnings = z.strictObject({
   clicks: count,
   ordered_items: count,
   ordered_amount: amount,
-  shipped_items: count,
+  /** Net of the returns: a day of returns alone is negative. */
+  shipped_items: z.number().int().min(-1_000_000).max(1_000_000),
   returned_items: count,
   shipped_revenue: amount,
   earnings: amount,
