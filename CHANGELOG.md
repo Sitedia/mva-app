@@ -4,6 +4,12 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## 1.1.1 - 2026-12-25
+
+### Changed
+
+- A page may cite as many sources as its facts ask for.
+
 ## 1.1.0 - 2026-12-25
 
 ### Added

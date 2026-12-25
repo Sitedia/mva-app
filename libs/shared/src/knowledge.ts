@@ -33,7 +33,7 @@ export const ingestGraphInput = z.strictObject({
   // ING-07: what the node doesn't cover, never embedded.
   excluded: z.array(z.string().max(300)).max(20).default([]),
   // ING-08: where the facts of the node come from, and the page of a testimony; never embedded, so never ranked.
-  sources: z.array(z.string().max(2000)).max(100).default([]),
+  sources: z.array(z.string().max(2000)).default([]),
   url: z
     .url({ protocol: /^https?$/ })
     .max(2000)

@@ -166,7 +166,8 @@ export const publishedDocument = z.strictObject({
   themeLinks: z.array(themeLink).max(2).default([]),
   related: z.array(documentRelation).max(50),
   products: z.array(productLink).max(3),
-  sources: z.array(z.string().min(1).max(1000)).max(100),
+  // DEC-403: as many as the facts ask for.
+  sources: z.array(z.string().min(1).max(1000)),
   /** PUB-28, DEC-375: how the document was made (none for the page of a video), and the day the author reviewed it. */
   ...methodFields,
   /** PUB-29, DEC-376: for the Markdown version of the page. */
