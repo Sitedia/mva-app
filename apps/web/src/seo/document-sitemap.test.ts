@@ -30,6 +30,17 @@ describe('documentPages (DOC-13)', () => {
     });
   });
 
+  it('STUDY-01: lists the case studies in their own section, after their list', () => {
+    const study = { code: 'etude-lea-duster', updatedOn: '2026-12-26T10:00:00.000Z', slugs: {} };
+    const paths = documentPages([...documents(1), study]).map(page => page.path);
+    expect(paths).toEqual([
+      '/savoir',
+      '/etudes-de-cas',
+      '/savoir/document-0',
+      '/etudes-de-cas/lea-duster',
+    ]);
+  });
+
   it('keeps /savoir alone when no document is published', () => {
     expect(documentPages([]).map(page => page.path)).toEqual(['/savoir']);
   });

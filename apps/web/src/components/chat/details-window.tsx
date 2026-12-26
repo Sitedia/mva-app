@@ -2,14 +2,17 @@
 /**
  * DEC-256: a window under an answer (« Sécurité », « Sources », « Témoignages »): a plain link that opens a modal
  * dialog of the browser. The page behind it is inert, so that a click outside the window closes it without reaching a
- * link of the page (a partner link opened by mistake); its title and « Fermer » stay at its top while its content
+ * link of the page (a partner link opened by mistake); its title and its cross stay at its top while its content
  * scrolls; it keeps a margin above and under it, where a click closes it.
  */
 import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useRef, type MouseEvent, type ReactNode } from 'react';
+import { closeSx } from '@/components/layout/bar-line';
+import { Icon } from '@/components/layout/icon';
 import { useMessages } from '@/messages/messages-provider';
 
 type Properties = { id: string; title: string; children: ReactNode };
@@ -60,14 +63,13 @@ export function DetailsWindow({ id, title, children }: Properties) {
             <Typography variant="h3" component="h2">
               {title}
             </Typography>
-            <Link
-              component="button"
-              type="button"
-              variant="body2"
+            <IconButton
+              aria-label={messages.answerDetails.close}
               onClick={() => dialog.current?.close()}
+              sx={closeSx}
             >
-              {messages.answerDetails.close}
-            </Link>
+              <Icon name="close" />
+            </IconButton>
           </Stack>
           <Box sx={{ overflowY: 'auto', px: 3, pt: 2, pb: 3 }}>{children}</Box>
         </Stack>

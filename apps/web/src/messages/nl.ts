@@ -158,6 +158,7 @@ export const messages: Messages = {
     since: (year: number) => `sinds ${year}`,
     back: "Terug naar de auto's",
     brands: 'Merken',
+    allBrands: 'Alle',
     otherModels: 'Andere modellen',
     bedLength: (meters: string) => `Slaapplaats ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Slaapplaats ${shortest} tot ${longest} m`,
@@ -431,6 +432,7 @@ export const messages: Messages = {
     // STUDY-01, DEC-409: the section of the case studies.
     studies: 'Praktijkvoorbeelden',
     backToStudies: 'Terug naar de praktijkvoorbeelden',
+    strengths: 'De sterke punten van deze inrichting',
     kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude', page: number) => {
       const title = {
         lecon: 'De lessen van de omgebouwde auto',

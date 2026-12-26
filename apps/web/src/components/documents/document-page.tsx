@@ -224,6 +224,7 @@ export async function DocumentPage({
                 <PhotoMosaic photos={studied} language={language} />
               </PhotoSlideshow>
             )}
+            <Strengths lines={document.study?.strengths ?? []} title={text.strengths} />
             {/* DOC-17: the list of the gear of the author when the text shows no product. */}
             {document.fallbackKit && <KitTile kit={document.fallbackKit} shops={shops} />}
           </>
@@ -285,6 +286,21 @@ export async function DocumentPage({
       {/* DEC-333, DOC-14: the document is the context of the window of Léo. */}
       <LeoPage articleCode={frenchCodeOf(document)} />
     </DetailPage>
+  );
+}
+
+/** STUDY-02, DEC-411: what the conversion does well, in the box of a short answer. */
+function Strengths({ lines, title }: { lines: string[]; title: string }) {
+  if (lines.length === 0) return null;
+  return (
+    <aside>
+      <strong>{title}</strong>
+      <ul>
+        {lines.map(line => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    </aside>
   );
 }
 

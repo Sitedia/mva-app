@@ -26,7 +26,7 @@ import {
   type NavigationLink,
 } from '@/navigation/groups';
 import { PATHS } from '@/navigation/paths';
-import { BarLine, roundSx } from './bar-line';
+import { BarLine, closeSx, roundSx } from './bar-line';
 import { Icon } from './icon';
 import { LanguageSelector } from './language-selector';
 import { SchemeButton } from './scheme-button';
@@ -66,7 +66,7 @@ export function SiteMenu({ entries, signedIn, name }: Properties) {
         sx={menuSx}
       >
         <BarLine name={name} home={home} onHome={close}>
-          <IconButton aria-label={messages.navigation.closeMenu} onClick={close} sx={roundSx}>
+          <IconButton aria-label={messages.navigation.closeMenu} onClick={close} sx={closeSx}>
             <Icon name="close" />
           </IconButton>
         </BarLine>

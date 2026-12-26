@@ -12,7 +12,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { homePathOf } from '@/languages/languages';
 import { useLanguage, useMessages } from '@/messages/messages-provider';
-import { BarLine, roundSx } from './bar-line';
+import { BarLine, closeSx } from './bar-line';
 import { Icon } from './icon';
 import { PageHead } from './page-head';
 import { SCREEN_WIDTH } from './screen-width';
@@ -139,14 +139,6 @@ export const scrollSx = {
  * so that its column lines up with the one that scrolls.
  */
 export const gutterSx = { overflowY: 'hidden', scrollbarGutter: 'stable' } as const;
-
-/** DEC-378: the cross stands out, black on the light theme and white on the dark one. */
-const closeSx = {
-  ...roundSx,
-  bgcolor: 'primary.main',
-  color: 'primary.contrastText',
-  '&:hover': { bgcolor: 'primary.main' },
-} as const;
 
 const windowSx = {
   position: 'fixed',

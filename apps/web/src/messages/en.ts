@@ -157,6 +157,7 @@ export const messages: Messages = {
     since: (year: number) => `since ${year}`,
     back: 'Back to the cars',
     brands: 'Brands',
+    allBrands: 'All',
     otherModels: 'Other models',
     bedLength: (meters: string) => `Bed ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Bed ${shortest} to ${longest} m`,
@@ -427,6 +428,7 @@ export const messages: Messages = {
     // STUDY-01, DEC-409: the section of the case studies.
     studies: 'Case studies',
     backToStudies: 'Back to the case studies',
+    strengths: 'The strengths of this conversion',
     kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude', page: number) => {
       const title = {
         lecon: 'Lessons on the converted car',

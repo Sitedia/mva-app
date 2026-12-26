@@ -57,6 +57,8 @@ const documentStudy = z.strictObject({
   car: kebabCode,
   /** The features of the conversion noted in the video, each with its time, or on the photos. */
   observations: z.number().int().min(1).max(200),
+  /** What the conversion does well, a line each, in the box under its video (DEC-411). */
+  strengths: z.array(z.string().min(1).max(160)).max(6).default([]),
   /** The names of the photos that the study reads, shown after its introduction. */
   photos: z.array(kebabCode).max(30).default([]),
   /** The slugs of the sheets and the codes of the lessons whose subject the study shows well. */

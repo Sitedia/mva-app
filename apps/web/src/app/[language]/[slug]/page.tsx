@@ -154,7 +154,7 @@ function SectionPage({
       return <RoadtripsPage language={language} />;
     }
     case 'vehicles': {
-      return <VehiclesPage language={language} />;
+      return <VehiclesPage language={language} parameters={parameters} />;
     }
     case 'gear': {
       return <ShowroomsPage language={language} />;
