@@ -36,19 +36,27 @@ export function photoObject(
   };
 }
 
-/** DEC-400: the `ImageObject` of an illustration, which says that an AI made it, never the credit of a photo. */
+/**
+ * DEC-400: the `ImageObject` of an illustration, which says that an AI made it, never the credit of a photo. DEC-405: its
+ * creator is the site, never the author, and its terms are on the same page as those of the photos.
+ */
 export function illustrationObject(
   image: { url: string; width: number; height: number; alt: string },
   siteUrl: string,
   siteName: string,
 ): object {
+  const terms = `${siteUrl}${PATHS.photoTerms}`;
   return {
     '@type': 'ImageObject',
     contentUrl: `${siteUrl}${image.url}`,
     width: image.width,
     height: image.height,
     name: image.alt,
+    creator: { '@type': 'Organization', name: siteName, url: siteUrl },
     creditText: siteName,
+    copyrightNotice: siteName,
+    license: terms,
+    acquireLicensePage: terms,
     digitalSourceType: 'https://schema.org/TrainedAlgorithmicMediaDigitalSource',
   };
 }
