@@ -70,13 +70,14 @@ export const watch = onRequest(
   (request, response) => handleWatchRequest(request, response, watchKeyDigest.value()),
 );
 
-// The log of the CDN arrives a few minutes late.
+// The log of the CDN arrives a few minutes late. The clock gives the period, not `scheduleTime`: a run started by hand
+// carries the time of the next one.
 export const watchHour = onSchedule(
   { ...watchOptions, schedule: '20 * * * *', timeZone: 'Europe/Paris', timeoutSeconds: 540 },
-  event => watchHourOperation.execute(new Date(event.scheduleTime)),
+  () => watchHourOperation.execute(new Date()),
 );
 
 export const watchDay = onSchedule(
   { ...watchOptions, schedule: '40 6 * * *', timeZone: 'Europe/Paris', timeoutSeconds: 540 },
-  event => watchDayOperation.execute(new Date(event.scheduleTime)),
+  () => watchDayOperation.execute(new Date()),
 );

@@ -4,7 +4,7 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
-## Unreleased
+## 1.2.0 - 2026-12-26
 
 ### Added
 
