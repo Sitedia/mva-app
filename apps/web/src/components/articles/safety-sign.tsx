@@ -47,13 +47,16 @@ export function SafetySign({ messages, reasons }: Properties) {
       </Box>
       <Box sx={{ textAlign: 'center' }}>
         <DetailsWindow id="safety-reasons" title={messages.more}>
-          {RULES.map(rule => (
-            <Typography key={rule.id} variant="body2" sx={{ mb: 2 }}>
-              <strong>{messages.rules[rule.id]}</strong>
-              <br />
-              {capitalized(reasons[rule.id])}
-            </Typography>
-          ))}
+          <Box sx={reasonsSx}>
+            {RULES.map(rule => (
+              <div key={rule.id}>
+                <Typography component="h3" sx={{ fontWeight: 600, fontSize: 15 }}>
+                  {messages.rules[rule.id]}
+                </Typography>
+                <Typography variant="body2">{capitalized(reasons[rule.id])}</Typography>
+              </div>
+            ))}
+          </Box>
         </DetailsWindow>
       </Box>
     </Box>
@@ -183,6 +186,9 @@ const signSx = {
   borderColor: 'divider',
   borderRadius: 1,
 } as const;
+
+/** The window inherits the centered text of the link that opens it: its paragraphs start on the left. */
+const reasonsSx = { display: 'grid', gap: 2, textAlign: 'left' } as const;
 
 const titleSx = {
   textAlign: 'center',
