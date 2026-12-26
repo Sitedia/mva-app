@@ -151,3 +151,16 @@ module "contact_alert" {
 
   depends_on = [module.services]
 }
+
+# DEC-406: only in production, since DEV answers to a few addresses and is not read by anyone else (SEC-43).
+module "site_alerts" {
+  source = "../../modules/site_alerts"
+  count  = var.app_hosting_environment == "prod" ? 1 : 0
+
+  project_id           = var.project_id
+  host                 = var.domain_name
+  web_service          = var.app_hosting_backend_id
+  notification_channel = module.contact_alert.notification_channel_name
+
+  depends_on = [module.services]
+}
