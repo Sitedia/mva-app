@@ -12,7 +12,6 @@ import { capturePostHogEvent } from '@/analytics/posthog';
 import { FullScreenWindow } from '@/components/layout/full-screen-window';
 import { takeUnsentQuestion } from '@/conversation/unsent-question';
 import { staticPathOf } from '@/languages/language-paths';
-import { storageOf } from '@/measure/send';
 import { useLanguage, useMessages } from '@/messages/messages-provider';
 import { LeoButton } from './leo-button';
 import { useConversation } from './use-conversation';
@@ -70,7 +69,7 @@ export function LeoProvider({ children }: { children: ReactNode }) {
   // has hydrated (React refuses a Server Function before, error 441) and has told its context.
   const askUnsent = useRef<() => void>(() => {});
   askUnsent.current = () => {
-    const unsent = takeUnsentQuestion(storageOf('sessionStorage'));
+    const unsent = takeUnsentQuestion();
     if (unsent === null) return;
     setOpen(true);
     conversation.submit(unsent, 'resent', true);
