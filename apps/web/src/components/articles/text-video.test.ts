@@ -17,6 +17,7 @@ describe('a video cited in the text (VIDEO-10)', () => {
     );
     expect(html).toContain('<figure');
     expect(html).toContain('src="/images/video/Or6_82bx_qc"');
+    expect(html).toContain(`alt="${CAPTION}"`);
     expect(html).toContain('<figcaption class="');
     expect(html).toContain(`${CAPTION}</figcaption>`);
     expect(html).not.toContain('<iframe');
