@@ -4,7 +4,12 @@
  * in a full language, each with its `hreflang` links to the languages where it is translated, under its slug in each
  * (`slugs`, DEC-383).
  */
-import { DOCUMENTS_PAGE_SIZE, type ContentLanguage, type DocumentDate } from '@mva/shared';
+import {
+  DOCUMENTS_PAGE_SIZE,
+  STUDY_PREFIX,
+  type ContentLanguage,
+  type DocumentDate,
+} from '@mva/shared';
 import { documentPath, documentsPagePath } from '@/navigation/paths';
 import { contentPaths } from './alternates';
 import { latestDate, type SitemapPage } from './sitemap-page';
@@ -13,8 +18,12 @@ export function documentPages(
   documents: DocumentDate[],
   language: ContentLanguage = 'fr',
 ): SitemapPage[] {
-  const latest = latestDate(documents);
-  const pageCount = Math.max(1, Math.ceil(documents.length / DOCUMENTS_PAGE_SIZE));
+  // STUDY-01: the case studies have their own list.
+  const studies = documents.filter(document => document.code.startsWith(STUDY_PREFIX));
+  const listed = documents.filter(document => !studies.includes(document));
+  const latest = latestDate(listed);
+  const latestStudy = latestDate(studies);
+  const pageCount = Math.max(1, Math.ceil(listed.length / DOCUMENTS_PAGE_SIZE));
   const pages = Array.from({ length: pageCount }, (_, index) => ({
     path: documentsPagePath(index + 1, undefined, language),
     paths: contentPaths(other => documentsPagePath(index + 1, undefined, other)),
@@ -22,6 +31,7 @@ export function documentPages(
   }));
   return [
     ...pages,
+    ...(latestStudy ? [{ path: documentsPagePath(1, 'etude'), lastModified: latestStudy }] : []),
     ...documents.map(document => ({
       path: documentPath(document.code, language),
       paths: contentPaths(

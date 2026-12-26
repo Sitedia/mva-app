@@ -85,6 +85,7 @@ describe('safetySign', () => {
     for (const language of LANGUAGES) {
       const { safetySign } = messagesOf(language);
       expect(safetySign.title).toBeTruthy();
+      expect(safetySign.more).toBeTruthy();
       expect(Object.values(safetySign.rules)).toHaveLength(5);
       for (const rule of Object.values(safetySign.rules)) {
         expect(rule).toBeTruthy();

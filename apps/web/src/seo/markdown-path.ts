@@ -5,6 +5,7 @@
 import {
   isForeignLanguage,
   isFullLanguage,
+  STUDY_PREFIX,
   type ContentLanguage,
   type Language,
 } from '@mva/shared';
@@ -37,6 +38,9 @@ export function markdownTargetOf(path: string): MarkdownTarget | null {
   if (third === undefined) {
     if (`/${first}` === PATHS.articles) return { kind: 'sheet', language: 'fr', code: second };
     if (`/${first}` === PATHS.documents) return { kind: 'document', language: 'fr', code: second };
+    if (`/${first}` === PATHS.studies) {
+      return { kind: 'document', language: 'fr', code: `${STUDY_PREFIX}${second}` };
+    }
     const isSheet =
       isForeignLanguage(first) && !staticPageOf(first, second) && !sectionOf(first, second);
     return isSheet ? { kind: 'sheet', language: first, code: second } : null;

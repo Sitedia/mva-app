@@ -1,10 +1,12 @@
 /**
  * Minimalist park-style safety signage shown under the back button of every sheet and lesson.
  * Five vector pictograms (one mandatory rule, four prohibitions) remind visitors of the vital
- * precautions when sleeping in a car, adapted to light/dark themes (DS-03) and all languages.
+ * precautions when sleeping in a car, adapted to light/dark themes (DS-03) and all languages. Its link opens the reason
+ * of each rule (DEC-408), in the words of the Markdown version of the page.
  */
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import { DetailsWindow } from '@/components/chat/details-window';
 import type { Messages } from '@/messages/fr';
 
 type RuleId = keyof Messages['safetySign']['rules'];
@@ -22,7 +24,12 @@ const RULES: readonly Rule[] = [
   { id: 'wood', kind: 'prohibition' },
 ];
 
-export function SafetySign({ messages }: { messages: Messages['safetySign'] }) {
+type Properties = {
+  messages: Messages['safetySign'];
+  reasons: Messages['markdown']['safetyReasons'];
+};
+
+export function SafetySign({ messages, reasons }: Properties) {
   return (
     <Box role="region" aria-label={messages.title} data-mva-safety-sign="" sx={signSx}>
       <Typography component="div" variant="caption" sx={titleSx}>
@@ -38,8 +45,24 @@ export function SafetySign({ messages }: { messages: Messages['safetySign'] }) {
           </Box>
         ))}
       </Box>
+      <Box sx={{ textAlign: 'center' }}>
+        <DetailsWindow id="safety-reasons" title={messages.more}>
+          {RULES.map(rule => (
+            <Typography key={rule.id} variant="body2" sx={{ mb: 2 }}>
+              <strong>{messages.rules[rule.id]}</strong>
+              <br />
+              {capitalized(reasons[rule.id])}
+            </Typography>
+          ))}
+        </DetailsWindow>
+      </Box>
     </Box>
   );
+}
+
+/** The reasons follow a colon in the Markdown version; here each one starts a line. */
+function capitalized(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 /** Park-signage circular pictogram: blue ring for mandatory, error-red ring + slash for prohibition. */

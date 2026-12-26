@@ -19,6 +19,7 @@ describe('navigationEntries (NAV-05, DEC-334)', () => {
       ['Mon matériel', '/tests-materiel'],
       ['Qui suis-je ?', '/qui-suis-je'],
       ['Base de connaissances', '/savoir'],
+      ['Études de cas pratiques', '/etudes-de-cas'],
     ]);
   });
 
@@ -50,7 +51,7 @@ describe('menuSections (NAV-02)', () => {
     expect(sections).toEqual([
       ['/', '/creer-mon-amenagement', '/vehicules', '/road-trips'],
       ['/tests-materiel/amazon', '/tests-materiel/decathlon'],
-      ['/qui-suis-je', '/savoir'],
+      ['/qui-suis-je', '/savoir', '/etudes-de-cas'],
     ]);
   });
 

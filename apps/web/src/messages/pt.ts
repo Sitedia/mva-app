@@ -84,6 +84,7 @@ export const messages: Messages = {
     showrooms: 'O meu equipamento',
     about: 'Quem sou eu?',
     documents: 'Base de conhecimento',
+    studies: 'Casos práticos',
     account: 'Área de utilizador',
     signedIn: 'Sessão iniciada',
     openMenu: 'Abrir o menu de O meu carro camperizado',
@@ -154,6 +155,8 @@ export const messages: Messages = {
     intro: (count: number) =>
       `${count} ${count === 1 ? 'modelo ordenado' : 'modelos ordenados'} por marca, cada um com o comprimento da cama, as dimensões interiores e uma camperização sem furar nada.`,
     empty: 'Ainda não há fichas de veículos.',
+    otherGenerations: 'Outras gerações:',
+    since: (year: number) => `desde ${year}`,
     back: 'Voltar aos carros',
     brands: 'Marcas',
     otherModels: 'Outros modelos',
@@ -306,12 +309,16 @@ export const messages: Messages = {
   },
   /** METH-01 to METH-04, DEC-375: « Sources et méthode », how each page is made. */
   method: {
+    /** STUDY-02, DEC-409: what was read in the video of a case study. */
+    study: (count: number) =>
+      `O vídeo foi visto na íntegra, imagem a imagem a intervalos regulares: foram anotados ${count} elementos do equipamento, cada um com o seu minuto.`,
     sentence: (page: MethodPageKind, counts: MethodCounts) =>
       methodSentence(
         'pt-PT',
         {
           sheet: 'Este guia baseia-se',
           lesson: 'Esta lição baseia-se',
+          study: 'Este caso prático baseia-se',
           page: 'Esta página baseia-se',
         }[page],
         [
@@ -371,7 +378,7 @@ export const messages: Messages = {
       fire: 'dentro do carro, um fogareiro ou uma chama expõe a um incêndio e ao monóxido de carbono, um gás invisível e inodoro; o fogareiro só se acende lá fora.',
       heater:
         'um aquecedor a gás, a petróleo ou de chama no habitáculo expõe ao mesmo gás; um saco-cama para muito frio e um saco de água quente aquecem sem esse risco.',
-      wood: 'num choque, uma tábua não dobra e torna-se um projétil no habitáculo, mesmo bem presa; uma ponte entre bancos semirrígida e sacos moles substituem-na.',
+      wood: 'com o carro parado, uma tábua pode suportar a cama; antes de conduzir, arruma-se bem calçada na bagageira, com o encosto traseiro levantado. Se ficar no habitáculo, não dobra num choque e torna-se um projétil, mesmo bem presa; uma ponte entre bancos semirrígida e sacos moles substituem-na.',
     },
     safetySources: 'Algumas fontes (em francês, inglês e alemão):',
     philosophyTitle: 'A filosofia do site: o «No-kit»',
@@ -424,16 +431,23 @@ export const messages: Messages = {
     testimoniesTitle: 'Testemunhos',
     related: 'Noções relacionadas',
     products: 'O equipamento',
-    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
+    // STUDY-01, DEC-409: the section of the case studies.
+    studies: 'Casos práticos',
+    backToStudies: 'Voltar aos casos práticos',
+    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude', page: number) => {
       const title = {
         lecon: 'As lições do carro camperizado',
         temoignages: 'Os testemunhos de viajantes em carro camperizado',
         vecus: 'As vivências do autor em carro camperizado',
         video: 'Os vídeos do carro camperizado',
+        etude: 'Casos práticos de carros camperizados pelos donos',
       }[kind];
       return page > 1 ? `${title}, página ${page}` : title;
     },
-    kindDescription: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
+    kindDescription: (
+      kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude',
+      page: number,
+    ) => {
       const description = {
         lecon:
           'As lições da base de conhecimento: cada noção do carro camperizado explicada, com a sua ficha prática.',
@@ -442,6 +456,8 @@ export const messages: Messages = {
         vecus: 'As vivências do autor em carro camperizado, reunidas por tema, tal como as contou.',
         video:
           'Os vídeos do autor, os seus testes em carro camperizado, cada um com a sua transcrição.',
+        etude:
+          'Cada caso segue o vídeo de um viajante que camperizou o carro: o que inspira, o que se adapta e o que não se deve imitar, com as razões.',
       }[kind];
       return page > 1 ? `Página ${page}. ${description}` : description;
     },
@@ -713,12 +729,13 @@ Com o mesmo consentimento, o site carrega também o Google Analytics, a ferramen
   },
   safetySign: {
     title: 'Segurança em carro camperizado',
+    more: 'Saber mais',
     rules: {
       windows: 'Vidros sempre entreabertos',
       engine: 'Motor desligado',
       fire: 'Proibido gás e fogo',
       heater: 'Sem aquecimento auxiliar',
-      wood: 'Sem tábuas de madeira',
+      wood: 'Sem tábuas em andamento',
     },
   },
 };

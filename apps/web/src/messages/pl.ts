@@ -91,6 +91,7 @@ export const messages: Messages = {
     showrooms: 'Mój sprzęt',
     about: 'Kim jestem?',
     documents: 'Baza wiedzy',
+    studies: 'Studia przypadków',
     account: 'Strefa użytkownika',
     signedIn: 'Zalogowano',
     openMenu: 'Otwórz menu strony Mój samochód do spania',
@@ -160,6 +161,8 @@ export const messages: Messages = {
     intro: (count: number) =>
       `${count} ${plural(count, 'model uporządkowany', 'modele uporządkowane', 'modeli uporządkowanych')} według marek, każdy z długością leżanki, wymiarami wnętrza i wyposażeniem bez wiercenia.`,
     empty: 'Na razie brak kart samochodów.',
+    otherGenerations: 'Inne generacje:',
+    since: (year: number) => `od ${year}`,
     back: 'Wróć do samochodów',
     brands: 'Marki',
     otherModels: 'Inne modele',
@@ -309,12 +312,18 @@ export const messages: Messages = {
   },
   /** METH-01 to METH-04, DEC-375: « Sources et méthode », how each page is made. */
   method: {
+    /** STUDY-02, DEC-409: what was read in the video of a case study. */
+    study: (count: number) =>
+      `Cały film obejrzano klatka po klatce w regularnych odstępach: zapisano ${count} elementów zabudowy, każdy z czasem.`,
     sentence: (page: MethodPageKind, counts: MethodCounts) =>
       methodSentence(
         'pl-PL',
-        { sheet: 'Ten poradnik powstał', lesson: 'Ta lekcja powstała', page: 'Ta strona powstała' }[
-          page
-        ],
+        {
+          sheet: 'Ten poradnik powstał',
+          lesson: 'Ta lekcja powstała',
+          study: 'To studium przypadku powstało',
+          page: 'Ta strona powstała',
+        }[page],
         [
           counted(
             counts.notions,
@@ -372,7 +381,7 @@ export const messages: Messages = {
       fire: 'w samochodzie kuchenka lub płomień grozi pożarem i zatruciem tlenkiem węgla, gazem niewidocznym i bezwonnym; kuchenkę zapala się tylko na zewnątrz.',
       heater:
         'ogrzewanie gazowe, naftowe lub z otwartym płomieniem w kabinie grozi zatruciem tym samym gazem; śpiwór na duży mróz i termofor grzeją bez tego ryzyka.',
-      wood: 'przy zderzeniu deska się nie ugina i staje się pociskiem w kabinie, nawet dobrze zamocowana; zastępują ją półsztywny mostek między siedzeniami i miękkie torby.',
+      wood: 'na postoju deska może podpierać łóżko; przed jazdą chowa się ją i blokuje w bagażniku, przy podniesionym oparciu tylnej kanapy. Zostawiona w kabinie nie ugina się przy zderzeniu i staje się pociskiem, nawet dobrze zamocowana; zastępują ją półsztywny mostek między siedzeniami i miękkie torby.',
     },
     safetySources: 'Kilka źródeł (po francusku, angielsku i niemiecku):',
     philosophyTitle: 'Filozofia strony: „No-kit”',
@@ -425,16 +434,23 @@ export const messages: Messages = {
     testimoniesTitle: 'Relacje',
     related: 'Powiązane pojęcia',
     products: 'Sprzęt',
-    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
+    // STUDY-01, DEC-409: the section of the case studies.
+    studies: 'Studia przypadków',
+    backToStudies: 'Wróć do studiów przypadków',
+    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude', page: number) => {
       const title = {
         lecon: 'Lekcje o urządzonym samochodzie',
         temoignages: 'Relacje podróżników w urządzonym samochodzie',
         vecus: 'Przeżycia autora w urządzonym samochodzie',
         video: 'Filmy o urządzonym samochodzie',
+        etude: 'Studia przypadków aut przerobionych przez właścicieli',
       }[kind];
       return page > 1 ? `${title}, strona ${page}` : title;
     },
-    kindDescription: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
+    kindDescription: (
+      kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude',
+      page: number,
+    ) => {
       const description = {
         lecon:
           'Lekcje z bazy wiedzy: każde pojęcie związane z urządzonym samochodem wyjaśnione, wraz z jego praktycznym poradnikiem.',
@@ -443,6 +459,8 @@ export const messages: Messages = {
         vecus:
           'Przeżycia autora w urządzonym samochodzie, zebrane według tematów, tak jak je opowiedział.',
         video: 'Filmy autora, jego testy w urządzonym samochodzie, każdy z transkrypcją.',
+        etude:
+          'Każde studium śledzi film podróżnika, który przerobił swoje auto: co inspiruje, co warto dostosować i czego nie powielać, z uzasadnieniem.',
       }[kind];
       return page > 1 ? `Strona ${page}. ${description}` : description;
     },
@@ -713,12 +731,13 @@ Za tą samą zgodą strona wczytuje też Google Analytics, narzędzie statystycz
   },
   safetySign: {
     title: 'Bezpieczeństwo w aucie kempingowym',
+    more: 'Dowiedz się więcej',
     rules: {
       windows: 'Szyby zawsze uchylone',
       engine: 'Silnik wyłączony',
       fire: 'Zakaz gazu i ognia',
       heater: 'Bez ogrzewania dodatkowego',
-      wood: 'Bez drewnianych desek',
+      wood: 'Bez desek podczas jazdy',
     },
   },
 };

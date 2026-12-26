@@ -20,6 +20,9 @@ import { bedDrawingPath, bedDrawingPaths } from '@/articles/bed-drawings';
 import { SHEETS_AFTER_CAR, neighboursOf, numberedTitle } from '@/articles/sheets';
 import { readShops } from '@/backend/shops';
 import { readSheetSlugs } from '@/backend/translations';
+import { listSheetLessons } from '@/backend/documents';
+import { Generations, generationLinks } from './generations';
+import { StudyTile } from './text-tile';
 import { getTestimonyTopic } from '@/backend/testimonies';
 import { listPhotos, listRoadtrips } from '@/backend/travels';
 import { VehicleSizes } from '@/components/articles/vehicle-sizes';
@@ -125,7 +128,8 @@ export async function ArticlePage({
   const content = contentLanguageOf(language);
   const text = article.chapters.map(chapter => chapter.content).join('\n');
   const roadtripsRoot = `](${sectionPath(content, 'roadtrips')}/`;
-  const [topic, roadtrips, shops, photos, slugs] = await Promise.all([
+  const isCar = article.contentType === 'vehicle';
+  const [topic, roadtrips, shops, photos, slugs, studies] = await Promise.all([
     article.testimonies ? getTestimonyTopic(article.testimonies.code, content) : null,
     // TILE-01: the road trips, read only when a tile of the text names one.
     text.includes(roadtripsRoot) ? listRoadtrips(content) : null,
@@ -133,7 +137,10 @@ export async function ArticlePage({
     // DEC-245: the photos of the author that open the articles of its tiles, « à ne pas reproduire » included.
     article.related.some(item => item.photo) ? listPhotos(true, content) : null,
     readSheetSlugs(content),
+    // STUDY-03, DEC-409: the case study of the car, in French only.
+    isCar && language === 'fr' ? listSheetLessons(article.code, undefined) : [],
   ]);
+  const study = studies.find(item => item.car === article.code);
   const list = listOf(article, language, messages);
   const testimonies = articleTestimonies(article, topic, messages, content, slugs);
   const caption = article.contentType === 'vehicle' && illustrationCaption(article, messages);
@@ -171,11 +178,24 @@ export async function ArticlePage({
                 next: neighbourOf(article.next, translation),
               })}
             />
-            <SafetySign messages={messages.safetySign} />
+            <Generations
+              label={messages.vehicles.otherGenerations}
+              links={generationLinks(
+                article.vehicle?.generations ?? [],
+                code => {
+                  if (!translation) return articlePath(code);
+                  const slug = slugs.get(code);
+                  return slug && translationPath(translation.language, slug);
+                },
+                messages.vehicles,
+              )}
+            />
+            <SafetySign messages={messages.safetySign} reasons={messages.markdown.safetyReasons} />
           </>
         }
         afterFirstChapter={
           <>
+            {study && <StudyTile study={study} />}
             {article.video && <VideoFacade video={article.video} title={article.title} />}
             {article.vehicleSizes && (
               <VehicleSizes
@@ -226,7 +246,12 @@ export async function ArticlePage({
         language={language}
         // DEC-399: a sheet of the path leads to its lessons, a model of car to the cars around it.
         {...(article.order === null
-          ? { orders: SHEETS_AFTER_CAR, car: translation?.source ?? article.code }
+          ? {
+              orders: SHEETS_AFTER_CAR,
+              car: translation?.source ?? article.code,
+              // STUDY-03: the study of another car, when this one has none.
+              ...(!study && studies.length > 0 && { studies }),
+            }
           : {
               orders: neighboursOf(article.order),
               lessons: { sheet: translation?.source ?? article.code },

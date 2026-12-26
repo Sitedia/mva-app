@@ -22,10 +22,12 @@ type Properties = {
   testimonies: Testimony[];
   sources: string[];
   reviewedOn: string | null;
+  /** STUDY-02: the features noted in the video of a case study. */
+  observations?: number | undefined;
 };
 
 export async function MethodText(properties: Properties) {
-  const { page, language, method, testimonies, sources, reviewedOn } = properties;
+  const { page, language, method, testimonies, sources, reviewedOn, observations } = properties;
   if (!method) return null;
   const { method: text, site } = await requestMessages();
   const experiences = testimonies.filter(testimony => testimony.author === site.author).length;
@@ -39,6 +41,7 @@ export async function MethodText(properties: Properties) {
         measures: method.ownMeasures,
         sources: sources.length,
       })}{' '}
+      {observations !== undefined && `${text.study(observations)} `}
       {text.written} (<Link href={about}>{text.link}</Link>).
       {reviewedOn && (
         <>
