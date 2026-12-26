@@ -31,3 +31,4 @@ export * from './testimonies';
 export * from './translations';
 export * from './travels';
 export * from './visits';
+export * from './watch';

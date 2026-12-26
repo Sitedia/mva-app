@@ -220,7 +220,7 @@ export function registerWriteTools(server: McpServer): void {
 }
 
 // MCPA-06: an error of a tool is a structured result with its code, never an exception of the protocol.
-async function toToolResult(run: () => Promise<unknown>): Promise<CallToolResult> {
+export async function toToolResult(run: () => Promise<unknown>): Promise<CallToolResult> {
   try {
     return { content: [{ type: 'text', text: JSON.stringify(await run()) }] };
   } catch (error) {

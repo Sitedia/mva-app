@@ -4,6 +4,13 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## Unreleased
+
+### Added
+
+- The site is watched every hour and every night: slow or cut pages, crawlers that read too fast or stop coming,
+  addresses not found, heavy files. An MCP server of its own, `watch`, tells what it found.
+
 ## 1.1.3 - 2026-12-26
 
 ### Fixed

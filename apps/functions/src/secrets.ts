@@ -12,3 +12,6 @@ export const visitorDigestSecret = defineSecret('VISITOR_DIGEST_SECRET');
 
 /** INSPECT-01, DEC-391: the accounts of the administrators, separated by commas. */
 export const administratorEmails = defineSecret('ADMINISTRATOR_EMAILS');
+
+/** SEC-44: the key of the MCP server of the watch, which reads totals and writes nothing. */
+export const watchKeyDigest = defineSecret('WATCH_KEY_DIGEST');

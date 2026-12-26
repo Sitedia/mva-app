@@ -63,7 +63,7 @@ resource "google_firestore_index" "events" {
 
 # DATA-12: Firestore deletes a document once its expireAt has passed. The field is never queried, so it has no index.
 resource "google_firestore_field" "expire_at" {
-  for_each = toset(["answers", "contact_messages", "events", "quotas"])
+  for_each = toset(["answers", "contact_messages", "events", "quotas", "watch_anomalies", "watch_days", "watch_hours"])
 
   project    = var.project_id
   database   = google_firestore_database.default.name

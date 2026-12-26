@@ -34,7 +34,8 @@ locals {
   # What `firebase deploy` needs for the rules, the functions, and App Hosting.
   deployer_roles = [
     "roles/firebaserules.admin",      # Firestore and Storage rules
-    "roles/cloudfunctions.admin",     # the functions admin and site
+    "roles/cloudfunctions.admin",     # the functions
+    "roles/cloudscheduler.admin",     # the schedules of the watch
     "roles/run.admin",                # the Cloud Run services of the functions of the second generation
     "roles/cloudbuild.builds.editor", # the builds of the functions and of apps/web
     "roles/artifactregistry.admin",   # the images, and the cleanup policy of their repository
