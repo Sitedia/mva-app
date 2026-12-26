@@ -216,15 +216,16 @@ states them in full. These are checked in every review:
 
 ## Documentation
 
-| Document                                                                          | Content                                                                 |
-| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| [Standards profile](docs/project/standards-profile.md)                            | Which standards apply, what is adapted, values, dependencies, commands. |
-| [Technical architecture](docs/project/architecture/technical-architecture.md)     | Components, flows, data, code layout, IAM, environments.                |
-| [Decision log](docs/project/decisions.md)                                         | Why each choice was made.                                               |
-| [Security specification](docs/project/security/backend-security-specification.md) | Threats, callers, secrets, models, logs, cost.                          |
-| [Publication](docs/project/functional/publication-specification.md)               | Articles and images from the corpus.                                    |
-| [Knowledge](docs/project/functional/knowledge-specification.md)                   | Graph, communities, retrieval.                                          |
-| [Events](docs/project/functional/event-specification.md)                          | The journal and `list-events`.                                          |
-| [MCP](docs/project/functional/mcp-specification.md)                               | The tools of the agent, and the compatibility with `mva-documents`.     |
-| [Conversation](docs/project/functional/conversation-specification.md)             | Search, chat, readers, quotas.                                          |
-| [Frontend](docs/project/functional/frontend-specification.md)                     | The pages of the site.                                                  |
+| Document                                                                          | Content                                                                  |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [Standards profile](docs/project/standards-profile.md)                            | Which standards apply, what is adapted, values, dependencies, commands.  |
+| [Technical architecture](docs/project/architecture/technical-architecture.md)     | Components, flows, data, code layout, IAM, environments.                 |
+| [Decision log](docs/project/decisions.md)                                         | Why each choice was made.                                                |
+| [Security specification](docs/project/security/backend-security-specification.md) | Threats, callers, secrets, models, logs, cost.                           |
+| [Publication](docs/project/functional/publication-specification.md)               | Articles and images from the corpus.                                     |
+| [Knowledge](docs/project/functional/knowledge-specification.md)                   | Graph, communities, retrieval.                                           |
+| [Events](docs/project/functional/event-specification.md)                          | The journal and `list-events`.                                           |
+| [MCP](docs/project/functional/mcp-specification.md)                               | The tools of the agent, and the compatibility with `mva-documents`.      |
+| [Watch](docs/project/functional/watch-specification.md)                           | The checks of the site every hour and every night, and their MCP server. |
+| [Conversation](docs/project/functional/conversation-specification.md)             | Search, chat, readers, quotas.                                           |
+| [Frontend](docs/project/functional/frontend-specification.md)                     | The pages of the site.                                                   |

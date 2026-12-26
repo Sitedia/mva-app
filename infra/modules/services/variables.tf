@@ -16,6 +16,7 @@ variable "services" {
     "firebasestorage.googleapis.com",
     "identitytoolkit.googleapis.com",
     "cloudfunctions.googleapis.com",
+    "cloudscheduler.googleapis.com", # DEC-407: the schedules of the watch
     "run.googleapis.com",
     "cloudbuild.googleapis.com",
     "artifactregistry.googleapis.com",

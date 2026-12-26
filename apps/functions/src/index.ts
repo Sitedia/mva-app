@@ -1,18 +1,23 @@
 /**
- * The Cloud Functions of MVA App: admin, the interface of the corpus, and site, the operations of the site
- * (technical architecture, section 6.2).
+ * The Cloud Functions of MVA App: admin, the interface of the corpus, site, the operations of the site, and the watch
+ * of the site: two schedules and an MCP server (technical architecture, section 6.2).
  */
 import { initializeApp } from 'firebase-admin/app';
 import { onRequest } from 'firebase-functions/v2/https';
+import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { handleAdminRequest } from './admin.js';
+import * as watchDayOperation from './operations/watch-day.js';
+import * as watchHourOperation from './operations/watch-hour.js';
 import {
   administratorEmails,
   administratorKeyDigest,
   readingKeyDigest,
   visitorDigestSecret,
+  watchKeyDigest,
 } from './secrets.js';
 import { settings } from './settings.js';
 import { handleSiteRequest } from './site.js';
+import { handleWatchRequest } from './watch.js';
 
 initializeApp();
 
@@ -50,4 +55,28 @@ export const site = onRequest(
     invoker: settings.webServiceAccount,
   },
   handleSiteRequest,
+);
+
+/** DEC-407: an account of its own reads the logs, so that the functions of the site gain no right. */
+const watchOptions = {
+  region: settings.region,
+  serviceAccount: settings.watchServiceAccount,
+  maxInstances: 1,
+  memory: '512MiB',
+} as const;
+
+export const watch = onRequest(
+  { ...watchOptions, secrets: [watchKeyDigest], timeoutSeconds: 60, invoker: 'public' },
+  (request, response) => handleWatchRequest(request, response, watchKeyDigest.value()),
+);
+
+// The log of the CDN arrives a few minutes late.
+export const watchHour = onSchedule(
+  { ...watchOptions, schedule: '20 * * * *', timeZone: 'Europe/Paris', timeoutSeconds: 540 },
+  event => watchHourOperation.execute(new Date(event.scheduleTime)),
+);
+
+export const watchDay = onSchedule(
+  { ...watchOptions, schedule: '40 6 * * *', timeZone: 'Europe/Paris', timeoutSeconds: 540 },
+  event => watchDayOperation.execute(new Date(event.scheduleTime)),
 );

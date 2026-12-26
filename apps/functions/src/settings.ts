@@ -54,6 +54,8 @@ function readSettings() {
     // The names of the bucket and of the service accounts are the ones that OpenTofu creates in every environment.
     mediaBucket: `${project}-media`,
     functionsServiceAccount: `mva-functions@${project}.iam.gserviceaccount.com`,
+    // DEC-407: the only account that reads the logs.
+    watchServiceAccount: `mva-watch@${project}.iam.gserviceaccount.com`,
     webServiceAccount: `firebase-app-hosting-compute@${project}.iam.gserviceaccount.com`,
     vertexAiLocation: environment.VERTEX_AI_LOCATION,
     chatModelLocation: environment.CHAT_MODEL_LOCATION,

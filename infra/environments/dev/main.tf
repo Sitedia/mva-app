@@ -38,6 +38,14 @@ module "iam" {
   depends_on = [module.services]
 }
 
+module "watch" {
+  source = "../../modules/watch"
+
+  project_id = var.project_id
+
+  depends_on = [module.services]
+}
+
 module "firestore" {
   source = "../../modules/firestore"
 
@@ -98,6 +106,7 @@ module "ci" {
   acts_as_emails = {
     functions = module.iam.functions_email
     web       = module.iam.apphosting_email
+    watch     = module.watch.email
     builds    = "${var.project_number}-compute@developer.gserviceaccount.com"
     # firebase deploy refuses to deploy functions without it, although none runs as this account.
     default = "${var.project_id}@appspot.gserviceaccount.com"

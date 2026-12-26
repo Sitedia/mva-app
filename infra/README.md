@@ -103,6 +103,9 @@ tofu plan
 tofu apply
 ```
 
+When the plan enables an API, apply it alone first (`tofu apply -target=module.services`), then plan again: with an
+API pending, OpenTofu puts off the reads of the project, and replaces for nothing the role that builds the functions.
+
 `terraform.tfvars` holds no secret; copy it from `terraform.tfvars.example`.
 Commit `.terraform.lock.hcl`.
 
@@ -118,6 +121,9 @@ printf '%s' "$key" | sha256sum | cut -d' ' -f1 | tr -d '\n' \
 openssl rand -hex 32 | tr -d '\n' \
   | gcloud secrets versions add VISITOR_DIGEST_SECRET --data-file=- --project=std-mva-dev
 ```
+
+The key of the watch (SEC-44) is made like the administrator key, with the secret `WATCH_KEY_DIGEST`, before the
+first deployment that has the function `watch`: without a value, the deployment of the functions fails.
 
 The accounts of the administrators, separated by commas (`ADMINISTRATOR_EMAILS`), are added the same way, before the
 first deployment; apps/web and the function `site` read them, and a new version needs a deployment of both.

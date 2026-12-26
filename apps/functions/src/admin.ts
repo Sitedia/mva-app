@@ -9,6 +9,7 @@ import type { Operation } from './http/operation.js';
 import { readBody } from './http/read-body.js';
 import { writeProblem } from './http/write-problem.js';
 import { handleMcpRequest } from './mcp/handle-mcp-request.js';
+import { registerReadTools, registerWriteTools } from './mcp/tools.js';
 import * as deleteKnowledge from './operations/delete-knowledge.js';
 import * as ingestCommunities from './operations/ingest-communities.js';
 import * as ingestGraph from './operations/ingest-graph.js';
@@ -54,7 +55,11 @@ export async function handleAdminRequest(
       throw new ProblemError(ERROR_CODES.UNAUTHORIZED);
     }
     if (request.path === '/mcp/admin') {
-      await handleMcpRequest(request, response, isAdministrator);
+      await handleMcpRequest(request, response, 'mva-admin', server => {
+        registerReadTools(server);
+        // SEC-42: a caller with the reading key doesn't even see the other tools.
+        if (isAdministrator) registerWriteTools(server);
+      });
       return;
     }
     const operation = routes[request.path];
