@@ -666,7 +666,7 @@ describe('list-sheet-lessons', () => {
       documentOf(code, 9, {
         kind: 'etude',
         video,
-        study: { car, observations: 20, illustrates },
+        study: { car, observations: 20, photos: [], illustrates },
       });
 
     beforeEach(async () => {

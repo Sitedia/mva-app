@@ -18,6 +18,7 @@ function figures(values: Partial<VehicleFigures>): VehicleFigures {
     bootVolume: null,
     seats: null,
     removableRearSeats: null,
+    generations: [],
     ...values,
   };
 }
