@@ -1,6 +1,7 @@
 /** CONV-13: a question refused by a newer version of the site is asked again after one reload, never two in a row. */
-import { describe, expect, it } from 'vitest';
-import { wasQuestionKept, takeUnsentQuestion } from './unsent-question';
+import { UnrecognizedActionError } from 'next/dist/client/components/unrecognized-action-error';
+import { describe, expect, it, vi } from 'vitest';
+import { takeUnsentQuestion, wasPageReloaded } from './unsent-question';
 
 function memoryStore() {
   const values = new Map<string, string>();
@@ -12,23 +13,39 @@ function memoryStore() {
 }
 
 const NOW = 1_800_000_000_000;
+const QUESTION = 'Quel matelas ?';
+const OLD_PAGE = new UnrecognizedActionError('not found');
 
 describe('the unsent question (CONV-13)', () => {
-  it('is kept, then read once', () => {
+  it('is kept while the page is loaded again, then read once', () => {
     const store = memoryStore();
-    expect(wasQuestionKept('Quel matelas ?', store, NOW)).toBe(true);
-    expect(takeUnsentQuestion(store)).toBe('Quel matelas ?');
+    const reload = vi.fn();
+    expect(wasPageReloaded(OLD_PAGE, QUESTION, { store, now: NOW, reload })).toBe(true);
+    expect(reload).toHaveBeenCalledOnce();
+    expect(takeUnsentQuestion(store)).toBe(QUESTION);
     expect(takeUnsentQuestion(store)).toBeNull();
   });
 
   it('refuses a second reload within a minute, and allows it later', () => {
     const store = memoryStore();
-    wasQuestionKept('Quel matelas ?', store, NOW);
-    expect(wasQuestionKept('Quel matelas ?', store, NOW + 59_000)).toBe(false);
-    expect(wasQuestionKept('Quel matelas ?', store, NOW + 60_000)).toBe(true);
+    const reload = vi.fn();
+    wasPageReloaded(OLD_PAGE, QUESTION, { store, now: NOW, reload });
+    expect(wasPageReloaded(OLD_PAGE, QUESTION, { store, now: NOW + 59_000, reload })).toBe(false);
+    expect(reload).toHaveBeenCalledOnce();
+    expect(wasPageReloaded(OLD_PAGE, QUESTION, { store, now: NOW + 60_000, reload })).toBe(true);
+  });
+
+  it('never loads the page again for another error', () => {
+    const store = memoryStore();
+    const reload = vi.fn();
+    const offline = new TypeError('Failed to fetch');
+    expect(wasPageReloaded(offline, QUESTION, { store, now: NOW, reload })).toBe(false);
+    expect(reload).not.toHaveBeenCalled();
+    expect(takeUnsentQuestion(store)).toBeNull();
   });
 
   it('never loads the page again without a storage', () => {
+    const reload = vi.fn();
     const closed = {
       getItem: () => {
         throw new Error('closed');
@@ -36,9 +53,10 @@ describe('the unsent question (CONV-13)', () => {
       setItem: () => {},
       removeItem: () => {},
     };
-    expect(wasQuestionKept('Quel matelas ?', null, NOW)).toBe(false);
-    expect(wasQuestionKept('Quel matelas ?', closed, NOW)).toBe(false);
-    expect(takeUnsentQuestion(null)).toBeNull();
-    expect(takeUnsentQuestion(closed)).toBeNull();
+    for (const store of [null, closed]) {
+      expect(wasPageReloaded(OLD_PAGE, QUESTION, { store, now: NOW, reload })).toBe(false);
+      expect(takeUnsentQuestion(store)).toBeNull();
+    }
+    expect(reload).not.toHaveBeenCalled();
   });
 });

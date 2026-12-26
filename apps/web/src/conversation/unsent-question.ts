@@ -3,14 +3,16 @@
  * online since it was opened). The question is kept for the tab, the page is loaded again, and its first render asks it.
  * Once a minute at most: a page that stays old, from a cache, shows the refusal instead of loading again and again.
  */
+import { unstable_isUnrecognizedActionError as isActionOfOlderVersion } from 'next/navigation';
+
 const QUESTION_KEY = 'mva.unsent-question';
 const RELOAD_KEY = 'mva.unsent-question-reload';
 const MINUTE = 60_000;
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
-/** Keeps the question, and says whether it did, so that the page can be loaded again. */
-export function wasQuestionKept(question: string, store: Store | null, now: number): boolean {
+/** Keeps the question, and says whether it did. */
+function wasQuestionKept(question: string, store: Store | null, now: number): boolean {
   try {
     if (!store || now - Number(store.getItem(RELOAD_KEY) ?? 0) < MINUTE) return false;
     store.setItem(QUESTION_KEY, question);
@@ -19,6 +21,18 @@ export function wasQuestionKept(question: string, store: Store | null, now: numb
   } catch {
     return false;
   }
+}
+
+/** Loads the page again when it is older than the site, and says whether it did; the page then asks the question. */
+export function wasPageReloaded(
+  error: unknown,
+  question: string,
+  tab: { store: Store | null; now: number; reload: () => void },
+): boolean {
+  if (!isActionOfOlderVersion(error) || !wasQuestionKept(question, tab.store, tab.now))
+    return false;
+  tab.reload();
+  return true;
 }
 
 /** The question kept before the page was loaded again, read once. */

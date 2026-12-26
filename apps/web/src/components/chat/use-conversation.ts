@@ -5,12 +5,11 @@
  * field, and the sending. It lives in the memory of the page only: a reload starts a new conversation. Each question,
  * answer, refusal, and chip is told to PostHog when it runs, without the text of the reader (ANA-11).
  */
-import { unstable_isUnrecognizedActionError as isActionOfOlderVersion } from 'next/navigation';
 import { useRef, useState, type ReactNode } from 'react';
 import { ERROR_CODES, MAX_CONVERSATION_TURNS } from '@mva/shared';
 import { capturePostHogEvent } from '@/analytics/posthog';
 import { askInArticle, type ConversationResult } from '@/chat/conversation-actions';
-import { wasQuestionKept } from '@/conversation/unsent-question';
+import { wasPageReloaded } from '@/conversation/unsent-question';
 import { storageOf } from '@/measure/send';
 import { useMessages } from '@/messages/messages-provider';
 
@@ -155,15 +154,14 @@ async function sendMessage(
   try {
     return await askInArticle(form);
   } catch (error) {
-    // CONV-13: the page is older than the site, whose server no longer knows its action. The page is loaded again and
-    // asks the question itself; until then, the wait goes on.
-    if (
-      isActionOfOlderVersion(error) &&
-      wasQuestionKept(question, storageOf('sessionStorage'), Date.now())
-    ) {
-      location.reload();
-      return new Promise(() => {});
-    }
+    // CONV-13: the page is older than the site, whose server no longer knows its action. The wait goes on until the page
+    // is loaded again, and asks the question itself.
+    const tab = {
+      store: storageOf('sessionStorage'),
+      now: Date.now(),
+      reload: () => location.reload(),
+    };
+    if (wasPageReloaded(error, question, tab)) return new Promise(() => {});
     // ANA-11, DEC-275: no answer came back, which isn't a refusal of Léo: most often the reader left the page while
     // waiting, which cancels the request.
     return { kind: 'refusal', question, code: 'REQUEST_FAILED', text: failure, signIn: false };
