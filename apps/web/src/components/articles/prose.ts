@@ -58,4 +58,9 @@ export const articleSx = {
     gap: 1.5,
     '& strong': { fontWeight: 600 },
   },
+  // PAGE-10, DEC-412: the warning of a chapter.
+  '& aside[role="note"]': {
+    bgcolor: 'var(--mui-palette-error-light)',
+    borderColor: 'var(--mui-palette-error-main)',
+  },
 } as const;

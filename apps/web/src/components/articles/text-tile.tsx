@@ -20,12 +20,11 @@ import type {
   RoadtripItem,
   SelectionItem,
   SelectionProductItem,
-  SheetLesson,
   Shop,
 } from '@mva/shared';
 import { partnerAttributes } from '@/articles/partner-attributes';
 import { shopOf } from '@/articles/shops';
-import { articleCard, kitImage, lessonCard, roadtripCard } from '@/components/cards/card-items';
+import { articleCard, kitImage, roadtripCard } from '@/components/cards/card-items';
 import { ContentCard, type CardImage, type CardItem } from '@/components/cards/content-card';
 import { contentLanguageOf } from '@/languages/languages';
 import { requestLanguage, requestMessages } from '@/messages/request';
@@ -57,15 +56,6 @@ export function ArticleTile({
   return (
     <Tile kind="article">
       <ContentCard item={articleCard(article, { photo, ...(href && { href }) })} heading="h3" />
-    </Tile>
-  );
-}
-
-/** STUDY-03, DEC-409: the case study of the car of a sheet. */
-export function StudyTile({ study }: { study: SheetLesson }) {
-  return (
-    <Tile kind="study">
-      <ContentCard item={lessonCard(study, 'fr', new Map())} heading="h3" />
     </Tile>
   );
 }

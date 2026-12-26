@@ -91,7 +91,6 @@ export const messages: Messages = {
     showrooms: 'Mój sprzęt',
     about: 'Kim jestem?',
     documents: 'Baza wiedzy',
-    studies: 'Studia przypadków',
     account: 'Strefa użytkownika',
     signedIn: 'Zalogowano',
     openMenu: 'Otwórz menu strony Mój samochód do spania',
@@ -313,16 +312,12 @@ export const messages: Messages = {
   },
   /** METH-01 to METH-04, DEC-375: « Sources et méthode », how each page is made. */
   method: {
-    /** STUDY-02, DEC-409: what was read in the video of a case study. */
-    study: (count: number) =>
-      `Cały film obejrzano klatka po klatce w regularnych odstępach: zapisano ${count} elementów zabudowy, każdy z czasem.`,
     sentence: (page: MethodPageKind, counts: MethodCounts) =>
       methodSentence(
         'pl-PL',
         {
           sheet: 'Ten poradnik powstał',
           lesson: 'Ta lekcja powstała',
-          study: 'To studium przypadku powstało',
           page: 'Ta strona powstała',
         }[page],
         [
@@ -435,24 +430,16 @@ export const messages: Messages = {
     testimoniesTitle: 'Relacje',
     related: 'Powiązane pojęcia',
     products: 'Sprzęt',
-    // STUDY-01, DEC-409: the section of the case studies.
-    studies: 'Studia przypadków',
-    backToStudies: 'Wróć do studiów przypadków',
-    strengths: 'Atuty tej zabudowy',
-    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude', page: number) => {
+    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
       const title = {
         lecon: 'Lekcje o urządzonym samochodzie',
         temoignages: 'Relacje podróżników w urządzonym samochodzie',
         vecus: 'Przeżycia autora w urządzonym samochodzie',
         video: 'Filmy o urządzonym samochodzie',
-        etude: 'Studia przypadków aut przerobionych przez właścicieli',
       }[kind];
       return page > 1 ? `${title}, strona ${page}` : title;
     },
-    kindDescription: (
-      kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude',
-      page: number,
-    ) => {
+    kindDescription: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
       const description = {
         lecon:
           'Lekcje z bazy wiedzy: każde pojęcie związane z urządzonym samochodem wyjaśnione, wraz z jego praktycznym poradnikiem.',
@@ -461,8 +448,6 @@ export const messages: Messages = {
         vecus:
           'Przeżycia autora w urządzonym samochodzie, zebrane według tematów, tak jak je opowiedział.',
         video: 'Filmy autora, jego testy w urządzonym samochodzie, każdy z transkrypcją.',
-        etude:
-          'Każde studium śledzi film podróżnika, który przerobił swoje auto: co inspiruje, co warto dostosować i czego nie powielać, z uzasadnieniem.',
       }[kind];
       return page > 1 ? `Strona ${page}. ${description}` : description;
     },

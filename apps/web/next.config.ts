@@ -71,6 +71,9 @@ const WITHDRAWN_PAGES = [
   { source: '/photos', destination: '/road-trips' },
   // DEC-269: the testimonies live on in the documents of the base documentaire.
   { source: '/temoignages', destination: '/savoir' },
+  // CAR-02, DEC-412: the case studies are in the sheets of their cars, where `/etudes-de-cas/<code>` leads.
+  { source: '/etudes-de-cas', destination: '/vehicules' },
+  { source: '/etudes-de-cas/page/:page', destination: '/vehicules' },
   { source: '/temoignages/:code', destination: '/savoir' },
   {
     source: '/activites-de-plein-air',

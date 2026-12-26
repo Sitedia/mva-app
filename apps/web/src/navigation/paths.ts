@@ -1,7 +1,7 @@
 /**
  * The paths of the pages of the site (section 3 of the frontend specification), in one place.
  */
-import { STUDY_PREFIX, type ContentLanguage, type DocumentKind, type Language } from '@mva/shared';
+import type { ContentLanguage, DocumentKind, Language } from '@mva/shared';
 import { homePathOf } from '@/languages/languages';
 import type { SectionKey } from '@/messages/fr';
 import { messagesOf } from '@/messages/all';
@@ -27,8 +27,6 @@ export const PATHS = {
   gearList: '/ma-liste',
   /** DEC-269: the base documentaire. */
   documents: '/savoir',
-  /** STUDY-01, DEC-409: the case studies, documents of the base with their own section, in French. */
-  studies: '/etudes-de-cas',
   signIn: '/connexion',
   account: '/compte',
   legal: '/mentions-legales',
@@ -62,11 +60,9 @@ export function sectionPath(language: ContentLanguage, section: SectionKey): str
   return `/${language}/${word}`;
 }
 
-/** DOC-11: a document of the base documentaire; STUDY-01: a case study in its own section, without its prefix. */
+/** DOC-11: a document of the base documentaire. */
 export function documentPath(code: string, language: ContentLanguage = 'fr'): string {
-  return language === 'fr' && code.startsWith(STUDY_PREFIX)
-    ? `${PATHS.studies}/${code.slice(STUDY_PREFIX.length)}`
-    : `${sectionPath(language, 'knowledge')}/${code}`;
+  return `${sectionPath(language, 'knowledge')}/${code}`;
 }
 
 /**
@@ -78,14 +74,9 @@ export function documentsPagePath(
   kind?: DocumentKind,
   language: ContentLanguage = 'fr',
 ): string {
-  const list = documentsListPath(kind, language);
-  return page <= 1 ? list : `${list}/page/${page}`;
-}
-
-function documentsListPath(kind: DocumentKind | undefined, language: ContentLanguage): string {
-  if (kind === 'etude' && language === 'fr') return PATHS.studies;
   const root = sectionPath(language, 'knowledge');
-  return kind ? `${root}/type/${kind}` : root;
+  const list = kind ? `${root}/type/${kind}` : root;
+  return page <= 1 ? list : `${list}/page/${page}`;
 }
 
 /** SHOW-08: a showroom of « Showrooms »; the site has no product sheet any more (DEC-242). */

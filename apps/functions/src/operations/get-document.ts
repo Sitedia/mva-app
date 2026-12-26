@@ -75,7 +75,6 @@ export async function execute(input: GetDocumentInput): Promise<GetDocumentAnswe
     // VIDEO-04, VIDEO-06, DEC-359: the transcript and the caution of the page of a video; none elsewhere.
     transcript: document.transcript ?? [],
     caution: document.caution ?? null,
-    study: document.study ?? null,
     // PUB-28: none in a document published before the methods.
     method: document.method ?? null,
     reviewedOn: document.reviewedOn ?? null,

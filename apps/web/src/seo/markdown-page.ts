@@ -146,7 +146,7 @@ export function documentMarkdown(document: GetDocumentAnswer, reads: DocumentRea
     reviewedOn: language === 'fr' ? document.reviewedOn : null,
     description: document.description,
     goal: document.goal,
-    chapters: withStrengths(documentChapters(document, language), document, text.strengths),
+    chapters: documentChapters(document, language),
     products: document.products,
     kits: document.fallbackKit ? [document.fallbackKit] : [],
     shops,
@@ -168,22 +168,6 @@ export function documentMarkdown(document: GetDocumentAnswer, reads: DocumentRea
     related: document.related.map(link => ({ text: link.name, href: hrefOf(link, links) })),
     languages,
   });
-}
-
-/** STUDY-02, DEC-411: the strengths of the conversion, after the introduction, as on the page. */
-function withStrengths(
-  chapters: ArticleChapter[],
-  document: GetDocumentAnswer,
-  title: string,
-): ArticleChapter[] {
-  const strengths = document.study?.strengths ?? [];
-  if (strengths.length === 0) return chapters;
-  const list = strengths.map(line => `- ${line}`).join('\n');
-  return chapters.map((chapter, index) =>
-    index === 0
-      ? { ...chapter, content: `${chapter.content}\n\n**${title}**\n\n${list}` }
-      : chapter,
-  );
 }
 
 function pageMarkdown(page: MarkdownPage): string {

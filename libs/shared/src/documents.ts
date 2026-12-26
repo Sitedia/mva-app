@@ -43,28 +43,10 @@ export function isSlugOf(document: { slugs?: DocumentSlugs }, code: string): boo
 /**
  * DEC-287: the kind of a document: a lesson (`lecon`), the page of the testimonies of travellers on a theme
  * (`temoignages`), or the page of the lived experiences of the author on a theme (`vecus`); DEC-359: the page of a
- * video of the author (`video`), its player at the head and its transcript under it; DEC-409: the case study of the car of another traveller,
- * from their video (`etude`).
+ * video of the author (`video`), its player at the head and its transcript under it.
  */
-export const documentKind = z.enum(['lecon', 'temoignages', 'vecus', 'video', 'etude']);
+export const documentKind = z.enum(['lecon', 'temoignages', 'vecus', 'video']);
 export type DocumentKind = z.infer<typeof documentKind>;
-
-/** STUDY-01, DEC-409: the start of the code of every case study, by which its address is known (`/etudes-de-cas`). */
-export const STUDY_PREFIX = 'etude-';
-
-/** STUDY-02, DEC-409: the car of a case study, the slug of its sheet, and the pages under which the study is listed. */
-const documentStudy = z.strictObject({
-  car: kebabCode,
-  /** The features of the conversion noted in the video, each with its time, or on the photos. */
-  observations: z.number().int().min(1).max(200),
-  /** What the conversion does well, a line each, in the box under its video (DEC-411). */
-  strengths: z.array(z.string().min(1).max(160)).max(6).default([]),
-  /** The names of the photos that the study reads, shown after its introduction. */
-  photos: z.array(kebabCode).max(30).default([]),
-  /** The slugs of the sheets and the codes of the lessons whose subject the study shows well. */
-  illustrates: z.array(kebabCode).max(100).default([]),
-});
-export type DocumentStudy = z.infer<typeof documentStudy>;
 
 /** DEC-287: the guide (a numbered sheet) that a lesson deepens, shown at the top of its page. */
 const documentFiche = z.strictObject({ code: kebabCode, name: z.string().min(1).max(200) });
@@ -167,8 +149,6 @@ export const publishedDocument = z.strictObject({
   shownOn: z.array(kebabCode).max(20).default([]),
   /** VIDEO-06, DEC-359: a video that shows a practice not to reproduce, with the subject and the sheet of its risk. */
   caution: photoCaution.nullable().default(null),
-  /** STUDY-02, DEC-409: for a case study only. */
-  study: documentStudy.nullable().default(null),
   /**
    * DOC-16, DEC-338: the name of the photo of the author at the head of the page, computed by the corpus; null without
    * one, and absent from an older corpus.
@@ -274,9 +254,6 @@ export const sheetLesson = z.object({
   description: z.string(),
   photo: authorPhoto.nullable(),
   pagePhoto: z.string().nullable().default(null),
-  /** STUDY-03, DEC-409: for a case study, the slug of the sheet of its car and its video; null for a lesson. */
-  car: z.string().nullable().default(null),
-  videoId: z.string().nullable().default(null),
 });
 export type SheetLesson = z.infer<typeof sheetLesson>;
 
@@ -329,8 +306,6 @@ export const getDocumentAnswer = z.object({
   transcript: z.array(transcriptPart).default([]),
   /** VIDEO-06, DEC-359: the caution of a video not to reproduce. */
   caution: photoCaution.nullable().default(null),
-  /** STUDY-02: null for every other kind. */
-  study: documentStudy.nullable().default(null),
   /** DOC-16: the photo of the header, resolved by its name; none from an older backend or for an unpublished photo. */
   photo: photoItem.nullable().default(null),
   /** DOC-16: the illustration of the header of a page of a vehicle. */

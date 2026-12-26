@@ -4,6 +4,17 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## Unreleased
+
+### Changed
+
+- A case study is a chapter of the sheet of its car: the video of the owner, then the strengths of the conversion and
+  what nobody should copy, each in its box, in every language.
+
+### Removed
+
+- The section « Études de cas pratiques »: its addresses lead to the sheets of the cars.
+
 ## 1.3.0 - 2026-12-26
 
 ### Added

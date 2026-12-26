@@ -39,7 +39,6 @@ export function llmsText(
     '',
     `- [Fiches véhicules](${siteUrl}${PATHS.vehicles}): l'aménagement de chaque modèle de voiture, ses mesures et leurs sources`,
     `- [Base de connaissances](${siteUrl}${PATHS.documents}): les leçons, les témoignages de voyageurs et les vécus de l'auteur, par thème`,
-    `- [Études de cas pratiques](${siteUrl}${PATHS.studies}): la voiture aménagée d'un voyageur, vue dans sa vidéo : ce qui inspire, ce qui s'adapte, ce qui n'est pas à reproduire`,
     `- [Road trips](${siteUrl}${PATHS.roadtrips}): les voyages de l'auteur, en photos`,
     `- [Qui suis-je ?](${siteUrl}${PATHS.about}): l'auteur, sa façon de voyager, et comment le site est fait`,
     '',

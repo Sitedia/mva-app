@@ -3,7 +3,7 @@
  * asked for, the cars around a model of car, then the lessons of the subject (DOC-19). DEC-299: on a translated page,
  * the translated sheets.
  */
-import type { ArticleItem, Language, SheetLesson, TranslationItem } from '@mva/shared';
+import type { ArticleItem, Language, TranslationItem } from '@mva/shared';
 import { carsAround, sheetsOfPath } from '@/articles/sheets';
 import { listAllArticles } from '@/backend/articles';
 import { listSheetLessons } from '@/backend/documents';
@@ -25,24 +25,21 @@ export async function NextReads({
   orders,
   lessons,
   car,
-  studies = [],
 }: {
   language: Language;
   orders: number[];
   lessons?: Lessons;
   /** The French code of the model of car of the page, whose neighbours are listed. */
   car?: string;
-  /** STUDY-03, DEC-409: the case study that takes the place of the last sheet under a model of car. */
-  studies?: SheetLesson[];
 }) {
   const content = contentLanguageOf(language);
   const [sheets, photos, sheetLessons] = await Promise.all([
     sheetsOf(language),
     listPhotos(true, content),
-    lessons ? listSheetLessons(lessons.sheet, lessons.except, content) : studies,
+    lessons ? listSheetLessons(lessons.sheet, lessons.except, content) : [],
   ]);
   const reads: (ArticleItem | TranslationItem)[] = [
-    ...sheetsOfPath(sheets, studies.length > 0 ? orders.slice(0, -1) : orders),
+    ...sheetsOfPath(sheets, orders),
     ...(car ? carsAround(sheets, car, frenchCodeOf) : []),
   ];
   if (reads.length === 0 && sheetLessons.length === 0) return null;

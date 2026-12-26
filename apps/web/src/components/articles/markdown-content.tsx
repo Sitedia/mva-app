@@ -6,7 +6,7 @@
  * to a kit (`kit:<code>`), or to a product, is a tile (TILE-01); links alone on lines that follow one another are tiles
  * one under the other (DEC-250); without its article or its kit, it stays a link, or its words. A link
  * `panorama:<name>` alone is a photo at 360 degrees (PANO-01), its words the name of the photo; the quotation after it
- * is the box of what it shows (PANO-03). A link `video:<id>?t=<seconds>` alone is a YouTube video that plays from that
+ * is the box of what it shows (PANO-03); a quotation that starts with `[!TIP]` or `[!CAUTION]` is a box too (PAGE-10). A link `video:<id>?t=<seconds>` alone is a YouTube video that plays from that
  * moment, its words as its caption (VIDEO-10); inside a sentence, a kit, a panorama, or a video keeps only its words.
  */
 import Box from '@mui/material/Box';
@@ -23,6 +23,7 @@ import type {
   Shop,
 } from '@mva/shared';
 import { slugOf } from '@/articles/markdown/chapters';
+import { chapterBoxes } from '@/articles/markdown/boxes';
 import { headingLevels } from '@/articles/markdown/heading-levels';
 import {
   isTileOnlyLink,
@@ -182,7 +183,7 @@ export async function MarkdownText({
   const language = contentLanguageOf(await requestLanguage());
   return (
     <Markdown
-      remarkPlugins={shiftHeadings ? [headingLevels, panoramaNotes] : [panoramaNotes]}
+      remarkPlugins={[...(shiftHeadings ? [headingLevels] : []), panoramaNotes, chapterBoxes]}
       urlTransform={url => resolveLink(url)}
       disallowedElements={['img']}
       skipHtml

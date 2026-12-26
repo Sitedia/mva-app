@@ -4,9 +4,8 @@
  */
 import type { Metadata } from 'next';
 import { permanentRedirect } from 'next/navigation';
-import { STUDY_PREFIX } from '@mva/shared';
 import { DocumentRoutePage, documentRouteMetadata } from '@/components/documents/document-page';
-import { documentPath } from '@/navigation/paths';
+import { readSheetOfFormerStudy } from '@/backend/former-lessons';
 
 type Properties = { params: Promise<{ code: string }> };
 
@@ -17,7 +16,7 @@ export async function generateMetadata({ params }: Properties): Promise<Metadata
 
 export default async function DocumentCodePage({ params }: Properties) {
   const { code } = await params;
-  // STUDY-01: a case study has its own section.
-  if (code.startsWith(STUDY_PREFIX)) permanentRedirect(documentPath(code));
+  // CAR-02, DEC-412: a former case study leads to the sheet of its car.
+  if (code.startsWith('etude-')) permanentRedirect(await readSheetOfFormerStudy(code));
   return <DocumentRoutePage code={code} language="fr" />;
 }
