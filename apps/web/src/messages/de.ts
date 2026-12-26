@@ -84,7 +84,6 @@ export const messages: Messages = {
     showrooms: 'Meine Ausrüstung',
     about: 'Über mich',
     documents: 'Wissensdatenbank',
-    studies: 'Fallstudien',
     account: 'Benutzerbereich',
     signedIn: 'Du bist angemeldet',
     openMenu: 'Das Menü von Mein Mini-Camper öffnen',
@@ -312,16 +311,12 @@ export const messages: Messages = {
   },
   /** METH-01 to METH-04, DEC-375: « Sources et méthode », how each page is made. */
   method: {
-    /** STUDY-02, DEC-409: what was read in the video of a case study. */
-    study: (count: number) =>
-      `Das ganze Video wurde in regelmäßigen Abständen Bild für Bild gesichtet: ${count} Merkmale des Ausbaus wurden mit Zeitangabe notiert.`,
     sentence: (page: MethodPageKind, counts: MethodCounts) =>
       methodSentence(
         'de-DE',
         {
           sheet: 'Dieser Ratgeber stützt sich',
           lesson: 'Diese Lektion stützt sich',
-          study: 'Diese Fallstudie stützt sich',
           page: 'Diese Seite stützt sich',
         }[page],
         [
@@ -432,24 +427,16 @@ export const messages: Messages = {
     testimoniesTitle: 'Erfahrungsberichte',
     related: 'Verwandte Begriffe',
     products: 'Die Ausrüstung',
-    // STUDY-01, DEC-409: the section of the case studies.
-    studies: 'Fallstudien',
-    backToStudies: 'Zurück zu den Fallstudien',
-    strengths: 'Die Stärken dieses Ausbaus',
-    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude', page: number) => {
+    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
       const title = {
         lecon: 'Die Lektionen zum ausgebauten Auto',
         temoignages: 'Erfahrungsberichte von Reisenden im ausgebauten Auto',
         vecus: 'Das Erlebte des Autors im ausgebauten Auto',
         video: 'Die Videos zum ausgebauten Auto',
-        etude: 'Fallstudien: von ihren Besitzern ausgebaute Autos',
       }[kind];
       return page > 1 ? `${title}, Seite ${page}` : title;
     },
-    kindDescription: (
-      kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude',
-      page: number,
-    ) => {
+    kindDescription: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
       const description = {
         lecon:
           'Die Lektionen der Wissensdatenbank: jeder Begriff rund um das ausgebaute Auto erklärt, mit seinem praktischen Ratgeber.',
@@ -459,8 +446,6 @@ export const messages: Messages = {
           'Das Erlebte des Autors im ausgebauten Auto, nach Thema geordnet, so wie er es erzählt hat.',
         video:
           'Die Videos des Autors, seine Tests im ausgebauten Auto, jedes mit seinem Transkript.',
-        etude:
-          'Jede Fallstudie folgt dem Video einer Person, die ihr Auto ausgebaut hat: was inspiriert, was du anpasst und was du nicht nachmachen solltest, mit den Gründen.',
       }[kind];
       return page > 1 ? `Seite ${page}. ${description}` : description;
     },

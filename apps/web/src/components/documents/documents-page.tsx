@@ -49,11 +49,9 @@ export function DocumentsPage({
   return (
     <ListPage
       measure={{ page: 'list', slug: 'savoir' }}
-      title={kind === 'etude' ? text.studies : text.title}
+      title={text.title}
       intro={<p>{kind ? text.kindDescription(kind, 1) : text.description}</p>}
-      {...(kind !== 'etude' && {
-        before: <SearchForm action={sectionPath(language, 'knowledge')} />,
-      })}
+      before={<SearchForm action={sectionPath(language, 'knowledge')} />}
       items={list.items.map(item => documentCard(item, language))}
       empty={text.empty}
       pagination={{

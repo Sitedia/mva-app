@@ -3,7 +3,7 @@
  */
 import type { RerankedChapter } from '@mva/shared';
 import { rankRecords } from '../clients/vertex-ranking.js';
-import { withoutVideoLinks } from '../articles/video-links.js';
+import { plainChapter } from '../articles/plain-chapter.js';
 import { readChaptersOfEntities } from '../firestore/articles.js';
 
 export async function rerankChapters(
@@ -25,7 +25,7 @@ export async function rerankChapters(
         document: code,
         chunk: chapter.id,
         chapter: chapter.title,
-        content: withoutVideoLinks(chapter.content),
+        content: plainChapter(chapter.content),
       },
     })),
   );

@@ -1,6 +1,6 @@
 /** DEC-374: the address of a lesson that a sheet took over leads to that sheet. */
 import { describe, expect, it } from 'vitest';
-import { sheetOfFormerLesson } from './former-lessons';
+import { carOfFormerStudy, sheetOfFormerLesson } from './former-lessons';
 
 const sheets = [
   { code: 'dacia-duster-3', formerCodes: ['dacia-duster-3-en-detail', 'dacia-duster-3'] },
@@ -14,5 +14,22 @@ describe('the sheet of a former lesson (DEC-374)', () => {
 
   it('is none for a lesson of its own, even with the code of a sheet', () => {
     expect(sheetOfFormerLesson('choisir-matelas', sheets)).toBeNull();
+  });
+});
+
+describe('the car of a former case study (CAR-02)', () => {
+  const cars = [
+    { code: 'c3-1', contentType: 'vehicle' as const },
+    { code: 'citroen-c3-1', contentType: 'vehicle' as const },
+    { code: 'matelas', contentType: 'guide' as const },
+  ];
+
+  it('is the longest code that ends the one of the study', () => {
+    expect(carOfFormerStudy('lilian-mrc-citroen-c3-1', cars)).toBe('citroen-c3-1');
+  });
+
+  it('is none for an unknown car, or for a sheet that is not a car', () => {
+    expect(carOfFormerStudy('lea-citroen-c3-11', cars)).toBeNull();
+    expect(carOfFormerStudy('lea-matelas', cars)).toBeNull();
   });
 });

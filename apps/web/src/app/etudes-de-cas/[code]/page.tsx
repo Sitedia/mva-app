@@ -1,16 +1,10 @@
-/** `/etudes-de-cas/<code>`: a case study, a document whose code starts with `etude-` (STUDY-01, DEC-409). */
-import type { Metadata } from 'next';
-import { STUDY_PREFIX } from '@mva/shared';
-import { DocumentRoutePage, documentRouteMetadata } from '@/components/documents/document-page';
+/** `/etudes-de-cas/<code>`: the former page of a case study leads to the sheet of its car (CAR-02, DEC-412). */
+import { permanentRedirect } from 'next/navigation';
+import { readSheetOfFormerStudy } from '@/backend/former-lessons';
 
 type Properties = { params: Promise<{ code: string }> };
 
-export async function generateMetadata({ params }: Properties): Promise<Metadata> {
+export default async function FormerStudyPage({ params }: Properties) {
   const { code } = await params;
-  return documentRouteMetadata(`${STUDY_PREFIX}${code}`, 'fr');
-}
-
-export default async function StudyPage({ params }: Properties) {
-  const { code } = await params;
-  return <DocumentRoutePage code={`${STUDY_PREFIX}${code}`} language="fr" />;
+  permanentRedirect(await readSheetOfFormerStudy(code));
 }

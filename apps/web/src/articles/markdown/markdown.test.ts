@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { addressParts } from './addresses';
+import { chapterBoxes } from './boxes';
 import { splitCaution } from './caution';
 import { slugOf } from './chapters';
 import {
@@ -89,6 +90,42 @@ describe('panoramaNotes (PANO-03)', () => {
     });
     expect(named.data?.hName).toBe('aside');
     expect(plain.data).toBeUndefined();
+  });
+});
+
+describe('chapterBoxes (PAGE-10)', () => {
+  type Node = Parameters<ReturnType<typeof chapterBoxes>>[0];
+  const text = (value: string): Node => ({ type: 'text', value });
+  const quotation = (...children: Node[]): Node => ({
+    type: 'blockquote',
+    children: [
+      { type: 'paragraph', children },
+      { type: 'list', children: [] },
+    ],
+  });
+
+  it('names the box of the strengths, and the one of the warnings as a note, without their markers', () => {
+    const tree = {
+      type: 'root',
+      children: [
+        quotation(text('[!TIP]\n'), { type: 'strong', children: [text('Les atouts')] }),
+        quotation(text('[!CAUTION]')),
+        quotation(text('Une citation')),
+      ],
+    };
+    chapterBoxes()(tree);
+    expect(tree.children).toEqual([
+      {
+        ...quotation(text(''), { type: 'strong', children: [text('Les atouts')] }),
+        data: { hName: 'aside' },
+      },
+      {
+        type: 'blockquote',
+        children: [{ type: 'list', children: [] }],
+        data: { hName: 'aside', hProperties: { role: 'note' } },
+      },
+      quotation(text('Une citation')),
+    ]);
   });
 });
 

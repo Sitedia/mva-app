@@ -39,14 +39,9 @@ export function ArticleBody({
   afterFirstChapter = null,
 }: Properties) {
   return chapters.map((chapter, index) => {
-    const { caution, rest } = splitCaution(chapter.content);
-    const box = caution && (
-      <Box role="note" sx={cautionSx}>
-        <MarkdownText text={caution} shiftHeadings={false} />
-      </Box>
-    );
-    // DEC-411: a chapter made of its warning only has it under its title.
-    const isWarning = rest.trim() === '';
+    // PAGE-07: only the first chapter warns about the photo of the page; PAGE-10: any other warning is in the text.
+    const { caution, rest } =
+      index === 0 ? splitCaution(chapter.content) : { caution: null, rest: chapter.content };
     return (
       <Box
         component="section"
@@ -55,9 +50,12 @@ export function ArticleBody({
         sx={articleSx}
       >
         {index === 0 && actions}
-        {!isWarning && box}
+        {caution && (
+          <Box role="note" sx={cautionSx}>
+            <MarkdownText text={caution} shiftHeadings={false} />
+          </Box>
+        )}
         <h2 id={chapter.id}>{chapter.title}</h2>
-        {isWarning && box}
         <MarkdownText
           text={rest}
           shiftHeadings={false}

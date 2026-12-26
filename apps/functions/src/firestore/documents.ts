@@ -9,7 +9,6 @@ import type {
   DocumentItem,
   DocumentKind,
   DocumentSlugs,
-  DocumentStudy,
   PageVideo,
   PhotoCaution,
   PublishedDocument,
@@ -32,7 +31,6 @@ type LaterFields =
   | 'shows'
   | 'shownOn'
   | 'caution'
-  | 'study'
   | 'method'
   | 'reviewedOn'
   | 'context'
@@ -72,9 +70,6 @@ export type ListedDocument = StoredDocumentItem & {
   pagePhoto?: string | null;
   vehicle?: boolean;
   slugs?: DocumentSlugs;
-  /** STUDY-02, DEC-409: for a case study only. */
-  study?: DocumentStudy | null;
-  videoId?: string | null;
 };
 
 const ITEM_FIELDS = [
@@ -88,6 +83,13 @@ const ITEM_FIELDS = [
   'indexable',
   'rank',
 ];
+
+/** DEC-412: the pages of the case studies left the site; those of a base not yet published again are left out. */
+const FORMER_STUDY = 'etude-';
+
+function isShown(document: { code: string }): boolean {
+  return !document.code.startsWith(FORMER_STUDY);
+}
 
 function documents(language: ContentLanguage) {
   return languageRoot(language).collection('documents');
@@ -136,8 +138,6 @@ export async function writeDocumentList(
     pagePhoto: document.photo ?? null,
     vehicle: document.vehicle ?? false,
     slugs: document.slugs ?? {},
-    study: document.study ?? null,
-    videoId: document.video?.id ?? null,
   }));
   await documentList(language).set({ items, publishedAt: now });
 }
@@ -148,14 +148,17 @@ export async function writeDocumentList(
  */
 export async function readAllDocumentItems(language: ContentLanguage): Promise<ListedDocument[]> {
   const list = await documentList(language).get();
-  if (list.exists) return (list.get('items') ?? []) as ListedDocument[];
+  if (list.exists)
+    return ((list.get('items') ?? []) as ListedDocument[]).filter(item => isShown(item));
   const snapshot = await documents(language)
     .select(...ITEM_FIELDS, 'updatedOn', 'editedOn')
     .get();
-  return snapshot.docs.map(document => {
-    const { updatedOn, editedOn, ...item } = document.data();
-    return { ...item, editedOn: String(editedOn ?? updatedOn) } as ListedDocument;
-  });
+  return snapshot.docs
+    .map(document => {
+      const { updatedOn, editedOn, ...item } = document.data();
+      return { ...item, editedOn: String(editedOn ?? updatedOn) } as ListedDocument;
+    })
+    .filter(item => isShown(item));
 }
 
 /** The tiles of these codes, in the order of the codes; an unknown code is left out. */
@@ -168,13 +171,15 @@ export async function readDocumentItems(
   const snapshots = await getFirestore().getAll(...references, { fieldMask: ITEM_FIELDS });
   return snapshots
     .filter(snapshot => snapshot.exists)
-    .map(snapshot => snapshot.data() as StoredDocumentItem);
+    .map(snapshot => snapshot.data() as StoredDocumentItem)
+    .filter(item => isShown(item));
 }
 
 export async function readDocument(
   language: ContentLanguage,
   code: string,
 ): Promise<StoredDocument | undefined> {
+  if (!isShown({ code })) return undefined;
   const snapshot = await documents(language).doc(code).get();
   return snapshot.exists ? (snapshot.data() as StoredDocument) : undefined;
 }
@@ -206,7 +211,9 @@ export async function readDocumentItemsHolding(
     .where('entities', 'array-contains-any', codes.slice(0, MAX_CONTAINS_VALUES))
     .select(...ITEM_FIELDS, 'entities')
     .get();
-  return snapshot.docs.map(document => document.data() as StoredDocumentHolding);
+  return snapshot.docs
+    .map(document => document.data() as StoredDocumentHolding)
+    .filter(item => isShown(item));
 }
 
 /** VIDEO-05, DEC-359: what Léo reads of the page of a video of the author. */

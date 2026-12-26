@@ -4,7 +4,7 @@
  */
 import { readArticle } from '../firestore/articles.js';
 import { entitiesOf, readDocument } from '../firestore/documents.js';
-import { withoutVideoLinks } from './video-links.js';
+import { plainChapter } from './plain-chapter.js';
 
 export type ContextPage = {
   code: string;
@@ -20,7 +20,7 @@ export async function readContextPage(code: string): Promise<ContextPage | null>
     return {
       code: article.code,
       title: article.title,
-      text: withoutVideoLinks(
+      text: plainChapter(
         article.chapters.map(chapter => `## ${chapter.title}\n${chapter.content}`).join('\n\n'),
       ),
       opener: article.opener ?? null,

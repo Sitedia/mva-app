@@ -39,7 +39,6 @@ function documentOf(code: string, title: string): PublishedDocument {
     formerCodes: [],
     video: null,
     transcript: [],
-    study: null,
     shows: [],
     shownOn: [],
     caution: null,

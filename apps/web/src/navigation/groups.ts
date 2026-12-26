@@ -6,7 +6,7 @@ import type { Language } from '@mva/shared';
 import { staticPathOf } from '@/languages/language-paths';
 import { contentLanguageOf, homePathOf } from '@/languages/languages';
 import { messagesOf } from '@/messages/all';
-import { PATHS, sectionPath } from './paths';
+import { sectionPath } from './paths';
 
 export type NavigationLink = { label: string; path: string };
 
@@ -28,8 +28,6 @@ export function navigationEntries(
     { label: text.home, path: homePathOf(language) },
     { label: text.chat, path: staticPathOf(language, 'chat') },
     { label: text.vehicles, path: sectionPath(content, 'vehicles') },
-    // STUDY-01, DEC-409: the case studies are in French only.
-    ...(language === 'fr' ? [{ label: text.studies, path: PATHS.studies }] : []),
     { label: text.travels, path: sectionPath(content, 'roadtrips') },
     {
       label: text.showrooms,

@@ -84,7 +84,6 @@ export const messages: Messages = {
     showrooms: 'O meu equipamento',
     about: 'Quem sou eu?',
     documents: 'Base de conhecimento',
-    studies: 'Casos práticos',
     account: 'Área de utilizador',
     signedIn: 'Sessão iniciada',
     openMenu: 'Abrir o menu de O meu carro camperizado',
@@ -310,16 +309,12 @@ export const messages: Messages = {
   },
   /** METH-01 to METH-04, DEC-375: « Sources et méthode », how each page is made. */
   method: {
-    /** STUDY-02, DEC-409: what was read in the video of a case study. */
-    study: (count: number) =>
-      `O vídeo foi visto na íntegra, imagem a imagem a intervalos regulares: foram anotados ${count} elementos do equipamento, cada um com o seu minuto.`,
     sentence: (page: MethodPageKind, counts: MethodCounts) =>
       methodSentence(
         'pt-PT',
         {
           sheet: 'Este guia baseia-se',
           lesson: 'Esta lição baseia-se',
-          study: 'Este caso prático baseia-se',
           page: 'Esta página baseia-se',
         }[page],
         [
@@ -432,24 +427,16 @@ export const messages: Messages = {
     testimoniesTitle: 'Testemunhos',
     related: 'Noções relacionadas',
     products: 'O equipamento',
-    // STUDY-01, DEC-409: the section of the case studies.
-    studies: 'Casos práticos',
-    backToStudies: 'Voltar aos casos práticos',
-    strengths: 'Os pontos fortes desta adaptação',
-    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude', page: number) => {
+    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
       const title = {
         lecon: 'As lições do carro camperizado',
         temoignages: 'Os testemunhos de viajantes em carro camperizado',
         vecus: 'As vivências do autor em carro camperizado',
         video: 'Os vídeos do carro camperizado',
-        etude: 'Casos práticos de carros camperizados pelos donos',
       }[kind];
       return page > 1 ? `${title}, página ${page}` : title;
     },
-    kindDescription: (
-      kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude',
-      page: number,
-    ) => {
+    kindDescription: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
       const description = {
         lecon:
           'As lições da base de conhecimento: cada noção do carro camperizado explicada, com a sua ficha prática.',
@@ -458,8 +445,6 @@ export const messages: Messages = {
         vecus: 'As vivências do autor em carro camperizado, reunidas por tema, tal como as contou.',
         video:
           'Os vídeos do autor, os seus testes em carro camperizado, cada um com a sua transcrição.',
-        etude:
-          'Cada caso segue o vídeo de um viajante que camperizou o carro: o que inspira, o que se adapta e o que não se deve imitar, com as razões.',
       }[kind];
       return page > 1 ? `Página ${page}. ${description}` : description;
     },

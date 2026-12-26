@@ -1,10 +1,10 @@
 /**
  * SEO-10, DEC-376: the Markdown version of a sheet: its text whole, its links whole, its context after it, and a size.
  */
-import type { GetArticleAnswer, GetDocumentAnswer } from '@mva/shared';
+import type { GetArticleAnswer } from '@mva/shared';
 import { describe, expect, it } from 'vitest';
 import { FALLBACK_SHOPS } from '@/articles/shops';
-import { documentMarkdown, sheetMarkdown, type SheetReads } from './markdown-page';
+import { sheetMarkdown, type SheetReads } from './markdown-page';
 
 const SITE = 'https://ma-voiture-amenagee.fr';
 
@@ -122,53 +122,5 @@ describe('sheetMarkdown (SEO-10)', () => {
 
   it('says nothing of the context in a page that has none', () => {
     expect(sheetMarkdown({ ...article, context: null }, reads())).not.toContain('Contexte');
-  });
-});
-
-function study(strengths: string[]): GetDocumentAnswer {
-  return {
-    code: 'etude-lea-duster',
-    kind: 'etude',
-    name: 'Dacia Duster : étude de l’aménagement de Léa',
-    updatedOn: '2026-12-26',
-    reviewedOn: null,
-    description: 'Le Duster de Léa.',
-    goal: null,
-    sections: [
-      { title: 'Un Duster', content: 'Une voiture.', items: [], chip: null },
-      { title: 'Le lit', content: 'Un matelas.', items: [], chip: null },
-    ],
-    products: [],
-    fallbackKit: null,
-    safety: [],
-    themeLinks: [],
-    sources: [],
-    context: null,
-    previous: null,
-    next: { kind: 'article', code: 'buee', name: 'La buée' },
-    related: [],
-    study: { car: 'dacia-duster', observations: 9, strengths, photos: [], illustrates: [] },
-  } as unknown as GetDocumentAnswer;
-}
-
-function written(strengths: string[]): string {
-  return documentMarkdown(study(strengths), {
-    siteUrl: SITE,
-    links: { language: 'fr', slugs: new Map(), untranslated: [] },
-    shops: FALLBACK_SHOPS,
-    testimonies: [],
-    languages: [],
-  });
-}
-
-describe('documentMarkdown (SEO-10)', () => {
-  it('STUDY-02: lists the strengths of a case study between its introduction and its next chapter', () => {
-    expect(written(['Un lit qui se range', 'Une table'])).toContain(
-      'Une voiture.\n\n**Les atouts de cet aménagement**\n\n- Un lit qui se range\n- Une table\n\n## Le lit',
-    );
-  });
-
-  it('STUDY-02: says nothing of the strengths of a page without any', () => {
-    expect(written([])).not.toContain('Les atouts');
   });
 });

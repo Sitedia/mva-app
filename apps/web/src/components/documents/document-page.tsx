@@ -6,8 +6,7 @@
  * the gear after the first one when its text shows no product (DOC-17), then its folded panels, « Sécurité », « Témoignages », « Notions
  * liées » and « Sources », its notice, « Sauvegarder », and « Continuer la lecture ». A page of testimonies or of lived
  * experiences shows them all, after its sections. DEC-303: the same pages in a full language, under
- * `/<language>/knowledge/<code>`, in the language of the document. STUDY-02, DEC-409: a case study has no image at its
- * head: its introduction, then the video of the traveller, then its chapters.
+ * `/<language>/knowledge/<code>`, in the language of the document.
  */
 import { panelSx } from '@/components/articles/prose';
 import { pageTitle } from '@/seo/page-title';
@@ -26,7 +25,6 @@ import {
   frenchCodeOf,
   isSlugOf,
   type ContentLanguage,
-  type DocumentKind,
   type GetDocumentAnswer,
   type Shop,
 } from '@mva/shared';
@@ -49,25 +47,18 @@ import {
   SourcesPanel,
   TestimoniesPanel,
 } from '@/components/chat/page-panels';
-import type { TextTiles } from '@/components/articles/markdown-content';
-import { listAllArticles } from '@/backend/articles';
 import { getDocument } from '@/backend/documents';
 import { readShops } from '@/backend/shops';
 import { readSheetOfFormerLesson } from '@/backend/former-lessons';
 import { readSheetSlugs } from '@/backend/translations';
-import { listPhotos } from '@/backend/travels';
-import type { MethodPageKind } from '@/text/method-sentence';
 import { DetailPage } from '@/components/layout/detail-page';
 import { Fold, FoldLine, Folds } from '@/components/layout/fold';
 import { Section } from '@/components/layout/section';
 import { lessonTestimonies } from '@/components/testimonies/page-testimonies';
-import { PhotoMosaic } from '@/components/travels/photo-mosaic';
-import { PhotoSlideshow } from '@/components/travels/photo-slideshow';
-import { photoSlide } from '@/components/travels/slides';
 import { sheetPath, staticPathOf } from '@/languages/language-paths';
 import { messagesOf } from '@/messages/all';
 import { homePathOf } from '@/languages/languages';
-import { PATHS, documentPath, photoPath, sectionPath } from '@/navigation/paths';
+import { documentPath, photoPath, sectionPath } from '@/navigation/paths';
 import { readSettings } from '@/settings/settings';
 import { localDate } from '@/text/dates';
 import { documentChapters, hrefOf, linkedDocumentPath, testimonyBlocks } from './document-chapters';
@@ -154,10 +145,7 @@ export async function DocumentPage({
   const text = messages.documents;
   const slugs = await readSheetSlugs(language);
   const links = { language, slugs, untranslated: document.untranslatedLinks };
-  const isStudy = document.kind === 'etude';
   const list = sectionPath(language, 'knowledge');
-  const tiles = isStudy ? await sheetTiles(document) : null;
-  const studied = (document.study?.photos ?? []).flatMap(name => tiles?.photos?.get(name) ?? []);
   const testimonies = lessonTestimonies(document, links);
   return (
     <DetailPage
@@ -192,15 +180,10 @@ export async function DocumentPage({
       <ArticleBody
         chapters={documentChapters(document, language)}
         productLinks={document.products}
-        {...(tiles && { tiles })}
         actions={
           <>
             <PageActions
-              back={
-                isStudy
-                  ? { href: PATHS.studies, text: text.backToStudies }
-                  : { href: list, text: text.back }
-              }
+              back={{ href: list, text: text.back }}
               // DOC-11: the lesson before and the page after it in the path of its pillar.
               previous={
                 document.previous && {
@@ -218,35 +201,27 @@ export async function DocumentPage({
             {document.video && document.kind !== 'video' && (
               <VideoFacade video={document.video} title={document.title} />
             )}
-            {/* STUDY-02: the photos that the study reads. */}
-            {studied.length > 0 && (
-              <PhotoSlideshow photos={studied.map(photo => photoSlide(photo, language))}>
-                <PhotoMosaic photos={studied} language={language} />
-              </PhotoSlideshow>
-            )}
-            <Strengths lines={document.study?.strengths ?? []} title={text.strengths} />
             {/* DOC-17: the list of the gear of the author when the text shows no product. */}
             {document.fallbackKit && <KitTile kit={document.fallbackKit} shops={shops} />}
           </>
         }
       />
       {document.kind === 'video' && <Transcript document={document} language={language} />}
-      {(document.kind === 'temoignages' || document.kind === 'vecus') && (
+      {document.kind !== 'lecon' && document.kind !== 'video' && (
         <AllTestimonies document={document} language={language} />
       )}
       <MethodText
-        page={METHOD_PAGES[document.kind]}
+        page={document.kind === 'lecon' ? 'lesson' : 'page'}
         language={language}
         method={document.method}
         testimonies={testimonies}
         sources={document.sources}
         reviewedOn={document.reviewedOn}
-        observations={document.study?.observations}
       />
       <Folds>
         <MethodPanel method={document.method} />
         <SafetyPanel warnings={document.safety} />
-        {(document.kind === 'lecon' || isStudy) && (
+        {document.kind === 'lecon' && (
           <TestimoniesPanel
             testimonies={testimonies}
             more={document.themeLinks.map(link => ({
@@ -289,44 +264,8 @@ export async function DocumentPage({
   );
 }
 
-/** STUDY-02, DEC-411: what the conversion does well, in the box of a short answer. */
-function Strengths({ lines, title }: { lines: string[]; title: string }) {
-  if (lines.length === 0) return null;
-  return (
-    <aside>
-      <strong>{title}</strong>
-      <ul>
-        {lines.map(line => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-    </aside>
-  );
-}
-
-/** METH-01, STUDY-02: how the method of a page names it. */
-const METHOD_PAGES: Record<DocumentKind, MethodPageKind> = {
-  lecon: 'lesson',
-  etude: 'study',
-  temoignages: 'page',
-  vecus: 'page',
-  video: 'page',
-};
-
-/** STUDY-02: the sheets that a case study names alone on a line, as tiles (TILE-01). */
-async function sheetTiles(document: GetDocumentAnswer): Promise<TextTiles> {
-  const text = document.sections.map(section => section.content ?? '').join('\n');
-  const [articles, photos] = await Promise.all([listAllArticles('guide'), listPhotos(true, 'fr')]);
-  return {
-    articles: articles.filter(article => text.includes(`](/${article.code})`)),
-    kits: [],
-    photos: new Map(photos.items.map(photo => [photo.name, photo])),
-  };
-}
-
 /** DOC-16: the photo of the author at the head of the page, else the illustration of its car, else nothing. */
 function headerOf(document: GetDocumentAnswer) {
-  if (document.kind === 'etude') return null;
   if (document.photo) return <HeaderImage image={photoImage(document.photo)} />;
   if (document.image) return <HeaderImage image={articleImage(document)} />;
   return null;
@@ -411,7 +350,7 @@ function structuredData(document: GetDocumentAnswer, language: ContentLanguage):
   const path = documentPath(document.code, language);
   const url = `${siteUrl}${path}`;
   const lesson =
-    document.kind === 'lecon' || document.kind === 'etude'
+    document.kind === 'lecon'
       ? articleOf(document, url, language)
       : collectionOf(document, url, language);
   return {
@@ -429,15 +368,12 @@ function structuredData(document: GetDocumentAnswer, language: ContentLanguage):
       breadcrumbList(
         [
           { name: messages.site.name, path: homePathOf(language) },
-          document.kind === 'etude'
-            ? { name: messages.documents.studies, path: PATHS.studies }
-            : { name: messages.documents.title, path: sectionPath(language, 'knowledge') },
+          { name: messages.documents.title, path: sectionPath(language, 'knowledge') },
           { name: document.name, path },
         ],
         siteUrl,
       ),
-      // STUDY-02: the video of another traveller has no structured data of its own.
-      ...(document.video && document.kind !== 'video' && document.kind !== 'etude'
+      ...(document.video && document.kind !== 'video'
         ? [videoObject(document.video, document, siteUrl)]
         : []),
     ],

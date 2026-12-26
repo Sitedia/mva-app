@@ -84,7 +84,6 @@ export const messages: Messages = {
     showrooms: 'My gear',
     about: 'About me',
     documents: 'Knowledge base',
-    studies: 'Case studies',
     account: 'User area',
     signedIn: 'You are signed in',
     openMenu: 'Open the My Car Camper menu',
@@ -305,16 +304,12 @@ export const messages: Messages = {
   },
   /** METH-01 to METH-04, DEC-375: « Sources et méthode », how each page is made. */
   method: {
-    /** STUDY-02, DEC-409: what was read in the video of a case study. */
-    study: (count: number) =>
-      `The whole video was reviewed, frame by frame at regular intervals: ${count} features of the conversion were noted, each with its time.`,
     sentence: (page: MethodPageKind, counts: MethodCounts) =>
       methodSentence(
         'en-GB',
         {
           sheet: 'This guide is drawn',
           lesson: 'This lesson is drawn',
-          study: 'This case study is drawn',
           page: 'This page is drawn',
         }[page],
         [
@@ -425,24 +420,16 @@ export const messages: Messages = {
     testimoniesTitle: 'Testimonies',
     related: 'Related notions',
     products: 'The gear',
-    // STUDY-01, DEC-409: the section of the case studies.
-    studies: 'Case studies',
-    backToStudies: 'Back to the case studies',
-    strengths: 'The strengths of this conversion',
-    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude', page: number) => {
+    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
       const title = {
         lecon: 'Lessons on the converted car',
         temoignages: 'Testimonies of travellers in converted cars',
         vecus: "The author's experiences in a converted car",
         video: 'Videos of the converted car',
-        etude: 'Case studies of camper cars built by their owners',
       }[kind];
       return page > 1 ? `${title}, page ${page}` : title;
     },
-    kindDescription: (
-      kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude',
-      page: number,
-    ) => {
+    kindDescription: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
       const description = {
         lecon:
           'The lessons of the knowledge base: each notion of the converted car explained, with its practical guide.',
@@ -450,8 +437,6 @@ export const messages: Messages = {
           'Testimonies of travellers in converted cars, grouped by theme: what they do, what sets them apart, what they recommend.',
         vecus: "The author's experiences in a converted car, grouped by theme, as he told them.",
         video: "The author's videos, his tests in a converted car, each with its transcript.",
-        etude:
-          'Each case study follows the video of a traveller who converted their car: what inspires, what to adapt and what not to copy, with the reasons.',
       }[kind];
       return page > 1 ? `Page ${page}. ${description}` : description;
     },

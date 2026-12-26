@@ -1,0 +1,33 @@
+/**
+ * PAGE-10, DEC-412: a remark plugin that turns a quotation that starts with `[!TIP]` or `[!CAUTION]` into a box of the
+ * chapter, an `<aside>`: what a conversion does well, or what nobody should copy (a note). The marker is never shown.
+ */
+type TextNode = {
+  type: string;
+  value?: string;
+  data?: { hName?: string; hProperties?: { role: string } };
+  children?: TextNode[];
+};
+
+const MARKER = /^\[!(TIP|CAUTION)\](?:\r?\n|$)/;
+
+function boxes(tree: TextNode): void {
+  const quotations = (tree.children ?? []).filter(block => block.type === 'blockquote');
+  for (const block of quotations) {
+    const opening = block.children?.[0];
+    const words = opening?.children?.[0];
+    const marker = MARKER.exec(words?.value ?? '');
+    if (!opening || !words || !marker) continue;
+    words.value = words.value?.slice(marker[0].length) ?? '';
+    // A marker alone on its line before a list leaves an empty paragraph.
+    if (words.value === '' && opening.children?.length === 1) block.children?.shift();
+    block.data = {
+      hName: 'aside',
+      ...(marker[1] === 'CAUTION' && { hProperties: { role: 'note' } }),
+    };
+  }
+}
+
+export function chapterBoxes() {
+  return boxes;
+}
