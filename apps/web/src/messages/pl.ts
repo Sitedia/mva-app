@@ -372,7 +372,7 @@ export const messages: Messages = {
       fire: 'w samochodzie kuchenka lub płomień grozi pożarem i zatruciem tlenkiem węgla, gazem niewidocznym i bezwonnym; kuchenkę zapala się tylko na zewnątrz.',
       heater:
         'ogrzewanie gazowe, naftowe lub z otwartym płomieniem w kabinie grozi zatruciem tym samym gazem; śpiwór na duży mróz i termofor grzeją bez tego ryzyka.',
-      wood: 'przy zderzeniu deska się nie ugina i staje się pociskiem w kabinie, nawet dobrze zamocowana; zastępują ją półsztywny mostek między siedzeniami i miękkie torby.',
+      wood: 'na postoju deska może podpierać łóżko; przed jazdą chowa się ją i blokuje w bagażniku, przy podniesionym oparciu tylnej kanapy. Zostawiona w kabinie nie ugina się przy zderzeniu i staje się pociskiem, nawet dobrze zamocowana; zastępują ją półsztywny mostek między siedzeniami i miękkie torby.',
     },
     safetySources: 'Kilka źródeł (po francusku, angielsku i niemiecku):',
     philosophyTitle: 'Filozofia strony: „No-kit”',
@@ -713,12 +713,13 @@ Za tą samą zgodą strona wczytuje też Google Analytics, narzędzie statystycz
   },
   safetySign: {
     title: 'Bezpieczeństwo w aucie kempingowym',
+    more: 'Dowiedz się więcej',
     rules: {
       windows: 'Szyby zawsze uchylone',
       engine: 'Silnik wyłączony',
       fire: 'Zakaz gazu i ognia',
       heater: 'Bez ogrzewania dodatkowego',
-      wood: 'Bez drewnianych desek',
+      wood: 'Bez desek podczas jazdy',
     },
   },
 };

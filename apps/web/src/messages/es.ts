@@ -374,7 +374,7 @@ export const messages: Messages = {
       fire: 'dentro del coche, un hornillo o una llama expone a un incendio y al monóxido de carbono, un gas invisible e inodoro; el hornillo solo se enciende fuera.',
       heater:
         'una estufa de gas, de queroseno o de llama en el habitáculo expone al mismo gas; un saco para mucho frío y una bolsa de agua caliente abrigan sin ese riesgo.',
-      wood: 'en un choque, una tabla no se dobla y se convierte en un proyectil dentro del habitáculo, aunque esté bien sujeta; un puente de asientos semirrígido y bolsas blandas la sustituyen.',
+      wood: 'una tabla puede sostener la cama con el coche parado; antes de circular, se guarda bien calzada en el maletero, con el respaldo trasero levantado. Si se queda en el habitáculo, no se dobla en un choque y se convierte en un proyectil, aunque esté bien sujeta; un puente de asientos semirrígido y bolsas blandas la sustituyen.',
     },
     safetySources: 'Algunas fuentes (en francés, inglés y alemán):',
     philosophyTitle: 'La filosofía del sitio: el «No-kit»',
@@ -714,12 +714,13 @@ Con el mismo consentimiento, el sitio carga también Google Analytics, la herram
   },
   safetySign: {
     title: 'Seguridad en coche camperizado',
+    more: 'Más información',
     rules: {
       windows: 'Ventanas siempre entreabiertas',
       engine: 'Motor apagado',
       fire: 'Prohibido gas y fuego',
       heater: 'Sin calefacción auxiliar',
-      wood: 'Sin tablas de madera',
+      wood: 'Sin tablas al circular',
     },
   },
 };

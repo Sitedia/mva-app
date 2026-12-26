@@ -193,7 +193,7 @@ export async function DocumentPage({
               }
               next={{ href: hrefOf(document.next, links), label: document.next.name }}
             />
-            <SafetySign messages={messages.safetySign} />
+            <SafetySign messages={messages.safetySign} reasons={messages.markdown.safetyReasons} />
           </>
         }
         afterFirstChapter={

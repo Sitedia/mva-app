@@ -423,7 +423,7 @@ export const messages = {
       fire: "dans la voiture, un réchaud ou une flamme expose à l'incendie et au monoxyde de carbone, un gaz invisible et inodore ; le réchaud ne s'allume que dehors.",
       heater:
         "un chauffage à gaz, à pétrole ou à flamme dans l'habitacle expose au même gaz ; un duvet grand froid et une bouillotte tiennent chaud sans ce risque.",
-      wood: "lors d'un choc, une planche ne plie pas et devient un projectile dans l'habitacle, même bien arrimée ; un pont de siège semi-rigide et des sacs souples la remplacent.",
+      wood: "une planche peut porter le lit à l'arrêt ; avant de rouler, elle se range et se cale dans le coffre, banquette relevée. Laissée dans l'habitacle, elle ne plie pas lors d'un choc et devient un projectile, même bien arrimée ; un pont de siège semi-rigide et des sacs souples la remplacent.",
     },
     safetySources: 'Quelques sources :',
     philosophyTitle: 'La philosophie du site, le « No-kit »',
@@ -705,12 +705,13 @@ export const messages = {
   },
   safetySign: {
     title: 'La sécurité en voiture aménagée',
+    more: 'En savoir plus',
     rules: {
       windows: 'Vitres toujours entrouvertes',
       engine: 'Moteur éteint',
       fire: 'Gaz et feu interdits',
       heater: 'Pas de chauffage auxiliaire',
-      wood: 'Pas de planches en bois',
+      wood: 'Pas de planche en roulant',
     },
   },
 };

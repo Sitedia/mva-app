@@ -371,7 +371,7 @@ export const messages: Messages = {
       fire: 'dentro do carro, um fogareiro ou uma chama expõe a um incêndio e ao monóxido de carbono, um gás invisível e inodoro; o fogareiro só se acende lá fora.',
       heater:
         'um aquecedor a gás, a petróleo ou de chama no habitáculo expõe ao mesmo gás; um saco-cama para muito frio e um saco de água quente aquecem sem esse risco.',
-      wood: 'num choque, uma tábua não dobra e torna-se um projétil no habitáculo, mesmo bem presa; uma ponte entre bancos semirrígida e sacos moles substituem-na.',
+      wood: 'com o carro parado, uma tábua pode suportar a cama; antes de conduzir, arruma-se bem calçada na bagageira, com o encosto traseiro levantado. Se ficar no habitáculo, não dobra num choque e torna-se um projétil, mesmo bem presa; uma ponte entre bancos semirrígida e sacos moles substituem-na.',
     },
     safetySources: 'Algumas fontes (em francês, inglês e alemão):',
     philosophyTitle: 'A filosofia do site: o «No-kit»',
@@ -713,12 +713,13 @@ Com o mesmo consentimento, o site carrega também o Google Analytics, a ferramen
   },
   safetySign: {
     title: 'Segurança em carro camperizado',
+    more: 'Saber mais',
     rules: {
       windows: 'Vidros sempre entreabertos',
       engine: 'Motor desligado',
       fire: 'Proibido gás e fogo',
       heater: 'Sem aquecimento auxiliar',
-      wood: 'Sem tábuas de madeira',
+      wood: 'Sem tábuas em andamento',
     },
   },
 };

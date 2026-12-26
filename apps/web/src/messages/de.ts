@@ -373,7 +373,7 @@ export const messages: Messages = {
       fire: 'im Auto drohen durch einen Kocher oder eine Flamme Brand und Vergiftung durch Kohlenmonoxid, ein unsichtbares, geruchloses Gas; der Kocher wird nur draußen angezündet.',
       heater:
         'eine Heizung mit Gas, Petroleum oder Flamme im Innenraum setzt dasselbe Gas frei; ein Winterschlafsack und eine Wärmflasche halten ohne dieses Risiko warm.',
-      wood: 'bei einem Aufprall gibt ein Brett nicht nach und wird im Innenraum zum Geschoss, selbst wenn es gut befestigt ist; eine halbstarre Sitzbrücke und weiche Taschen ersetzen es.',
+      wood: 'im Stand darf ein Brett das Bett tragen; vor der Fahrt kommt es rutschfest in den Kofferraum, mit aufgestellter Rücksitzlehne. Bleibt es im Innenraum, gibt es bei einem Aufprall nicht nach und wird zum Geschoss, selbst wenn es gut befestigt ist; eine halbstarre Sitzbrücke und weiche Taschen ersetzen es.',
     },
     safetySources: 'Einige Quellen (auf Französisch, Englisch und Deutsch):',
     philosophyTitle: 'Die Philosophie der Website: „No-kit“',
@@ -714,12 +714,13 @@ Mit derselben Einwilligung lädt die Website auch Google Analytics, das Statisti
   },
   safetySign: {
     title: 'Sicherheit im Mini-Camper',
+    more: 'Mehr erfahren',
     rules: {
       windows: 'Fenster immer einen Spalt offen',
       engine: 'Motor aus',
       fire: 'Kein Gas oder Feuer',
       heater: 'Keine Zusatzheizung',
-      wood: 'Keine Holzbretter',
+      wood: 'Keine Bretter während der Fahrt',
     },
   },
 };

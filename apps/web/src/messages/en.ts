@@ -366,7 +366,7 @@ export const messages: Messages = {
       fire: 'inside the car, a stove or a flame can cause a fire and carbon monoxide poisoning, an invisible, odourless gas; the stove is only lit outdoors.',
       heater:
         'a gas, paraffin or flame heater inside the car exposes you to the same gas; a cold-weather sleeping bag and a hot-water bottle keep you warm without this risk.',
-      wood: 'in a crash, a plank does not bend and becomes a projectile inside the car, even when firmly secured; a semi-rigid seat bridge and soft bags replace it.',
+      wood: 'a plank can support the bed while parked; before you drive, stow and wedge it in the boot, with the rear seat back up. Left inside the car, it does not bend in a crash and becomes a projectile, even when firmly secured; a semi-rigid seat bridge and soft bags replace it.',
     },
     safetySources: 'Some sources (in French, English and German):',
     philosophyTitle: 'The philosophy of the site: “No-kit”',
@@ -702,12 +702,13 @@ With the same consent, the site also loads Google Analytics, Google's statistics
   },
   safetySign: {
     title: 'Car camping safety',
+    more: 'Learn more',
     rules: {
       windows: 'Windows always cracked open',
       engine: 'Engine off',
       fire: 'No gas or fire',
       heater: 'No auxiliary heater',
-      wood: 'No wooden planks',
+      wood: 'No planks while driving',
     },
   },
 };

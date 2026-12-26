@@ -171,7 +171,7 @@ export async function ArticlePage({
                 next: neighbourOf(article.next, translation),
               })}
             />
-            <SafetySign messages={messages.safetySign} />
+            <SafetySign messages={messages.safetySign} reasons={messages.markdown.safetyReasons} />
           </>
         }
         afterFirstChapter={

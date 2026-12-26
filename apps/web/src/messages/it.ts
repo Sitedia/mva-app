@@ -376,7 +376,7 @@ export const messages: Messages = {
       fire: "in auto, un fornello o una fiamma espone all'incendio e al monossido di carbonio, un gas invisibile e inodore; il fornello si accende solo fuori.",
       heater:
         "una stufa a gas, a petrolio o a fiamma nell'abitacolo espone allo stesso gas; un sacco a pelo per il grande freddo e una borsa dell'acqua calda tengono caldo senza questo rischio.",
-      wood: "in un urto, un'asse non si piega e diventa un proiettile nell'abitacolo, anche se ben fissata; un ponte per sedili semirigido e borse morbide la sostituiscono.",
+      wood: "un'asse può reggere il letto da fermi; prima di guidare, si ripone ben bloccata nel bagagliaio, con lo schienale posteriore rialzato. Lasciata nell'abitacolo, in un urto non si piega e diventa un proiettile, anche se ben fissata; un ponte per sedili semirigido e borse morbide la sostituiscono.",
     },
     safetySources: 'Alcune fonti (in francese, inglese e tedesco):',
     philosophyTitle: 'La filosofia del sito: il «No-kit»',
@@ -715,12 +715,13 @@ Con lo stesso consenso, il sito carica anche Google Analytics, lo strumento di s
   },
   safetySign: {
     title: 'Sicurezza in auto camperizzata',
+    more: 'Per saperne di più',
     rules: {
       windows: 'Finestrini sempre socchiusi',
       engine: 'Motore spento',
       fire: 'Vietati gas e fuoco',
       heater: 'Nessun riscaldamento ausiliario',
-      wood: 'Niente assi di legno',
+      wood: 'Niente assi durante la marcia',
     },
   },
 };

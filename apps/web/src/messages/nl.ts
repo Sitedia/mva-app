@@ -368,7 +368,7 @@ export const messages: Messages = {
       fire: 'in de auto kan een brander of vlam leiden tot brand en vergiftiging door koolmonoxide, een onzichtbaar en geurloos gas; de brander gaat alleen buiten aan.',
       heater:
         'een verwarming op gas, petroleum of met vlam in de auto geeft hetzelfde gas af; een winterslaapzak en een warmwaterkruik houden je warm zonder dit risico.',
-      wood: 'bij een botsing buigt een plank niet en wordt ze een projectiel in de auto, zelfs goed vastgezet; een halfstijve brug tussen de stoelen en zachte tassen vervangen haar.',
+      wood: 'een plank mag het bed dragen als je stilstaat; voor je rijdt, berg je haar klemvast op in de kofferbak, met de achterbankleuning rechtop. Blijft ze in de auto liggen, dan buigt ze niet bij een botsing en wordt ze een projectiel, zelfs goed vastgezet; een halfstijve brug tussen de stoelen en zachte tassen vervangen haar.',
     },
     safetySources: 'Enkele bronnen (in het Frans, Engels en Duits):',
     philosophyTitle: 'De filosofie van de site: ‘No-kit’',
@@ -709,12 +709,13 @@ Met dezelfde toestemming laadt de site ook Google Analytics, de statistiekentool
   },
   safetySign: {
     title: 'Veiligheid in een mini-camper',
+    more: 'Meer weten',
     rules: {
       windows: 'Ramen altijd op een kier',
       engine: 'Motor uit',
       fire: 'Geen gas of vuur',
       heater: 'Geen extra verwarming',
-      wood: 'Geen houten planken',
+      wood: 'Geen planken tijdens het rijden',
     },
   },
 };
