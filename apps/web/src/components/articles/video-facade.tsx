@@ -67,7 +67,7 @@ export function VideoFacade({
     <Box
       component="img"
       src={videoThumbnailPath(video.id)}
-      alt=""
+      alt={title}
       loading="lazy"
       sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
     />
