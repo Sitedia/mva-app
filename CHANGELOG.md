@@ -4,6 +4,19 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## 1.1.3 - 2026-12-26
+
+### Fixed
+
+- A question to Léo asked from a page opened before a new version no longer fails: the page loads itself again and asks it.
+- 70 former addresses that Google still showed as not found lead to the page of their topic.
+- The illustrations made by an AI name the site as their creator, and their terms.
+
+### Changed
+
+- The screenshots of the installation prompt show the site as it is, and weigh 140 KB instead of 1.9 MB.
+- `posthog-js` 1.467.13.
+
 ## 1.1.2 - 2026-12-25
 
 ### Fixed

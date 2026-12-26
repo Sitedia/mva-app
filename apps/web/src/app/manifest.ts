@@ -37,21 +37,21 @@ export default function manifest(): MetadataRoute.Manifest {
     // Captures of the site, in public/screenshots: one wide for the desktop, the others for the phone.
     screenshots: [
       {
-        src: '/screenshots/home-narrow.png',
+        src: '/screenshots/home-narrow.webp',
         sizes: '1080x1920',
-        type: 'image/png',
+        type: 'image/webp',
         label: messages.site.homeTitle,
       },
       {
-        src: '/screenshots/article-narrow.png',
+        src: '/screenshots/article-narrow.webp',
         sizes: '1080x1920',
-        type: 'image/png',
+        type: 'image/webp',
         label: messages.navigation.guides,
       },
       {
-        src: '/screenshots/home-wide.png',
+        src: '/screenshots/home-wide.webp',
         sizes: '1280x800',
-        type: 'image/png',
+        type: 'image/webp',
         form_factor: 'wide',
         label: messages.site.homeTitle,
       },

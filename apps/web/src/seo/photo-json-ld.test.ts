@@ -2,7 +2,7 @@
  * GAL-03: a photo of the author is an `ImageObject` with its creator, its credit, its copyright, and its licence.
  */
 import { describe, expect, it } from 'vitest';
-import { photoObject } from './photo-json-ld';
+import { illustrationObject, photoObject } from './photo-json-ld';
 
 describe('photoObject (GAL-03)', () => {
   it('names the author, the copyright, and the page of the terms', () => {
@@ -38,5 +38,27 @@ describe('photoObject (GAL-03)', () => {
       acquireLicensePage: 'https://ma-voiture-amenagee.fr/conditions-photos',
     });
     expect(photo).not.toHaveProperty('caption');
+  });
+});
+
+describe('illustrationObject (GAL-03, DEC-405)', () => {
+  it('names the site, never the author, and says that an AI made the image', () => {
+    const illustration = illustrationObject(
+      {
+        url: '/images/illustrations/couchage/matelas.webp',
+        width: 1280,
+        height: 720,
+        alt: 'Un matelas',
+      },
+      'https://ma-voiture-amenagee.fr',
+      'Ma Voiture Aménagée',
+    );
+    expect(illustration).toMatchObject({
+      creator: { '@type': 'Organization', name: 'Ma Voiture Aménagée' },
+      copyrightNotice: 'Ma Voiture Aménagée',
+      license: 'https://ma-voiture-amenagee.fr/conditions-photos',
+      acquireLicensePage: 'https://ma-voiture-amenagee.fr/conditions-photos',
+    });
+    expect(JSON.stringify(illustration)).toContain('TrainedAlgorithmicMedia');
   });
 });

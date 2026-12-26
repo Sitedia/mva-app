@@ -78,11 +78,15 @@ export const PHOTO_TERMS: LegalPage = {
   title: 'Conditions d’utilisation des photos',
   description:
     'Les photos de Ma Voiture Aménagée sont celles de son auteur, tous droits réservés : comment demander à en utiliser une.',
-  updated: 'Dernière mise à jour : 23 décembre 2026',
+  updated: 'Dernière mise à jour : 26 décembre 2026',
   body: `
 ## Des photos de l'auteur
 
 Les photos des road trips sont prises par Cédric, l'auteur du site, lors de ses voyages en voiture aménagée. Elles sont protégées par le droit d'auteur : **tous droits réservés**.
+
+## Des illustrations faites par une IA
+
+Les illustrations des fiches, elles, sont générées par une intelligence artificielle pour Ma Voiture Aménagée : ce ne sont pas des photos de l'auteur. Pour en utiliser une, la demande est la même que pour une photo.
 
 ## Ce qui n'est pas permis sans accord
 

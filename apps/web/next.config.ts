@@ -9,6 +9,7 @@ import { RETURNED_PRODUCTS, WITHDRAWN_ARTICLES } from './src/redirects-2026-11-2
 import { FORMER_GUIDES } from './src/redirects-2026-12-14';
 import { RENAMED_GUIDES } from './src/redirects-renamed-guides';
 import { SEARCH_CONSOLE_REDIRECTS } from './src/redirects-2026-12-09';
+import { NOT_FOUND_REDIRECTS } from './src/redirects-2026-12-26';
 
 // App Hosting gives the configuration of the Firebase web app at build time; the workstation sets it itself.
 const firebaseConfig =
@@ -56,6 +57,8 @@ const WITHDRAWN_PAGES = [
   { source: '/guides-pratiques', destination: '/' },
   // DEC-309: the addresses still shown by the Search Console, before the generic rule of /actualites/:code.
   ...SEARCH_CONSOLE_REDIRECTS,
+  // DEC-405: before the generic rule of /base-de-connaissances/:code.
+  ...NOT_FOUND_REDIRECTS,
   { source: '/actualites', destination: '/' },
   { source: '/actualites/:code', destination: '/' },
   ...DIRECT_WITHDRAWN_ARTICLES,

@@ -14,6 +14,8 @@
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import { useEffect, useRef } from 'react';
+import { takeUnsentQuestion } from '@/conversation/unsent-question';
+import { storageOf } from '@/measure/send';
 import { useMessages } from '@/messages/messages-provider';
 import { AnswerActions } from './answer-actions';
 import { AnswerNotice } from './answer-notice';
@@ -65,6 +67,18 @@ export function ChatThread({
     const timer = setTimeout(() => {
       autoSent.current = true;
       void conversation.deliver(question, [], 'prepared');
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // CONV-13: the question kept before the page was loaded again; a page that sends its own question leaves it in the
+  // field.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const unsent = takeUnsentQuestion(storageOf('sessionStorage'));
+      if (unsent === null || unsent === question) return;
+      if (isAutoSent) conversation.setDraft(unsent);
+      else conversation.submit(unsent, 'resent');
     }, 0);
     return () => clearTimeout(timer);
   }, []);

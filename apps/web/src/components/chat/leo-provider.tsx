@@ -7,10 +7,12 @@
  */
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { createContext, use, useEffect, useState, type ReactNode } from 'react';
+import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react';
 import { capturePostHogEvent } from '@/analytics/posthog';
 import { FullScreenWindow } from '@/components/layout/full-screen-window';
+import { takeUnsentQuestion } from '@/conversation/unsent-question';
 import { staticPathOf } from '@/languages/language-paths';
+import { storageOf } from '@/measure/send';
 import { useLanguage, useMessages } from '@/messages/messages-provider';
 import { LeoButton } from './leo-button';
 import { useConversation } from './use-conversation';
@@ -63,6 +65,21 @@ export function LeoProvider({ children }: { children: ReactNode }) {
   const [isOpen, setOpen] = useState(false);
   const conversation = useConversation({ articleCode: page?.articleCode });
   const hasOwnThread = pathname === chatPath;
+
+  // CONV-13: the question kept before the page was loaded again. It leaves on the next turn of the event loop: the page
+  // has hydrated (React refuses a Server Function before, error 441) and has told its context.
+  const askUnsent = useRef<() => void>(() => {});
+  askUnsent.current = () => {
+    const unsent = takeUnsentQuestion(storageOf('sessionStorage'));
+    if (unsent === null) return;
+    setOpen(true);
+    conversation.submit(unsent, 'resent', true);
+  };
+  useEffect(() => {
+    if (hasOwnThread) return;
+    const timer = setTimeout(() => askUnsent.current(), 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   function openEmpty(source: 'launcher' | 'sheet_end'): void {
     open(source);
