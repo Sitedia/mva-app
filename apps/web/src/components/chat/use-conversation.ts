@@ -10,7 +10,6 @@ import { ERROR_CODES, MAX_CONVERSATION_TURNS } from '@mva/shared';
 import { capturePostHogEvent } from '@/analytics/posthog';
 import { askInArticle, type ConversationResult } from '@/chat/conversation-actions';
 import { wasPageReloaded } from '@/conversation/unsent-question';
-import { storageOf } from '@/measure/send';
 import { useMessages } from '@/messages/messages-provider';
 
 /**
@@ -156,12 +155,7 @@ async function sendMessage(
   } catch (error) {
     // CONV-13: the page is older than the site, whose server no longer knows its action. The wait goes on until the page
     // is loaded again, and asks the question itself.
-    const tab = {
-      store: storageOf('sessionStorage'),
-      now: Date.now(),
-      reload: () => location.reload(),
-    };
-    if (wasPageReloaded(error, question, tab)) return new Promise(() => {});
+    if (wasPageReloaded(error, question)) return new Promise(() => {});
     // ANA-11, DEC-275: no answer came back, which isn't a refusal of Léo: most often the reader left the page while
     // waiting, which cancels the request.
     return { kind: 'refusal', question, code: 'REQUEST_FAILED', text: failure, signIn: false };
