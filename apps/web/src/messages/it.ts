@@ -158,6 +158,7 @@ export const messages: Messages = {
     since: (year: number) => `dal ${year}`,
     back: 'Torna alle auto',
     brands: 'Marche',
+    allBrands: 'Tutte',
     otherModels: 'Altri modelli',
     bedLength: (meters: string) => `Letto di ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Letto da ${shortest} a ${longest} m`,
@@ -437,6 +438,7 @@ export const messages: Messages = {
     // STUDY-01, DEC-409: the section of the case studies.
     studies: 'Casi pratici',
     backToStudies: 'Torna ai casi pratici',
+    strengths: 'I punti di forza di questo allestimento',
     kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude', page: number) => {
       const title = {
         lecon: "Le lezioni dell'auto camperizzata",

@@ -181,6 +181,7 @@ export const messages = {
     back: 'Revenir aux voitures',
     // SEO-09: the row of the chips of the brands, the last group, and the line of the figures of a card.
     brands: 'Marques',
+    allBrands: 'Toutes',
     otherModels: 'Autres modèles',
     bedLength: (meters: string) => `Couchage ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Couchage ${shortest} à ${longest} m`,
@@ -487,6 +488,7 @@ export const messages = {
     // STUDY-01, DEC-409: the section of the case studies.
     studies: 'Études de cas pratiques',
     backToStudies: 'Revenir aux études de cas',
+    strengths: 'Les atouts de cet aménagement',
     kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude', page: number) => {
       const title = {
         lecon: 'Les leçons de la voiture aménagée',

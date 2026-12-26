@@ -6,7 +6,7 @@ import type { ArticleItem } from '@mva/shared';
 import { slugOf } from './markdown/chapters';
 
 export type VehicleGroup<Vehicle> = {
-  /** The anchor of its section, read from its title (`#dacia`). */
+  /** The name of its section, read from its title (`dacia`), also in the address of its filter. */
   id: string;
   title: string;
   /** False for the last group, the sheets without a brand. */
@@ -36,6 +36,15 @@ export function vehicleGroups<Vehicle extends { item: Pick<ArticleItem, 'title' 
     .toSorted((first, second) => first.localeCompare(second, locale))
     .map(brand => groupOf(brand, true, byBrand.get(brand) ?? []));
   return others.length > 0 ? [...groups, groupOf(otherTitle, false, others)] : groups;
+}
+
+/** SEO-09, DEC-411: the group of the brand in the address (`?marque=dacia`), else every group. */
+export function groupsOfBrand<Vehicle>(
+  groups: VehicleGroup<Vehicle>[],
+  brand: string | string[] | undefined,
+): VehicleGroup<Vehicle>[] {
+  const chosen = groups.filter(group => group.isBrand && group.id === brand);
+  return chosen.length > 0 ? chosen : groups;
 }
 
 function groupOf<Vehicle>(

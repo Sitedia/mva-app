@@ -666,7 +666,13 @@ describe('list-sheet-lessons', () => {
       documentOf(code, 9, {
         kind: 'etude',
         video,
-        study: { car, observations: 20, photos: [], illustrates },
+        study: {
+          car,
+          observations: 20,
+          strengths: ['Le lit se range dans le coffre'],
+          photos: [],
+          illustrates,
+        },
       });
 
     beforeEach(async () => {

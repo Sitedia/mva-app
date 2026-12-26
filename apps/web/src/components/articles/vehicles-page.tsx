@@ -1,7 +1,7 @@
 /**
  * `/vehicules` (DEC-282, SEO-05): the hub page of all published vehicle model guides (`contentType === 'vehicle'`),
  * so that every vehicle sheet receives internal links from the header and footer instead of being discoverable through
- * `sitemap.xml` alone. SEO-09 (DEC-353): grouped by brand, a row of chips leading to the brands, and on each card the
+ * `sitemap.xml` alone. SEO-09 (DEC-353): grouped by brand, a row of chips that filter on a brand (DEC-411), and on each card the
  * length of its bed and its seats. DEC-303: the same page in a full language, `/<language>/vehicles`,
  * listing the translated vehicle sheets.
  */
@@ -10,7 +10,7 @@ import Stack from '@mui/material/Stack';
 import type { Metadata } from 'next';
 import type { ArticleItem, ContentLanguage, ForeignLanguage } from '@mva/shared';
 import { vehicleFigureList } from '@/articles/vehicle-figures';
-import { vehicleGroups, type VehicleGroup } from '@/articles/vehicle-groups';
+import { groupsOfBrand, vehicleGroups, type VehicleGroup } from '@/articles/vehicle-groups';
 import { listAllArticles } from '@/backend/articles';
 import { listTranslations } from '@/backend/translations';
 import { listPhotos } from '@/backend/travels';
@@ -24,7 +24,12 @@ import { alternatesOf, contentPaths } from '@/seo/alternates';
 import { breadcrumbList } from '@/seo/breadcrumb-json-ld';
 import { openGraphOf, twitterOf } from '@/seo/open-graph';
 import { pageTitle } from '@/seo/page-title';
+import type { Messages } from '@/messages/fr';
 import { readSettings } from '@/settings/settings';
+import { LinkBehaviour } from '@/theme/theme';
+
+/** The brand of a filtered list, in its address (`/vehicules?marque=dacia`), the same in every language. */
+const BRAND_PARAMETER = 'marque';
 
 type Vehicle = { item: ArticleItem; href: string };
 
@@ -69,7 +74,13 @@ async function translatedVehicles(language: ForeignLanguage): Promise<Vehicle[]>
     .map(item => ({ item, href: translationPath(language, item.code) }));
 }
 
-export async function VehiclesPage({ language }: { language: ContentLanguage }) {
+export async function VehiclesPage({
+  language,
+  parameters = {},
+}: {
+  language: ContentLanguage;
+  parameters?: Record<string, string | string[] | undefined>;
+}) {
   const { vehicles: text, site } = messagesOf(language);
   const [groups, { items }] = await Promise.all([
     vehicleGroupsOf(language),
@@ -84,6 +95,7 @@ export async function VehiclesPage({ language }: { language: ContentLanguage }) 
     };
   };
   const vehicles = groups.flatMap(group => group.vehicles);
+  const shown = groupsOfBrand(groups, parameters[BRAND_PARAMETER]);
   // Until the corpus sends the brands, one list, without a lone heading « Autres modèles ».
   const hasBrands = groups.some(group => group.isBrand);
   const { siteUrl } = readSettings();
@@ -92,11 +104,18 @@ export async function VehiclesPage({ language }: { language: ContentLanguage }) 
       measure={{ page: 'list', slug: 'vehicules' }}
       title={text.title}
       intro={<p>{text.intro(vehicles.length)}</p>}
-      before={<BrandChips groups={groups} label={text.brands} />}
+      before={
+        <BrandChips
+          groups={groups}
+          shown={shown}
+          path={sectionPath(language, 'vehicles')}
+          text={text}
+        />
+      }
       items={hasBrands ? [] : vehicles.map(vehicle => cardOf(vehicle))}
       sections={
         hasBrands
-          ? groups.map(group => ({
+          ? shown.map(group => ({
               id: group.id,
               title: group.title,
               items: group.vehicles.map(vehicle => cardOf(vehicle)),
@@ -109,26 +128,54 @@ export async function VehiclesPage({ language }: { language: ContentLanguage }) 
   );
 }
 
-/** SEO-09: one outlined chip per brand, a link to its section that works without JavaScript. */
-function BrandChips({ groups, label }: { groups: VehicleGroup<Vehicle>[]; label: string }) {
+/**
+ * SEO-09, DEC-411: « Toutes », then one chip per brand, each the address of the list filtered on it: a link that works
+ * without JavaScript, and an entry of the history to which the back button comes back from a sheet. An anchor
+ * (`#dacia`) made an entry that Next.js doesn't know: the back button changed the address and left the sheet on screen.
+ */
+function BrandChips({
+  groups,
+  shown,
+  path,
+  text,
+}: {
+  groups: VehicleGroup<Vehicle>[];
+  shown: VehicleGroup<Vehicle>[];
+  path: string;
+  text: Messages['vehicles'];
+}) {
   const brands = groups.filter(group => group.isBrand);
   if (brands.length === 0) return null;
+  const isFiltered = shown.length < groups.length;
+  const chips = [
+    { label: text.allBrands, href: path, isCurrent: !isFiltered },
+    ...brands.map(group => ({
+      label: group.title,
+      href: `${path}?${BRAND_PARAMETER}=${group.id}`,
+      isCurrent: isFiltered && shown.includes(group),
+    })),
+  ];
   return (
     <Stack
       component="nav"
-      aria-label={label}
+      aria-label={text.brands}
       direction="row"
       useFlexGap
       sx={{ flexWrap: 'wrap', justifyContent: 'center', gap: 1 }}
     >
-      {brands.map(group => (
+      {chips.map(({ label, href, isCurrent }) => (
         <Chip
-          key={group.id}
-          component="a"
-          href={`#${group.id}`}
+          key={href}
+          component={LinkBehaviour}
+          href={href}
+          scroll={false}
+          // The filtered lists have no address of their own for the search engines (their canonical is the whole list).
+          rel="nofollow"
           clickable
-          variant="outlined"
-          label={group.title}
+          label={label}
+          {...(isCurrent
+            ? { color: 'primary' as const, 'aria-current': 'true' as const }
+            : { variant: 'outlined' as const })}
         />
       ))}
     </Stack>

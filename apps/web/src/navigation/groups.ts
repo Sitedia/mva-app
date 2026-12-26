@@ -28,6 +28,8 @@ export function navigationEntries(
     { label: text.home, path: homePathOf(language) },
     { label: text.chat, path: staticPathOf(language, 'chat') },
     { label: text.vehicles, path: sectionPath(content, 'vehicles') },
+    // STUDY-01, DEC-409: the case studies are in French only.
+    ...(language === 'fr' ? [{ label: text.studies, path: PATHS.studies }] : []),
     { label: text.travels, path: sectionPath(content, 'roadtrips') },
     {
       label: text.showrooms,
@@ -36,8 +38,6 @@ export function navigationEntries(
     },
     { label: text.about, path: staticPathOf(language, 'about') },
     { label: text.documents, path: sectionPath(content, 'knowledge') },
-    // STUDY-01, DEC-409: the case studies are in French only.
-    ...(language === 'fr' ? [{ label: text.studies, path: PATHS.studies }] : []),
   ];
 }
 

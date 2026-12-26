@@ -15,11 +15,11 @@ describe('navigationEntries (NAV-05, DEC-334)', () => {
       ['Fiches pratiques', '/'],
       ['Créer mon aménagement', '/creer-mon-amenagement'],
       ['Voitures aménageables', '/vehicules'],
+      ['Études de cas pratiques', '/etudes-de-cas'],
       ['Photos des sorties', '/road-trips'],
       ['Mon matériel', '/tests-materiel'],
       ['Qui suis-je ?', '/qui-suis-je'],
       ['Base de connaissances', '/savoir'],
-      ['Études de cas pratiques', '/etudes-de-cas'],
     ]);
   });
 
@@ -49,9 +49,9 @@ describe('menuSections (NAV-02)', () => {
       links.map(link => link.path),
     );
     expect(sections).toEqual([
-      ['/', '/creer-mon-amenagement', '/vehicules', '/road-trips'],
+      ['/', '/creer-mon-amenagement', '/vehicules', '/etudes-de-cas', '/road-trips'],
       ['/tests-materiel/amazon', '/tests-materiel/decathlon'],
-      ['/qui-suis-je', '/savoir', '/etudes-de-cas'],
+      ['/qui-suis-je', '/savoir'],
     ]);
   });
 

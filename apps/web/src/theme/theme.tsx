@@ -21,7 +21,7 @@ declare module '@mui/material/styles' {
  * `next/link` for the links and the buttons of MUI (a function, so it lives in this client module). NAV-08, DEC-311:
  * never prefetched, for every visitor alike: the robots of the search engines loaded each link seen in a page.
  */
-function LinkBehaviour(props: ComponentProps<typeof NextLink>) {
+export function LinkBehaviour(props: ComponentProps<typeof NextLink>) {
   return <NextLink prefetch={false} {...props} />;
 }
 

@@ -11,11 +11,17 @@ base breaks, the second for a feature, the third for a fix.
 - The safety sign at the top of the pages has a link « En savoir plus », which gives the reason of each rule.
 - Case studies of cars converted by their owners, under « Études de cas pratiques », linked from the sheets of the cars.
 - The sheet of a car names the other generations of its model.
+- The list of the cars filters on a brand, in its address.
 
 ### Changed
 
 - The rule about planks bears on the road only: a plank may carry the bed while the car is parked, then travels in the
   boot, the rear seat up.
+- The cross that closes the menu and the windows stands out on both themes.
+
+### Fixed
+
+- The back button of the browser goes from the sheet of a car to the list of its brand.
 
 ## 1.2.1 - 2026-12-26
 

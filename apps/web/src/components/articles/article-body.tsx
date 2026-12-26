@@ -40,6 +40,13 @@ export function ArticleBody({
 }: Properties) {
   return chapters.map((chapter, index) => {
     const { caution, rest } = splitCaution(chapter.content);
+    const box = caution && (
+      <Box role="note" sx={cautionSx}>
+        <MarkdownText text={caution} shiftHeadings={false} />
+      </Box>
+    );
+    // DEC-411: a chapter made of its warning only has it under its title.
+    const isWarning = rest.trim() === '';
     return (
       <Box
         component="section"
@@ -48,12 +55,9 @@ export function ArticleBody({
         sx={articleSx}
       >
         {index === 0 && actions}
-        {caution && (
-          <Box role="note" sx={cautionSx}>
-            <MarkdownText text={caution} shiftHeadings={false} />
-          </Box>
-        )}
+        {!isWarning && box}
         <h2 id={chapter.id}>{chapter.title}</h2>
+        {isWarning && box}
         <MarkdownText
           text={rest}
           shiftHeadings={false}

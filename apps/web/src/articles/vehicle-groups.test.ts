@@ -1,7 +1,7 @@
 /** SEO-09 (DEC-353): the vehicle sheets of `/vehicules` grouped by brand. */
 import type { ArticleItem } from '@mva/shared';
 import { describe, expect, it } from 'vitest';
-import { vehicleGroups } from './vehicle-groups';
+import { groupsOfBrand, vehicleGroups } from './vehicle-groups';
 
 function vehicle(title: string, brand: string | null) {
   const item = { title, vehicle: brand === null ? null : { brand } } as ArticleItem;
@@ -45,5 +45,23 @@ describe('vehicleGroups', () => {
 
   it('SEO-09: has no group without any sheet', () => {
     expect(vehicleGroups([], 'fr-FR', 'Autres modèles')).toEqual([]);
+  });
+});
+
+describe('groupsOfBrand', () => {
+  const groups = vehicleGroups(
+    [vehicle('Dacia Jogger', 'Dacia'), vehicle('Renault Kangoo 3', 'Renault'), vehicle('X', null)],
+    'fr-FR',
+    'Autres modèles',
+  );
+
+  it('SEO-09: keeps the brand of the address only', () => {
+    expect(groupsOfBrand(groups, 'dacia').map(group => group.title)).toEqual(['Dacia']);
+  });
+
+  it('SEO-09: shows every brand without a brand it knows', () => {
+    expect(groupsOfBrand(groups, undefined)).toEqual(groups);
+    expect(groupsOfBrand(groups, 'inconnue')).toEqual(groups);
+    expect(groupsOfBrand(groups, ['dacia', 'renault'])).toEqual(groups);
   });
 });

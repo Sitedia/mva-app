@@ -12,6 +12,14 @@ export const roundSx = {
   '&:hover': { bgcolor: 'background.fill' },
 } as const;
 
+/** DEC-378, DEC-411: the cross of a window stands out, black on the light theme and white on the dark one. */
+export const closeSx = {
+  ...roundSx,
+  bgcolor: 'primary.main',
+  color: 'primary.contrastText',
+  '&:hover': { bgcolor: 'primary.main' },
+} as const;
+
 type Properties = { name: string; home: string; onHome?: () => void; children: ReactNode };
 
 export function BarLine({ name, home, onHome, children }: Properties) {

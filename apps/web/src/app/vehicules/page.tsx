@@ -5,6 +5,8 @@ import { VehiclesPage, vehiclesMetadata } from '@/components/articles/vehicles-p
 
 export const metadata = vehiclesMetadata('fr');
 
-export default function VehiclesRoutePage() {
-  return <VehiclesPage language="fr" />;
+type Properties = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+export default async function VehiclesRoutePage({ searchParams }: Properties) {
+  return <VehiclesPage language="fr" parameters={await searchParams} />;
 }

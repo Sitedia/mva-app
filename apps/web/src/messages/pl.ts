@@ -165,6 +165,7 @@ export const messages: Messages = {
     since: (year: number) => `od ${year}`,
     back: 'Wróć do samochodów',
     brands: 'Marki',
+    allBrands: 'Wszystkie',
     otherModels: 'Inne modele',
     bedLength: (meters: string) => `Leżanka ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Leżanka od ${shortest} do ${longest} m`,
@@ -437,6 +438,7 @@ export const messages: Messages = {
     // STUDY-01, DEC-409: the section of the case studies.
     studies: 'Studia przypadków',
     backToStudies: 'Wróć do studiów przypadków',
+    strengths: 'Atuty tej zabudowy',
     kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude', page: number) => {
       const title = {
         lecon: 'Lekcje o urządzonym samochodzie',

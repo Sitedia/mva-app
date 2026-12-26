@@ -4,13 +4,18 @@
  * of the testimony is, and scrolls to them. Without JavaScript, the link still leads to the panel.
  */
 import Link from '@mui/material/Link';
+import type { MouseEvent } from 'react';
 import { OPEN_FOLD_EVENT } from '@/components/layout/fold';
 import { useMessages } from '@/messages/messages-provider';
 
 export function SourceLink({ target }: { target: string }) {
   const messages = useMessages();
-  function openPanel() {
+  // DEC-411: without following the anchor, whose entry of the history Next.js doesn't know (the back button would leave
+  // the next page on the screen).
+  function openPanel(event: MouseEvent) {
+    event.preventDefault();
     globalThis.dispatchEvent(new CustomEvent(OPEN_FOLD_EVENT, { detail: target }));
+    document.querySelector(`#${CSS.escape(target)}`)?.scrollIntoView();
   }
   return (
     <Link
