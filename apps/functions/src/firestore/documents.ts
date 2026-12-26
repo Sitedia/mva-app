@@ -9,6 +9,7 @@ import type {
   DocumentItem,
   DocumentKind,
   DocumentSlugs,
+  DocumentStudy,
   PageVideo,
   PhotoCaution,
   PublishedDocument,
@@ -31,6 +32,7 @@ type LaterFields =
   | 'shows'
   | 'shownOn'
   | 'caution'
+  | 'study'
   | 'method'
   | 'reviewedOn'
   | 'context'
@@ -70,6 +72,9 @@ export type ListedDocument = StoredDocumentItem & {
   pagePhoto?: string | null;
   vehicle?: boolean;
   slugs?: DocumentSlugs;
+  /** STUDY-02, DEC-409: for a case study only. */
+  study?: DocumentStudy | null;
+  videoId?: string | null;
 };
 
 const ITEM_FIELDS = [
@@ -131,6 +136,8 @@ export async function writeDocumentList(
     pagePhoto: document.photo ?? null,
     vehicle: document.vehicle ?? false,
     slugs: document.slugs ?? {},
+    study: document.study ?? null,
+    videoId: document.video?.id ?? null,
   }));
   await documentList(language).set({ items, publishedAt: now });
 }

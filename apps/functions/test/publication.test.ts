@@ -543,6 +543,7 @@ describe('list-articles and get-article', () => {
       bootVolume: 660,
       seats: 5,
       removableRearSeats: 'non',
+      generations: [{ code: 'renault-kangoo-1', name: 'Renault Kangoo', from: 1997, to: 2007 }],
     };
     await publish({ ...sent, articles: [{ ...first, vehicle }, ...others] });
     const article = await getArticle.execute({ code: first.code });

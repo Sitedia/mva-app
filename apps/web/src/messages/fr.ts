@@ -93,6 +93,7 @@ export const messages = {
     about: 'Qui suis-je ?',
     // DEC-269: the base de connaissances, in the side bar only (named « Base documentaire » until DEC-271).
     documents: 'Base de connaissances',
+    studies: 'Études de cas pratiques',
     account: 'Espace utilisateur',
     signedIn: 'Vous êtes connecté',
     openMenu: 'Ouvrir le menu de Ma Voiture Aménagée',
@@ -175,6 +176,8 @@ export const messages = {
     intro: (count: number) =>
       `${count} modèles rangés par marque, chacun avec la longueur de son couchage, ses dimensions intérieures et un aménagement sans rien percer.`,
     empty: 'Aucune fiche véhicule pour le moment.',
+    otherGenerations: 'Autres générations :',
+    since: (year: number) => `depuis ${year}`,
     back: 'Revenir aux voitures',
     // SEO-09: the row of the chips of the brands, the last group, and the line of the figures of a card.
     brands: 'Marques',
@@ -355,12 +358,16 @@ export const messages = {
   },
   /** METH-01 to METH-04, DEC-375: « Sources et méthode », how each page is made. */
   method: {
+    /** STUDY-02, DEC-409: what was read in the video of a case study. */
+    study: (count: number) =>
+      `La vidéo a été regardée en entier, image par image à intervalles réguliers : ${count} éléments de l'aménagement y ont été relevés, chacun avec son minutage.`,
     sentence: (page: MethodPageKind, counts: MethodCounts) =>
       methodSentence(
         'fr-FR',
         {
           sheet: 'Cette fiche est tirée',
           lesson: 'Cette leçon est tirée',
+          study: 'Cette étude de cas est tirée',
           page: 'Cette page est tirée',
         }[page],
         [
@@ -477,16 +484,23 @@ export const messages = {
     related: 'Notions liées',
     products: 'Le matériel',
     // DEC-287: the pages of the kinds of the documents, and the links of a lesson.
-    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
+    // STUDY-01, DEC-409: the section of the case studies.
+    studies: 'Études de cas pratiques',
+    backToStudies: 'Revenir aux études de cas',
+    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude', page: number) => {
       const title = {
         lecon: 'Les leçons de la voiture aménagée',
         temoignages: 'Les témoignages de voyageurs en voiture aménagée',
         vecus: "Les vécus de l'auteur en voiture aménagée",
         video: 'Les vidéos de la voiture aménagée',
+        etude: 'Des voitures aménagées par leurs propriétaires, étudiées en vidéo',
       }[kind];
       return page > 1 ? `${title}, page ${page}` : title;
     },
-    kindDescription: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
+    kindDescription: (
+      kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude',
+      page: number,
+    ) => {
       const description = {
         lecon:
           'Les leçons de la base de connaissances : chaque notion de la voiture aménagée expliquée, avec sa fiche pratique.',
@@ -496,6 +510,8 @@ export const messages = {
           "Les vécus de l'auteur en voiture aménagée, réunis par thème, tels qu'il les a racontés.",
         video:
           "Les vidéos de l'auteur, ses tests en voiture aménagée, chacune avec sa transcription.",
+        etude:
+          "Chaque étude de cas suit la vidéo d'un voyageur qui a aménagé sa voiture : ce qui inspire, ce qui s'adapte et ce qui n'est pas à reproduire, avec les raisons.",
       }[kind];
       return page > 1 ? `Page ${page}. ${description}` : description;
     },

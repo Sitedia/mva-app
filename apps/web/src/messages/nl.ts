@@ -84,6 +84,7 @@ export const messages: Messages = {
     showrooms: 'Mijn uitrusting',
     about: 'Wie ben ik?',
     documents: 'Kennisbank',
+    studies: 'Praktijkvoorbeelden',
     account: 'Gebruikersruimte',
     signedIn: 'Je bent ingelogd',
     openMenu: 'Het menu van Mijn omgebouwde auto openen',
@@ -153,6 +154,8 @@ export const messages: Messages = {
     intro: (count: number) =>
       `${count} modellen per merk gerangschikt, elk met de lengte van de slaapplaats, de binnenafmetingen en een inrichting zonder te boren.`,
     empty: 'Nog geen voertuigfiches.',
+    otherGenerations: 'Andere generaties:',
+    since: (year: number) => `sinds ${year}`,
     back: "Terug naar de auto's",
     brands: 'Merken',
     otherModels: 'Andere modellen',
@@ -303,12 +306,16 @@ export const messages: Messages = {
   },
   /** METH-01 to METH-04, DEC-375: « Sources et méthode », how each page is made. */
   method: {
+    /** STUDY-02, DEC-409: what was read in the video of a case study. */
+    study: (count: number) =>
+      `De hele video is beeld voor beeld met regelmatige tussenpozen bekeken: ${count} onderdelen van de inrichting zijn genoteerd, elk met het tijdstip.`,
     sentence: (page: MethodPageKind, counts: MethodCounts) =>
       methodSentence(
         'nl-NL',
         {
           sheet: 'Deze gids is gebaseerd',
           lesson: 'Deze les is gebaseerd',
+          study: 'Dit praktijkvoorbeeld is gebaseerd',
           page: 'Deze pagina is gebaseerd',
         }[page],
         [
@@ -421,16 +428,23 @@ export const messages: Messages = {
     testimoniesTitle: 'Getuigenissen',
     related: 'Verwante begrippen',
     products: 'De uitrusting',
-    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
+    // STUDY-01, DEC-409: the section of the case studies.
+    studies: 'Praktijkvoorbeelden',
+    backToStudies: 'Terug naar de praktijkvoorbeelden',
+    kindTitle: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude', page: number) => {
       const title = {
         lecon: 'De lessen van de omgebouwde auto',
         temoignages: 'De getuigenissen van reizigers in een omgebouwde auto',
         vecus: 'De ervaringen van de auteur in een omgebouwde auto',
         video: "De video's van de omgebouwde auto",
+        etude: "Praktijkvoorbeelden van zelf omgebouwde auto's",
       }[kind];
       return page > 1 ? `${title}, pagina ${page}` : title;
     },
-    kindDescription: (kind: 'lecon' | 'temoignages' | 'vecus' | 'video', page: number) => {
+    kindDescription: (
+      kind: 'lecon' | 'temoignages' | 'vecus' | 'video' | 'etude',
+      page: number,
+    ) => {
       const description = {
         lecon:
           'De lessen van de kennisbank: elk begrip van de omgebouwde auto uitgelegd, met zijn praktische fiche.',
@@ -440,6 +454,8 @@ export const messages: Messages = {
           'De ervaringen van de auteur in een omgebouwde auto, per thema gebundeld, zoals hij ze heeft verteld.',
         video:
           "De video's van de auteur, zijn tests in een omgebouwde auto, elk met zijn transcriptie.",
+        etude:
+          'Elk voorbeeld volgt de video van een reiziger die zijn auto ombouwde: wat inspireert, wat je aanpast en wat je niet moet nadoen, met de redenen.',
       }[kind];
       return page > 1 ? `Pagina ${page}. ${description}` : description;
     },

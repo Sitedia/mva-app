@@ -20,8 +20,18 @@ describe('markdownTargetOf (SEO-10)', () => {
     });
   });
 
+  it('names the case studies (STUDY-01)', () => {
+    expect(markdownTargetOf('/etudes-de-cas/lea-dacia-duster-2')).toEqual({
+      kind: 'document',
+      language: 'fr',
+      code: 'etude-lea-dacia-duster-2',
+    });
+  });
+
   it('leaves the lists, the static pages, and the other sections', () => {
     for (const path of [
+      '/etudes-de-cas',
+      '/etudes-de-cas/page/2',
       '/',
       '/savoir',
       '/savoir/page/2',

@@ -8,7 +8,7 @@ export type MethodCounts = {
 };
 
 /** METH-01: what the page is, for the first word of the sentence. */
-export type MethodPageKind = 'sheet' | 'lesson' | 'page';
+export type MethodPageKind = 'sheet' | 'lesson' | 'page' | 'study';
 
 /** « Cette fiche est tirée de A, de B et de C, appuyés sur D. », the parts at 0 (`''`) left out. */
 export function methodSentence(

@@ -39,6 +39,16 @@ export const MAX_ARTICLE_PHOTOS = 8;
 /** A length in meters, as the corpus reads it in the properties of a vehicle sheet; null when unknown. */
 const meters = z.number().min(0).max(20).nullable();
 
+const year = z.number().int().min(1900).max(2100);
+
+/** CAR-01, DEC-410: another generation of a model of vehicle: its sheet, its name, and its years. */
+const vehicleGeneration = z.strictObject({
+  code: kebabCode,
+  name: z.string().min(1).max(100),
+  from: year,
+  to: year.nullable(),
+});
+
 /**
  * PUB-20, DEC-221: the figures of a model of vehicle, shown in the box « Repères » at the head of its article, so that
  * its text of 250 words doesn't repeat them. A value unknown or that depends on the version is null.
@@ -56,6 +66,8 @@ export const vehicleFigures = z.strictObject({
   seats: z.number().int().min(1).max(9).nullable(),
   /** As the corpus writes it: « oui », « non », or « rang 3 seulement ». */
   removableRearSeats: z.string().min(1).max(100).nullable(),
+  /** CAR-01, DEC-410: the other generations of the model that have their sheet, from the oldest; `to` null: still made. */
+  generations: z.array(vehicleGeneration).max(10).default([]),
 });
 export type VehicleFigures = z.infer<typeof vehicleFigures>;
 

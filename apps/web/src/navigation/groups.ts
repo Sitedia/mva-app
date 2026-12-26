@@ -6,7 +6,7 @@ import type { Language } from '@mva/shared';
 import { staticPathOf } from '@/languages/language-paths';
 import { contentLanguageOf, homePathOf } from '@/languages/languages';
 import { messagesOf } from '@/messages/all';
-import { sectionPath } from './paths';
+import { PATHS, sectionPath } from './paths';
 
 export type NavigationLink = { label: string; path: string };
 
@@ -36,6 +36,8 @@ export function navigationEntries(
     },
     { label: text.about, path: staticPathOf(language, 'about') },
     { label: text.documents, path: sectionPath(content, 'knowledge') },
+    // STUDY-01, DEC-409: the case studies are in French only.
+    ...(language === 'fr' ? [{ label: text.studies, path: PATHS.studies }] : []),
   ];
 }
 

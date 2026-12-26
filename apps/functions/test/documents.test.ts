@@ -2,7 +2,7 @@
  * The command publish-documents and the queries list-documents, get-document, and search-documents of the « Base
  * documentaire » (publication specification, section 9).
  */
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import {
   DOCUMENTS_PAGE_SIZE,
   ProblemError,
@@ -44,6 +44,7 @@ function documentOf(code: string, rank: number, more: Partial<PublishedDocument>
     shows: [],
     shownOn: [],
     caution: null,
+    study: null,
     photo: null,
     image: null,
     fallbackKit: null,
@@ -576,6 +577,11 @@ describe('list-document-dates', () => {
   });
 });
 
+async function studiesOfCar(car: string) {
+  const { items } = await listSheetLessons.execute({ language: 'fr', sheet: car });
+  return items.map(item => ({ code: item.code, car: item.car, videoId: item.videoId }));
+}
+
 describe('list-sheet-lessons', () => {
   const sheet = 'dormir-sous-la-pluie';
   const codesOf = async (except?: string) => {
@@ -614,6 +620,8 @@ describe('list-sheet-lessons', () => {
       description: 'La description de lecon-photo.',
       photo,
       pagePhoto: null,
+      car: null,
+      videoId: null,
     });
   });
 
@@ -650,6 +658,55 @@ describe('list-sheet-lessons', () => {
       reached.push(...next.filter(code => !reached.includes(code)));
     }
     expect(new Set(reached)).toEqual(new Set([...codes, 'temoignages-pluie']));
+  });
+
+  describe('STUDY-03: the case studies', () => {
+    const video = { id: 'JUhlksl9r10', date: '2026-12-26', publishedAt: null, duration: 1015 };
+    const study = (code: string, car: string, illustrates: string[] = []) =>
+      documentOf(code, 9, {
+        kind: 'etude',
+        video,
+        study: { car, observations: 20, illustrates },
+      });
+
+    beforeEach(async () => {
+      await publish({
+        force: true,
+        documents: [
+          documentOf('un', 0, { products: [] }),
+          documentOf('deux', 1, { products: [] }),
+          study('etude-a', 'renault-kangoo-3', [sheet, 'un']),
+          study('etude-b', 'dacia-sandero-2', ['renault-kangoo-3', 'dacia-sandero-1']),
+          study('etude-c', 'citroen-c3-3'),
+        ],
+      });
+    });
+
+    it('takes the place of the last lesson under a sheet and a lesson whose subject it shows', async () => {
+      expect(await codesOf()).toEqual(['un', 'etude-a']);
+      expect(await codesOf('un')).toEqual(['deux', 'etude-a']);
+      expect(await codesOf('deux')).toEqual(['un']);
+    });
+
+    it('lists the study of a car first, else the one that shows a near car', async () => {
+      expect(await studiesOfCar('renault-kangoo-3')).toEqual([
+        { code: 'etude-a', car: 'renault-kangoo-3', videoId: video.id },
+      ]);
+      expect(await studiesOfCar('dacia-sandero-1')).toEqual([
+        { code: 'etude-b', car: 'dacia-sandero-2', videoId: video.id },
+      ]);
+    });
+
+    it('lists the two studies that follow a study, the first ones after the last', async () => {
+      expect(await codesOf('etude-b')).toEqual(['etude-c', 'etude-a']);
+    });
+
+    it('STUDY-01: leaves them out of the whole base, not out of their own list', async () => {
+      const whole = await listDocuments.execute({ language: 'fr', page: 1 });
+      expect(whole.items.map(item => item.code)).toEqual(['un', 'deux']);
+      const studies = await listDocuments.execute({ language: 'fr', page: 1, kind: 'etude' });
+      expect(studies.total).toBe(3);
+    });
   });
 
   it('DOC-18: a subject without a lesson lists none', async () => {

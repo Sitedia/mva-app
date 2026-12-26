@@ -36,6 +36,11 @@ describe('documentPath and documentsPagePath (DOC-10, DOC-11)', () => {
     expect(documentPath('toit-panoramique')).toBe('/savoir/toit-panoramique');
   });
 
+  it('gives a case study its page under /etudes-de-cas, without its prefix (STUDY-01)', () => {
+    expect(documentPath('etude-lea-dacia-duster-2')).toBe('/etudes-de-cas/lea-dacia-duster-2');
+    expect(documentsPagePath(2, 'etude')).toBe('/etudes-de-cas/page/2');
+  });
+
   it('paginates by path, the first page being the list itself', () => {
     expect(documentsPagePath(1)).toBe('/savoir');
     expect(documentsPagePath(3)).toBe('/savoir/page/3');

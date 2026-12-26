@@ -9,6 +9,8 @@ base breaks, the second for a feature, the third for a fix.
 ### Added
 
 - The safety sign at the top of the pages has a link « En savoir plus », which gives the reason of each rule.
+- Case studies of cars converted by their owners, under « Études de cas pratiques », linked from the sheets of the cars.
+- The sheet of a car names the other generations of its model.
 
 ### Changed
 

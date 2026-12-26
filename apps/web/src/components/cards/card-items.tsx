@@ -13,6 +13,7 @@ import type {
 } from '@mva/shared';
 import fallback from '../../../brand/fallback.webp';
 import { numberedTitle } from '@/articles/sheets';
+import { videoThumbnailPath } from '@/components/articles/video-object';
 import { roadtripFactList } from '@/components/travels/roadtrip-facts';
 import {
   articlePath,
@@ -101,14 +102,20 @@ export function lessonCard(
   language: ContentLanguage,
   photos: Map<string, PhotoItem>,
 ): CardItem {
+  // STUDY-03: a case study shows the thumbnail of its video.
+  const thumbnail: CardImage | null = lesson.videoId
+    ? { src: videoThumbnailPath(lesson.videoId), alt: lesson.name, width: 1280, height: 720 }
+    : null;
   const pagePhoto = lesson.pagePhoto ? photos.get(lesson.pagePhoto) : undefined;
   return {
     key: lesson.code,
     href: documentPath(lesson.code, language),
     title: lesson.name,
-    image: lesson.photo
-      ? { src: photoPath(lesson.photo.path), alt: lesson.photo.alt, width: 1280, height: 720 }
-      : photoImage(pagePhoto, lesson.name),
+    image:
+      thumbnail ??
+      (lesson.photo
+        ? { src: photoPath(lesson.photo.path), alt: lesson.photo.alt, width: 1280, height: 720 }
+        : photoImage(pagePhoto, lesson.name)),
     description: lesson.description,
   };
 }
