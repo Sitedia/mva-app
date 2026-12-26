@@ -46,6 +46,8 @@ infra/
     ├── secrets/         ADMIN_KEY_DIGEST, VISITOR_DIGEST_SECRET, ADMINISTRATOR_EMAILS
     ├── app_hosting/     backend and custom domain
     ├── dns/             A and TXT records of the domain
+    ├── contact_alert/   e-mail for each message of the contact form
+    ├── site_alerts/     e-mails when the site fails: down, 5xx, memory, instances, refused keys (production only)
     └── billing_budget/  monthly budget and its alerts
 ```
 
