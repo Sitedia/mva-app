@@ -6,6 +6,10 @@ base breaks, the second for a feature, the third for a fix.
 
 ## Unreleased
 
+## 1.4.1 - 2026-12-27
+
+The tag 1.4.0 was refused before anything was deployed: this version is the one that brings its content.
+
 ### Changed
 
 - A case study is a chapter of the sheet of its car: the video of the owner, then the strengths of the conversion and
