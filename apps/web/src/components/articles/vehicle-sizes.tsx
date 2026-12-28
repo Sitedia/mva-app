@@ -1,7 +1,7 @@
 /**
- * DEC-373, DEC-387, DEC-389: under the first chapter of a vehicle sheet, « will a bed fit? » in figures: one table per setup
- * of the bed, then the common sizes, all measured, and how the reader measures their own car. No source here: they are in
- * « Sources ».
+ * DEC-373, DEC-387, DEC-389, DEC-415, DEC-416: under the first chapter of a vehicle sheet, « will a bed fit? »: the four
+ * layouts of the bed, then the sizes, one table per setup and the common ones, all measured, each with the names of its
+ * sources in a tooltip, and how the reader measures their own car.
  */
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -10,44 +10,47 @@ import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
-import type { VehicleSizes as Sizes } from '@mva/shared';
+import type { Language, VehicleSize, VehicleSizes as Sizes } from '@mva/shared';
 import {
   blocksOf,
   cellNotes,
   columnName,
   setupName,
   sizeText,
+  type Cell,
   type Table as SizesTable,
 } from '@/articles/vehicle-sizes';
 import type { Messages } from '@/messages/fr';
-import { VehicleDrawing } from './vehicle-drawing';
+import { BedLayouts } from './bed-layouts';
+import { SizeSources } from './size-sources';
 
 type Properties = {
   sizes: Sizes;
   name: string;
-  /** The address of the drawing of a setup, by its place among the setups. */
-  drawingPath: (index: number) => string;
+  /** The code of the sheet in the language of the page, for the addresses of its drawings. */
+  code: string;
+  language: Language;
   messages: Messages;
 };
 
-export function VehicleSizes({ sizes, name, drawingPath, messages }: Properties) {
+export function VehicleSizes({ sizes, name, code, language, messages }: Properties) {
   const text = messages.vehicleSizes;
-  const { configurations, common } = blocksOf(sizes);
+  const { layouts, configurations, common } = blocksOf(sizes);
   return (
     <Box component="aside" data-mva-section="cotes" sx={boxSx}>
+      {layouts.length > 0 && (
+        <BedLayouts
+          layouts={layouts}
+          code={code}
+          car={name}
+          language={language}
+          messages={messages}
+        />
+      )}
       {(configurations.length > 0 || common) && <h3>{text.title(name)}</h3>}
-      {configurations.map((layout, index) => (
+      {configurations.map(layout => (
         <Stack key={setupName(layout, text)} spacing={1}>
           <h4>{setupName(layout, text)}</h4>
-          {layout.drawing && (
-            <VehicleDrawing
-              layout={layout}
-              drawing={layout.drawing}
-              car={name}
-              path={drawingPath(index)}
-              messages={messages}
-            />
-          )}
           {layout.rows.length > 0 && <Rows table={layout} name={name} messages={messages} />}
         </Stack>
       ))}
@@ -95,12 +98,7 @@ function Rows({ table, name, messages }: RowsProperties) {
               </TableCell>
               {cells.map((cell, column) => (
                 <TableCell key={column}>
-                  {cell ? sizeText(cell, size, messages.site.locale, text.range) : '–'}
-                  {cell && (
-                    <Box component="small" sx={noteSx}>
-                      {cellNotes(cell, text)}
-                    </Box>
-                  )}
+                  {cell ? <Size cell={cell} size={size} messages={messages} /> : '–'}
                 </TableCell>
               ))}
             </TableRow>
@@ -108,6 +106,28 @@ function Rows({ table, name, messages }: RowsProperties) {
         </TableBody>
       </Table>
     </Box>
+  );
+}
+
+type SizeProperties = { cell: Cell; size: VehicleSize; messages: Messages };
+
+function Size({ cell, size, messages }: SizeProperties) {
+  const text = messages.vehicleSizes;
+  const value = sizeText(cell, size, messages.site.locale, text.range);
+  const notes = cellNotes(cell, text);
+  return (
+    <>
+      {cell.sources.length > 0 ? (
+        <SizeSources size={value} sources={text.sources(cell.sources)} />
+      ) : (
+        value
+      )}
+      {notes && (
+        <Box component="small" sx={noteSx}>
+          {notes}
+        </Box>
+      )}
+    </>
   );
 }
 

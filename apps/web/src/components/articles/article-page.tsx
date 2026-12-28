@@ -16,7 +16,7 @@ import { markdownAlternate } from '@/seo/markdown-path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ContentLanguage, ForeignLanguage, GetArticleAnswer } from '@mva/shared';
-import { bedDrawingPath, bedDrawingPaths } from '@/articles/bed-drawings';
+import { bedDrawingPaths } from '@/articles/bed-layouts';
 import { SHEETS_AFTER_CAR, neighboursOf, numberedTitle } from '@/articles/sheets';
 import { readShops } from '@/backend/shops';
 import { readSheetSlugs } from '@/backend/translations';
@@ -194,7 +194,8 @@ export async function ArticlePage({
               <VehicleSizes
                 sizes={article.vehicleSizes}
                 name={article.label ?? article.title}
-                drawingPath={index => bedDrawingPath(language, article.code, index)}
+                code={article.code}
+                language={language}
                 messages={messages}
               />
             )}

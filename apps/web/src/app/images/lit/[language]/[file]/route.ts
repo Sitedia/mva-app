@@ -1,36 +1,48 @@
 /**
- * `/images/lit/<language>/<sheet>-<n>.svg` (DEC-400): the drawing of the nth setup of the bed of a vehicle sheet, drawn
- * from its published measures. Another address answers `404`, without a call when its form is wrong. Its measures may
- * change under its name, so it is kept a day only.
+ * The drawings of a bed (DEC-400, DEC-415): `/images/lit/<language>/<sheet>-<n>.svg`, the nth layout of a vehicle sheet
+ * from above, with its published sizes; `/images/lit/<language>/schema-<layout>-<view>.svg`, the views that every car
+ * shares. Another address answers `404`, without a call when its form is wrong. The sizes may change under their
+ * name, so a drawing is kept a day only.
  */
-import { KEBAB_CASE, isForeignLanguage } from '@mva/shared';
-import { bedDrawingSvg } from '@/articles/bed-drawings';
-import { blocksOf } from '@/articles/vehicle-sizes';
+import { KEBAB_CASE, isForeignLanguage, type ForeignLanguage } from '@mva/shared';
+import { carDrawing, sharedDrawing, sharedDrawingOf } from '@/articles/bed-layouts';
 import { getArticle } from '@/backend/articles';
 import { getTranslation } from '@/backend/translations';
 import { messagesOf } from '@/messages/all';
 
-const DRAWING_FILE = /^([\da-z-]{1,200})-([1-3])\.svg$/;
+const DRAWING_FILE = /^([\da-z-]{1,200})-([1-8])\.svg$/;
 
 export async function GET(
   _request: Request,
   context: { params: Promise<{ language: string; file: string }> },
 ): Promise<Response> {
   const { language, file } = await context.params;
+  if (language !== 'fr' && !isForeignLanguage(language)) return notFound();
+  const shared = sharedDrawingOf(file);
+  return shared
+    ? image(sharedDrawing(shared.layout, shared.view, messagesOf(language)))
+    : carImage(language, file);
+}
+
+async function carImage(language: 'fr' | ForeignLanguage, file: string): Promise<Response> {
   const [, code = '', number = ''] = DRAWING_FILE.exec(file) ?? [];
-  const notFound = new Response(null, { status: 404 });
-  if (!KEBAB_CASE.test(code)) return notFound;
-  if (language !== 'fr' && !isForeignLanguage(language)) return notFound;
+  if (!KEBAB_CASE.test(code)) return notFound();
   const article = language === 'fr' ? await getArticle(code) : await getTranslation(language, code);
-  if (!article?.vehicleSizes) return notFound;
-  const layout = blocksOf(article.vehicleSizes).configurations[Number(number) - 1];
-  if (!layout?.drawing) return notFound;
-  const car = article.label ?? article.title;
-  return new Response(bedDrawingSvg(car, layout, layout.drawing, messagesOf(language)), {
+  const sizes = article?.vehicleSizes;
+  const layout = sizes && 'layouts' in sizes ? sizes.layouts[Number(number) - 1] : undefined;
+  return layout ? image(carDrawing(layout, messagesOf(language))) : notFound();
+}
+
+function notFound(): Response {
+  return new Response(null, { status: 404 });
+}
+
+function image(svg: string): Response {
+  return new Response(svg, {
     headers: {
       'Content-Type': 'image/svg+xml; charset=utf-8',
       'Cache-Control': 'public, max-age=86400',
-      'Content-Security-Policy': "default-src 'none'",
+      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'",
       'X-Content-Type-Options': 'nosniff',
     },
   });
