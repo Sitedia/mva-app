@@ -1,7 +1,7 @@
 /**
  * DEC-415: what the page says of the four layouts of a vehicle sheet, and the addresses of their drawings. The view from
  * above bears the sizes of the car, at its own address (`/images/lit/<language>/<sheet>-<n>.svg`, DEC-400); the three
- * others are the same for every car (`/images/lit/<language>/vue-<layout>-<view>.svg`). Plain functions, no DOM.
+ * others are the same for every car (`/images/lit/<language>/dessin-<layout>-<view>.svg`). Plain functions, no DOM.
  */
 import type { GetArticleAnswer, Language, LayoutCheck, StandardLayout } from '@mva/shared';
 import type { Messages } from '@/messages/fr';
@@ -38,10 +38,10 @@ export function sharedDrawingPath(
   layout: DrawnLayout,
   view: SharedView,
 ): string {
-  return `/images/lit/${language}/vue-${layout}-${view}.svg`;
+  return `/images/lit/${language}/dessin-${layout}-${view}.svg`;
 }
 
-const SHARED_FILE = /^vue-([a-z-]+)-(volume|side|rear)\.svg$/;
+const SHARED_FILE = /^dessin-([a-z-]+)-(volume|side|rear)\.svg$/;
 
 /** The view of a shared address; null for another one. */
 export function sharedDrawingOf(file: string): { layout: DrawnLayout; view: SharedView } | null {

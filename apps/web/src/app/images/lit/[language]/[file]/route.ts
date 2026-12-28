@@ -1,6 +1,6 @@
 /**
  * The drawings of a bed (DEC-400, DEC-415): `/images/lit/<language>/<sheet>-<n>.svg`, the nth layout of a vehicle sheet
- * from above, with its published sizes; `/images/lit/<language>/vue-<layout>-<view>.svg`, the views that every car
+ * from above, with its published sizes; `/images/lit/<language>/dessin-<layout>-<view>.svg`, the views that every car
  * shares. Another address answers `404`, without a call when its form is wrong. The sizes may change under their
  * name, so a drawing is kept a day only.
  */
@@ -41,7 +41,9 @@ function image(svg: string): Response {
   return new Response(svg, {
     headers: {
       'Content-Type': 'image/svg+xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=86400',
+      // On the workstation, a drawing changes with the code: never kept.
+      'Cache-Control':
+        process.env['NODE_ENV'] === 'development' ? 'no-store' : 'public, max-age=86400',
       'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'",
       'X-Content-Type-Options': 'nosniff',
     },

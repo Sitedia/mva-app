@@ -55,11 +55,11 @@ describe('the drawings of the beds (DEC-415)', () => {
     expect(drawings.map(svg => createHash('sha256').update(svg).digest('hex').slice(0, 12)))
       .toMatchInlineSnapshot(`
         [
-          "161091c2cf38",
-          "7e1cfe9460ab",
-          "5c51b7bc4c07",
-          "e8a0abdfaffa",
-          "ddd767420c35",
+          "a1b85490be13",
+          "2c4d509be6d7",
+          "f97d7b257099",
+          "45a7d62786cb",
+          "6ffe6cd68ae3",
         ]
       `);
   });
@@ -77,7 +77,7 @@ describe('the drawings of the beds (DEC-415)', () => {
       const file = sharedDrawingPath('fr', drawn, 'rear').split('/').at(-1) ?? '';
       expect(sharedDrawingOf(file)).toEqual({ layout: drawn, view: 'rear' });
     }
-    expect(sharedDrawingOf('vue-hamac-rear.svg')).toBeNull();
+    expect(sharedDrawingOf('dessin-hamac-rear.svg')).toBeNull();
     expect(sharedDrawingOf('dacia-duster-3-1.svg')).toBeNull();
   });
 
