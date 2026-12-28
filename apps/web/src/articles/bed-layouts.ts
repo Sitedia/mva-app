@@ -63,16 +63,14 @@ export function carDrawing(layout: StandardLayout, view: CarView, messages: Mess
     const value = layout.checks.find(check => check.criterion === criterion)?.value ?? null;
     return value === null ? '' : meters(value, messages);
   };
-  const [length, footWidth] = [sizeOf('length'), sizeOf('footWidth')];
-  const width = footWidth || sizeOf('width');
+  const footWidth = sizeOf('footWidth');
   const draw = { top: topView, side: sideView, rear: rearView }[view];
   return svgImage(
     FRAMES[view],
     draw(drawnLayoutOf(layout), {
       ...words,
-      length: length && `${words.length} ${length}`,
-      // Beside a vertical line, the size alone: the word and the size together would be cut.
-      width: view === 'rear' ? width && `${words.width} ${width}` : width,
+      length: sizeOf('length'),
+      width: footWidth || sizeOf('width'),
       height: sizeOf('headroom'),
       shoulders: sizeOf('headWidth'),
       isWidthOfCar: footWidth !== '',

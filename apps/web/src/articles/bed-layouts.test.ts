@@ -73,15 +73,14 @@ describe('the drawings of the beds (DEC-415)', () => {
     ];
     const bed = layout({ checks });
     const top = carDrawing(bed, 'top', messages);
-    expect(top).toContain('longueur du lit 1,75 m');
+    expect(top).toContain('>1,75 m</text>');
     expect(top).toContain('>0,98 m</text>');
     expect(top).toContain('>1,25 m</text>');
     expect(carDrawing(bed, 'side', messages)).toContain('>0,75 m</text>');
-    expect(carDrawing(bed, 'rear', messages)).toContain('>largeur 0,98 m</text>');
+    expect(carDrawing(bed, 'rear', messages)).toContain('>0,98 m</text>');
     expect(carDrawing(bed, 'rear', messages)).toContain('>0,75 m</text>');
     const unknown = carDrawing(layout({ checks: [] }), 'rear', messages);
-    expect(unknown).not.toContain('largeur');
-    expect(unknown).not.toContain('hauteur');
+    expect(unknown).not.toContain('<text');
     expect(carDrawing(layout({ variant: 'pack' }), 'side', messagesOf('en'))).toContain(
       '>box</text>',
     );
