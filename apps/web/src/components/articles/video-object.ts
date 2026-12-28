@@ -17,17 +17,21 @@ export function videoEmbedUrl(id: string): string {
   return `https://www.youtube-nocookie.com/embed/${id}`;
 }
 
-/** VIDEO-02: the player of the facade, playing at once. */
+/**
+ * VIDEO-02: the player of the facade, playing at once. DEC-414: inside the page on a phone (`playsinline`), and with only
+ * videos of the same channel at its end (`rel=0`), so that the reader stays on the page.
+ */
 export function videoPlayerUrl(id: string): string {
-  return `${videoEmbedUrl(id)}?autoplay=1`;
+  return `${videoEmbedUrl(id)}?autoplay=1&playsinline=1&rel=0`;
 }
 
 /**
  * VIDEO-11, DEC-367: the player of a video cited in the text, muted and inline, so that a phone plays it at once
  * without a second tap; from the second `start` of the link (VIDEO-10), when it is past 0.
+ * DEC-414: `rel=0`, as the player of the facade.
  */
 export function inlinePlayerUrl(id: string, start = 0): string {
-  return `${videoEmbedUrl(id)}?autoplay=1&mute=1&playsinline=1${start > 0 ? `&start=${start}` : ''}`;
+  return `${videoEmbedUrl(id)}?autoplay=1&mute=1&playsinline=1&rel=0${start > 0 ? `&start=${start}` : ''}`;
 }
 
 export function videoObject(

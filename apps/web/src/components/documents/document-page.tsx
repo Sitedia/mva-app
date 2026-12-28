@@ -49,7 +49,7 @@ import {
 } from '@/components/chat/page-panels';
 import { getDocument } from '@/backend/documents';
 import { readShops } from '@/backend/shops';
-import { readSheetOfFormerLesson } from '@/backend/former-lessons';
+import { readPageOfFormerNotion, readSheetOfFormerLesson } from '@/backend/former-lessons';
 import { readSheetSlugs } from '@/backend/translations';
 import { DetailPage } from '@/components/layout/detail-page';
 import { Fold, FoldLine, Folds } from '@/components/layout/fold';
@@ -110,7 +110,8 @@ export async function documentRouteMetadata(
  * DOC-11, DEC-277: the page of `/savoir/<code>`; the address of a former document, the code of an entity, leads for
  * good to the document that consolidates it, else to the list of the documents. DEC-374: before them, the address of a
  * lesson that a sheet took over leads to that sheet, in the language of the page. DEC-384: the address of the document
- * in another language leads to it at once, without reading the list of the sheets.
+ * in another language leads to it at once, without reading the list of the sheets. DEC-413: the code of a car or of a
+ * product without a lesson leads to its sheet or to its page, instead of the list.
  */
 export async function DocumentRoutePage({
   code,
@@ -127,7 +128,10 @@ export async function DocumentRoutePage({
     const sheet = await readSheetOfFormerLesson(code, language);
     if (sheet) permanentRedirect(sheet);
   }
-  if (!document) permanentRedirect(sectionPath(language, 'knowledge'));
+  if (!document) {
+    const page = await readPageOfFormerNotion(code, language);
+    permanentRedirect(page ?? sectionPath(language, 'knowledge'));
+  }
   if (document.code !== code) permanentRedirect(documentPath(document.code, language));
   return <DocumentPage document={document} shops={shops} language={language} />;
 }

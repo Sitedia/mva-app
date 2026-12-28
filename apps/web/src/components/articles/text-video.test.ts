@@ -26,16 +26,16 @@ describe('a video cited in the text (VIDEO-10)', () => {
 
   it('VIDEO-10, VIDEO-11: the player starts muted and inline at the moment of the link, from the start without one', () => {
     expect(inlinePlayerUrl('Or6_82bx_qc', 163)).toBe(
-      'https://www.youtube-nocookie.com/embed/Or6_82bx_qc?autoplay=1&mute=1&playsinline=1&start=163',
+      'https://www.youtube-nocookie.com/embed/Or6_82bx_qc?autoplay=1&mute=1&playsinline=1&rel=0&start=163',
     );
     expect(inlinePlayerUrl('Or6_82bx_qc')).toBe(
-      'https://www.youtube-nocookie.com/embed/Or6_82bx_qc?autoplay=1&mute=1&playsinline=1',
+      'https://www.youtube-nocookie.com/embed/Or6_82bx_qc?autoplay=1&mute=1&playsinline=1&rel=0',
     );
   });
 
   it('VIDEO-02, VIDEO-11: the video of the page keeps its player, with the sound', () => {
     expect(videoPlayerUrl('q3rjOtfCtO4')).toBe(
-      'https://www.youtube-nocookie.com/embed/q3rjOtfCtO4?autoplay=1',
+      'https://www.youtube-nocookie.com/embed/q3rjOtfCtO4?autoplay=1&playsinline=1&rel=0',
     );
   });
 });
