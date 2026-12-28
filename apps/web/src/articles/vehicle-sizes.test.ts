@@ -31,9 +31,8 @@ const lines = (from: VehicleSizes) =>
 
 describe('the sizes of a vehicle sheet (DEC-373, DEC-387)', () => {
   it('writes a size in the language of the page', () => {
-    expect(sizeText(measured(1.8), 'bedLength', 'fr-FR', text.range)).toBe('1,80 m');
-    expect(sizeText(measured(0.75, 0.8), 'headroom', 'fr-FR', text.range)).toBe('0,75 à 0,80 m');
-    expect(sizeText(measured(430), 'bootVolume', 'en-GB', text.range)).toBe('430 L');
+    expect(sizeText(measured(1.8), 'fr-FR', text.range)).toBe('1,80 m');
+    expect(sizeText(measured(0.75, 0.8), 'fr-FR', text.range)).toBe('0,75 à 0,80 m');
   });
 
   it('reads the one table of a sheet published before as its common sizes', () => {
@@ -47,7 +46,7 @@ describe('the sizes of a vehicle sheet (DEC-373, DEC-387)', () => {
     expect(blocksOf(sizes)).toEqual(sizes);
   });
 
-  it('keeps in the one table what belongs to no bed, in the same order, with every source under it (DEC-419)', () => {
+  it('shows the sizes of a car without a bed that fits only, never its boot, with their sources (DEC-419)', () => {
     const kit = {
       ...bridge,
       setup: 'kit' as const,
@@ -71,21 +70,7 @@ describe('the sizes of a vehicle sheet (DEC-373, DEC-387)', () => {
       checks: [],
     };
     const sizes = { configurations: [bridge, kit], common, layouts: [bed] };
-    expect(lines(sizes)).toEqual([
-      ['headroom', [[0.75, '']]],
-      ['bootVolume', [[430, '']]],
-    ]);
-    expect(sourcesOf(sizes)).toEqual(['Dacia', 'Cédric']);
-    const height = (value: number): StandardLayout => ({
-      ...bed,
-      checks: [
-        { criterion: 'headroom', status: 'juste', value, note: null, versions: [], minimum: null },
-      ],
-    });
-    // The height above a kit is not the one above the bench: each is in the drawer of its bed.
-    expect(lines({ ...sizes, layouts: [height(0.75), height(0.6)] })).toEqual([
-      ['bootVolume', [[430, '']]],
-    ]);
+    expect(lines(sizes)).toEqual([]);
     const without = { ...sizes, layouts: [{ ...bed, status: 'impossible' as const }] };
     expect(lines(without)).toEqual([
       ['bedLength', [[1.75, 'Banquette rabattue et pont de siège']]],
@@ -96,8 +81,8 @@ describe('the sizes of a vehicle sheet (DEC-373, DEC-387)', () => {
           [0.6, 'Kit du constructeur (Pack Sleep)'],
         ],
       ],
-      ['bootVolume', [[430, '']]],
     ]);
+    expect(sourcesOf(sizeLines(without, { text, car: 'Duster 3' }))).toEqual(['Cédric']);
   });
 
   it('says the version of a size, and when its setup is not to be copied', () => {

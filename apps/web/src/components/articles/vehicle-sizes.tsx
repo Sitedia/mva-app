@@ -37,7 +37,7 @@ export function VehicleSizes({ sizes, name, code, language, messages }: Properti
   const text = messages.vehicleSizes;
   const layouts = shownLayouts(blocksOf(sizes).layouts);
   const lines = sizeLines(sizes, { text, car: name });
-  const sources = sourcesOf(sizes);
+  const sources = sourcesOf(lines);
   return (
     <Box component="aside" data-mva-section="cotes" sx={boxSx}>
       {layouts.length > 0 && (
@@ -51,13 +51,13 @@ export function VehicleSizes({ sizes, name, code, language, messages }: Properti
       )}
       {lines.length > 0 && (
         <Stack spacing={1}>
-          <h3>{text.title(name)}</h3>
+          <h2>{text.title(name)}</h2>
           <SizesTable lines={lines} messages={messages} />
           {sources.length > 0 && <Box sx={noteSx}>{text.sources(sources)}</Box>}
         </Stack>
       )}
       <Stack spacing={1}>
-        <h3>{text.measureTitle}</h3>
+        <h2>{text.measureTitle}</h2>
         <p>{text.measureIntro}</p>
         <ol>
           {text.measureSteps.map(step => (
@@ -88,7 +88,7 @@ function SizesTable({ lines, messages }: { lines: SizeLine[]; messages: Messages
             <TableCell>
               {values.map(({ cell, of }, index) => (
                 <div key={index}>
-                  {sizeText(cell, size, messages.site.locale, text.range)}
+                  {sizeText(cell, messages.site.locale, text.range)}
                   <Box component="small" sx={noteSx}>
                     {[of, cellNotes(cell, text)].filter(Boolean).join(', ')}
                   </Box>
@@ -104,7 +104,6 @@ function SizesTable({ lines, messages }: { lines: SizeLine[]; messages: Messages
 
 const boxSx = {
   '&&': { p: 0, bgcolor: 'transparent', borderLeft: 0, borderRadius: 0, gap: 3 },
-  '& h4': { m: 0, fontSize: 18, fontWeight: 500 },
   '& p': { m: 0, fontSize: 15 },
   '& ol': { m: 0, pl: 3, fontSize: 15 },
 } as const;

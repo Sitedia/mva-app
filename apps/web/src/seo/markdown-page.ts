@@ -24,7 +24,7 @@ import {
 import { oneTilePerGroup } from '@/articles/one-tile-per-group';
 import { AFFILIATE_RELATION, relationOf } from '@/articles/shops';
 import { numberedTitle } from '@/articles/sheets';
-import { checkText, layoutAnswer, layoutName } from '@/articles/bed-layouts';
+import { checkText, layoutAnswer, layoutName, orderedChecks } from '@/articles/bed-layouts';
 import { shownLayouts } from '@/articles/shown-layouts';
 import {
   blocksOf,
@@ -297,13 +297,15 @@ function tableRow(cells: string[]): string {
 function sizesTable(sizes: VehicleSizes, car: string, messages: Messages): string {
   const text = messages.vehicleSizes;
   const beds = shownLayouts(blocksOf(sizes).layouts).map(({ layout }) => {
-    const checks = layout.checks.map(check => `- ${checkText(check, messages)}`).join('\n');
+    const checks = orderedChecks(layout)
+      .map(check => `- ${checkText(check, messages)}`)
+      .join('\n');
     const answer = `**${layoutName(layout, messages)}** : ${layoutAnswer(layout, messages)}`;
     return [answer, checks].filter(Boolean).join('\n\n');
   });
   const intro = beds.length > 0 && `**${text.layouts.title(car)}**`;
   const lines = sizeLines(sizes, { text, car });
-  const sources = sourcesOf(sizes);
+  const sources = sourcesOf(lines);
   const table = lines.length > 0 && [
     `**${text.title(car)}**`,
     markdownTable(lines, messages),
@@ -319,7 +321,7 @@ function markdownTable(lines: SizeLine[], messages: Messages): string {
   const rows = lines.map(({ size, values }) => {
     const cells = values.map(({ cell, of }) => {
       const notes = [of, cellNotes(cell, text)].filter(Boolean).join(', ');
-      const value = sizeText(cell, size, messages.site.locale, text.range);
+      const value = sizeText(cell, messages.site.locale, text.range);
       return notes ? `${value} (${notes})` : value;
     });
     return tableRow([text.sizes[size], cells.join(' ; ')]);

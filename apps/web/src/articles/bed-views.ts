@@ -26,7 +26,7 @@ import {
   verticalSize,
 } from './bed-svg';
 
-/** The words on a drawing; a measured size is written in place of the word of its line. */
+/** The words on a drawing; a measured size is written in place of the word of its line, and an empty one has no line. */
 export type DrawingWords = {
   front: string;
   tailgate: string;
@@ -36,6 +36,10 @@ export type DrawingWords = {
   length: string;
   width: string;
   height: string;
+  /** The width at the shoulders, on the bed itself: a measured size only. */
+  shoulders?: string;
+  /** True when the width is that of the car, between its wheel arches, and not that of the bed. */
+  isWidthOfCar?: boolean;
 };
 
 const { width: W, length: L, height: H } = CABIN;
@@ -45,6 +49,9 @@ const CAR =
 export const TOP_FRAME = { x: -30, y: -26, width: L + 122, height: W + 62 };
 export const SIDE_FRAME = { x: -80, y: -10, width: 400, height: 158 };
 export const REAR_FRAME = { x: -50, y: -14, width: 240, height: 168 };
+
+/** Between the wheel arches. */
+const ARCHES: [number, number] = [5, W - 5];
 
 const isFlat = ({ kind }: Part) => kind === 'fold' || kind === 'case';
 const FILLS: Record<Part['kind'], string> = {
@@ -57,7 +64,7 @@ const FILLS: Record<Part['kind'], string> = {
 
 export function topView(layout: DrawnLayout, words: DrawingWords): string {
   const { parts, beds, bridge } = SCENES[layout];
-  const [y0, y1] = widthOf(beds);
+  const [y0, y1] = words.isWidthOfCar ? ARCHES : widthOf(beds);
   const x0 = Math.min(...beds.map(bed => bed[0]));
   const x1 = Math.max(...beds.map(bed => bed[1]));
   return [
@@ -72,11 +79,22 @@ export function topView(layout: DrawnLayout, words: DrawingWords): string {
       ? `<rect x="89" y="${bridge.from}" width="26" height="${bridge.to - bridge.from}" rx="4" fill="${INK}" opacity="0.16"/><path d="M102 -4V${bridge.from + 4}" stroke="${INK}" stroke-width="0.9"/>` +
         textAt(102, -9, words.bridge, { weight: 500 })
       : '',
-    horizontalSize(x0, x1, W + 14, words.length),
-    verticalSize(L + 13, { from: y0, to: y1 }, words.width, { offset: 7, anchor: 'start' }),
+    words.shoulders ? shouldersFromAbove(x0, widthOf(beds), words.shoulders) : '',
+    words.length === '' ? '' : horizontalSize(x0, x1, W + 14, words.length),
+    words.width &&
+      verticalSize(L + 13, { from: y0, to: y1 }, words.width, { offset: 7, anchor: 'start' }),
     textAt(-4, -12, words.front, { anchor: 'start', color: MUTED }),
     textAt(L, -12, words.tailgate, { anchor: 'end', color: MUTED }),
   ].join('');
+}
+
+/** Across the shoulders, its size between the two sleepers, clear of the edge of their mattresses. */
+function shouldersFromAbove(x0: number, [y0, y1]: [number, number], size: string): string {
+  const x = x0 + 46;
+  return (
+    `<rect x="${x + 3}" y="${(y0 + y1) / 2 - 8}" width="42" height="16" rx="4" fill="${LIGHT_BLUE}"/>` +
+    verticalSize(x, { from: y0 + 2, to: y1 - 2 }, size, { offset: 6, anchor: 'start' })
+  );
 }
 
 function partFromAbove({ kind, box }: Part): string {
@@ -115,11 +133,12 @@ export function sideView(layout: DrawnLayout, words: DrawingWords): string {
       ? `<rect x="89" y="${mattressTop + MATTRESS}" width="26" height="5" rx="2" fill="${INK}"/><path d="M97 ${mattressTop + MATTRESS + 5}V${mattressTop + MATTRESS + 22}" stroke="${INK}" stroke-width="0.9"/>` +
         textAt(97, mattressTop + MATTRESS + 32, words.shortBridge, { weight: 500 })
       : '',
-    verticalSize(hasRearSeat ? 140 : 172, { from: 8, to: mattressTop - 1 }, words.height, {
-      offset: 6,
-      anchor: 'start',
-      shift: -8,
-    }),
+    words.height &&
+      verticalSize(hasRearSeat ? 140 : 172, { from: 8, to: mattressTop - 1 }, words.height, {
+        offset: 6,
+        anchor: 'start',
+        shift: -8,
+      }),
   ].join('');
 }
 
@@ -169,7 +188,7 @@ function sleeper(beds: Scene['beds'], top: number): string {
 
 export function rearView(layout: DrawnLayout, words: DrawingWords): string {
   const { beds, level } = SCENES[layout];
-  const [y0, y1] = widthOf(beds);
+  const [y0, y1] = words.isWidthOfCar ? ARCHES : widthOf(beds);
   const isForTwo = beds.length === 2;
   const top = H - level - MATTRESS;
   return [
@@ -180,12 +199,13 @@ export function rearView(layout: DrawnLayout, words: DrawingWords): string {
     ),
     isForTwo ? '' : rearSeatFromRear(),
     ...beds.map(bed => bedFromRear(bed, top)),
-    verticalSize(isForTwo ? W / 2 : 82, { from: -3, to: top - 1 }, words.height, {
-      offset: isForTwo ? 6 : -6,
-      anchor: isForTwo ? 'start' : 'end',
-      shift: -12,
-    }),
-    horizontalSize(y0, y1, H + 14, words.width),
+    words.height &&
+      verticalSize(isForTwo ? W / 2 : 82, { from: -3, to: top - 1 }, words.height, {
+        offset: isForTwo ? 6 : -6,
+        anchor: isForTwo ? 'start' : 'end',
+        shift: -12,
+      }),
+    words.width && horizontalSize(y0, y1, H + 14, words.width),
   ].join('');
 }
 

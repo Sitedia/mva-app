@@ -15,12 +15,11 @@ base breaks, the second for a feature, the third for a fix.
 
 ### Changed
 
-- The sizes of a car are in one table, the same on every sheet, with its sources under it.
-- The titles of the chapters are larger on a phone.
+- The sizes of a car are in the drawer of each bed; a car without a bed that fits keeps them in a table.
 
 ### Removed
 
-- The line « Autres générations » of the sheets of the cars.
+- The line « Autres générations » and the volume of the boot, in the sheets of the cars.
 
 ## 1.4.2 - 2026-12-28
 

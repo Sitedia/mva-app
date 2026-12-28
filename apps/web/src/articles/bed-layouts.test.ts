@@ -12,6 +12,7 @@ import {
   layoutAnswer,
   layoutName,
   layoutText,
+  orderedChecks,
   sharedDrawing,
   sharedDrawingOf,
   sharedDrawingPath,
@@ -64,21 +65,36 @@ describe('the drawings of the beds (DEC-415)', () => {
       `);
   });
 
-  it('write the sizes of the car on the view from above', () => {
-    const svg = carDrawing(layout(), messages);
-    expect(svg).toContain('longueur du lit 1,75 m');
-    expect(svg).toContain('>0,98 m</text>');
-    expect(carDrawing(layout({ checks: [] }), messages)).toContain('>longueur du lit</text>');
-    expect(sharedDrawing('caisson', 'side', messagesOf('en'))).toContain('>box</text>');
+  it('write the sizes of the car on its views, and draw no line without a size', () => {
+    const checks = [
+      ...layout().checks,
+      check({ criterion: 'headWidth', value: 1.25 }),
+      check({ criterion: 'headroom', value: 0.75 }),
+    ];
+    const bed = layout({ checks });
+    const top = carDrawing(bed, 'top', messages);
+    expect(top).toContain('longueur du lit 1,75 m');
+    expect(top).toContain('>0,98 m</text>');
+    expect(top).toContain('>1,25 m</text>');
+    expect(carDrawing(bed, 'side', messages)).toContain('>0,75 m</text>');
+    expect(carDrawing(bed, 'rear', messages)).toContain('>largeur 0,98 m</text>');
+    expect(carDrawing(bed, 'rear', messages)).toContain('>0,75 m</text>');
+    const unknown = carDrawing(layout({ checks: [] }), 'rear', messages);
+    expect(unknown).not.toContain('largeur');
+    expect(unknown).not.toContain('hauteur');
+    expect(carDrawing(layout({ variant: 'pack' }), 'side', messagesOf('en'))).toContain(
+      '>box</text>',
+    );
   });
 
-  it('have an address for each view that every car shares, and no other', () => {
+  it('have an address in volume that every car shares, and no other', () => {
     for (const drawn of DRAWN_LAYOUTS) {
-      const file = sharedDrawingPath('fr', drawn, 'rear').split('/').at(-1) ?? '';
-      expect(sharedDrawingOf(file)).toEqual({ layout: drawn, view: 'rear' });
+      const file = sharedDrawingPath('fr', drawn).split('/').at(-1) ?? '';
+      expect(sharedDrawingOf(file)).toBe(drawn);
+      expect(sharedDrawing(drawn)).toContain('<svg');
     }
-    expect(sharedDrawingOf('dessin-hamac-rear.svg')).toBeNull();
-    expect(sharedDrawingOf('dacia-duster-3-1.svg')).toBeNull();
+    expect(sharedDrawingOf('dessin-hamac.svg')).toBeUndefined();
+    expect(sharedDrawingOf('dacia-duster-3-1.svg')).toBeUndefined();
   });
 
   it('show the kit as a box, and the removed seats as a bare floor', () => {
@@ -121,6 +137,24 @@ describe('the words of a layout (DEC-415)', () => {
     expect(ranks([layout(), layout({ variant: 'pack' }), alone])).toEqual([2, 0, 1]);
   });
 
+  it('measure a bed in the same order on every sheet', () => {
+    const checks = [
+      check({ criterion: 'bench' }),
+      check({ criterion: 'headroom' }),
+      check({ criterion: 'headWidth' }),
+      check({}),
+      check({ criterion: 'footWidth' }),
+      check({ criterion: 'width', status: 'a-verifier' }),
+    ];
+    expect(orderedChecks(layout({ checks })).map(({ criterion }) => criterion)).toEqual([
+      'length',
+      'footWidth',
+      'headWidth',
+      'headroom',
+      'bench',
+    ]);
+  });
+
   it('name the bed of a kit apart from the one on a seat bridge', () => {
     expect(layoutName(layout({ variant: 'pack' }), messages)).toBe(
       'Deux places à l’arrière avec kit',
@@ -132,8 +166,8 @@ describe('the words of a layout (DEC-415)', () => {
     expect(textOf({ status: 'impossible', value: 1.16, minimum: 1.5 })).toBe(
       'Longueur : 1,16 m, il en faut 1,50 m',
     );
-    expect(textOf({ criterion: 'headroom', status: 'a-verifier' })).toBe(
-      'Hauteur : à vérifier par l’auteur',
+    expect(textOf({ criterion: 'headroom', value: 0.75, note: 'assis-courbe' })).toBe(
+      'Hauteur au-dessus du lit : 0,75 m',
     );
     expect(textOf({ criterion: 'bench' })).toBe('Banquette : en deux parties');
     expect(textOf({ criterion: 'seat', note: 'version', versions: ['7 places'] })).toBe(

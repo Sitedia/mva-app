@@ -2,23 +2,22 @@
  * DEC-419: the beds of a vehicle sheet, a card each, its drawing in volume and the tallest person it takes. A card opens a
  * drawer: how the bed is made, the four views of the author's board, its own sizes, what it asks for, and its lesson.
  */
+import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableRow from '@mui/material/TableRow';
 import type { Language, StandardLayout } from '@mva/shared';
 import Link from 'next/link';
 import {
   FRAMES,
   carDrawingPath,
-  checkValue,
+  checkText,
   drawnLayoutOf,
   layoutAnswer,
   layoutName,
   layoutText,
+  layoutVariant,
+  orderedChecks,
   sharedDrawingPath,
   type View,
 } from '@/articles/bed-layouts';
@@ -26,7 +25,7 @@ import { isFitting, type ShownLayout } from '@/articles/shown-layouts';
 import { DrawerCard } from '@/components/layout/drawer-card';
 import type { Messages } from '@/messages/fr';
 import { showroomPath } from '@/navigation/paths';
-import { sizesTableSx } from './sizes-table-style';
+import { SizeScale } from './size-scale';
 
 type Sheet = { code: string; car: string; language: Language; messages: Messages };
 type LayoutProperties = Sheet & ShownLayout;
@@ -37,7 +36,7 @@ export function BedLayouts({ layouts, ...sheet }: Sheet & { layouts: ShownLayout
   const { car, messages } = sheet;
   return (
     <Stack spacing={2}>
-      <h3>{messages.vehicleSizes.layouts.title(car)}</h3>
+      <h2>{messages.vehicleSizes.layouts.title(car)}</h2>
       <Box sx={gridSx}>
         {layouts.map(shown => (
           <DrawerCard
@@ -83,26 +82,42 @@ function LayoutDetails(properties: LayoutProperties) {
   const { layout, messages, language } = properties;
   const text = messages.vehicleSizes.layouts;
   const gear = layout.gear.filter(isOwnGear);
+  const checks = orderedChecks(layout);
+  const sizes = checks.filter(({ value }) => value !== null);
+  const seats = checks.filter(({ value }) => value === null);
   return (
     <Stack spacing={2} data-mva-layout={layout.status}>
-      <h4>{layoutName(layout, messages)}</h4>
+      <Box sx={{ fontSize: 18, fontWeight: 500 }}>{layoutName(layout, messages)}</Box>
       <p>{layoutText(layout, messages)}</p>
       <Views {...properties} />
-      <Table size="small" sx={sizesTableSx}>
-        <TableBody>
-          {layout.checks.map(check => (
-            <TableRow key={check.criterion}>
-              <TableCell component="th" scope="row">
-                {text.criteria[check.criterion]}
-              </TableCell>
-              <TableCell>{checkValue(check, messages)}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+      <Alert severity="warning">{text.warning}</Alert>
+      {sizes.map(check => (
+        <SizeScale key={check.criterion} check={check} layout={layout} messages={messages} />
+      ))}
+      <Points
+        title={text.seatsTitle}
+        points={[
+          ...seats.map(check => checkText(check, messages)),
+          ...text.seats[layoutVariant(layout)],
+        ]}
+      />
+      {layout.variant === 'pont' && <Points title={text.bridgeTitle} points={text.bridge} />}
       {gear.length > 0 && <GearList gear={gear} text={text} language={language} />}
       {layout.lesson && <Link href={layout.lesson}>{text.lesson}</Link>}
     </Stack>
+  );
+}
+
+function Points({ title, points }: { title: string; points: readonly string[] }) {
+  return (
+    <div>
+      <Box sx={{ fontWeight: 600, fontSize: 15 }}>{title}</Box>
+      <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
+        {points.map(point => (
+          <li key={point}>{point}</li>
+        ))}
+      </Box>
+    </div>
   );
 }
 
@@ -126,7 +141,7 @@ function GearList({
 }) {
   return (
     <div>
-      <Box sx={{ fontWeight: 500 }}>{text.gearTitle}</Box>
+      <Box sx={{ fontWeight: 600, fontSize: 15 }}>{text.gearTitle}</Box>
       <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
         {gear.map(({ item, product }) => (
           <li key={item}>
@@ -169,9 +184,9 @@ function Drawing({
   messages,
 }: LayoutProperties & { view: View }) {
   const source =
-    view === 'top'
-      ? carDrawingPath(language, code, index)
-      : sharedDrawingPath(language, drawnLayoutOf(layout), view);
+    view === 'volume'
+      ? sharedDrawingPath(language, drawnLayoutOf(layout))
+      : carDrawingPath(language, code, { index, view });
   return (
     <Box
       component="img"
