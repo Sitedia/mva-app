@@ -56,9 +56,9 @@ describe('the drawings of the beds (DEC-415)', () => {
     expect(drawings.map(svg => createHash('sha256').update(svg).digest('hex').slice(0, 12)))
       .toMatchInlineSnapshot(`
         [
-          "f1933ba92d44",
-          "39008c058870",
-          "868335adceb8",
+          "cb59404a3cdb",
+          "cd8efccd79cd",
+          "950db587fc9f",
           "aca9d675f819",
           "1316d02e3567",
         ]

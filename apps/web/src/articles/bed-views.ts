@@ -209,7 +209,7 @@ export function rearView(layout: DrawnLayout, words: DrawingWords): string {
   const top = H - level - MATTRESS;
   return [
     `<path d="M14 8 Q18 -4 32 -5 H${W - 32} Q${W - 18} -4 ${W - 14} 8 L${W + 4} 56 Q${W + 8} 62 ${W + 8} 74 V${H + 2} H-8 V74 Q-8 62 -4 56Z" fill="#ffffff" stroke="${INK}" stroke-width="2"/>`,
-    boxFromRear(layout, level, words.box),
+    level === BENCH_LEVEL ? benchFromRear(isForTwo) : boxFromRear(level, words.box),
     ...[-7, W - 5].map(
       x => `<rect x="${x}" y="${H - 46}" width="12" height="46" rx="4" fill="${MUTED}"/>`,
     ),
@@ -225,17 +225,30 @@ export function rearView(layout: DrawnLayout, words: DrawingWords): string {
   ].join('');
 }
 
-function boxFromRear(layout: DrawnLayout, level: number, box: string): string {
+/** The box, higher than the bench that it hides; nothing on the bare floor of a van. */
+function boxFromRear(level: number, box: string): string {
+  if (level < BENCH_LEVEL) return '';
   const top = H - level;
-  if (layout === 'caisson') {
-    return (
-      `<rect x="8" y="${top}" width="${W - 16}" height="${level}" rx="3" fill="#dcdcdc" stroke="${MUTED}"/>` +
-      textAt(W / 2, top + 30, box, { size: 12, weight: 500 })
-    );
-  }
-  return level > 20
-    ? `<rect x="0" y="${top}" width="${W}" height="${level}" fill="#ffffff" stroke="${LINE}"${DASHED}/>`
-    : '';
+  return (
+    `<rect x="8" y="${top}" width="${W - 16}" height="${level}" rx="3" fill="#dcdcdc" stroke="${MUTED}"/>` +
+    textAt(W / 2, top + 30, box, { size: 12, weight: 500 })
+  );
+}
+
+/** The seat of the bench and its back laid flat on it; beside a bed for one, the seat that stays up has its own. */
+function benchFromRear(isForTwo: boolean): string {
+  const from = isForTwo ? 7 : 52;
+  const width = W - 7 - from;
+  const top = H - BENCH_LEVEL;
+  return [
+    greyBox([from, top + 9, width, BENCH_LEVEL - 9]),
+    greyBox([from, top, width, 9]),
+    isForTwo ? '' : greyBox([7, top, 41, BENCH_LEVEL]),
+  ].join('');
+}
+
+function greyBox([x, y, width, height]: [number, number, number, number]): string {
+  return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="4" fill="${GREY}" stroke="${MUTED}"/>`;
 }
 
 function rearSeatFromRear(): string {
