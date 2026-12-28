@@ -6,6 +6,13 @@ base breaks, the second for a feature, the third for a fix.
 
 ## Unreleased
 
+## 1.4.2 - 2026-12-28
+
+### Fixed
+
+- The former address of a car or of a product under `/savoir` leads to its page instead of the list of the lessons.
+- A video of YouTube plays inside the page on a phone, and offers only videos of its own channel at its end.
+
 ## 1.4.1 - 2026-12-27
 
 The tag 1.4.0 was refused before anything was deployed: this version is the one that brings its content.
