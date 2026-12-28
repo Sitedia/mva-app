@@ -175,9 +175,13 @@ function underBed(layout: DrawnLayout, level: number, box: string): string {
     : '';
 }
 
-/** The back of the bench laid flat, thin, right after the seat bridge: the two carry the bed in one line. */
+/** The back of the bench laid flat, right after the seat bridge, over its seat: the two carry the bed in one line. */
 function foldedBench(top: number): string {
-  return `<rect x="115" y="${top}" width="90" height="9" rx="3" fill="${GREY}" stroke="${MUTED}"/>`;
+  const seat = top + 9;
+  return [
+    `<rect x="150" y="${seat}" width="48" height="${H - 10 - seat}" rx="4" fill="${GREY}" stroke="${MUTED}"/>`,
+    `<rect x="115" y="${top}" width="90" height="9" rx="3" fill="${GREY}" stroke="${MUTED}"/>`,
+  ].join('');
 }
 
 function sleeper(beds: Scene['beds'], top: number): string {
@@ -192,8 +196,14 @@ function sleeper(beds: Scene['beds'], top: number): string {
   ].join('');
 }
 
+/** Seen from the tailgate, the side of the passenger, at the top of the view from above, is on the right. */
+function mirrored([x0, x1, y0, y1]: Bed): Bed {
+  return [x0, x1, W - y1, W - y0];
+}
+
 export function rearView(layout: DrawnLayout, words: DrawingWords): string {
-  const { beds, level } = SCENES[layout];
+  const { level } = SCENES[layout];
+  const beds = SCENES[layout].beds.map(bed => mirrored(bed));
   const [y0, y1] = words.isWidthOfCar ? ARCHES : widthOf(beds);
   const isForTwo = beds.length === 2;
   const top = H - level - MATTRESS;
@@ -206,9 +216,9 @@ export function rearView(layout: DrawnLayout, words: DrawingWords): string {
     isForTwo ? '' : rearSeatFromRear(),
     ...beds.map(bed => bedFromRear(bed, top)),
     words.height &&
-      verticalSize(isForTwo ? W / 2 : 82, { from: -3, to: top - 1 }, words.height, {
-        offset: isForTwo ? 6 : -6,
-        anchor: isForTwo ? 'start' : 'end',
+      verticalSize(isForTwo ? W / 2 : W - 82, { from: -3, to: top - 1 }, words.height, {
+        offset: 6,
+        anchor: 'start',
         shift: -12,
       }),
     words.width && horizontalSize(y0, y1, H + 14, words.width),
@@ -229,7 +239,7 @@ function boxFromRear(layout: DrawnLayout, level: number, box: string): string {
 }
 
 function rearSeatFromRear(): string {
-  return `<rect x="92" y="${H - 96}" width="43" height="${96 - BENCH_LEVEL}" rx="5" fill="${GREY}" stroke="${MUTED}"/><rect x="103" y="${H - 112}" width="21" height="15" rx="4" fill="${GREY}" stroke="${MUTED}"/>`;
+  return `<rect x="5" y="${H - 96}" width="43" height="${96 - BENCH_LEVEL}" rx="5" fill="${GREY}" stroke="${MUTED}"/><rect x="16" y="${H - 112}" width="21" height="15" rx="4" fill="${GREY}" stroke="${MUTED}"/>`;
 }
 
 function bedFromRear(bed: Bed, top: number): string {

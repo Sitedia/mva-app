@@ -56,11 +56,11 @@ describe('the drawings of the beds (DEC-415)', () => {
     expect(drawings.map(svg => createHash('sha256').update(svg).digest('hex').slice(0, 12)))
       .toMatchInlineSnapshot(`
         [
-          "0fce7e379e08",
-          "37f86c396680",
-          "f4834d752ad2",
-          "f12b3ed485e7",
-          "24a27bf316aa",
+          "f1933ba92d44",
+          "39008c058870",
+          "868335adceb8",
+          "aca9d675f819",
+          "1316d02e3567",
         ]
       `);
   });
