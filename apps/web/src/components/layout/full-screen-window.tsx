@@ -8,14 +8,14 @@
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
-import { usePathname } from 'next/navigation';
-import { useEffect, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { homePathOf } from '@/languages/languages';
 import { useLanguage, useMessages } from '@/messages/messages-provider';
 import { BarLine, closeSx } from './bar-line';
 import { Icon } from './icon';
 import { PageHead } from './page-head';
 import { SCREEN_WIDTH } from './screen-width';
+import { addEntry, leaveEntry, useHistoryEntry } from './use-history-entry';
 
 type Properties = {
   /** Its name in the history. */
@@ -27,11 +27,6 @@ type Properties = {
   children: ReactNode;
 };
 
-/** The entry that the opening of a window added to the history. */
-function isEntryOf(name: string): boolean {
-  return (globalThis.history.state as { window?: string } | null)?.window === name;
-}
-
 export function FullScreenWindow({
   name,
   title,
@@ -40,7 +35,6 @@ export function FullScreenWindow({
   onOpenChange,
   children,
 }: Properties) {
-  const pathname = usePathname();
   const siteName = useMessages().site.name;
   const home = homePathOf(useLanguage());
   const dialog = useRef<HTMLDialogElement>(null);
@@ -54,26 +48,16 @@ export function FullScreenWindow({
       current.showModal();
       // The cross takes the focus, not the name of the site, the first link of the window.
       closeButton.current?.focus();
-      if (!isEntryOf(name))
-        globalThis.history.pushState({ ...globalThis.history.state, window: name }, '');
+      addEntry(name);
     } else current.close();
   }, [isOpen, name]);
 
-  useEffect(() => {
-    const followHistory = (): void => onOpenChange(isEntryOf(name));
-    globalThis.addEventListener('popstate', followHistory);
-    return () => globalThis.removeEventListener('popstate', followHistory);
-  }, [name, onOpenChange]);
-
-  // A link followed in the window shows its page; the back button then finds the window again, as a reload does.
-  useEffect(() => {
-    onOpenChange(isEntryOf(name));
-  }, [pathname, name, onOpenChange]);
+  useHistoryEntry(name, onOpenChange);
 
   // Every way to close it ends here: the cross, Escape, the back button, a link.
   function onClose(): void {
     onOpenChange(false);
-    if (isEntryOf(name)) globalThis.history.back();
+    leaveEntry(name);
   }
 
   // A link to the very page behind the window navigates nowhere: it closes the window.

@@ -20,7 +20,6 @@ import { bedDrawingPaths } from '@/articles/bed-layouts';
 import { SHEETS_AFTER_CAR, neighboursOf, numberedTitle } from '@/articles/sheets';
 import { readShops } from '@/backend/shops';
 import { readSheetSlugs } from '@/backend/translations';
-import { Generations, generationLinks } from './generations';
 import { getTestimonyTopic } from '@/backend/testimonies';
 import { listPhotos, listRoadtrips } from '@/backend/travels';
 import { VehicleSizes } from '@/components/articles/vehicle-sizes';
@@ -171,18 +170,6 @@ export async function ArticlePage({
                 previous: neighbourOf(article.previous, translation),
                 next: neighbourOf(article.next, translation),
               })}
-            />
-            <Generations
-              label={messages.vehicles.otherGenerations}
-              links={generationLinks(
-                article.vehicle?.generations ?? [],
-                code => {
-                  if (!translation) return articlePath(code);
-                  const slug = slugs.get(code);
-                  return slug && translationPath(translation.language, slug);
-                },
-                messages.vehicles,
-              )}
             />
             <SafetySign messages={messages.safetySign} reasons={messages.markdown.safetyReasons} />
           </>

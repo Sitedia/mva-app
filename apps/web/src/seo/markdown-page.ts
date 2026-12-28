@@ -24,15 +24,16 @@ import {
 import { oneTilePerGroup } from '@/articles/one-tile-per-group';
 import { AFFILIATE_RELATION, relationOf } from '@/articles/shops';
 import { numberedTitle } from '@/articles/sheets';
+import { checkText, layoutAnswer, layoutName } from '@/articles/bed-layouts';
+import { shownLayouts } from '@/articles/shown-layouts';
 import {
   blocksOf,
   cellNotes,
-  columnName,
-  setupName,
+  sizeLines,
   sizeText,
-  type Table,
+  sourcesOf,
+  type SizeLine,
 } from '@/articles/vehicle-sizes';
-import { checkText, layoutAnswer, layoutName } from '@/articles/bed-layouts';
 import type { Testimony } from '@/components/chat/answer-details';
 import {
   documentChapters,
@@ -292,47 +293,38 @@ function tableRow(cells: string[]): string {
   return `| ${cells.join(' | ')} |`;
 }
 
-/** DEC-373, DEC-387: the blocks of the page: each setup and its sizes, the common ones, then how to measure. */
+/** DEC-373, DEC-419: the beds that fit, each with its sizes; the table of the car, its sources; then how to measure. */
 function sizesTable(sizes: VehicleSizes, car: string, messages: Messages): string {
   const text = messages.vehicleSizes;
-  const { layouts, configurations, common } = blocksOf(sizes);
-  const beds = layouts.map(layout => {
+  const beds = shownLayouts(blocksOf(sizes).layouts).map(({ layout }) => {
     const checks = layout.checks.map(check => `- ${checkText(check, messages)}`).join('\n');
     const answer = `**${layoutName(layout, messages)}** : ${layoutAnswer(layout, messages)}`;
     return [answer, checks].filter(Boolean).join('\n\n');
   });
-  const intro = layouts.length > 0 && `**${text.layouts.title(car)}**`;
-  const blocks = configurations.map(layout => {
-    const table = layout.rows.length > 0 && markdownTable(layout, car, messages);
-    return [`**${setupName(layout, text)}**`, table].filter(Boolean).join('\n\n');
-  });
-  const last = common && [
-    configurations.length > 0 && `**${text.common}**`,
-    markdownTable(common, car, messages),
+  const intro = beds.length > 0 && `**${text.layouts.title(car)}**`;
+  const lines = sizeLines(sizes, { text, car });
+  const sources = sourcesOf(sizes);
+  const table = lines.length > 0 && [
+    `**${text.title(car)}**`,
+    markdownTable(lines, messages),
+    sources.length > 0 && text.sources(sources),
   ];
   const steps = text.measureSteps.map((step, index) => `${index + 1}. ${step}`).join('\n');
   const guide = [`**${text.measureTitle}**`, text.measureIntro, steps];
-  return [intro, ...beds, ...blocks, ...(last || []), ...guide].filter(Boolean).join('\n\n');
+  return [intro, ...beds, ...(table || []), ...guide].filter(Boolean).join('\n\n');
 }
 
-function markdownTable(table: Table, car: string, messages: Messages): string {
+function markdownTable(lines: SizeLine[], messages: Messages): string {
   const text = messages.vehicleSizes;
-  const heads = table.versions.map(version => columnName(table, version, { text, car }));
-  const rows = table.rows.map(({ size, cells }) => [
-    text.sizes[size],
-    ...cells.map(cell => {
-      if (!cell) return '–';
-      const sources = cell.sources.length > 0 && text.sources(cell.sources);
-      const notes = [cellNotes(cell, text), sources].filter(Boolean).join(', ');
+  const rows = lines.map(({ size, values }) => {
+    const cells = values.map(({ cell, of }) => {
+      const notes = [of, cellNotes(cell, text)].filter(Boolean).join(', ');
       const value = sizeText(cell, size, messages.site.locale, text.range);
       return notes ? `${value} (${notes})` : value;
-    }),
-  ]);
-  return [
-    tableRow([text.size, ...heads]),
-    tableRow(['---', ...heads.map(() => '---')]),
-    ...rows.map(row => tableRow(row)),
-  ].join('\n');
+    });
+    return tableRow([text.sizes[size], cells.join(' ; ')]);
+  });
+  return [tableRow([text.size, text.measure]), tableRow(['---', '---']), ...rows].join('\n');
 }
 
 const LINK = /\[([^[\]]*)\]\(([^)\s[]+)\)/g;

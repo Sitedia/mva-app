@@ -1,6 +1,6 @@
 /**
  * The drawings of a bed (DEC-400, DEC-415): `/images/lit/<language>/<sheet>-<n>.svg`, the nth layout of a vehicle sheet
- * from above, with its published sizes; `/images/lit/<language>/schema-<layout>-<view>.svg`, the views that every car
+ * from above, with its published sizes; `/images/lit/<language>/vue-<layout>-<view>.svg`, the views that every car
  * shares. Another address answers `404`, without a call when its form is wrong. The sizes may change under their
  * name, so a drawing is kept a day only.
  */

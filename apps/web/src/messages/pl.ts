@@ -84,7 +84,7 @@ export const messages: Messages = {
     label: 'Główna nawigacja',
     home: 'Praktyczne poradniki',
     guides: 'Praktyczne przewodniki',
-    vehicles: 'Samochody do zabudowy (albo nie)',
+    vehicles: 'Samochody do zabudowy',
     travels: 'Zdjęcia z wypraw',
     chat: 'Zaprojektuj moje wyposażenie',
     roadtrips: 'Road tripy',
@@ -154,15 +154,13 @@ export const messages: Messages = {
       `${count} ${plural(count, 'praktyczny poradnik', 'praktyczne poradniki', 'praktycznych poradników')} na etap „${name}”: spanie i podróżowanie w urządzonym samochodzie, bez wiercenia.`,
   },
   vehicles: {
-    title: 'Samochody, które można przystosować do spania (albo nie), model po modelu',
+    title: 'Samochody, które można przystosować do spania, model po modelu',
     metaTitle: 'Samochód przystosowany do spania: jaki model wybrać?',
     description:
       'Długość leżanki, szerokość między nadkolami, wysokość wnętrza i materac dla każdego modelu: Dacia, Renault, Citroën, Peugeot, Volkswagen, Tesla…',
     intro: (count: number) =>
       `${count} ${plural(count, 'model uporządkowany', 'modele uporządkowane', 'modeli uporządkowanych')} według marek, każdy z długością leżanki, wymiarami wnętrza i wyposażeniem bez wiercenia.`,
     empty: 'Na razie brak kart samochodów.',
-    otherGenerations: 'Inne generacje:',
-    since: (year: number) => `od ${year}`,
     back: 'Wróć do samochodów',
     brands: 'Marki',
     allBrands: 'Wszystkie',
@@ -176,7 +174,6 @@ export const messages: Messages = {
     title: (name: string) => `Wymiary łóżka, ${name}`,
     size: 'Wymiar',
     measure: 'Pomiar',
-    common: 'Pozostałe wymiary',
     setups: {
       banquette: 'Złożona kanapa',
       pont: 'Złożona kanapa i mostek za fotelami',
@@ -198,15 +195,13 @@ export const messages: Messages = {
       title: (name: string) => `Możliwe łóżka, ${name}`,
       names: {
         'deux-places-arriere': 'Dwie osoby z tyłu',
-        'une-place-arriere': 'Jedna osoba, jeden tylny fotel podniesiony',
+        'une-place-arriere': 'Jedna osoba z tyłu',
         'une-place-passager': 'Jedna osoba, strona pasażera',
         'plancher-fourgonnette': 'Goła podłoga małego dostawczaka',
       },
-      variants: {
-        pont: 'z mostkiem między siedzeniami',
-        pack: 'z pakietem producenta',
-        caisson: 'ze skrzynią składaną do bagażnika na czas jazdy',
-        'sieges-retires': 'tylne fotele wyjęte, zgodnie z instrukcją',
+      variantNames: {
+        pack: 'Dwie osoby z tyłu z zestawem',
+        'sieges-retires': 'Dwie osoby z tyłu, fotele wyjęte',
       },
       texts: {
         'deux-places-arriere':
@@ -221,15 +216,10 @@ export const messages: Messages = {
           'Łóżko spoczywa na skrzyni, którą przed jazdą składa się do bagażnika, przy podniesionej kanapie.',
         'sieges-retires': 'Materac leży na podłodze, w miejscu wyjętych tylnych foteli.',
       },
-      statuses: {
-        'a-verifier': 'Do sprawdzenia przez autora',
-        impossible: 'Za ciasno',
-      },
+      tooTight: 'Za ciasno',
       tallest: (size: string) => `Maks. wzrost: ${size}`,
       anySize: 'Każdy wzrost',
       allViews: 'Widoki, przesuń, aby zobaczyć',
-      vanOnly: 'Dla małych dostawczaków bez kanapy.',
-      benchOnly: 'Dla samochodów z tylną kanapą.',
       criteria: {
         length: 'Długość',
         headWidth: 'Szerokość przy głowie',
@@ -259,26 +249,14 @@ export const messages: Messages = {
       missing: 'do sprawdzenia przez autora',
       split: 'dzielona',
       flat: 'składa się na płasko',
-      mattressTitle: 'Jaki materac',
-      mattresses: {
-        pack: 'Ten z zestawu, zrobiony do tego łóżka',
-        pliable: 'Składany materac piankowy, 190 cm, bez docinania',
-        'deux-pliables': 'Dwa składane materace po 60 cm, obok siebie',
-        'mousse-a-couper': 'Składany materac piankowy, docięty do długości łóżka',
-        autogonflant: 'Samopompujący: w dzień się zwija',
-        gonflable: 'Dmuchany: najbardziej kompaktowy',
-        'sur-mesure': 'Na wymiar, po kilku próbnych nocach',
-      },
-      gearTitle: 'Co kupić, po kolei',
+      gearTitle: 'Czego wymaga to łóżko',
       gear: {
         pack: 'Zestaw producenta',
-        'matelas-pliable': 'Składany materac',
-        'deux-matelas-pliables': 'Dwa składane materace',
-        occultants: 'Osłony na szyby',
         'pont-de-siege': 'Mostek na tylne siedzenie',
         sacs: 'Torby z ubraniami, by wypełnić lukę: nic do kupienia',
-        'matelas-sur-mesure': 'Później materac na wymiar',
       },
+      open: 'Zobacz to łóżko',
+      close: 'Zamknij',
       lesson: 'Wszystko o tym łóżku',
       views: {
         volume: 'Widok przestrzenny',

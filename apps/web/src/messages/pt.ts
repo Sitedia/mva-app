@@ -77,7 +77,7 @@ export const messages: Messages = {
     label: 'Navegação principal',
     home: 'Fichas práticas',
     guides: 'Guias práticos',
-    vehicles: 'Carros adaptáveis (ou não)',
+    vehicles: 'Carros adaptáveis',
     travels: 'Fotos das saídas',
     chat: 'Criar a minha camperização',
     roadtrips: 'Road trips',
@@ -148,15 +148,13 @@ export const messages: Messages = {
       `${count} ${count === 1 ? 'ficha prática' : 'fichas práticas'} para a etapa «${name}»: dormir e viajar num carro camperizado, sem furar nada.`,
   },
   vehicles: {
-    title: 'Carros camperizáveis (ou não) para dormir, modelo a modelo',
+    title: 'Carros camperizáveis para dormir, modelo a modelo',
     metaTitle: 'Carro camperizado para dormir: que modelo escolher?',
     description:
       'Comprimento da cama, largura entre as caixas das rodas, altura interior e colchão de cada modelo: Dacia, Renault, Citroën, Peugeot, Volkswagen, Tesla…',
     intro: (count: number) =>
       `${count} ${count === 1 ? 'modelo ordenado' : 'modelos ordenados'} por marca, cada um com o comprimento da cama, as dimensões interiores e uma camperização sem furar nada.`,
     empty: 'Ainda não há fichas de veículos.',
-    otherGenerations: 'Outras gerações:',
-    since: (year: number) => `desde ${year}`,
     back: 'Voltar aos carros',
     brands: 'Marcas',
     allBrands: 'Todas',
@@ -170,7 +168,6 @@ export const messages: Messages = {
     title: (name: string) => `Medidas da cama, ${name}`,
     size: 'Medida',
     measure: 'Valor',
-    common: 'As outras medidas',
     setups: {
       banquette: 'Banco traseiro rebatido',
       pont: 'Banco traseiro rebatido e ponte entre bancos',
@@ -192,15 +189,13 @@ export const messages: Messages = {
       title: (name: string) => `As camas possíveis, ${name}`,
       names: {
         'deux-places-arriere': 'Dois lugares atrás',
-        'une-place-arriere': 'Um lugar, com um banco traseiro levantado',
+        'une-place-arriere': 'Um lugar atrás',
         'une-place-passager': 'Um lugar, lado do passageiro',
         'plancher-fourgonnette': 'Piso nu de um pequeno furgão',
       },
-      variants: {
-        pont: 'com uma ponte de banco',
-        pack: 'com o pack do fabricante',
-        caisson: 'com uma caixa que se dobra na bagageira para circular',
-        'sieges-retires': 'bancos traseiros retirados, como o manual prevê',
+      variantNames: {
+        pack: 'Dois lugares atrás com kit',
+        'sieges-retires': 'Dois lugares atrás, bancos retirados',
       },
       texts: {
         'deux-places-arriere':
@@ -215,15 +210,10 @@ export const messages: Messages = {
           'A cama assenta numa caixa que se dobra na bagageira, com o banco traseiro levantado, antes de circular.',
         'sieges-retires': 'O colchão pousa no piso, no lugar dos bancos traseiros retirados.',
       },
-      statuses: {
-        'a-verifier': 'A verificar pelo autor',
-        impossible: 'Demasiado justo',
-      },
+      tooTight: 'Demasiado justo',
       tallest: (size: string) => `Altura máx.: ${size}`,
       anySize: 'Todas as alturas',
       allViews: 'As vistas, para deslizar',
-      vanOnly: 'Para pequenos furgões sem banco traseiro.',
-      benchOnly: 'Para carros com banco traseiro.',
       criteria: {
         length: 'Comprimento',
         headWidth: 'Largura à cabeça',
@@ -253,26 +243,14 @@ export const messages: Messages = {
       missing: 'a verificar pelo autor',
       split: 'em duas partes',
       flat: 'fica plano',
-      mattressTitle: 'Que colchão',
-      mattresses: {
-        pack: 'O do pack, feito para esta cama',
-        pliable: 'Dobrável de espuma, 190 cm, sem cortar nada',
-        'deux-pliables': 'Dois colchões dobráveis de 60 cm, lado a lado',
-        'mousse-a-couper': 'Dobrável de espuma, cortado ao comprimento da cama',
-        autogonflant: 'Autoinsuflável: enrola-se durante o dia',
-        gonflable: 'Insuflável: o mais compacto',
-        'sur-mesure': 'À medida, depois de algumas noites de teste',
-      },
-      gearTitle: 'O que comprar, por ordem',
+      gearTitle: 'O que é preciso para esta cama',
       gear: {
         pack: 'O pack do fabricante',
-        'matelas-pliable': 'Um colchão dobrável',
-        'deux-matelas-pliables': 'Dois colchões dobráveis',
-        occultants: 'Oclusores para os vidros',
         'pont-de-siege': 'Uma ponte de assento',
         sacs: 'Sacos de roupa para preencher o vazio: nada a comprar',
-        'matelas-sur-mesure': 'Mais tarde, um colchão à medida',
       },
+      open: 'Ver esta cama',
+      close: 'Fechar',
       lesson: 'Tudo sobre esta cama',
       views: {
         volume: 'Em volume',

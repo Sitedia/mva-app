@@ -98,7 +98,8 @@ function canonicalRedirect(request: NextRequest): NextResponse | null {
   const canonical = new URL(siteUrl);
   if (host === canonical.hostname) return null;
   const target = new URL(request.nextUrl.pathname + request.nextUrl.search, canonical);
-  return NextResponse.redirect(target, 301);
+  // A browser keeps a 301 for good: a phone sent once to `localhost` would never reach the workstation again.
+  return NextResponse.redirect(target, isLocalHost(canonical.hostname) ? 307 : 301);
 }
 
 // SEO-04, DEC-282: skipTrailingSlashRedirect is enabled for PostHog (/relais/), which `relay` answers first;

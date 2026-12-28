@@ -77,7 +77,7 @@ export const messages: Messages = {
     label: 'Hauptnavigation',
     home: 'Praktische Ratgeber',
     guides: 'Praktische Ratgeber',
-    vehicles: 'Ausbaufähige Autos (oder nicht)',
+    vehicles: 'Ausbaufähige Autos',
     travels: 'Fotos der Touren',
     chat: 'Meinen Ausbau planen',
     roadtrips: 'Roadtrips',
@@ -147,15 +147,13 @@ export const messages: Messages = {
       `${count} praktische${count > 1 ? '' : 'r'} Ratgeber für die Etappe „${name}“: im ausgebauten Auto schlafen und reisen, ohne etwas zu bohren.`,
   },
   vehicles: {
-    title: 'Autos, die sich zum Schlafen ausbauen lassen (oder nicht), Modell für Modell',
+    title: 'Autos, die sich zum Schlafen ausbauen lassen, Modell für Modell',
     metaTitle: 'Ausgebautes Auto zum Schlafen: Welches Modell wählen?',
     description:
       'Liegelänge, Breite zwischen den Radkästen, Innenhöhe und Matratze für jedes Modell: Dacia, Renault, Citroën, Peugeot, Volkswagen, Tesla…',
     intro: (count: number) =>
       `${count} Modelle nach Marken geordnet, jedes mit seiner Liegelänge, seinen Innenmaßen und einem Ausbau, ohne etwas zu bohren.`,
     empty: 'Noch keine Fahrzeugratgeber.',
-    otherGenerations: 'Andere Generationen:',
-    since: (year: number) => `seit ${year}`,
     back: 'Zurück zu den Autos',
     brands: 'Marken',
     allBrands: 'Alle',
@@ -169,7 +167,6 @@ export const messages: Messages = {
     title: (name: string) => `Bettmaße, ${name}`,
     size: 'Maß',
     measure: 'Messwert',
-    common: 'Die übrigen Maße',
     setups: {
       banquette: 'Rückbank umgeklappt',
       pont: 'Rückbank umgeklappt, mit Sitzbrücke',
@@ -191,15 +188,13 @@ export const messages: Messages = {
       title: (name: string) => `Mögliche Betten, ${name}`,
       names: {
         'deux-places-arriere': 'Zwei Personen hinten',
-        'une-place-arriere': 'Eine Person, ein Rücksitz bleibt oben',
+        'une-place-arriere': 'Eine Person hinten',
         'une-place-passager': 'Eine Person, Beifahrerseite',
         'plancher-fourgonnette': 'Nackter Boden eines Kastenwagens',
       },
-      variants: {
-        pont: 'mit einer Sitzbrücke',
-        pack: 'mit dem Paket des Herstellers',
-        caisson: 'mit einer Box, die zum Fahren in den Kofferraum geklappt wird',
-        'sieges-retires': 'Rücksitze ausgebaut, wie es die Anleitung vorsieht',
+      variantNames: {
+        pack: 'Zwei Personen hinten mit Bausatz',
+        'sieges-retires': 'Zwei Personen hinten, Sitze ausgebaut',
       },
       texts: {
         'deux-places-arriere':
@@ -214,15 +209,10 @@ export const messages: Messages = {
           'Das Bett ruht auf einer Box, die vor der Fahrt bei hochgeklappter Rückbank in den Kofferraum geklappt wird.',
         'sieges-retires': 'Die Matratze liegt auf dem Boden, anstelle der ausgebauten Rücksitze.',
       },
-      statuses: {
-        'a-verifier': 'Vom Autor noch zu prüfen',
-        impossible: 'Zu knapp',
-      },
+      tooTight: 'Zu knapp',
       tallest: (size: string) => `Max. Körpergröße: ${size}`,
       anySize: 'Jede Körpergröße',
       allViews: 'Die Ansichten, zum Wischen',
-      vanOnly: 'Für Kastenwagen ohne Rückbank.',
-      benchOnly: 'Für Autos mit Rückbank.',
       criteria: {
         length: 'Länge',
         headWidth: 'Breite am Kopf',
@@ -252,26 +242,14 @@ export const messages: Messages = {
       missing: 'vom Autor noch zu prüfen',
       split: 'geteilt',
       flat: 'lässt sich flach legen',
-      mattressTitle: 'Welche Matratze',
-      mattresses: {
-        pack: 'Die aus dem Paket, für dieses Bett gemacht',
-        pliable: 'Eine Klappmatratze aus Schaumstoff, 190 cm, ohne Zuschneiden',
-        'deux-pliables': 'Zwei Klappmatratzen von 60 cm, nebeneinander',
-        'mousse-a-couper': 'Eine Klappmatratze aus Schaumstoff, auf die Bettlänge zugeschnitten',
-        autogonflant: 'Selbstaufblasend: Sie lässt sich tagsüber einrollen',
-        gonflable: 'Aufblasbar: die kompakteste',
-        'sur-mesure': 'Nach Maß, nach ein paar Probenächten',
-      },
-      gearTitle: 'Was du kaufst, der Reihe nach',
+      gearTitle: 'Was dieses Bett braucht',
       gear: {
         pack: 'Das Paket des Herstellers',
-        'matelas-pliable': 'Eine Klappmatratze',
-        'deux-matelas-pliables': 'Zwei Klappmatratzen',
-        occultants: 'Verdunkelungen für die Fenster',
         'pont-de-siege': 'Eine Rücksitzbrücke',
         sacs: 'Taschen mit Kleidung, um die Lücke zu füllen: nichts zu kaufen',
-        'matelas-sur-mesure': 'Später eine Matratze nach Maß',
       },
+      open: 'Dieses Bett ansehen',
+      close: 'Schließen',
       lesson: 'Alles über dieses Bett',
       views: {
         volume: 'Räumlich',

@@ -14,7 +14,7 @@ describe('navigationEntries (NAV-05, DEC-334)', () => {
     expect(navigationEntries(SHOWROOMS).map(({ label, path }) => [label, path])).toEqual([
       ['Fiches pratiques', '/'],
       ['Créer mon aménagement', '/creer-mon-amenagement'],
-      ['Voitures aménageables (ou pas)', '/vehicules'],
+      ['Voitures aménageables', '/vehicules'],
       ['Photos des sorties', '/road-trips'],
       ['Mon matériel', '/tests-materiel'],
       ['Qui suis-je ?', '/qui-suis-je'],

@@ -77,7 +77,7 @@ export const messages: Messages = {
     label: 'Main navigation',
     home: 'Practical guides',
     guides: 'Practical guides',
-    vehicles: 'Cars to convert (or not)',
+    vehicles: 'Cars to convert',
     travels: 'Trip photos',
     chat: 'Plan my conversion',
     roadtrips: 'Road trips',
@@ -146,15 +146,13 @@ export const messages: Messages = {
       `${count} practical guide${count > 1 ? 's' : ''} for the “${name}” stage: sleeping and travelling in a converted car, without drilling anything.`,
   },
   vehicles: {
-    title: 'Cars you can (or can’t) convert for sleeping, model by model',
+    title: 'Cars you can convert for sleeping, model by model',
     metaTitle: 'Converted car for sleeping: which model to choose?',
     description:
       'Bed length, width between the wheel arches, interior height and mattress for each model: Dacia, Renault, Citroën, Peugeot, Volkswagen, Tesla…',
     intro: (count: number) =>
       `${count} models sorted by brand, each with its bed length, its interior dimensions and a conversion without drilling anything.`,
     empty: 'No vehicle guides yet.',
-    otherGenerations: 'Other generations:',
-    since: (year: number) => `since ${year}`,
     back: 'Back to the cars',
     brands: 'Brands',
     allBrands: 'All',
@@ -168,7 +166,6 @@ export const messages: Messages = {
     title: (name: string) => `Bed dimensions, ${name}`,
     size: 'Dimension',
     measure: 'Measurement',
-    common: 'The other dimensions',
     setups: {
       banquette: 'Rear seat folded',
       pont: 'Rear seat folded, with a seat bridge',
@@ -190,15 +187,13 @@ export const messages: Messages = {
       title: (name: string) => `Possible beds, ${name}`,
       names: {
         'deux-places-arriere': 'Two people in the back',
-        'une-place-arriere': 'One person, one rear seat left up',
+        'une-place-arriere': 'One person in the back',
         'une-place-passager': 'One person, passenger side',
         'plancher-fourgonnette': 'Bare floor of a small van',
       },
-      variants: {
-        pont: 'with a seat bridge',
-        pack: 'with the manufacturer’s pack',
-        caisson: 'with a box that folds into the boot for driving',
-        'sieges-retires': 'rear seats removed, as the handbook allows',
+      variantNames: {
+        pack: 'Two people in the back with a kit',
+        'sieges-retires': 'Two people in the back, seats removed',
       },
       texts: {
         'deux-places-arriere':
@@ -211,15 +206,10 @@ export const messages: Messages = {
         caisson: 'The bed rests on a box, which folds into the boot, bench up, before driving.',
         'sieges-retires': 'The mattress lies on the floor, in place of the removed rear seats.',
       },
-      statuses: {
-        'a-verifier': 'To be checked by the author',
-        impossible: 'Too tight',
-      },
+      tooTight: 'Too tight',
       tallest: (size: string) => `Max height: ${size}`,
       anySize: 'Any height',
       allViews: 'The views, swipe to see them',
-      vanOnly: 'For small vans without a rear bench.',
-      benchOnly: 'For cars with a rear bench.',
       criteria: {
         length: 'Length',
         headWidth: 'Width at the head',
@@ -249,26 +239,14 @@ export const messages: Messages = {
       missing: 'to be checked by the author',
       split: 'split in two',
       flat: 'folds flat',
-      mattressTitle: 'Which mattress',
-      mattresses: {
-        pack: 'The one from the pack, made for this bed',
-        pliable: 'A folding foam mattress, 190 cm, with nothing to cut',
-        'deux-pliables': 'Two folding mattresses of 60 cm, side by side',
-        'mousse-a-couper': 'A folding foam mattress, cut to the length of the bed',
-        autogonflant: 'Self-inflating: it rolls up during the day',
-        gonflable: 'Inflatable: the most compact',
-        'sur-mesure': 'Made to measure, after a few trial nights',
-      },
-      gearTitle: 'What to buy, in order',
+      gearTitle: 'What this bed needs',
       gear: {
         pack: 'The manufacturer’s pack',
-        'matelas-pliable': 'A folding mattress',
-        'deux-matelas-pliables': 'Two folding mattresses',
-        occultants: 'Window covers',
         'pont-de-siege': 'A back seat bridge',
         sacs: 'Bags of clothes to fill the gap: nothing to buy',
-        'matelas-sur-mesure': 'Later, a made-to-measure mattress',
       },
+      open: 'See this bed',
+      close: 'Close',
       lesson: 'All about this bed',
       views: {
         volume: 'In volume',

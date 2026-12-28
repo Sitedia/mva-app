@@ -82,7 +82,7 @@ export const messages = {
     // DEC-242: « Guides pratiques » names the list of the home page in the page 404 and the manifest.
     guides: 'Guides pratiques',
     // DEC-282: hub of all published vehicle model sheets, linked from the header and footer so none stay orphaned.
-    vehicles: 'Voitures aménageables (ou pas)',
+    vehicles: 'Voitures aménageables',
     travels: 'Photos des sorties',
     // DEC-278: the page of a conversation with Léo, in the side bar only.
     chat: 'Créer mon aménagement',
@@ -169,15 +169,13 @@ export const messages = {
   },
   // DEC-282: the hub page of vehicle model sheets (/vehicules).
   vehicles: {
-    title: 'Voitures aménageables (ou pas) pour dormir, modèle par modèle',
+    title: 'Voitures aménageables pour dormir, modèle par modèle',
     metaTitle: 'Voiture aménagée pour dormir : quel modèle choisir ?',
     description:
       'Longueur du couchage, largeur entre les passages de roues, hauteur intérieure et matelas de chaque modèle : Dacia, Renault, Citroën, Peugeot, Volkswagen, Tesla…',
     intro: (count: number) =>
       `${count} modèles rangés par marque, chacun avec la longueur de son couchage, ses dimensions intérieures et un aménagement sans rien percer.`,
     empty: 'Aucune fiche véhicule pour le moment.',
-    otherGenerations: 'Autres générations :',
-    since: (year: number) => `depuis ${year}`,
     back: 'Revenir aux voitures',
     // SEO-09: the row of the chips of the brands, the last group, and the line of the figures of a card.
     brands: 'Marques',
@@ -192,7 +190,6 @@ export const messages = {
     title: (name: string) => `Les cotes du lit, ${name}`,
     size: 'Cote',
     measure: 'Mesure',
-    common: 'Les autres cotes',
     setups: {
       banquette: 'Banquette rabattue',
       pont: 'Banquette rabattue et pont de siège',
@@ -215,15 +212,13 @@ export const messages = {
       title: (name: string) => `Les lits possibles, ${name}`,
       names: {
         'deux-places-arriere': 'Deux places à l’arrière',
-        'une-place-arriere': 'Une place, un siège arrière relevé',
+        'une-place-arriere': 'Une place à l’arrière',
         'une-place-passager': 'Une place, côté passager',
         'plancher-fourgonnette': 'Plancher nu d’une fourgonnette',
       },
-      variants: {
-        pont: 'avec un pont de siège',
-        pack: 'avec le pack du constructeur',
-        caisson: 'avec un caisson replié dans le coffre pour rouler',
-        'sieges-retires': 'sièges arrière retirés, comme la notice le prévoit',
+      variantNames: {
+        pack: 'Deux places à l’arrière avec kit',
+        'sieges-retires': 'Deux places à l’arrière, sièges retirés',
       },
       texts: {
         'deux-places-arriere':
@@ -240,15 +235,10 @@ export const messages = {
         'sieges-retires':
           'Le matelas se pose sur le plancher, à la place des sièges arrière retirés.',
       },
-      statuses: {
-        'a-verifier': 'À vérifier par l’auteur',
-        impossible: 'Trop juste',
-      },
+      tooTight: 'Trop juste',
       tallest: (size: string) => `Taille max : ${size}`,
       anySize: 'Toutes les tailles',
       allViews: 'Les vues, à faire glisser',
-      vanOnly: 'Pour les fourgonnettes sans banquette.',
-      benchOnly: 'Pour les voitures à banquette.',
       criteria: {
         length: 'Longueur',
         headWidth: 'Largeur à la tête',
@@ -278,26 +268,14 @@ export const messages = {
       missing: 'à vérifier par l’auteur',
       split: 'en deux parties',
       flat: 'se met à plat',
-      mattressTitle: 'Quel matelas',
-      mattresses: {
-        pack: 'Celui du pack, fait pour ce lit',
-        pliable: 'Pliable en mousse, 190 cm, sans rien couper',
-        'deux-pliables': 'Deux matelas pliables de 60 cm, côte à côte',
-        'mousse-a-couper': 'En mousse, pliable, à couper à la longueur du lit',
-        autogonflant: 'Autogonflant : il se roule le jour',
-        gonflable: 'Gonflable : le plus compact',
-        'sur-mesure': 'Sur mesure, après quelques nuits d’essai',
-      },
-      gearTitle: 'Ce qu’il faut acheter, dans l’ordre',
+      gearTitle: 'Ce qu’il faut pour ce lit',
       gear: {
         pack: 'Le pack du constructeur',
-        'matelas-pliable': 'Un matelas pliable',
-        'deux-matelas-pliables': 'Deux matelas pliables',
-        occultants: 'Des occultants pour les vitres',
         'pont-de-siege': 'Un pont de siège',
         sacs: 'Des sacs d’habits pour combler le vide : rien à acheter',
-        'matelas-sur-mesure': 'Plus tard, un matelas sur mesure',
       },
+      open: 'Voir ce lit',
+      close: 'Fermer',
       lesson: 'Tout savoir sur ce lit',
       views: {
         volume: 'En volume',

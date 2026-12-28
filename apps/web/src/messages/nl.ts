@@ -77,7 +77,7 @@ export const messages: Messages = {
     label: 'Hoofdnavigatie',
     home: 'Praktische fiches',
     guides: 'Praktische gidsen',
-    vehicles: "Auto's om in te richten (of niet)",
+    vehicles: "Auto's om in te richten",
     travels: "Foto's van de tochten",
     chat: 'Mijn inrichting maken',
     roadtrips: 'Roadtrips',
@@ -147,15 +147,13 @@ export const messages: Messages = {
       `${count} praktische fiche${count > 1 ? 's' : ''} voor de etappe ‘${name}’: slapen en reizen in een omgebouwde auto, zonder te boren.`,
   },
   vehicles: {
-    title: "Auto's die je kunt inrichten om in te slapen (of niet), model per model",
+    title: "Auto's die je kunt inrichten om in te slapen, model per model",
     metaTitle: 'Ingerichte auto om in te slapen: welk model kies je?',
     description:
       'Lengte van de slaapplaats, breedte tussen de wielkasten, binnenhoogte en matras voor elk model: Dacia, Renault, Citroën, Peugeot, Volkswagen, Tesla…',
     intro: (count: number) =>
       `${count} modellen per merk gerangschikt, elk met de lengte van de slaapplaats, de binnenafmetingen en een inrichting zonder te boren.`,
     empty: 'Nog geen voertuigfiches.',
-    otherGenerations: 'Andere generaties:',
-    since: (year: number) => `sinds ${year}`,
     back: "Terug naar de auto's",
     brands: 'Merken',
     allBrands: 'Alle',
@@ -169,7 +167,6 @@ export const messages: Messages = {
     title: (name: string) => `Afmetingen van het bed, ${name}`,
     size: 'Afmeting',
     measure: 'Maat',
-    common: 'De andere afmetingen',
     setups: {
       banquette: 'Achterbank neergeklapt',
       pont: 'Achterbank neergeklapt, met stoelbrug',
@@ -191,15 +188,13 @@ export const messages: Messages = {
       title: (name: string) => `De mogelijke bedden, ${name}`,
       names: {
         'deux-places-arriere': 'Twee personen achterin',
-        'une-place-arriere': 'Eén persoon, één achterstoel blijft staan',
+        'une-place-arriere': 'Eén persoon achterin',
         'une-place-passager': 'Eén persoon, passagierszijde',
         'plancher-fourgonnette': 'Kale vloer van een kleine bestelwagen',
       },
-      variants: {
-        pont: 'met een stoelbrug',
-        pack: 'met het pakket van de fabrikant',
-        caisson: 'met een kist die voor het rijden in de kofferbak opvouwt',
-        'sieges-retires': 'achterstoelen verwijderd, zoals de handleiding toestaat',
+      variantNames: {
+        pack: 'Twee personen achterin met kit',
+        'sieges-retires': 'Twee personen achterin, stoelen verwijderd',
       },
       texts: {
         'deux-places-arriere':
@@ -215,15 +210,10 @@ export const messages: Messages = {
         'sieges-retires':
           'De matras ligt op de vloer, op de plaats van de verwijderde achterstoelen.',
       },
-      statuses: {
-        'a-verifier': 'Nog te controleren door de auteur',
-        impossible: 'Te krap',
-      },
+      tooTight: 'Te krap',
       tallest: (size: string) => `Max. lengte: ${size}`,
       anySize: 'Elke lichaamslengte',
       allViews: 'De aanzichten, veeg om ze te zien',
-      vanOnly: 'Voor kleine bestelwagens zonder achterbank.',
-      benchOnly: 'Voor auto’s met een achterbank.',
       criteria: {
         length: 'Lengte',
         headWidth: 'Breedte bij het hoofd',
@@ -253,26 +243,14 @@ export const messages: Messages = {
       missing: 'nog te controleren door de auteur',
       split: 'in twee delen',
       flat: 'klapt plat',
-      mattressTitle: 'Welk matras',
-      mattresses: {
-        pack: 'Dat van het pakket, gemaakt voor dit bed',
-        pliable: 'Een opvouwbaar schuimmatras, 190 cm, zonder snijden',
-        'deux-pliables': 'Twee opvouwbare matrassen van 60 cm, naast elkaar',
-        'mousse-a-couper': 'Een opvouwbaar schuimmatras, op de lengte van het bed gesneden',
-        autogonflant: 'Zelfopblazend: je rolt het overdag op',
-        gonflable: 'Opblaasbaar: het compactst',
-        'sur-mesure': 'Op maat, na een paar proefnachten',
-      },
-      gearTitle: 'Wat je koopt, op volgorde',
+      gearTitle: 'Wat dit bed nodig heeft',
       gear: {
         pack: 'Het pakket van de fabrikant',
-        'matelas-pliable': 'Een opvouwbaar matras',
-        'deux-matelas-pliables': 'Twee opvouwbare matrassen',
-        occultants: 'Verduistering voor de ramen',
         'pont-de-siege': 'Een achterbankbrug',
         sacs: 'Tassen met kleren om het gat te vullen: niets te kopen',
-        'matelas-sur-mesure': 'Later een matras op maat',
       },
+      open: 'Bekijk dit bed',
+      close: 'Sluiten',
       lesson: 'Alles over dit bed',
       views: {
         volume: 'Ruimtelijk',

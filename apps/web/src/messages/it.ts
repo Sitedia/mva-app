@@ -77,7 +77,7 @@ export const messages: Messages = {
     label: 'Navigazione principale',
     home: 'Schede pratiche',
     guides: 'Guide pratiche',
-    vehicles: 'Auto da allestire (o no)',
+    vehicles: 'Auto da allestire',
     travels: 'Foto dei viaggi',
     chat: 'Crea la mia camperizzazione',
     roadtrips: 'Road trip',
@@ -147,15 +147,13 @@ export const messages: Messages = {
       `${count} sched${count > 1 ? 'e' : 'a'} pratic${count > 1 ? 'he' : 'a'} per la tappa « ${name} »: dormire e viaggiare in auto camperizzata, senza forare nulla.`,
   },
   vehicles: {
-    title: 'Auto camperizzabili (o no) per dormire, modello per modello',
+    title: 'Auto camperizzabili per dormire, modello per modello',
     metaTitle: 'Auto camperizzata per dormire: quale modello scegliere?',
     description:
       'Lunghezza del letto, larghezza tra i passaruota, altezza interna e materasso per ogni modello: Dacia, Renault, Citroën, Peugeot, Volkswagen, Tesla…',
     intro: (count: number) =>
       `${count} modelli divisi per marca, ognuno con la lunghezza del suo letto, le sue dimensioni interne e un allestimento senza forare nulla.`,
     empty: 'Nessuna scheda veicolo per il momento.',
-    otherGenerations: 'Altre generazioni:',
-    since: (year: number) => `dal ${year}`,
     back: 'Torna alle auto',
     brands: 'Marche',
     allBrands: 'Tutte',
@@ -169,7 +167,6 @@ export const messages: Messages = {
     title: (name: string) => `Misure del letto, ${name}`,
     size: 'Misura',
     measure: 'Valore',
-    common: 'Le altre misure',
     setups: {
       banquette: 'Sedile posteriore abbattuto',
       pont: 'Sedile posteriore abbattuto e ponte tra i sedili',
@@ -191,15 +188,13 @@ export const messages: Messages = {
       title: (name: string) => `I letti possibili, ${name}`,
       names: {
         'deux-places-arriere': 'Due posti dietro',
-        'une-place-arriere': 'Un posto, con un sedile posteriore alzato',
+        'une-place-arriere': 'Un posto dietro',
         'une-place-passager': 'Un posto, lato passeggero',
         'plancher-fourgonnette': 'Pianale nudo di un furgoncino',
       },
-      variants: {
-        pont: 'con un ponte tra i sedili',
-        pack: 'con il pack del costruttore',
-        caisson: 'con un cassone che si ripiega nel bagagliaio per viaggiare',
-        'sieges-retires': 'sedili posteriori rimossi, come previsto dal manuale',
+      variantNames: {
+        pack: 'Due posti dietro con kit',
+        'sieges-retires': 'Due posti dietro, sedili rimossi',
       },
       texts: {
         'deux-places-arriere':
@@ -216,15 +211,10 @@ export const messages: Messages = {
         'sieges-retires':
           'Il materasso si posa sul pianale, al posto dei sedili posteriori rimossi.',
       },
-      statuses: {
-        'a-verifier': 'Da verificare dall’autore',
-        impossible: 'Troppo stretto',
-      },
+      tooTight: 'Troppo stretto',
       tallest: (size: string) => `Statura max: ${size}`,
       anySize: 'Tutte le stature',
       allViews: 'Le viste, da scorrere',
-      vanOnly: 'Per i furgoncini senza divanetto.',
-      benchOnly: 'Per le auto con divanetto.',
       criteria: {
         length: 'Lunghezza',
         headWidth: 'Larghezza alla testa',
@@ -254,26 +244,14 @@ export const messages: Messages = {
       missing: 'da verificare dall’autore',
       split: 'in due parti',
       flat: 'si mette in piano',
-      mattressTitle: 'Quale materasso',
-      mattresses: {
-        pack: 'Quello del pack, fatto per questo letto',
-        pliable: 'Pieghevole in schiuma, 190 cm, senza tagliare nulla',
-        'deux-pliables': 'Due materassi pieghevoli da 60 cm, affiancati',
-        'mousse-a-couper': 'Pieghevole in schiuma, da tagliare alla lunghezza del letto',
-        autogonflant: 'Autogonfiabile: di giorno si arrotola',
-        gonflable: 'Gonfiabile: il più compatto',
-        'sur-mesure': 'Su misura, dopo qualche notte di prova',
-      },
-      gearTitle: 'Cosa comprare, in ordine',
+      gearTitle: 'Cosa serve per questo letto',
       gear: {
         pack: 'Il pack del costruttore',
-        'matelas-pliable': 'Un materasso pieghevole',
-        'deux-matelas-pliables': 'Due materassi pieghevoli',
-        occultants: 'Oscuranti per i finestrini',
         'pont-de-siege': 'Un ponte per sedile',
         sacs: 'Borse di vestiti per riempire il vuoto: niente da comprare',
-        'matelas-sur-mesure': 'Più avanti, un materasso su misura',
       },
+      open: 'Vedi questo letto',
+      close: 'Chiudi',
       lesson: 'Tutto su questo letto',
       views: {
         volume: 'In volume',

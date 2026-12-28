@@ -20,13 +20,15 @@ describe('proxy (SEO-04, DEC-282)', () => {
     );
   });
 
-  it('lets a phone on the local network open the site of the workstation, never in production', () => {
+  it('lets a phone on the local network open the site of the workstation, never in production, whose build sends it to localhost without a lasting redirection', () => {
     vi.stubEnv('SITE_URL', 'http://localhost:3000');
     const request = new NextRequest('http://192.168.1.15:3000/qui-suis-je', {
       headers: { host: '192.168.1.15:3000' },
     });
     expect(proxy(request).status).toBe(200);
     vi.stubEnv('NODE_ENV', 'production');
+    expect(proxy(request).status).toBe(307);
+    vi.stubEnv('SITE_URL', 'https://ma-voiture-amenagee.fr');
     expect(proxy(request).status).toBe(301);
   });
 

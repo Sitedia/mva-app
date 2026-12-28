@@ -213,7 +213,7 @@ function bedFromRear(bed: Bed, top: number): string {
   const cut = isAtWall || y1 > 132 ? 3 : 0;
   return [
     `<rect x="${y0 + (isAtWall ? 3 : 0)}" y="${top}" width="${y1 - y0 - cut}" height="${MATTRESS}" rx="4" fill="${LIGHT_BLUE}" stroke="${BLUE}" stroke-width="1.6"/>`,
-    `<ellipse cx="${middle}" cy="${top - 9}" rx="21" ry="9" fill="${BLUE}" opacity="0.32"/><circle cx="${middle}" cy="${top - 10}" r="9" fill="${BLUE}" opacity="0.75"/>`,
+    `<ellipse cx="${middle}" cy="${top - 9}" rx="21" ry="9" fill="${BLUE}" opacity="0.32"/>`,
   ].join('');
 }
 

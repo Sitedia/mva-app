@@ -1,7 +1,7 @@
 /**
  * DEC-415: what the page says of the four layouts of a vehicle sheet, and the addresses of their drawings. The view from
  * above bears the sizes of the car, at its own address (`/images/lit/<language>/<sheet>-<n>.svg`, DEC-400); the three
- * others are the same for every car (`/images/lit/<language>/schema-<layout>-<view>.svg`). Plain functions, no DOM.
+ * others are the same for every car (`/images/lit/<language>/vue-<layout>-<view>.svg`). Plain functions, no DOM.
  */
 import type { GetArticleAnswer, Language, LayoutCheck, StandardLayout } from '@mva/shared';
 import type { Messages } from '@/messages/fr';
@@ -9,6 +9,7 @@ import { DRAWN_LAYOUTS, type DrawnLayout } from './bed-scene';
 import { svgImage } from './bed-svg';
 import { REAR_FRAME, SIDE_FRAME, TOP_FRAME, rearView, sideView, topView } from './bed-views';
 import { VOLUME_FRAME, volumeView } from './bed-volume';
+import { isFitting } from './shown-layouts';
 import { sizeText } from './vehicle-sizes';
 
 export const SHARED_VIEWS = ['volume', 'side', 'rear'] as const;
@@ -37,10 +38,10 @@ export function sharedDrawingPath(
   layout: DrawnLayout,
   view: SharedView,
 ): string {
-  return `/images/lit/${language}/schema-${layout}-${view}.svg`;
+  return `/images/lit/${language}/vue-${layout}-${view}.svg`;
 }
 
-const SHARED_FILE = /^schema-([a-z-]+)-(volume|side|rear)\.svg$/;
+const SHARED_FILE = /^vue-([a-z-]+)-(volume|side|rear)\.svg$/;
 
 /** The view of a shared address; null for another one. */
 export function sharedDrawingOf(file: string): { layout: DrawnLayout; view: SharedView } | null {
@@ -85,14 +86,10 @@ export function bedDrawingPaths(
     .filter(path => path !== null);
 }
 
-export function isFitting({ status }: StandardLayout): boolean {
-  return status === 'possible' || status === 'juste';
-}
-
-/** « Deux places à l’arrière, avec un pont de siège ». */
+/** « Deux places à l’arrière », « Deux places à l’arrière avec kit ». */
 export function layoutName({ layout, variant }: StandardLayout, messages: Messages): string {
-  const text = messages.vehicleSizes.layouts;
-  return variant ? `${text.names[layout]}, ${text.variants[variant]}` : text.names[layout];
+  const { names, variantNames } = messages.vehicleSizes.layouts;
+  return variant === 'pack' || variant === 'sieges-retires' ? variantNames[variant] : names[layout];
 }
 
 /** How the bed is made: that of its variant when it has its own, else that of its layout. */
@@ -104,22 +101,22 @@ export function layoutText({ layout, variant }: StandardLayout, messages: Messag
 /** From this length, the bed takes everybody. */
 const ANY_SIZE = 2;
 
-/**
- * The tallest person that the bed takes, its measured length; what lacks or fails for a bed that isn't sure; and for a
- * car of the other kind, which cars the layout is for.
- */
+/** The tallest person that the bed takes, its measured length; or that it is too tight. */
 export function layoutAnswer(bed: StandardLayout, messages: Messages): string {
   const text = messages.vehicleSizes.layouts;
-  if (bed.status === 'sans-objet') {
-    return bed.layout === 'plancher-fourgonnette' ? text.vanOnly : text.benchOnly;
-  }
-  if (bed.status === 'a-verifier' || bed.status === 'impossible') return text.statuses[bed.status];
+  if (!isFitting(bed)) return text.tooTight;
   const length = bed.checks.find(check => check.criterion === 'length')?.value ?? ANY_SIZE;
   return length < ANY_SIZE ? text.tallest(meters(length, messages)) : text.anySize;
 }
 
 /** « Longueur : 1,16 m, il en faut 1,50 m », « Hauteur : à vérifier par l’auteur ». */
 export function checkText(check: LayoutCheck, messages: Messages): string {
+  const text = messages.vehicleSizes.layouts;
+  return text.criterion(text.criteria[check.criterion], checkValue(check, messages));
+}
+
+/** « 1,16 m, il en faut 1,50 m ». */
+export function checkValue(check: LayoutCheck, messages: Messages): string {
   const text = messages.vehicleSizes.layouts;
   const { criterion, status, value, note, versions, minimum } = check;
   const isMissing = status === 'a-verifier';
@@ -134,7 +131,7 @@ export function checkText(check: LayoutCheck, messages: Messages): string {
     minimum !== null && text.atLeast(meters(minimum, messages)),
     isMissing && text.missing,
   ];
-  return text.criterion(text.criteria[criterion], parts.filter(Boolean).join(', '));
+  return parts.filter(Boolean).join(', ');
 }
 
 function goodWords(criterion: LayoutCheck['criterion'], messages: Messages): string {
