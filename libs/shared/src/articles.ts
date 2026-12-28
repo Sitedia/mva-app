@@ -210,6 +210,18 @@ const layoutCheck = z.strictObject({
 });
 export type LayoutCheck = z.infer<typeof layoutCheck>;
 
+const bedGear = z.strictObject({
+  item: z.enum(BED_GEAR),
+  /** The code of its product, which has its page; null for what the reader has at home, or a pack. */
+  product: z
+    .string()
+    .regex(/^[\da-z-]+$/)
+    .max(120)
+    .nullable(),
+});
+
+const mattressKind = z.enum(BED_MATTRESSES);
+
 const standardLayout = z.strictObject({
   layout: z.enum(STANDARD_LAYOUTS),
   variant: z.enum(['pont', 'pack', 'caisson', 'sieges-retires']).nullable(),
@@ -222,22 +234,9 @@ const standardLayout = z.strictObject({
     .nullable(),
   checks: z.array(layoutCheck).max(8),
   /** DEC-417: the mattresses that fit this bed, the first to buy first; none on a bed that isn't sure. */
-  mattresses: z.array(z.enum(BED_MATTRESSES)).max(6).default([]),
+  mattresses: z.array(mattressKind).max(6).default([]),
   /** DEC-417: what this bed asks for besides a sleeping bag, in the order of purchase. */
-  gear: z
-    .array(
-      z.strictObject({
-        item: z.enum(BED_GEAR),
-        /** The code of its product, which has its page; null for what the reader has at home, or a pack. */
-        product: z
-          .string()
-          .regex(/^[\da-z-]+$/)
-          .max(120)
-          .nullable(),
-      }),
-    )
-    .max(6)
-    .default([]),
+  gear: z.array(bedGear).max(6).default([]),
 });
 export type StandardLayout = z.infer<typeof standardLayout>;
 
