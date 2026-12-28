@@ -54,7 +54,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     air: "Di notte, come si rinnova l'aria?",
     carried: "Che cosa trasporti nell'abitacolo?",
     power: "Da dove viene l'elettricità?",
-    bodywork: 'La carrozzeria, i documenti e le porte?',
+    bodywork: 'La carrozzeria e i documenti?',
   },
   choices: {
     van: 'Una paratia di serie dietro i sedili: è un furgone',
@@ -129,8 +129,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     F1: 'Batteria senza fusibile',
     F2: 'Inverter troppo potente per la presa 12 V',
     F3: 'Cavi scoperti o schiacciati',
-    untouched:
-      "Niente di forato, gli stessi posti della carta di circolazione, porte libere dall'interno",
+    untouched: 'Niente di forato, gli stessi posti della carta di circolazione',
     G1: 'Foro o mobile avvitato',
     G4: 'Trasformazione senza omologazione',
     G5: 'Numero di posti cambiato',

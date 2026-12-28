@@ -52,7 +52,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     air: 'Por la noche, ¿cómo se renueva el aire?',
     carried: '¿Qué llevas en el habitáculo?',
     power: '¿De dónde viene la electricidad?',
-    bodywork: '¿La carrocería, los papeles y las puertas?',
+    bodywork: '¿La carrocería y los papeles?',
   },
   choices: {
     van: 'Una mampara de origen detrás de los asientos: es una furgoneta',
@@ -129,8 +129,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     F1: 'Batería sin fusible',
     F2: 'Inversor demasiado potente para la toma de 12 V',
     F3: 'Cables pelados o aplastados',
-    untouched:
-      'Nada perforado, las mismas plazas que en el permiso de circulación, puertas libres desde dentro',
+    untouched: 'Nada perforado, las mismas plazas que en el permiso de circulación',
     G1: 'Perforación o mueble atornillado',
     G4: 'Transformación sin homologación',
     G5: 'Número de plazas cambiado',

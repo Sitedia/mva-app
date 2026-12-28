@@ -91,7 +91,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     air: "La nuit, comment l'air se renouvelle-t-il ?",
     carried: "Que transportez-vous dans l'habitacle ?",
     power: "D'où vient l'électricité ?",
-    bodywork: 'La carrosserie, les papiers et les portes ?',
+    bodywork: 'La carrosserie et les papiers ?',
   },
   choices: {
     van: "Une cloison d'origine derrière les sièges : c'est un utilitaire",
@@ -167,7 +167,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     F1: 'Batterie sans fusible',
     F2: 'Convertisseur trop puissant pour la prise 12 V',
     F3: 'Câbles nus ou écrasés',
-    untouched: "Rien de percé, mêmes places que la carte grise, portes libres de l'intérieur",
+    untouched: 'Rien de percé, mêmes places que la carte grise',
     G1: 'Perçage ou meuble vissé',
     G4: 'Transformation sans réception',
     G5: 'Places changées',

@@ -54,7 +54,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     air: 'Wie erneuert sich nachts die Luft?',
     carried: 'Was transportierst du im Innenraum?',
     power: 'Woher kommt der Strom?',
-    bodywork: 'Die Karosserie, die Papiere und die Türen?',
+    bodywork: 'Die Karosserie und die Papiere?',
   },
   choices: {
     van: 'Eine originale Trennwand hinter den Sitzen: Es ist ein Transporter',
@@ -130,7 +130,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     F1: 'Batterie ohne Sicherung',
     F2: 'Spannungswandler zu stark für die 12-V-Steckdose',
     F3: 'Blanke oder gequetschte Kabel',
-    untouched: 'Nichts gebohrt, so viele Sitzplätze wie im Fahrzeugschein, Türen von innen frei',
+    untouched: 'Nichts gebohrt, so viele Sitzplätze wie im Fahrzeugschein',
     G1: 'Bohrung oder angeschraubtes Möbel',
     G4: 'Umbau ohne neue Abnahme',
     G5: 'Zahl der Sitzplätze geändert',

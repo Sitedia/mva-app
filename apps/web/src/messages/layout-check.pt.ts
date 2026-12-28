@@ -53,7 +53,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     air: 'Durante a noite, como se renova o ar?',
     carried: 'O que transporta no habitáculo?',
     power: 'De onde vem a eletricidade?',
-    bodywork: 'A carroçaria, os documentos e as portas?',
+    bodywork: 'A carroçaria e os documentos?',
   },
   choices: {
     van: 'Uma divisória de origem atrás dos bancos: é um furgão',
@@ -129,7 +129,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     F1: 'Bateria sem fusível',
     F2: 'Inversor demasiado potente para a tomada de 12 V',
     F3: 'Cabos descarnados ou esmagados',
-    untouched: 'Nada furado, os mesmos lugares do documento do carro, portas livres por dentro',
+    untouched: 'Nada furado, os mesmos lugares do documento do carro',
     G1: 'Furo ou móvel aparafusado',
     G4: 'Transformação sem homologação',
     G5: 'Número de lugares alterado',

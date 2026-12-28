@@ -53,7 +53,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     air: 'Jak w nocy wymienia się powietrze?',
     carried: 'Co przewozisz w kabinie?',
     power: 'Skąd bierze się prąd?',
-    bodywork: 'Nadwozie, dokumenty i drzwi?',
+    bodywork: 'Nadwozie i dokumenty?',
   },
   choices: {
     van: 'Fabryczna przegroda za fotelami: to auto dostawcze',
@@ -129,8 +129,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     F1: 'Akumulator bez bezpiecznika',
     F2: 'Przetwornica zbyt mocna dla gniazda 12 V',
     F3: 'Gołe lub zgniecione kable',
-    untouched:
-      'Nic nie przewiercono, tyle miejsc co w dowodzie rejestracyjnym, drzwi dostępne od środka',
+    untouched: 'Nic nie przewiercono, tyle miejsc co w dowodzie rejestracyjnym',
     G1: 'Wiercenie lub przykręcony mebel',
     G4: 'Przeróbka bez homologacji',
     G5: 'Zmieniona liczba miejsc',

@@ -53,7 +53,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     air: 'At night, how is the air renewed?',
     carried: 'What do you carry inside the car?',
     power: 'Where does the electricity come from?',
-    bodywork: 'The bodywork, the papers and the doors?',
+    bodywork: 'The bodywork and the papers?',
   },
   choices: {
     van: 'An original partition behind the seats: it is a commercial van',
@@ -128,8 +128,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     F1: 'Battery without a fuse',
     F2: 'Inverter too powerful for the 12 V socket',
     F3: 'Bare or crushed cables',
-    untouched:
-      'Nothing drilled, same seats as the registration document, doors free from the inside',
+    untouched: 'Nothing drilled, same seats as the registration document',
     G1: 'Drilling or screwed furniture',
     G4: 'Conversion without a new approval',
     G5: 'Number of seats changed',

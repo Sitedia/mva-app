@@ -54,7 +54,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     air: "Hoe wordt de lucht 's nachts ververst?",
     carried: 'Wat vervoer je in het interieur?',
     power: 'Waar komt de stroom vandaan?',
-    bodywork: 'De carrosserie, de papieren en de deuren?',
+    bodywork: 'De carrosserie en de papieren?',
   },
   choices: {
     van: 'Een origineel tussenschot achter de stoelen: het is een bestelauto',
@@ -130,8 +130,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
     F1: 'Accu zonder zekering',
     F2: 'Omvormer te krachtig voor de 12V-aansluiting',
     F3: 'Blote of platgedrukte kabels',
-    untouched:
-      'Niets geboord, evenveel zitplaatsen als op het kentekenbewijs, deuren vrij van binnenuit',
+    untouched: 'Niets geboord, evenveel zitplaatsen als op het kentekenbewijs',
     G1: 'Boorgat of vastgeschroefd meubel',
     G4: 'Ombouw zonder nieuwe goedkeuring',
     G5: 'Aantal zitplaatsen veranderd',

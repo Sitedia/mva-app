@@ -25,7 +25,7 @@ export function PointBox({ point, lessonPaths, question, children }: Properties)
   const text = useLayoutCheckMessages();
   const { severity, lesson } = FIX_POINTS[point];
   const { why, instead } = text.points[point];
-  const lessonPath = lesson && lessonPaths[lesson];
+  const lessonPath = lessonPaths[lesson];
   return (
     <Box sx={severity === 'notice' ? noticeSx : cautionSx}>
       <Typography variant="body2">
