@@ -34,6 +34,7 @@ export const messages: Messages = {
     chat: 'chat-con-leo',
     privacy: 'privacidad',
     gearList: 'mi-lista',
+    layoutCheck: 'revisar-mi-camperizacion',
     // DEC-303: the words of the sections of the whole site, `/es/conocimientos`.
     knowledge: 'conocimientos',
     roadtrips: 'road-trips',
@@ -691,7 +692,7 @@ export const messages: Messages = {
     page: {
       title: 'Privacidad',
       description: 'Lo que Mi coche camperizado conserva, por qué y durante cuánto tiempo.',
-      updated: 'Última actualización: 23 de diciembre de 2026',
+      updated: 'Última actualización: 28 de diciembre de 2026',
       body: `
 ## En resumen
 
@@ -725,13 +726,15 @@ Las valoraciones y los comentarios ya no existen desde diciembre de 2026. Los ya
 
 La cookie \`theme\` guarda el modo claro u oscuro que has elegido durante un año. Solo sirve para eso. La cookie \`language\` guarda durante un año el idioma que has elegido en el selector de idiomas; solo sirve para abrir la página de inicio en ese idioma. La cookie \`annonces-fermees\` guarda los avisos de la franja superior de las páginas que ya has visto, hasta el final de cada uno; solo sirve para no volver a mostrártelos. La cookie \`ma-liste\` guarda durante un año lo que has marcado y elegido en «Mi lista» y las observaciones que has escrito en ella; solo sirve para devolverte tu lista en la siguiente visita, el sitio no guarda ninguna copia y «Restablecer», encima de la lista, la borra.
 
+Tus respuestas en [Revisar mi camperización](/es/revisar-mi-camperizacion), y su fecha, se quedan en tu navegador (\`mva.layout-check\`): solo sirven para devolverte tu resultado, el sitio no las recibe nunca, y «Borrar mis respuestas», al final de la página, las borra.
+
 ## Los rastreadores del sitio
 
 El sitio solo coloca rastreadores exentos de consentimiento, cada uno con una sola función:
 
 - **Inicio de sesión:** la cookie \`__session\`, colocada solo cuando inicias sesión (ver «Las cuentas»).
 - **Seguridad:** el límite del número de preguntas y de mediciones por dirección, y los registros técnicos del servidor, conservados de 6 a 12 meses.
-- **Preferencias:** las cookies \`theme\`, \`language\`, \`annonces-fermees\` y \`ma-liste\`, y tu elección sobre la medición (\`mva.measure\`), y dos marcas sin fecha ni identificador (\`mva.session\`, \`mva.revisit\`) que indican si ya has venido, para que tu navegador solo proponga instalar el sitio a partir de la segunda visita.
+- **Preferencias:** las cookies \`theme\`, \`language\`, \`annonces-fermees\` y \`ma-liste\`, y tu elección sobre la medición (\`mva.measure\`), tus respuestas (\`mva.layout-check\`), y dos marcas sin fecha ni identificador (\`mva.session\`, \`mva.revisit\`) que indican si ya has venido, para que tu navegador solo proponga instalar el sitio a partir de la segunda visita.
 - **Medición de audiencia:** los identificadores \`mva.visitor\` y \`mva.visit\` (ver «La medición de audiencia»).
 
 Solo con tu consentimiento, las cookies y el almacenamiento de PostHog, y las cookies de Google Analytics (\`_ga\`, \`_ga_<identificador>\`), para las estadísticas de visitas (ver «Las estadísticas de visitas»). Sin tu consentimiento, PostHog solo guarda esa elección en tu navegador. Tu elección se guarda 6 meses en tu navegador (\`mva.consent\`) y después se vuelve a preguntar; el enlace «Gestionar las cookies», al final de esta página, permite cambiarla en cualquier momento.

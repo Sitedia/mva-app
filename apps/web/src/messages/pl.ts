@@ -41,6 +41,7 @@ export const messages: Messages = {
     chat: 'czat-z-leo',
     privacy: 'prywatnosc',
     gearList: 'moja-lista',
+    layoutCheck: 'sprawdz-zabudowe',
     // DEC-303, DEC-322: the words of the sections of the whole site, `/pl/wiedza`.
     knowledge: 'wiedza',
     roadtrips: 'road-tripy',
@@ -689,7 +690,7 @@ export const messages: Messages = {
     page: {
       title: 'Prywatność',
       description: 'Co przechowuje Ma Voiture Aménagée, dlaczego i jak długo.',
-      updated: 'Ostatnia aktualizacja: 23 grudnia 2026',
+      updated: 'Ostatnia aktualizacja: 28 grudnia 2026',
       body: `
 ## W skrócie
 
@@ -723,13 +724,15 @@ Ocen i komentarzy nie ma już od grudnia 2026 roku. Te już wystawione są usuwa
 
 Plik cookie \`theme\` zapamiętuje wybrany przez ciebie tryb jasny lub ciemny przez rok. Służy tylko do tego. Plik cookie \`language\` zapamiętuje przez rok język wybrany przez ciebie w wyborze języka; służy tylko do otwierania strony głównej w tym języku. Plik cookie \`annonces-fermees\` zapamiętuje już wyświetlone ci ogłoszenia z banera u góry stron, do końca każdego z nich; służy tylko do tego, by ich więcej nie pokazywać. Plik cookie \`ma-liste\` zapamiętuje przez rok to, co zaznaczasz i wybierasz na „Mojej liście”, oraz wpisane tam przez ciebie uwagi; służy tylko do tego, by przywrócić ci listę przy następnej wizycie, strona nie przechowuje jej kopii, a „Wyczyść” nad listą usuwa ten plik.
 
+Twoje odpowiedzi w [Sprawdź moją zabudowę](/pl/sprawdz-zabudowe) i ich data zostają w twojej przeglądarce (\`mva.layout-check\`): służą tylko do tego, by pokazać ci ponownie wynik, strona nigdy ich nie otrzymuje, a „Usuń moje odpowiedzi” na dole strony je usuwa.
+
 ## Narzędzia śledzące strony
 
 Strona zapisuje wyłącznie narzędzia śledzące zwolnione z obowiązku zgody, każde do jednego celu:
 
 - **Logowanie:** plik cookie \`__session\`, zapisywany tylko wtedy, gdy się logujesz (zob. „Konta”).
 - **Bezpieczeństwo:** limit liczby pytań i pomiarów na adres oraz techniczne dzienniki serwera, przechowywane od 6 do 12 miesięcy.
-- **Preferencje:** pliki cookie \`theme\`, \`language\`, \`annonces-fermees\` i \`ma-liste\` oraz twój wybór dotyczący pomiaru (\`mva.measure\`) oraz dwa znaczniki bez daty i bez identyfikatora (\`mva.session\`, \`mva.revisit\`), które mówią, czy już tu byłeś, aby przeglądarka proponowała instalację strony dopiero od drugiej wizyty.
+- **Preferencje:** pliki cookie \`theme\`, \`language\`, \`annonces-fermees\` i \`ma-liste\` oraz twój wybór dotyczący pomiaru (\`mva.measure\`), twoje odpowiedzi (\`mva.layout-check\`) oraz dwa znaczniki bez daty i bez identyfikatora (\`mva.session\`, \`mva.revisit\`), które mówią, czy już tu byłeś, aby przeglądarka proponowała instalację strony dopiero od drugiej wizyty.
 - **Pomiar oglądalności:** identyfikatory \`mva.visitor\` i \`mva.visit\` (zob. „Pomiar oglądalności”).
 
 Tylko za twoją zgodą: pliki cookie i pamięć PostHog oraz pliki cookie Google Analytics (\`_ga\`, \`_ga_<identyfikator>\`) na potrzeby statystyk odwiedzin (zob. „Statystyki odwiedzin”). Bez twojej zgody PostHog przechowuje w przeglądarce tylko ten wybór. Twój wybór jest przechowywany przez 6 miesięcy w przeglądarce (\`mva.consent\`), a potem pytamy ponownie; link „Zarządzaj plikami cookie”, na dole tej strony, pozwala go zmienić w dowolnym momencie.

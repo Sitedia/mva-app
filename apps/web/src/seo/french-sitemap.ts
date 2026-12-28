@@ -23,8 +23,8 @@ import { articleImages } from './sitemap-images';
 import { latestDate, type SitemapPage } from './sitemap-page';
 import { travelPages } from './travel-sitemap';
 
-// DEC-292, DEC-299: the page of Léo, « Qui suis-je ? », and the privacy notice, which have their translations.
-const STATIC_SECTIONS = ['chat', ...AUTHOR_PAGES, 'privacy'] as const;
+// DEC-292, DEC-299: the page of Léo, « Vérifier mon aménagement », « Qui suis-je ? », and the privacy notice, which have their translations.
+const STATIC_SECTIONS = ['chat', 'layoutCheck', ...AUTHOR_PAGES, 'privacy'] as const;
 
 export async function frenchSitemapPages(siteUrl: string): Promise<SitemapPage[]> {
   const [all, photos, roadtrips, showrooms, products, documents, translations, translated] =

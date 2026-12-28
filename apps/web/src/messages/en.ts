@@ -34,6 +34,7 @@ export const messages: Messages = {
     chat: 'chat-with-leo',
     privacy: 'privacy',
     gearList: 'my-list',
+    layoutCheck: 'check-my-conversion',
     // DEC-303: the words of the sections of the whole site, `/en/knowledge`.
     knowledge: 'knowledge',
     roadtrips: 'road-trips',
@@ -674,7 +675,7 @@ export const messages: Messages = {
     page: {
       title: 'Privacy',
       description: 'What My Car Camper keeps, why and for how long.',
-      updated: 'Last updated: 23 December 2026',
+      updated: 'Last updated: 28 December 2026',
       body: `
 ## In short
 
@@ -708,13 +709,15 @@ Ratings and comments no longer exist since December 2026. Those already given ar
 
 The \`theme\` cookie keeps the light or dark mode you have chosen, for one year. That is its only use. The \`language\` cookie keeps, for one year, the language you have chosen in the language selector; it only serves to open the home page in that language. The \`annonces-fermees\` cookie keeps the announcements of the banner at the top of the pages that you have already seen, until each one ends; it only serves to stop showing them to you. The \`ma-liste\` cookie keeps, for one year, what you have ticked and chosen in “My checklist”, and the notes you have written in it; it only serves to give you back your list on your next visit, the site keeps no copy of it, and “Reset”, above the list, deletes it.
 
+Your answers to [Check my conversion](/en/check-my-conversion), and their date, stay in your browser (\`mva.layout-check\`): they only serve to give you back your result, the site never receives them, and “Erase my answers”, at the bottom of the page, erases them.
+
 ## The site's trackers
 
 The site only sets trackers that are exempt from consent, each for a single purpose:
 
 - **Sign-in:** the \`__session\` cookie, set only when you sign in (see “Accounts”).
 - **Security:** the limit on the number of questions and measurements per address, and the server's technical logs, kept for 6 to 12 months.
-- **Preferences:** the \`theme\`, \`language\`, \`annonces-fermees\` and \`ma-liste\` cookies, and your choice about the measurement (\`mva.measure\`), and two marks without a date or an identifier (\`mva.session\`, \`mva.revisit\`) that tell whether you have been here before, so that your browser only offers to install the site from the second visit.
+- **Preferences:** the \`theme\`, \`language\`, \`annonces-fermees\` and \`ma-liste\` cookies, and your choice about the measurement (\`mva.measure\`), your answers (\`mva.layout-check\`), and two marks without a date or an identifier (\`mva.session\`, \`mva.revisit\`) that tell whether you have been here before, so that your browser only offers to install the site from the second visit.
 - **Audience measurement:** the identifiers \`mva.visitor\` and \`mva.visit\` (see “Audience measurement”).
 
 Only with your consent, the PostHog cookies and storage, and the Google Analytics cookies (\`_ga\`, \`_ga_<identifier>\`), for visit statistics (see “Visit statistics”). Without your consent, PostHog keeps only that choice in your browser. Your choice is kept for 6 months in your browser (\`mva.consent\`), then asked again; the “Manage cookies” link, at the bottom of this page, lets you change it at any time.

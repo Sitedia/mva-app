@@ -25,6 +25,8 @@ export const PATHS = {
   chat: '/creer-mon-amenagement',
   /** GLIST-02, DEC-330: « Ma liste ». */
   gearList: '/ma-liste',
+  /** CHECK-01, DEC-418: « Vérifier mon aménagement ». */
+  layoutCheck: '/verifier-mon-amenagement',
   /** DEC-269: the base documentaire. */
   documents: '/savoir',
   signIn: '/connexion',

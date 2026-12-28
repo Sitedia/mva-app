@@ -13,9 +13,15 @@ export type AuthorPage = 'about' | 'architect' | 'services' | 'partners' | 'cont
 
 export const AUTHOR_PAGES: AuthorPage[] = ['about', 'architect', 'services', 'partners', 'contact'];
 
-export type StaticPage = AuthorPage | 'chat' | 'gearList' | 'privacy';
+export type StaticPage = AuthorPage | 'chat' | 'gearList' | 'layoutCheck' | 'privacy';
 
-export const STATIC_PAGES: StaticPage[] = [...AUTHOR_PAGES, 'chat', 'gearList', 'privacy'];
+export const STATIC_PAGES: StaticPage[] = [
+  ...AUTHOR_PAGES,
+  'chat',
+  'gearList',
+  'layoutCheck',
+  'privacy',
+];
 
 export function staticPathOf(language: Language, page: StaticPage): string {
   return language === 'fr' ? PATHS[page] : `/${language}/${messagesOf(language).slugs[page]}`;

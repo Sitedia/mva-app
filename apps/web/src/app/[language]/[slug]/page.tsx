@@ -1,6 +1,7 @@
 /**
  * A page of a language, `/<language>/<slug>` (TRANS-08, DEC-299): one of its static pages, named by the slugs of
- * its messages (the pages of the author, the page of Léo, « Ma liste », the privacy notice), else a translated sheet, read by
+ * its messages (the pages of the author, the page of Léo, « Ma liste »,
+ * « Vérifier mon aménagement », the privacy notice), else a translated sheet, read by
  * `get-translation`. DEC-303: in a language where the whole site is translated, a slug may also name a section, whose
  * list is this page (`/en/knowledge`, `/en/road-trips`, `/en/vehicles`, `/en/gear`; `/en/photos` leads to the road
  * trips) and whose other pages are `[...rest]`. An unknown language or slug answers 404. French has no prefix: its
@@ -20,6 +21,7 @@ import { VehiclesPage, vehiclesMetadata } from '@/components/articles/vehicles-p
 import { DocumentsRoutePage, documentsRouteMetadata } from '@/components/documents/documents-page';
 import { ShowroomsPage, showroomsMetadata } from '@/components/showrooms/showrooms-page';
 import { GearListPage, gearListMetadata } from '@/components/gear-list/gear-list-page';
+import { LayoutCheckPage, layoutCheckMetadata } from '@/components/layout-check/layout-check-page';
 import { AboutPage, aboutMetadata } from '@/components/static-pages/about-page';
 import {
   AuthorTextPage,
@@ -68,6 +70,7 @@ export async function generateMetadata({ params, searchParams }: Properties): Pr
     if (isAuthorTextPage(page.page)) return authorTextMetadata(page.language, page.page);
     if (page.page === 'privacy') return privacyMetadata(page.language);
     if (page.page === 'gearList') return gearListMetadata(page.language);
+    if (page.page === 'layoutCheck') return layoutCheckMetadata(page.language);
     return chatMetadata(page.language, await searchParams);
   }
   if (page.kind === 'section') return sectionMetadata(page, await searchParams);
@@ -115,6 +118,7 @@ export default async function LanguagePage({ params, searchParams }: Properties)
       return <AuthorTextPage language={page.language} page={page.page} />;
     if (page.page === 'privacy') return <PrivacyPage language={page.language} />;
     if (page.page === 'gearList') return <GearListPage language={page.language} />;
+    if (page.page === 'layoutCheck') return <LayoutCheckPage language={page.language} />;
     return <ChatPage language={page.language} parameters={await searchParams} />;
   }
   if (page.kind === 'section') {

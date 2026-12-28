@@ -12,6 +12,8 @@ base breaks, the second for a feature, the third for a fix.
   section, with the tallest person it takes and what decides it.
 - Each layout of the bed has its own mattresses and its own list of things to buy.
 - Every size of a car names its sources in a tooltip.
+- « Vérifier mon aménagement », in the eight languages: a few questions on your car, then what is to correct, what is to
+  check, and what is already well done. The answers stay in your browser.
 
 ### Changed
 

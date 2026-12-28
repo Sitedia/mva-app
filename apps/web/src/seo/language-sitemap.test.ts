@@ -43,7 +43,9 @@ describe('languageSitemap (TRANS-10)', () => {
 
   it('lists the home page and the static pages of a language without any translation yet', () => {
     const xml = languageSitemap(SITE, 'pl', []);
-    expect(xml.match(/<url>/g)).toHaveLength(8);
+    expect(xml.match(/<url>/g)).toHaveLength(9);
+    // CHECK-01, DEC-418.
+    expect(xml).toContain(`<loc>${SITE}/pl/sprawdz-zabudowe</loc>`);
     // AUTH-01, DEC-380: the pages of the author, in the language.
     expect(xml).toContain(`<loc>${SITE}/pl/architekt-ai</loc>`);
   });

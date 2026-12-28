@@ -4,7 +4,7 @@
 
 export type LegalPage = { title: string; description: string; updated: string; body: string };
 
-const UPDATED = 'Dernière mise à jour : 23 décembre 2026';
+const UPDATED = 'Dernière mise à jour : 28 décembre 2026';
 
 export const LEGAL_NOTICE: LegalPage = {
   title: 'Mentions légales',
@@ -76,13 +76,15 @@ Les notes et les commentaires n'existent plus depuis décembre 2026. Ceux déjà
 
 Le cookie \`theme\` garde le mode clair ou sombre que vous avez choisi, pendant un an. Il ne sert qu'à cela. Le cookie \`language\` garde, pendant un an, la langue que vous avez choisie dans le sélecteur des langues ; il ne sert qu'à ouvrir l'accueil dans cette langue. Le cookie \`annonces-fermees\` garde les annonces du bandeau en haut des pages que vous avez déjà vues, jusqu'à la fin de chacune ; il ne sert qu'à ne plus vous les montrer. Le cookie \`ma-liste\` garde pendant un an ce que vous avez coché et choisi dans « Ma checklist », et les observations que vous y avez écrites ; il ne sert qu'à vous rendre votre liste à la visite suivante, le site n'en garde aucune copie, et « Réinitialiser », au-dessus de la liste, l'efface.
 
+Vos réponses à [Vérifier mon aménagement](/verifier-mon-amenagement), et leur date, restent dans votre navigateur (\`mva.layout-check\`) : elles ne servent qu'à vous rendre votre résultat, le site ne les reçoit jamais, et « Effacer mes réponses », au bas de la page, les efface.
+
 ## Les traceurs du site
 
 Le site ne dépose que des traceurs exemptés de consentement, chacun pour un seul rôle :
 
 - **Connexion :** le cookie \`__session\`, posé seulement quand vous vous connectez (voir « Les comptes »).
 - **Sécurité :** la limite du nombre de questions et de mesures par adresse, et les journaux techniques du serveur, gardés de 6 à 12 mois.
-- **Préférences :** les cookies \`theme\`, \`language\`, \`annonces-fermees\` et \`ma-liste\`, et votre choix sur la mesure (\`mva.measure\`), et deux marques sans date ni identifiant (\`mva.session\`, \`mva.revisit\`) qui disent si vous êtes déjà venu, pour que votre navigateur ne propose d'installer le site qu'à partir de la seconde visite.
+- **Préférences :** les cookies \`theme\`, \`language\`, \`annonces-fermees\` et \`ma-liste\`, et votre choix sur la mesure (\`mva.measure\`), vos réponses (\`mva.layout-check\`), et deux marques sans date ni identifiant (\`mva.session\`, \`mva.revisit\`) qui disent si vous êtes déjà venu, pour que votre navigateur ne propose d'installer le site qu'à partir de la seconde visite.
 - **Mesure d'audience :** les identifiants \`mva.visitor\` et \`mva.visit\` (voir « La mesure d'audience »).
 
 Avec votre accord seulement, les cookies et le stockage de PostHog, et les cookies de Google Analytics (\`_ga\`, \`_ga_<identifiant>\`), pour les statistiques des visites (voir « Les statistiques des visites »). Sans votre accord, PostHog ne garde dans votre navigateur que ce choix. Votre choix est gardé 6 mois dans votre navigateur (\`mva.consent\`), puis redemandé ; le lien « Gérer les cookies », en bas de cette page, permet de le changer à tout moment.
