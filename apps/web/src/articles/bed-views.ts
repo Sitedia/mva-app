@@ -126,6 +126,7 @@ export function sideView(layout: DrawnLayout, words: DrawingWords): string {
       .filter(({ kind }) => kind === 'fold')
       .map(({ box }) => boxFromSide(box, '#ffffff', LINE, DASHED)),
     underBed(layout, level, words.box),
+    bridge ? foldedBench(mattressTop + MATTRESS) : '',
     ...seats.filter(({ box }) => box[3] < 70).map(({ box }) => boxFromSide(box, GREY, MUTED)),
     sleeper(beds, mattressTop),
     ...seats.filter(({ box }) => box[3] >= 70).map(({ box }) => boxFromSide(box, GREY, MUTED)),
@@ -172,6 +173,11 @@ function underBed(layout: DrawnLayout, level: number, box: string): string {
   return level > 20
     ? `<rect x="205" y="${top - 10}" width="84" height="${level}" fill="#ffffff" stroke="${LINE}"${DASHED}/>`
     : '';
+}
+
+/** The back of the bench laid flat, thin, right after the seat bridge: the two carry the bed in one line. */
+function foldedBench(top: number): string {
+  return `<rect x="115" y="${top}" width="90" height="9" rx="3" fill="${GREY}" stroke="${MUTED}"/>`;
 }
 
 function sleeper(beds: Scene['beds'], top: number): string {
