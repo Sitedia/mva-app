@@ -10,6 +10,7 @@ base breaks, the second for a feature, the third for a fix.
 
 - Every sheet of a car shows the same four layouts of the bed, drawn in volume, from above, from the side, and in
   section, with the tallest person it takes and what decides it.
+- Each layout of the bed has its own mattresses and its own list of things to buy.
 - Every size of a car names its sources in a tooltip.
 
 ### Changed

@@ -158,6 +158,27 @@ export const LAYOUT_STATUSES = [
   'sans-objet',
 ] as const;
 
+/** `pliable` keeps its size, `mousse-a-couper` loses its end; the inflatable ones can't be cut. */
+export const BED_MATTRESSES = [
+  'pack',
+  'pliable',
+  'deux-pliables',
+  'mousse-a-couper',
+  'autogonflant',
+  'gonflable',
+  'sur-mesure',
+] as const;
+
+export const BED_GEAR = [
+  'pack',
+  'matelas-pliable',
+  'deux-matelas-pliables',
+  'occultants',
+  'pont-de-siege',
+  'sacs',
+  'matelas-sur-mesure',
+] as const;
+
 const layoutCheck = z.strictObject({
   criterion: z.enum(['length', 'headWidth', 'footWidth', 'width', 'headroom', 'bench', 'seat']),
   status: z.enum(['possible', 'juste', 'a-verifier', 'impossible']),
@@ -200,6 +221,23 @@ const standardLayout = z.strictObject({
     .max(200)
     .nullable(),
   checks: z.array(layoutCheck).max(8),
+  /** DEC-417: the mattresses that fit this bed, the first to buy first; none on a bed that isn't sure. */
+  mattresses: z.array(z.enum(BED_MATTRESSES)).max(6).default([]),
+  /** DEC-417: what this bed asks for besides a sleeping bag, in the order of purchase. */
+  gear: z
+    .array(
+      z.strictObject({
+        item: z.enum(BED_GEAR),
+        /** The code of its product, which has its page; null for what the reader has at home, or a pack. */
+        product: z
+          .string()
+          .regex(/^[\da-z-]+$/)
+          .max(120)
+          .nullable(),
+      }),
+    )
+    .max(6)
+    .default([]),
 });
 export type StandardLayout = z.infer<typeof standardLayout>;
 
