@@ -40,6 +40,7 @@ export const messages = {
     chat: 'creer-mon-amenagement',
     privacy: 'confidentialite',
     gearList: 'ma-liste',
+    layoutCheck: 'verifier-mon-amenagement',
   },
   // DEC-299: the selector of the language in the header.
   languages: {

@@ -34,6 +34,7 @@ export const messages: Messages = {
     chat: 'chat-met-leo',
     privacy: 'privacy',
     gearList: 'mijn-lijst',
+    layoutCheck: 'inrichting-nakijken',
     // DEC-303, DEC-319: the words of the sections of the whole site, `/nl/kennis`.
     knowledge: 'kennis',
     roadtrips: 'roadtrips',
@@ -683,7 +684,7 @@ export const messages: Messages = {
     page: {
       title: 'Privacy',
       description: 'Wat Mijn omgebouwde auto bewaart, waarom en hoe lang.',
-      updated: 'Laatst bijgewerkt: 23 december 2026',
+      updated: 'Laatst bijgewerkt: 28 december 2026',
       body: `
 ## In het kort
 
@@ -717,13 +718,15 @@ Beoordelingen en opmerkingen bestaan niet meer sinds december 2026. Wat al is ge
 
 Het cookie \`theme\` onthoudt de lichte of donkere modus die je hebt gekozen, gedurende een jaar. Het dient alleen daarvoor. Het cookie \`language\` onthoudt een jaar lang de taal die je in de taalkeuze hebt gekozen; het dient alleen om de startpagina in die taal te openen. Het cookie \`annonces-fermees\` onthoudt de meldingen in de banner bovenaan de pagina's die je al hebt gezien, tot het einde van elke melding; het dient alleen om ze je niet meer te tonen. Het cookie \`ma-liste\` onthoudt een jaar lang wat je in ‘Mijn checklist’ hebt aangevinkt en gekozen, en de notities die je er hebt geschreven; het dient alleen om je lijst bij je volgende bezoek terug te geven, de site bewaart er geen kopie van, en ‘Wissen’ boven de lijst wist het.
 
+Je antwoorden bij [Mijn inrichting nakijken](/nl/inrichting-nakijken), en hun datum, blijven in je browser (\`mva.layout-check\`): ze dienen alleen om je je resultaat terug te geven, de site ontvangt ze nooit, en ‘Mijn antwoorden wissen’, onderaan de pagina, wist ze.
+
 ## De trackers van de site
 
 De site plaatst alleen trackers die vrijgesteld zijn van toestemming, elk voor één enkel doel:
 
 - **Inloggen:** het cookie \`__session\`, alleen geplaatst wanneer je inlogt (zie ‘De accounts’).
 - **Beveiliging:** de limiet op het aantal vragen en metingen per adres, en de technische logboeken van de server, bewaard van 6 tot 12 maanden.
-- **Voorkeuren:** de cookies \`theme\`, \`language\`, \`annonces-fermees\` en \`ma-liste\`, en je keuze over de meting (\`mva.measure\`), en twee markeringen zonder datum of kenmerk (\`mva.session\`, \`mva.revisit\`) die aangeven of je hier al eens was, zodat je browser pas vanaf het tweede bezoek aanbiedt de site te installeren.
+- **Voorkeuren:** de cookies \`theme\`, \`language\`, \`annonces-fermees\` en \`ma-liste\`, en je keuze over de meting (\`mva.measure\`), je antwoorden (\`mva.layout-check\`), en twee markeringen zonder datum of kenmerk (\`mva.session\`, \`mva.revisit\`) die aangeven of je hier al eens was, zodat je browser pas vanaf het tweede bezoek aanbiedt de site te installeren.
 - **Bezoekersmeting:** de identificaties \`mva.visitor\` en \`mva.visit\` (zie ‘De bezoekersmeting’).
 
 Alleen met je toestemming: de cookies en de opslag van PostHog, en de cookies van Google Analytics (\`_ga\`, \`_ga_<id>\`), voor de bezoekstatistieken (zie ‘De bezoekstatistieken’). Zonder je toestemming bewaart PostHog in je browser alleen die keuze. Je keuze wordt 6 maanden in je browser bewaard (\`mva.consent\`) en daarna opnieuw gevraagd; met de link ‘Cookies beheren’, onderaan deze pagina, kun je ze op elk moment wijzigen.
