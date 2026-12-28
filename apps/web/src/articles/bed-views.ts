@@ -206,9 +206,6 @@ function rearSeatFromRear(): string {
   return `<rect x="92" y="${H - 96}" width="43" height="${96 - BENCH_LEVEL}" rx="5" fill="${GREY}" stroke="${MUTED}"/><rect x="103" y="${H - 112}" width="21" height="15" rx="4" fill="${GREY}" stroke="${MUTED}"/>`;
 }
 
-/** The blue of a body on white, opaque: it hides what is behind it. */
-const BODY = '#bccae3';
-
 function bedFromRear(bed: Bed, top: number): string {
   const [y0, y1] = bed.slice(2) as [number, number];
   const middle = (y0 + y1) / 2;
@@ -216,9 +213,9 @@ function bedFromRear(bed: Bed, top: number): string {
   const cut = isAtWall || y1 > 132 ? 3 : 0;
   return [
     `<rect x="${y0 + (isAtWall ? 3 : 0)}" y="${top}" width="${y1 - y0 - cut}" height="${MATTRESS}" rx="4" fill="${LIGHT_BLUE}" stroke="${BLUE}" stroke-width="1.6"/>`,
-    // The head is at the front of the car: behind the body, so smaller, paler, and half hidden by it.
-    `<circle cx="${middle}" cy="${top - 17}" r="8" fill="${BLUE}" opacity="0.45"/>`,
-    `<ellipse cx="${middle}" cy="${top - 9}" rx="21" ry="9" fill="${BODY}"/>`,
+    // The head is at the front of the car: drawn first, pale, it is seen through the body, which is before it.
+    `<circle cx="${middle}" cy="${top - 10}" r="9" fill="${BLUE}" opacity="0.35"/>`,
+    `<ellipse cx="${middle}" cy="${top - 9}" rx="21" ry="9" fill="${BLUE}" opacity="0.32"/>`,
   ].join('');
 }
 
