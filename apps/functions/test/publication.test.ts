@@ -665,6 +665,7 @@ describe('the sheet of a model of car (PUB-26, PUB-27)', () => {
       version: null,
       isConfirmed: true,
       isCaution: false,
+      sources: ['Dacia, notice', 'ADAC'],
     };
     const table = {
       versions: [null, 'Pack Sleep'],
@@ -681,6 +682,25 @@ describe('the sheet of a model of car (PUB-26, PUB-27)', () => {
         },
       ],
       common: table,
+      // DEC-415: the four layouts, each with what decides it.
+      layouts: [
+        {
+          layout: 'une-place-arriere',
+          variant: 'pont',
+          status: 'impossible',
+          lesson: '/savoir/lit-une-place-arriere',
+          checks: [
+            {
+              criterion: 'length',
+              status: 'impossible',
+              value: 1.5,
+              note: 'pont',
+              versions: ['Pack Sleep'],
+              minimum: 1.75,
+            },
+          ],
+        },
+      ],
     };
     // DEC-387: the one table of a sheet published before is still read.
     const before = { ...table, mattress };

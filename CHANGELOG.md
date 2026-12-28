@@ -6,6 +6,16 @@ base breaks, the second for a feature, the third for a fix.
 
 ## Unreleased
 
+### Added
+
+- Every sheet of a car shows the same four layouts of the bed, drawn in volume, from above, from the side, and in
+  section, with the tallest person it takes and what decides it.
+- Every size of a car names its sources in a tooltip.
+
+### Changed
+
+- The list of the cars is called « Voitures aménageables (ou pas) ».
+
 ## 1.4.2 - 2026-12-28
 
 ### Fixed

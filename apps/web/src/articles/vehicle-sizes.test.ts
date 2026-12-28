@@ -2,7 +2,7 @@
 import type { BedLayout, VehicleSizes } from '@mva/shared';
 import { describe, expect, it } from 'vitest';
 import { messages } from '@/messages/fr';
-import { blocksOf, cellNotes, columnName, drawingText, setupName, sizeText } from './vehicle-sizes';
+import { blocksOf, cellNotes, columnName, setupName, sizeText } from './vehicle-sizes';
 
 const text = messages.vehicleSizes;
 const measured = (min: number, max = min) => ({
@@ -12,6 +12,7 @@ const measured = (min: number, max = min) => ({
   version: null,
   isConfirmed: true,
   isCaution: false,
+  sources: [],
 });
 
 const bridge: BedLayout = {
@@ -35,23 +36,28 @@ describe('the sizes of a vehicle sheet (DEC-373, DEC-387)', () => {
       rows: [{ size: 'bedLength', cells: [measured(1.8), measured(1.9)] }],
       mattress: null,
     };
-    expect(blocksOf(before)).toEqual({ configurations: [], common: before });
-    expect(blocksOf({ configurations: [bridge], common: null }).configurations).toEqual([bridge]);
+    expect(blocksOf(before)).toEqual({ configurations: [], common: before, layouts: [] });
+    const sizes = { configurations: [bridge], common: null, layouts: [] };
+    expect(blocksOf(sizes)).toEqual(sizes);
     expect(columnName(before, null, { text, car: 'Duster 3' })).toBe('Duster 3');
     expect(columnName(bridge, null, { text, car: 'Duster 3' })).toBe('Mesure');
   });
 
-  it('says who measured a size, and when its setup is not to be copied', () => {
-    expect(cellNotes(measured(1.75), text)).toBe('mesuré par l’auteur');
+  it('says the version of a size, and when its setup is not to be copied', () => {
+    expect(cellNotes(measured(1.75), text)).toBe('');
     const risky = {
       ...measured(2.05),
-      nature: 'temoignage' as const,
-      isConfirmed: false,
+      version: 'Pack Sleep',
       isCaution: true,
     };
     expect(cellNotes(risky, text)).toBe(
-      'mesure d’un propriétaire, lit posé sur une planche, un projectile lors d’un choc : à ne pas reproduire',
+      'Pack Sleep, lit posé sur une planche, un projectile lors d’un choc : à ne pas reproduire',
     );
+  });
+
+  it('names the sources of a size (DEC-416)', () => {
+    expect(text.sources(['ADAC'])).toBe('Source : ADAC');
+    expect(text.sources(['ADAC', 'km77'])).toBe('Sources : ADAC, km77');
   });
 
   it('names a setup with its version or its kit', () => {
@@ -59,6 +65,5 @@ describe('the sizes of a vehicle sheet (DEC-373, DEC-387)', () => {
     expect(setupName({ ...bridge, setup: 'kit', name: 'Pack Sleep' }, text)).toBe(
       'Kit du constructeur (Pack Sleep)',
     );
-    expect(drawingText(bridge, '1,75 m', text)).toContain('pont de siège. Longueur du lit: 1,75 m');
   });
 });

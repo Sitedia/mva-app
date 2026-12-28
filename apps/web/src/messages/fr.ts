@@ -81,7 +81,7 @@ export const messages = {
     // DEC-242: « Guides pratiques » names the list of the home page in the page 404 and the manifest.
     guides: 'Guides pratiques',
     // DEC-282: hub of all published vehicle model sheets, linked from the header and footer so none stay orphaned.
-    vehicles: 'Voitures aménageables',
+    vehicles: 'Voitures aménageables (ou pas)',
     travels: 'Photos des sorties',
     // DEC-278: the page of a conversation with Léo, in the side bar only.
     chat: 'Créer mon aménagement',
@@ -168,7 +168,7 @@ export const messages = {
   },
   // DEC-282: the hub page of vehicle model sheets (/vehicules).
   vehicles: {
-    title: 'Voitures aménageables pour dormir, modèle par modèle',
+    title: 'Voitures aménageables (ou pas) pour dormir, modèle par modèle',
     metaTitle: 'Voiture aménagée pour dormir : quel modèle choisir ?',
     description:
       'Longueur du couchage, largeur entre les passages de roues, hauteur intérieure et matelas de chaque modèle : Dacia, Renault, Citroën, Peugeot, Volkswagen, Tesla…',
@@ -208,20 +208,96 @@ export const messages = {
       headroom: 'Hauteur libre au-dessus du lit',
       bootVolume: 'Coffre, banquette en place',
     },
-    natures: {
-      auteur: 'mesuré par l’auteur',
-      officielle: 'constructeur',
-      tiers: 'presse ou site spécialisé',
-      temoignage: 'mesure d’un propriétaire',
-    },
     caution: 'lit posé sur une planche, un projectile lors d’un choc : à ne pas reproduire',
-    withBridge: 'Avec pont de siège, en gris à l’avant du lit.',
-    withoutBridge: 'Sans pont de siège.',
-    fromAbove: 'Vu de dessus',
-    fromSide: 'Vu de côté',
-    drawing: 'Schéma coté du lit à l’arrière de la voiture.',
-    caption:
-      'Schéma à l’échelle des cotes du tableau ; la forme des passages de roues est indicative.',
+    /** DEC-415: the four layouts of the bed, each with the tallest person it takes. */
+    layouts: {
+      title: (name: string) => `Les lits possibles, ${name}`,
+      names: {
+        'deux-places-arriere': 'Deux places à l’arrière',
+        'une-place-arriere': 'Une place, un siège arrière relevé',
+        'une-place-passager': 'Une place, côté passager',
+        'plancher-fourgonnette': 'Plancher nu d’une fourgonnette',
+      },
+      variants: {
+        pont: 'avec un pont de siège',
+        pack: 'avec le pack du constructeur',
+        caisson: 'avec un caisson replié dans le coffre pour rouler',
+        'sieges-retires': 'sièges arrière retirés, comme la notice le prévoit',
+      },
+      texts: {
+        'deux-places-arriere':
+          'Toute la banquette est rabattue ; le matelas va du dos des sièges avant au hayon, sur un pont de siège.',
+        'une-place-arriere':
+          'La grande partie de la banquette est rabattue ; l’autre reste une vraie place assise.',
+        'une-place-passager':
+          'Le siège passager est baissé ; le matelas va du tableau de bord au hayon.',
+        'plancher-fourgonnette':
+          'Le matelas se pose sur le plancher de chargement, derrière les sièges avant.',
+        pack: 'Le lit se déplie d’un caisson posé dans le coffre : il est plus haut, donc plus près du plafond.',
+        caisson:
+          'Le lit repose sur un caisson, qui se replie dans le coffre, banquette relevée, avant de rouler.',
+        'sieges-retires':
+          'Le matelas se pose sur le plancher, à la place des sièges arrière retirés.',
+      },
+      statuses: {
+        'a-verifier': 'À vérifier par l’auteur',
+        impossible: 'Trop juste',
+      },
+      tallest: (size: string) => `Taille max : ${size}`,
+      anySize: 'Toutes les tailles',
+      allViews: 'Les vues, à faire glisser',
+      vanOnly: 'Pour les fourgonnettes sans banquette.',
+      benchOnly: 'Pour les voitures à banquette.',
+      criteria: {
+        length: 'Longueur',
+        headWidth: 'Largeur à la tête',
+        footWidth: 'Largeur aux pieds',
+        width: 'Largeur du lit',
+        headroom: 'Hauteur',
+        bench: 'Banquette',
+        seat: 'Siège passager',
+      },
+      notes: {
+        'sans-pont': 'mesurée sans pont de siège',
+        pont: 'avec un pont de siège',
+        'tableau-de-bord': 'jusqu’au tableau de bord',
+        serre: 'serré',
+        'une-personne': 'pour une seule personne',
+        couche: 'couché seulement',
+        'assis-courbe': 'assis, dos rond',
+        'assis-droit': 'assis droit',
+        matelas: 'sans matelas',
+        caisson: 'mesurée sans le caisson',
+        monobloc: 'd’un seul bloc',
+        option: 'en deux parties, en option',
+      },
+      only: (names: string) => `${names} seulement`,
+      atLeast: (size: string) => `il en faut ${size}`,
+      criterion: (name: string, text: string) => `${name} : ${text}`,
+      missing: 'à vérifier par l’auteur',
+      split: 'en deux parties',
+      flat: 'se met à plat',
+      lesson: 'Tout savoir sur ce lit',
+      views: {
+        volume: 'En volume',
+        top: 'Vue de dessus',
+        side: 'Vue de côté',
+        rear: 'Coupe, vue du hayon',
+      },
+      words: {
+        front: 'avant',
+        tailgate: 'hayon',
+        bridge: 'pont de siège',
+        shortBridge: 'pont',
+        box: 'caisson',
+        length: 'longueur du lit',
+        width: 'largeur',
+        height: 'hauteur',
+      },
+    },
+    /** The names of the sources of a size, in its tooltip. */
+    sources: (names: string[]) =>
+      `${names.length === 1 ? 'Source : ' : 'Sources : '}${names.join(', ')}`,
     measureTitle: 'Mesurez votre voiture en 2 minutes',
     measureIntro: 'Deux voitures du même modèle peuvent différer. Avant d’acheter un matelas :',
     measureSteps: [

@@ -8,9 +8,11 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import type { ReactNode } from 'react';
 
-export function PlainAccordion({ title, children }: { title: ReactNode; children: ReactNode }) {
+type Properties = { title: ReactNode; isOpenAtFirst?: boolean; children: ReactNode };
+
+export function PlainAccordion({ title, isOpenAtFirst = false, children }: Properties) {
   return (
-    <Accordion disableGutters elevation={0} square sx={accordionSx}>
+    <Accordion defaultExpanded={isOpenAtFirst} disableGutters elevation={0} square sx={accordionSx}>
       <AccordionSummary expandIcon={<ExpandMore />} sx={{ px: 0 }}>
         {title}
       </AccordionSummary>

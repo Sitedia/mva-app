@@ -100,6 +100,8 @@ const sizeCell = z.strictObject({
   isConfirmed: z.boolean(),
   /** DEC-387: measured on a setup not to reproduce: the size of the cabin, never of a bed to copy. */
   isCaution: z.boolean().default(false),
+  /** DEC-415: the short names of its sources, for its tooltip; none on a sheet published before. */
+  sources: z.array(z.string().min(1).max(40)).max(20).default([]),
 });
 
 /** The mattress of a sheet published before DEC-387, still read, no longer shown. */
@@ -126,7 +128,7 @@ const bedLayout = z.strictObject({
   /** The version of the car, or the kit, that this setup is for; null for every version. */
   name: versionName,
   ...sizesTable,
-  /** DEC-389: what to draw, all measured; null unless somebody made this bed, without a risk, on measures that agree. */
+  /** Only read, on a sheet published before DEC-415, whose drawings come from its layouts. */
   drawing: z
     .strictObject({
       length: z.number().min(0.5).max(4),
@@ -139,11 +141,75 @@ const bedLayout = z.strictObject({
 });
 export type BedLayout = z.infer<typeof bedLayout>;
 
+/** DEC-415: the four ways to lie in a car, the same on every vehicle sheet. */
+export const STANDARD_LAYOUTS = [
+  'deux-places-arriere',
+  'une-place-arriere',
+  'une-place-passager',
+  'plancher-fourgonnette',
+] as const;
+
+/** `juste` holds within a limit that its checks say; `a-verifier` when a measure is missing, `sans-objet` for a car of the other kind. */
+export const LAYOUT_STATUSES = [
+  'possible',
+  'juste',
+  'a-verifier',
+  'impossible',
+  'sans-objet',
+] as const;
+
+const layoutCheck = z.strictObject({
+  criterion: z.enum(['length', 'headWidth', 'footWidth', 'width', 'headroom', 'bench', 'seat']),
+  status: z.enum(['possible', 'juste', 'a-verifier', 'impossible']),
+  /** Measured, in meters; null for a missing measure, or a criterion that has none. */
+  value: z.number().min(0).max(10).nullable(),
+  /** What limits it, in the words of the page. */
+  note: z
+    .enum([
+      'taille',
+      'sans-pont',
+      'version',
+      'pont',
+      'tableau-de-bord',
+      'serre',
+      'une-personne',
+      'couche',
+      'assis-courbe',
+      'assis-droit',
+      'matelas',
+      'caisson',
+      'monobloc',
+      'option',
+    ])
+    .nullable(),
+  /** The only versions of the car that it holds for. */
+  versions: z.array(z.string().min(1).max(100)).max(8),
+  /** What it takes, for a size that is too small. */
+  minimum: z.number().min(0).max(10).nullable(),
+});
+export type LayoutCheck = z.infer<typeof layoutCheck>;
+
+const standardLayout = z.strictObject({
+  layout: z.enum(STANDARD_LAYOUTS),
+  variant: z.enum(['pont', 'pack', 'caisson', 'sieges-retires']).nullable(),
+  status: z.enum(LAYOUT_STATUSES),
+  /** The address of its lesson in the language of the sheet; null until it is written. */
+  lesson: z
+    .string()
+    .regex(/^\/[\da-z/-]+$/)
+    .max(200)
+    .nullable(),
+  checks: z.array(layoutCheck).max(8),
+});
+export type StandardLayout = z.infer<typeof standardLayout>;
+
 const configuredSizes = z.strictObject({
   /** DEC-387: the setups that the sheet proposes, the most useful first. */
   configurations: z.array(bedLayout).max(3),
   /** The sizes that belong to no setup: the boot, the wheel arches, a length whose setup is unknown. */
   common: z.strictObject(sizesTable).nullable(),
+  /** DEC-415: the four layouts, the best first, each with what decides it; none on a sheet published before. */
+  layouts: z.array(standardLayout).max(8).default([]),
 });
 
 /** The shape before DEC-387, one table; still read until every sheet is published again. */
