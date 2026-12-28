@@ -34,6 +34,8 @@ const layout = (fields: Partial<StandardLayout> = {}): StandardLayout => ({
   variant: 'pont',
   status: 'possible',
   lesson: null,
+  mattresses: [],
+  gear: [],
   checks: [
     check({ value: 1.75, note: 'pont' }),
     check({ criterion: 'footWidth', status: 'juste', value: 0.98 }),

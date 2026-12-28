@@ -22,6 +22,7 @@ import {
 } from '@/articles/bed-layouts';
 import { PlainAccordion } from '@/components/layout/plain-accordion';
 import type { Messages } from '@/messages/fr';
+import { showroomPath } from '@/navigation/paths';
 
 type Sheet = { code: string; car: string; language: Language; messages: Messages };
 type Properties = Sheet & { layouts: StandardLayout[] };
@@ -80,8 +81,48 @@ function LayoutDetails({ layout, index, ...sheet }: LayoutProperties) {
           ))}
         </Box>
       )}
+      <Bedding layout={layout} language={sheet.language} messages={messages} />
       {layout.lesson && <Link href={layout.lesson}>{text.lesson}</Link>}
     </Stack>
+  );
+}
+
+/** DEC-417: the mattresses of this bed, then what to buy for it; a product leads to its page, never to a shop. */
+function Bedding({
+  layout,
+  language,
+  messages,
+}: Pick<LayoutProperties, 'layout' | 'language' | 'messages'>) {
+  const text = messages.vehicleSizes.layouts;
+  return (
+    <>
+      {layout.mattresses.length > 0 && (
+        <div>
+          <Box sx={{ fontWeight: 500 }}>{text.mattressTitle}</Box>
+          <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
+            {layout.mattresses.map(kind => (
+              <li key={kind}>{text.mattresses[kind]}</li>
+            ))}
+          </Box>
+        </div>
+      )}
+      {layout.gear.length > 0 && (
+        <div>
+          <Box sx={{ fontWeight: 500 }}>{text.gearTitle}</Box>
+          <Box component="ol" sx={{ m: 0, pl: 2.5 }}>
+            {layout.gear.map(({ item, product }) => (
+              <li key={item}>
+                {product ? (
+                  <Link href={showroomPath(product, language)}>{text.gear[item]}</Link>
+                ) : (
+                  text.gear[item]
+                )}
+              </li>
+            ))}
+          </Box>
+        </div>
+      )}
+    </>
   );
 }
 

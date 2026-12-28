@@ -699,6 +699,11 @@ describe('the sheet of a model of car (PUB-26, PUB-27)', () => {
               minimum: 1.75,
             },
           ],
+          mattresses: ['mousse-a-couper'],
+          gear: [
+            { item: 'matelas-pliable', product: 'matelas-pliable-dreamstar' },
+            { item: 'sacs', product: null },
+          ],
         },
       ],
     };
