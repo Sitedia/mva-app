@@ -169,7 +169,7 @@ export const messages = {
     sections: {
       title: "Commencez l'aventure\u{A0}!",
       // The names of the sections with their size, always counted (HOME-03).
-      sheetsTitle: (count: number) => `${count} fiches pratiques`,
+      sheetsTitle: (count: number) => `${count} fiches pratiques sans kit`,
       vehiclesTitle: (count: number) => `${count} voitures aménageables`,
       roadtripsTitle: (count: number) => `${count} albums photos de sorties`,
       sheets: "Dormir, cuisiner, s'éclairer, partir, dans l'ordre du chemin.",

@@ -152,7 +152,7 @@ export const messages: Messages = {
     },
     sections: {
       title: '¡Empieza la aventura!',
-      sheetsTitle: (count: number) => `${count} fichas prácticas`,
+      sheetsTitle: (count: number) => `${count} fichas prácticas sin kit`,
       vehiclesTitle: (count: number) => `${count} coches acondicionables`,
       roadtripsTitle: (count: number) => `${count} álbumes de fotos de salidas`,
       sheets: 'Dormir, cocinar, tener luz, salir, en el orden del recorrido.',

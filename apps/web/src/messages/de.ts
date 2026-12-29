@@ -152,7 +152,7 @@ export const messages: Messages = {
     },
     sections: {
       title: 'Beginne das Abenteuer!',
-      sheetsTitle: (count: number) => `${count} praktische Ratgeber`,
+      sheetsTitle: (count: number) => `${count} praktische Ratgeber ohne Ausbauset`,
       vehiclesTitle: (count: number) => `${count} ausbaufähige Autos`,
       roadtripsTitle: (count: number) => `${count} Fotoalben der Touren`,
       sheets: 'Schlafen, kochen, Licht haben, losfahren, in der Reihenfolge des Wegs.',

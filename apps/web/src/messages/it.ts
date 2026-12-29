@@ -151,7 +151,7 @@ export const messages: Messages = {
     },
     sections: {
       title: "Inizia l'avventura!",
-      sheetsTitle: (count: number) => `${count} schede pratiche`,
+      sheetsTitle: (count: number) => `${count} schede pratiche senza kit`,
       vehiclesTitle: (count: number) => `${count} auto da allestire`,
       roadtripsTitle: (count: number) => `${count} album di foto dei viaggi`,
       sheets: "Dormire, cucinare, avere luce, partire, nell'ordine del percorso.",

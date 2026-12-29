@@ -158,7 +158,7 @@ export const messages: Messages = {
     sections: {
       title: 'Rozpocznij przygodę!',
       sheetsTitle: (count: number) =>
-        `${count} ${plural(count, 'praktyczny poradnik', 'praktyczne poradniki', 'praktycznych poradników')}`,
+        `${count} ${plural(count, 'praktyczny poradnik', 'praktyczne poradniki', 'praktycznych poradników')} bez zestawu`,
       vehiclesTitle: (count: number) =>
         `${count} ${plural(count, 'samochód', 'samochody', 'samochodów')} do zabudowy`,
       roadtripsTitle: (count: number) =>
