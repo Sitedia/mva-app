@@ -16,7 +16,6 @@ import { listPathSheets, type PathSheet } from '@/articles/path-sheets';
 import { listPhotos } from '@/backend/travels';
 import { panelSx } from '@/components/articles/prose';
 import { photoImage } from '@/components/cards/card-items';
-import { CardList } from '@/components/cards/card-list';
 import type { CardItem } from '@/components/cards/content-card';
 import { Icon } from '@/components/layout/icon';
 import { PageHead } from '@/components/layout/page-head';
@@ -27,6 +26,7 @@ import { sectionPath } from '@/navigation/paths';
 import { alternatesOf, homePaths } from '@/seo/alternates';
 import { openGraphOf, twitterOf } from '@/seo/open-graph';
 import { HomeStructuredData } from './home-structured-data';
+import { SectionList } from './section-list';
 
 /** The numbers of the sheets that the home page leads to: what a car camper is, and the storage boxes. */
 const DEFINITION_SHEET = 1;
@@ -106,7 +106,7 @@ export async function HomePage({ language }: { language: Language }) {
         </Block>
         <Block name="sections">
           <Heading>{home.sections.title}</Heading>
-          <CardList items={sectionCards(sheets, photos.items, language)} />
+          <SectionList items={sectionCards(sheets, photos.items, language)} />
         </Block>
       </Stack>
       <HomeStructuredData language={language} />
