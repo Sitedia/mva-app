@@ -1,27 +1,33 @@
 /**
  * DEC-415: what the page says of the four layouts of a vehicle sheet, and the addresses of their drawings. The views from
- * above, from the side and from the tailgate bear the sizes of the car (`/images/lit/<language>/<sheet>-<n>.svg`, DEC-400,
- * then `-side` and `-rear`); the one in volume is the same for every car (`/images/lit/<language>/dessin-<layout>.svg`).
+ * above and from the side bear the sizes of the car (`/images/lit/<language>/<sheet>-<n>.svg`, DEC-400,
+ * then `-side`); the one in volume is the same for every car (`/images/lit/<language>/dessin-<layout>.svg`).
  * Plain functions, no DOM.
  */
-import type { GetArticleAnswer, Language, LayoutCheck, StandardLayout } from '@mva/shared';
+import type {
+  AnswerWarning,
+  GetArticleAnswer,
+  Language,
+  LayoutCheck,
+  StandardLayout,
+  VehicleSizes,
+} from '@mva/shared';
 import type { Messages } from '@/messages/fr';
 import { DRAWN_LAYOUTS, type DrawnLayout } from './bed-scene';
 import { svgImage } from './bed-svg';
-import { REAR_FRAME, SIDE_FRAME, TOP_FRAME, rearView, sideView, topView } from './bed-views';
+import { SIDE_FRAME, TOP_FRAME, sideView, topView } from './bed-views';
 import { VOLUME_FRAME, volumeView } from './bed-volume';
-import { isFitting } from './shown-layouts';
+import { isFitting, shownLayouts } from './shown-layouts';
 import { sizeText } from './vehicle-sizes';
 
 /** The views that bear the sizes of the car. */
-export type CarView = 'top' | 'side' | 'rear';
+export type CarView = 'top' | 'side';
 export type View = 'volume' | CarView;
 
 export const FRAMES = {
   volume: VOLUME_FRAME,
   top: TOP_FRAME,
   side: SIDE_FRAME,
-  rear: REAR_FRAME,
 } as const;
 
 /** The box of a kit is drawn as a box; a car without its rear seats, as the bare floor that they leave. */
@@ -56,7 +62,7 @@ export function sharedDrawing(layout: DrawnLayout): string {
   return svgImage(FRAMES.volume, volumeView(layout));
 }
 
-/** The bed from above, from the side or from the tailgate, with the sizes measured in this car, and no line without one. */
+/** The bed from above or from the side, with the sizes measured in this car, and no line without one. */
 export function carDrawing(layout: StandardLayout, view: CarView, messages: Messages): string {
   const { words } = messages.vehicleSizes.layouts;
   const sizeOf = (criterion: LayoutCheck['criterion']) => {
@@ -64,7 +70,7 @@ export function carDrawing(layout: StandardLayout, view: CarView, messages: Mess
     return value === null ? '' : meters(value, messages);
   };
   const footWidth = sizeOf('footWidth');
-  const draw = { top: topView, side: sideView, rear: rearView }[view];
+  const draw = { top: topView, side: sideView }[view];
   return svgImage(
     FRAMES[view],
     draw(drawnLayoutOf(layout), {
@@ -89,15 +95,60 @@ export function bedDrawingPaths(
     .filter(path => path !== null);
 }
 
-/** « Deux places à l’arrière », « Deux places à l’arrière avec kit ». */
-export function layoutName({ layout, variant }: StandardLayout, messages: Messages): string {
-  const { names, variantNames } = messages.vehicleSizes.layouts;
+/** « Deux places à l’arrière », « Deux places à l’arrière avec le kit Voiture de Tchao Tchao » (DEC-424). */
+export function layoutName({ layout, variant, kit }: StandardLayout, messages: Messages): string {
+  const { names, variantNames, kitName, homemadeName } = messages.vehicleSizes.layouts;
+  if (kit) return kit.name === null ? homemadeName(kit.maker) : kitName(kit.name, kit.maker);
   return variant === 'pack' || variant === 'sieges-retires' ? variantNames[variant] : names[layout];
 }
 
 /** How the bed is made: that of its variant when it has its own, else that of its layout. */
 export function layoutText(bed: StandardLayout, messages: Messages): string {
   return messages.vehicleSizes.layouts.texts[layoutVariant(bed)];
+}
+
+/**
+ * DEC-423: the panel « Sécurité » of the sheet of a car starts with what holds for its beds: the driver's seat always free,
+ * and its kit stowed before driving; then the rules in play.
+ */
+export function withBedSafety(
+  safety: AnswerWarning[],
+  sizes: VehicleSizes | null,
+  messages: Messages,
+): AnswerWarning[] {
+  const layouts = shownLayouts(sizes && 'layouts' in sizes ? sizes.layouts : []);
+  if (layouts.length === 0) return safety;
+  const { driver, stowing } = messages.vehicleSizes.layouts.warnings;
+  const hasKit = layouts.some(
+    ({ layout }) => layout.variant === 'pack' || layout.variant === 'caisson',
+  );
+  return [
+    { rule: 'siege-conducteur-libre', text: driver, link: null },
+    ...(hasKit ? [{ rule: 'kit-range-avant-de-rouler', text: stowing, link: null }] : []),
+    ...safety,
+  ];
+}
+
+/** DEC-422: what this kind of bed is good for: a kit, a bed for one person, or a bed for two. */
+export function layoutAdvantages(
+  { layout, variant }: StandardLayout,
+  messages: Messages,
+): readonly string[] {
+  const { kit, homemade, onePerson, twoPeople } = messages.vehicleSizes.layouts.advantages;
+  if (variant === 'pack') return kit;
+  if (variant === 'caisson') return homemade;
+  return layout === 'une-place-arriere' || layout === 'une-place-passager' ? onePerson : twoPeople;
+}
+
+/** « Budget : environ 180 € », in the numbers of the language; null when nobody knows it (DEC-425). */
+export function layoutBudget({ budget }: StandardLayout, messages: Messages): string | null {
+  if (!budget) return null;
+  const euros = new Intl.NumberFormat(messages.site.locale, {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 0,
+  });
+  return messages.vehicleSizes.layouts.budget(euros.format(budget.amount));
 }
 
 /** The key of the words of a bed: its variant, but the seat bridge, which is the usual way. */
@@ -108,20 +159,33 @@ export function layoutVariant({ layout, variant }: StandardLayout) {
 /** From this length, the bed takes everybody. */
 const ANY_SIZE = 2;
 
-/** The tallest person that the bed takes, its measured length; or that it is too tight. */
-export function layoutAnswer(bed: StandardLayout, messages: Messages): string {
+/**
+ * The tallest person that the bed takes, its measured length; or that it is too tight; null for a bed seen in a video that
+ * nobody measured (DEC-424).
+ */
+export function layoutAnswer(bed: StandardLayout, messages: Messages): string | null {
   const text = messages.vehicleSizes.layouts;
   if (!isFitting(bed)) return text.tooTight;
-  const length = bed.checks.find(check => check.criterion === 'length')?.value ?? ANY_SIZE;
+  const length = bed.checks.find(check => check.criterion === 'length')?.value ?? null;
+  if (length === null) return null;
   return length < ANY_SIZE ? text.tallest(meters(length, messages)) : text.anySize;
 }
 
-const CRITERIA = ['length', 'width', 'footWidth', 'headWidth', 'headroom', 'bench', 'seat'];
+const CRITERIA = ['length', 'headWidth', 'footWidth', 'headroom', 'bench', 'seat'];
+
+/**
+ * The width of a bed for one is said at its shoulders, where it is whole: every mattress is narrower between the wheel
+ * arches (the author, 2026-12-28).
+ */
+function atShoulders(check: LayoutCheck): LayoutCheck {
+  return check.criterion === 'width' ? { ...check, criterion: 'headWidth' } : check;
+}
 
 /** What was measured of a bed, always in the same order, then what its seats allow; never what is missing. */
 export function orderedChecks({ checks }: StandardLayout): LayoutCheck[] {
   return checks
     .filter(({ status }) => status !== 'a-verifier')
+    .map(check => atShoulders(check))
     .toSorted(
       (first, second) => CRITERIA.indexOf(first.criterion) - CRITERIA.indexOf(second.criterion),
     );

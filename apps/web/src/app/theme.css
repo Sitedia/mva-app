@@ -128,6 +128,11 @@ html:has([data-full-screen]:modal) {
   overflow: hidden;
 }
 
+/* DEC-419: an open drawer holds the page behind it. */
+html:has([data-drawer-open]) {
+  overflow: hidden;
+}
+
 /* DS-08: the slideshow (a dialog of MUI) holds the page as the windows do. */
 html:has([data-slideshow]) {
   overflow: hidden;
@@ -156,4 +161,9 @@ html:has([data-slideshow]) {
     opacity: 0;
     transform: translateY(24px);
   }
+}
+
+/* DEC-426: « Qui suis-je ? » ends on the profiles of the site: its footer doesn't show them a second time. */
+body:has(.has-own-profiles) .footer-profiles {
+  display: none;
 }

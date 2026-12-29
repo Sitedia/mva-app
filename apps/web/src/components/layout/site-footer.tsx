@@ -25,8 +25,9 @@ export async function SiteFooter() {
     // DEC-235: `site-footer` lets a page in conversation hide it (theme.css), its fixed field saying the same.
     <Box component="footer" className="site-footer" sx={{ mt: { xs: 8, sm: 12 } }}>
       <Container>
-        {/* DEC-398: the profiles of the site, in wide buttons, after what there is to read. */}
-        <Stack spacing={2} sx={{ pb: 5, alignItems: 'center' }}>
+        {/* DEC-398: the profiles of the site, in wide buttons, after what there is to read; DEC-426: `footer-profiles` lets a
+            page that ends on them hide these (theme.css). */}
+        <Stack className="footer-profiles" spacing={2} sx={{ pb: 5, alignItems: 'center' }}>
           <Typography component="p" sx={{ fontSize: 18, fontWeight: 500 }}>
             {text.followTitle}
           </Typography>

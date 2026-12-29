@@ -90,3 +90,8 @@ export function cellNotes(cell: Cell, text: Text): string {
 export function setupName({ setup, name }: BedLayout, text: Text): string {
   return name ? `${text.setups[setup]} (${name})` : text.setups[setup];
 }
+
+/** « Sources : ADAC, km77 ». */
+export function sourcesText(names: string[], { sourcesLabel }: Text): string {
+  return `${sourcesLabel(names.length)}${names.join(', ')}`;
+}

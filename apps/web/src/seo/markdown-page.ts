@@ -24,8 +24,15 @@ import {
 import { oneTilePerGroup } from '@/articles/one-tile-per-group';
 import { AFFILIATE_RELATION, relationOf } from '@/articles/shops';
 import { numberedTitle } from '@/articles/sheets';
-import { checkText, layoutAnswer, layoutName, orderedChecks } from '@/articles/bed-layouts';
-import { shownLayouts } from '@/articles/shown-layouts';
+import {
+  checkText,
+  layoutAnswer,
+  layoutBudget,
+  layoutName,
+  orderedChecks,
+  withBedSafety,
+} from '@/articles/bed-layouts';
+import { isFitting, shownLayouts } from '@/articles/shown-layouts';
 import {
   blocksOf,
   cellNotes,
@@ -33,6 +40,7 @@ import {
   sizeText,
   sourcesOf,
   type SizeLine,
+  sourcesText,
 } from '@/articles/vehicle-sizes';
 import type { Testimony } from '@/components/chat/answer-details';
 import {
@@ -117,7 +125,7 @@ export function sheetMarkdown(article: GetArticleAnswer, reads: SheetReads): str
     kits: article.selections,
     sizes: article.vehicleSizes,
     car: article.label,
-    safety: article.safety,
+    safety: withBedSafety(article.safety, article.vehicleSizes, messagesOf(reads.language)),
     hasAllTestimonies: false,
     sources: article.sources,
     context: article.context,
@@ -296,23 +304,28 @@ function tableRow(cells: string[]): string {
 /** DEC-373, DEC-419: the beds that fit, each with its sizes; the table of the car, its sources; then how to measure. */
 function sizesTable(sizes: VehicleSizes, car: string, messages: Messages): string {
   const text = messages.vehicleSizes;
-  const beds = shownLayouts(blocksOf(sizes).layouts).map(({ layout }) => {
+  const layouts = shownLayouts(blocksOf(sizes).layouts);
+  const beds = layouts.map(({ layout }) => {
     const checks = orderedChecks(layout)
       .map(check => `- ${checkText(check, messages)}`)
       .join('\n');
-    const answer = `**${layoutName(layout, messages)}** : ${layoutAnswer(layout, messages)}`;
+    const facts = [layoutAnswer(layout, messages), layoutBudget(layout, messages)];
+    const answer = [`**${layoutName(layout, messages)}**`, ...facts].filter(Boolean).join('. ');
     return [answer, checks].filter(Boolean).join('\n\n');
   });
-  const intro = beds.length > 0 && `**${text.layouts.title(car)}**`;
+  const intro = `**${text.layouts.title}**${beds.length > 0 ? '' : `\n\n${text.layouts.none}`}`;
   const lines = sizeLines(sizes, { text, car });
   const sources = sourcesOf(lines);
   const table = lines.length > 0 && [
     `**${text.title(car)}**`,
     markdownTable(lines, messages),
-    sources.length > 0 && text.sources(sources),
+    sources.length > 0 && sourcesText(sources, text),
   ];
   const steps = text.measureSteps.map((step, index) => `${index + 1}. ${step}`).join('\n');
-  const guide = [`**${text.measureTitle}**`, text.measureIntro, steps];
+  // DEC-419: only for a car whose sheet shows no bed that fits.
+  const guide = layouts.some(({ layout }) => isFitting(layout))
+    ? []
+    : [`**${text.measureTitle}**`, text.measureIntro, steps];
   return [intro, ...beds, ...(table || []), ...guide].filter(Boolean).join('\n\n');
 }
 

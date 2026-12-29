@@ -191,13 +191,17 @@ export const messages: Messages = {
     },
     caution: 'łóżko na desce, która przy zderzeniu staje się pociskiem: nie powtarzaj tego',
     layouts: {
-      title: (name: string) => `Możliwe łóżka, ${name}`,
+      title: 'Możliwe konfiguracje',
+      none: 'Dla tego pojazdu nie sprawdzono jeszcze żadnej konfiguracji.',
       names: {
         'deux-places-arriere': 'Dwie osoby z tyłu',
         'une-place-arriere': 'Jedna osoba z tyłu',
-        'une-place-passager': 'Jedna osoba, strona pasażera',
+        'une-place-passager': 'Jedna osoba, na całej długości',
         'plancher-fourgonnette': 'Goła podłoga małego dostawczaka',
       },
+      kitName: (name: string, maker: string) =>
+        `Dwie osoby z tyłu z zestawem ${name} marki ${maker}`,
+      homemadeName: (maker: string) => `Dwie osoby z tyłu ze skrzynią własnej roboty (${maker})`,
       variantNames: {
         pack: 'Dwie osoby z tyłu z zestawem',
         'sieges-retires': 'Dwie osoby z tyłu, fotele wyjęte',
@@ -205,8 +209,7 @@ export const messages: Messages = {
       texts: {
         'deux-places-arriere':
           'Cała tylna kanapa jest złożona; materac sięga od oparć przednich foteli do tylnej klapy, na mostku między siedzeniami.',
-        'une-place-arriere':
-          'Większa część kanapy jest złożona; druga pozostaje pełnym miejscem siedzącym.',
+        'une-place-arriere': 'Większa część kanapy jest złożona; druga pozostaje podniesiona.',
         'une-place-passager':
           'Fotel pasażera jest złożony; materac sięga od deski rozdzielczej do tylnej klapy.',
         'plancher-fourgonnette': 'Materac leży na podłodze ładunkowej, za przednimi fotelami.',
@@ -214,6 +217,24 @@ export const messages: Messages = {
         caisson:
           'Łóżko spoczywa na skrzyni, którą przed jazdą składa się do bagażnika, przy podniesionej kanapie.',
         'sieges-retires': 'Materac leży na podłodze, w miejscu wyjętych tylnych foteli.',
+      },
+      /** DEC-422: what each kind of bed is good for, the same on every car. */
+      advantages: {
+        onePerson: ['Korzystasz z tylnej kanapy, żeby usiąść z tyłu'],
+        twoPeople: [
+          'Śpicie we dwoje albo masz duże łóżko dla siebie',
+          'W pojedynkę ułożysz wszystkie rzeczy wzdłuż łóżka, po jednej stronie',
+        ],
+        kit: ['Gotowe rozwiązanie', 'Wygoda i miejsce na rzeczy'],
+        homemade: ['Łóżko na twój wymiar, do samodzielnego zbudowania'],
+      },
+      budget: (amount: string) => `Budżet: około ${amount}`,
+      budgetCovers: {
+        'pont-1': 'Mostek między siedzeniami i materac',
+        'pont-2': 'Mostek między siedzeniami i dwa materace jednoosobowe',
+        'matelas-1': 'Materac jednoosobowy',
+        'matelas-2': 'Dwa materace jednoosobowe',
+        kit: 'Zestaw z materacem',
       },
       tooTight: 'Za ciasno',
       tallest: (size: string) => `Maks. wzrost: ${size}`,
@@ -229,78 +250,38 @@ export const messages: Messages = {
         seat: 'Fotel pasażera',
       },
       notes: { monobloc: 'jednoczęściowa', option: 'dzielona, w opcji' },
-      scale: {
-        below: (size: string) => `poniżej ${size}`,
-        between: (from: string, to: string) => `${from} do ${to}`,
-        from: (size: string) => `${size} i więcej`,
-        words: { tight: 'za ciasno', fine: 'w porządku', roomy: 'wygodnie' },
+      sizesTitle: 'Wymiary',
+      warnings: {
+        driver:
+          'Fotel kierowcy musi zawsze pozostać wolny. Jeśli jest przesunięty lub pochylony do przodu, musi dać się w kilka sekund ustawić z powrotem w pozycji do jazdy, a zabudowa nie może go blokować.',
+        stowing:
+          'Każdy zestaw musi być schowany i zabezpieczony w bagażniku, zanim ruszysz w dalszą drogę.',
+        sizes:
+          'Wymiary mogą się różnić w zależności od wersji wyposażenia lub zawierać błędy. Przed zakupem zawsze sprawdź wymiary samochodu.',
       },
-      warning:
-        'Wymiary mogą się różnić w zależności od wersji wyposażenia lub zawierać błędy. Przed zakupem zawsze sprawdź wymiary samochodu.',
-      seatsTitle: 'Ustawienie foteli',
-      seats: {
-        'deux-places-arriere': [
-          'Przednie fotele przesunięte do przodu, oparcia prosto',
-          'Głowa do przodu, tam gdzie samochód jest najszerszy',
-          'Materac płasko na mostku i kanapie',
-        ],
-        'une-place-arriere': [
-          'Podniesione miejsce służy do siedzenia, przebierania się i odkładania rzeczy',
-          'Strona łóżka zależy od samochodu: większa część kanapy jest po lewej lub po prawej',
-        ],
-        'une-place-passager': [
-          'Bez mostka: nie ma już luki do zakrycia',
-          'Fotel wraca na miejsce przed jazdą',
-        ],
-        'plancher-fourgonnette': [
-          'Tylko wersja z dwoma lub trzema miejscami z przodu',
-          'Oryginalna przegroda zostaje, jeśli jest',
-        ],
-        pack: [
-          'Głowa do przodu, tam gdzie samochód jest najszerszy',
-          'Na czas jazdy złożone do bagażnika, kanapa podniesiona',
-        ],
-        caisson: ['Głowa do przodu, tam gdzie samochód jest najszerszy'],
-        'sieges-retires': ['Głowa do przodu, tam gdzie samochód jest najszerszy'],
-      },
-      bridgeTitle: 'Mostek między siedzeniami',
-      bridge: [
-        'Zakrywa lukę za przednim fotelem, najwyżej 30 cm',
-        'Wydłuża łóżko tylko wtedy, gdy kanapa kończy się przed oparciem fotela',
-      ],
       only: (names: string) => `tylko ${names}`,
       atLeast: (size: string) => `potrzeba ${size}`,
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'dzielona',
       flat: 'składa się na płasko',
-      gearTitle: 'Czego wymaga to łóżko',
-      gear: {
-        pack: 'Zestaw producenta',
-        'pont-de-siege': 'Mostek na tylne siedzenie',
-        sacs: 'Torby z ubraniami, by wypełnić lukę: nic do kupienia',
-      },
       open: 'Zobacz to łóżko',
       close: 'Zamknij',
-      lesson: 'Wszystko o tym łóżku',
       views: {
         volume: 'Widok przestrzenny',
         top: 'Widok z góry',
         side: 'Widok z boku',
-        rear: 'Przekrój, widok od tylnej klapy',
       },
       words: {
         front: 'przód',
         tailgate: 'tylna klapa',
         bridge: 'mostek',
-        shortBridge: 'mostek',
         box: 'skrzynia',
         length: 'długość łóżka',
         width: 'szerokość',
         height: 'wysokość',
       },
     },
-    sources: (names: string[]) =>
-      `${names.length === 1 ? 'Źródło: ' : 'Źródła: '}${names.join(', ')}`,
+    sourcesLabel: (count: number) => (count === 1 ? 'Źródło: ' : 'Źródła: '),
     measureTitle: 'Zmierz swój samochód w 2 minuty',
     measureIntro: 'Dwa samochody tego samego modelu mogą się różnić. Zanim kupisz materac:',
     measureSteps: [

@@ -61,6 +61,8 @@ export type TextTiles = {
   roadtrips?: RoadtripItem[];
   /** DEC-245: the photos of the author that open the sheets of the article tiles, by name. */
   photos?: Map<string, PhotoItem>;
+  /** DEC-419: on the sheet of a car, the words of the link are the title of the tile of an article. */
+  hasOwnTitles?: boolean;
 };
 
 type LoneLink = { href: string; text: string };
@@ -100,7 +102,14 @@ function tileOf(
   const kit = kitCode ? tiles.kits.find(candidate => candidate.code === kitCode) : undefined;
   if (kit?.url) return <KitTile kit={kit} shops={shops} />;
   const article = tiles.articles.find(candidate => articlePath(candidate.code) === href);
-  if (article) return <ArticleTile article={article} photo={photoOf(article, tiles.photos)} />;
+  if (article)
+    return (
+      <ArticleTile
+        article={article}
+        photo={photoOf(article, tiles.photos)}
+        {...(tiles.hasOwnTitles && { title: text })}
+      />
+    );
   const roadtrip = tiles.roadtrips?.find(
     candidate => roadtripPath(candidate.code, language) === href,
   );

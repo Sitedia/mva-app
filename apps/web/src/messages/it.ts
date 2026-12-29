@@ -184,13 +184,16 @@ export const messages: Messages = {
     },
     caution: 'letto su una tavola, un proiettile in caso d’urto: da non riprodurre',
     layouts: {
-      title: (name: string) => `I letti possibili, ${name}`,
+      title: 'Le configurazioni possibili',
+      none: 'Nessuna configurazione è stata ancora verificata per questo veicolo.',
       names: {
         'deux-places-arriere': 'Due posti dietro',
         'une-place-arriere': 'Un posto dietro',
-        'une-place-passager': 'Un posto, lato passeggero',
+        'une-place-passager': 'Un posto, su tutta la lunghezza',
         'plancher-fourgonnette': 'Pianale nudo di un furgoncino',
       },
+      kitName: (name: string, maker: string) => `Due posti dietro con il kit ${name} di ${maker}`,
+      homemadeName: (maker: string) => `Due posti dietro con il cassone fai da te di ${maker}`,
       variantNames: {
         pack: 'Due posti dietro con kit',
         'sieges-retires': 'Due posti dietro, sedili rimossi',
@@ -198,8 +201,7 @@ export const messages: Messages = {
       texts: {
         'deux-places-arriere':
           'Tutto il divanetto è abbattuto; il materasso va dallo schienale dei sedili anteriori al portellone, su un ponte tra i sedili.',
-        'une-place-arriere':
-          'La parte grande del divanetto è abbattuta; l’altra resta un vero posto a sedere.',
+        'une-place-arriere': 'La parte grande del divanetto è abbattuta; l’altra resta alzata.',
         'une-place-passager':
           'Il sedile del passeggero è abbassato; il materasso va dal cruscotto al portellone.',
         'plancher-fourgonnette':
@@ -209,6 +211,24 @@ export const messages: Messages = {
           'Il letto poggia su un cassone che si ripiega nel bagagliaio, con il divanetto rialzato, prima di viaggiare.',
         'sieges-retires':
           'Il materasso si posa sul pianale, al posto dei sedili posteriori rimossi.',
+      },
+      /** DEC-422: what each kind of bed is good for, the same on every car. */
+      advantages: {
+        onePerson: ['Usi il divanetto posteriore per sederti dietro'],
+        twoPeople: [
+          'Si dorme in due, o hai un letto grande tutto per te',
+          'Se viaggi in solitaria, riponi tutte le tue cose lungo un lato del letto',
+        ],
+        kit: ['Una soluzione chiavi in mano', 'Comfort e spazio per riporre'],
+        homemade: ['Un letto su misura, da costruire da te'],
+      },
+      budget: (amount: string) => `Budget: circa ${amount}`,
+      budgetCovers: {
+        'pont-1': 'Un ponte tra i sedili e un materasso',
+        'pont-2': 'Un ponte tra i sedili e due materassi singoli',
+        'matelas-1': 'Un materasso singolo',
+        'matelas-2': 'Due materassi singoli',
+        kit: 'Il kit con il suo materasso',
       },
       tooTight: 'Troppo stretto',
       tallest: (size: string) => `Statura max: ${size}`,
@@ -224,78 +244,38 @@ export const messages: Messages = {
         seat: 'Sedile del passeggero',
       },
       notes: { monobloc: 'in un solo pezzo', option: 'in due parti, come optional' },
-      scale: {
-        below: (size: string) => `sotto ${size}`,
-        between: (from: string, to: string) => `da ${from} a ${to}`,
-        from: (size: string) => `${size} e più`,
-        words: { tight: 'troppo stretto', fine: 'corretto', roomy: 'comodo' },
+      sizesTitle: 'Misure',
+      warnings: {
+        driver:
+          'Il sedile del conducente deve restare sempre libero. Se è avanzato o inclinato in avanti, deve poter tornare in posizione di guida in pochi secondi, senza essere bloccato dall’allestimento.',
+        stowing:
+          'Ogni kit deve essere riposto e fissato nel bagagliaio prima di rimettersi in viaggio.',
+        sizes:
+          'Le dimensioni possono variare da un allestimento all’altro o contenere errori. Verifica sempre le misure dell’auto prima dell’acquisto.',
       },
-      warning:
-        'Le dimensioni possono variare da un allestimento all’altro o contenere errori. Verifica sempre le misure dell’auto prima dell’acquisto.',
-      seatsTitle: 'Posizione dei sedili',
-      seats: {
-        'deux-places-arriere': [
-          'Sedili anteriori avanzati, schienali dritti',
-          'Testa verso l’avanti, dove l’auto è più larga',
-          'Materasso in piano sul ponte e sul divanetto',
-        ],
-        'une-place-arriere': [
-          'Il posto rialzato serve per sedersi, cambiarsi, appoggiare le proprie cose',
-          'Il lato del letto dipende dall’auto: la parte grande del divanetto è a sinistra o a destra',
-        ],
-        'une-place-passager': [
-          'Niente ponte tra i sedili: non c’è più un vuoto da coprire',
-          'Il sedile torna al suo posto prima di viaggiare',
-        ],
-        'plancher-fourgonnette': [
-          'Solo la versione a due o tre posti davanti',
-          'Paratia originale mantenuta, quando c’è',
-        ],
-        pack: [
-          'Testa verso l’avanti, dove l’auto è più larga',
-          'Ripiegato nel bagagliaio, divanetto rialzato, per viaggiare',
-        ],
-        caisson: ['Testa verso l’avanti, dove l’auto è più larga'],
-        'sieges-retires': ['Testa verso l’avanti, dove l’auto è più larga'],
-      },
-      bridgeTitle: 'Ponte tra i sedili',
-      bridge: [
-        'Copre il vuoto dietro il sedile anteriore, 30 cm al massimo',
-        'Allunga il letto solo se il divanetto finisce prima dello schienale del sedile',
-      ],
       only: (names: string) => `solo ${names}`,
       atLeast: (size: string) => `servono ${size}`,
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'in due parti',
       flat: 'si mette in piano',
-      gearTitle: 'Cosa serve per questo letto',
-      gear: {
-        pack: 'Il pack del costruttore',
-        'pont-de-siege': 'Un ponte per sedile',
-        sacs: 'Borse di vestiti per riempire il vuoto: niente da comprare',
-      },
       open: 'Vedi questo letto',
       close: 'Chiudi',
-      lesson: 'Tutto su questo letto',
       views: {
         volume: 'In volume',
         top: 'Vista dall’alto',
         side: 'Vista laterale',
-        rear: 'Sezione, vista dal portellone',
       },
       words: {
         front: 'davanti',
         tailgate: 'portellone',
         bridge: 'ponte tra i sedili',
-        shortBridge: 'ponte',
         box: 'cassone',
         length: 'lunghezza del letto',
         width: 'larghezza',
         height: 'altezza',
       },
     },
-    sources: (names: string[]) =>
-      `${names.length === 1 ? 'Fonte: ' : 'Fonti: '}${names.join(', ')}`,
+    sourcesLabel: (count: number) => (count === 1 ? 'Fonte: ' : 'Fonti: '),
     measureTitle: 'Misura la tua auto in 2 minuti',
     measureIntro:
       'Due auto dello stesso modello possono essere diverse. Prima di comprare un materasso:',

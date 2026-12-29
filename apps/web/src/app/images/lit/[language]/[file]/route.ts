@@ -1,6 +1,6 @@
 /**
  * The drawings of a bed (DEC-400, DEC-415): `/images/lit/<language>/<sheet>-<n>.svg`, the nth layout of a vehicle sheet
- * from above, with its published sizes, and `-side` or `-rear` for its other views;
+ * from above, with its published sizes, and `-side` for its other view;
  * `/images/lit/<language>/dessin-<layout>.svg`, the bed in volume, that every car shares. Another address answers `404`,
  * without a call when its form is wrong. The sizes may change under their name, so a drawing is kept a day only.
  */
@@ -10,8 +10,7 @@ import { getArticle } from '@/backend/articles';
 import { getTranslation } from '@/backend/translations';
 import { messagesOf } from '@/messages/all';
 
-const CAR_VIEWS = ['side', 'rear'] as const;
-const DRAWING_FILE = /^([\da-z-]{1,200})-([1-8])(?:-(side|rear))?\.svg$/;
+const DRAWING_FILE = /^([\da-z-]{1,200})-([1-8])(-side)?\.svg$/;
 
 export async function GET(
   _request: Request,
@@ -24,12 +23,12 @@ export async function GET(
 }
 
 async function carImage(language: 'fr' | ForeignLanguage, file: string): Promise<Response> {
-  const [, code = '', number = '', viewName] = DRAWING_FILE.exec(file) ?? [];
+  const [, code = '', number = '', side] = DRAWING_FILE.exec(file) ?? [];
   if (!KEBAB_CASE.test(code)) return notFound();
   const article = language === 'fr' ? await getArticle(code) : await getTranslation(language, code);
   const sizes = article?.vehicleSizes;
   const layout = sizes && 'layouts' in sizes ? sizes.layouts[Number(number) - 1] : undefined;
-  const view = CAR_VIEWS.find(item => item === viewName) ?? 'top';
+  const view = side ? 'side' : 'top';
   return layout ? image(carDrawing(layout, view, messagesOf(language))) : notFound();
 }
 

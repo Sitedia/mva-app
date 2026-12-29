@@ -179,6 +179,15 @@ export const BED_GEAR = [
   'matelas-sur-mesure',
 ] as const;
 
+/** Who measured a size: a short name, and its page; none for the author, or a document without an address. */
+const sizeSource = z.strictObject({
+  name: z.string().min(1).max(40),
+  url: z
+    .url({ protocol: /^https?$/ })
+    .max(2000)
+    .nullable(),
+});
+
 const layoutCheck = z.strictObject({
   criterion: z.enum(['length', 'headWidth', 'footWidth', 'width', 'headroom', 'bench', 'seat']),
   status: z.enum(['possible', 'juste', 'a-verifier', 'impossible']),
@@ -207,6 +216,8 @@ const layoutCheck = z.strictObject({
   versions: z.array(z.string().min(1).max(100)).max(8),
   /** What it takes, for a size that is too small. */
   minimum: z.number().min(0).max(10).nullable(),
+  /** DEC-419: who measured this very value; none on a sheet published before. */
+  sources: z.array(sizeSource).max(20).default([]),
 });
 export type LayoutCheck = z.infer<typeof layoutCheck>;
 
@@ -222,9 +233,22 @@ const bedGear = z.strictObject({
 
 const mattressKind = z.enum(BED_MATTRESSES);
 
+/** What a budget covers: a seat bridge and a mattress, for one or two; the mattress alone; a kit with its mattress. */
+const BED_BUDGETS = ['pont-1', 'pont-2', 'matelas-1', 'matelas-2', 'kit'] as const;
+
 const standardLayout = z.strictObject({
   layout: z.enum(STANDARD_LAYOUTS),
   variant: z.enum(['pont', 'pack', 'caisson', 'sieges-retires']).nullable(),
+  /** DEC-424: the kit of this bed, that of a maker, or a box that its owner built (no name); null for a bed without a kit. */
+  kit: z
+    .strictObject({ name: z.string().min(1).max(60).nullable(), maker: z.string().min(1).max(60) })
+    .nullable()
+    .default(null),
+  /** DEC-425: about what this bed costs, in euros, and what it covers; null when nobody published the price of its kit. */
+  budget: z
+    .strictObject({ amount: z.number().int().min(1).max(20_000), covers: z.enum(BED_BUDGETS) })
+    .nullable()
+    .default(null),
   status: z.enum(LAYOUT_STATUSES),
   /** The address of its lesson in the language of the sheet; null until it is written. */
   lesson: z

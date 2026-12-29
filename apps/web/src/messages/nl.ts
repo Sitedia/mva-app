@@ -184,13 +184,18 @@ export const messages: Messages = {
     },
     caution: 'bed op een plank, een projectiel bij een botsing: niet nadoen',
     layouts: {
-      title: (name: string) => `De mogelijke bedden, ${name}`,
+      title: 'De mogelijke configuraties',
+      none: 'Voor dit voertuig is nog geen configuratie gecontroleerd.',
       names: {
         'deux-places-arriere': 'Twee personen achterin',
         'une-place-arriere': 'Eén persoon achterin',
-        'une-place-passager': 'Eén persoon, passagierszijde',
+        'une-place-passager': 'Eén persoon, over de hele lengte',
         'plancher-fourgonnette': 'Kale vloer van een kleine bestelwagen',
       },
+      kitName: (name: string, maker: string) =>
+        `Twee personen achterin met de kit ${name} van ${maker}`,
+      homemadeName: (maker: string) =>
+        `Twee personen achterin met de zelfgebouwde kist van ${maker}`,
       variantNames: {
         pack: 'Twee personen achterin met kit',
         'sieges-retires': 'Twee personen achterin, stoelen verwijderd',
@@ -199,7 +204,7 @@ export const messages: Messages = {
         'deux-places-arriere':
           'De hele achterbank is neergeklapt; de matras loopt van de rugleuningen voorin tot de achterklep, over een stoelbrug.',
         'une-place-arriere':
-          'Het grote deel van de achterbank is neergeklapt; het andere blijft een echte zitplaats.',
+          'Het grote deel van de achterbank is neergeklapt; het andere blijft rechtop.',
         'une-place-passager':
           'De passagiersstoel is neergeklapt; de matras loopt van het dashboard tot de achterklep.',
         'plancher-fourgonnette': 'De matras ligt op de laadvloer, achter de voorstoelen.',
@@ -208,6 +213,24 @@ export const messages: Messages = {
           'Het bed rust op een kist die voor het rijden in de kofferbak opvouwt, met de achterbank omhoog.',
         'sieges-retires':
           'De matras ligt op de vloer, op de plaats van de verwijderde achterstoelen.',
+      },
+      /** DEC-422: what each kind of bed is good for, the same on every car. */
+      advantages: {
+        onePerson: ['Je gebruikt de achterbank om achterin te zitten'],
+        twoPeople: [
+          'Je slaapt met z’n tweeën, of hebt een groot bed voor jezelf',
+          'Alleen berg je al je spullen op langs één kant van het bed',
+        ],
+        kit: ['Een kant-en-klare oplossing', 'Comfort en bergruimte'],
+        homemade: ['Een bed op jouw maat, om zelf te bouwen'],
+      },
+      budget: (amount: string) => `Budget: ongeveer ${amount}`,
+      budgetCovers: {
+        'pont-1': 'Een stoelbrug en een matras',
+        'pont-2': 'Een stoelbrug en twee eenpersoonsmatrassen',
+        'matelas-1': 'Een eenpersoonsmatras',
+        'matelas-2': 'Twee eenpersoonsmatrassen',
+        kit: 'De kit met zijn matras',
       },
       tooTight: 'Te krap',
       tallest: (size: string) => `Max. lengte: ${size}`,
@@ -223,78 +246,38 @@ export const messages: Messages = {
         seat: 'Passagiersstoel',
       },
       notes: { monobloc: 'uit één stuk', option: 'in twee delen, als optie' },
-      scale: {
-        below: (size: string) => `onder ${size}`,
-        between: (from: string, to: string) => `${from} tot ${to}`,
-        from: (size: string) => `${size} en meer`,
-        words: { tight: 'te krap', fine: 'goed', roomy: 'ruim' },
+      sizesTitle: 'Maten',
+      warnings: {
+        driver:
+          'De bestuurdersstoel moet altijd vrij blijven. Staat hij naar voren geschoven of gekanteld, dan moet hij binnen enkele seconden terug kunnen in de rijstand, zonder dat de inrichting hem blokkeert.',
+        stowing:
+          'Elke kit moet opgeborgen en vastgezet zijn in de kofferbak voordat je weer gaat rijden.',
+        sizes:
+          'De maten kunnen per uitvoering verschillen of fouten bevatten. Controleer altijd de maten van de auto voordat je iets koopt.',
       },
-      warning:
-        'De maten kunnen per uitvoering verschillen of fouten bevatten. Controleer altijd de maten van de auto voordat je iets koopt.',
-      seatsTitle: 'Stand van de stoelen',
-      seats: {
-        'deux-places-arriere': [
-          'Voorstoelen naar voren, rugleuningen rechtop',
-          'Hoofd naar voren, waar de auto het breedst is',
-          'Matras vlak op de brug en de achterbank',
-        ],
-        'une-place-arriere': [
-          'De zitplaats die overeind blijft dient om te zitten, je om te kleden en je spullen neer te leggen',
-          'De kant van het bed hangt af van de auto: het grote deel van de achterbank zit links of rechts',
-        ],
-        'une-place-passager': [
-          'Geen stoelbrug: er is geen ruimte meer te overbruggen',
-          'De stoel gaat terug op zijn plaats voor het rijden',
-        ],
-        'plancher-fourgonnette': [
-          'Alleen de versie met twee of drie plaatsen voorin',
-          'Originele tussenwand blijft, als die er is',
-        ],
-        pack: [
-          'Hoofd naar voren, waar de auto het breedst is',
-          'Opgevouwen in de kofferbak, achterbank omhoog, om te rijden',
-        ],
-        caisson: ['Hoofd naar voren, waar de auto het breedst is'],
-        'sieges-retires': ['Hoofd naar voren, waar de auto het breedst is'],
-      },
-      bridgeTitle: 'Stoelbrug',
-      bridge: [
-        'Hij overbrugt de ruimte achter de voorstoel, hoogstens 30 cm',
-        'Hij verlengt het bed alleen als de achterbank vóór de rugleuning van de stoel ophoudt',
-      ],
       only: (names: string) => `alleen ${names}`,
       atLeast: (size: string) => `${size} nodig`,
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'in twee delen',
       flat: 'klapt plat',
-      gearTitle: 'Wat dit bed nodig heeft',
-      gear: {
-        pack: 'Het pakket van de fabrikant',
-        'pont-de-siege': 'Een achterbankbrug',
-        sacs: 'Tassen met kleren om het gat te vullen: niets te kopen',
-      },
       open: 'Bekijk dit bed',
       close: 'Sluiten',
-      lesson: 'Alles over dit bed',
       views: {
         volume: 'Ruimtelijk',
         top: 'Van boven',
         side: 'Van opzij',
-        rear: 'Doorsnede, vanaf de achterklep',
       },
       words: {
         front: 'voor',
         tailgate: 'achterklep',
         bridge: 'stoelbrug',
-        shortBridge: 'brug',
         box: 'kist',
         length: 'lengte van het bed',
         width: 'breedte',
         height: 'hoogte',
       },
     },
-    sources: (names: string[]) =>
-      `${names.length === 1 ? 'Bron: ' : 'Bronnen: '}${names.join(', ')}`,
+    sourcesLabel: (count: number) => (count === 1 ? 'Bron: ' : 'Bronnen: '),
     measureTitle: 'Meet je auto op in 2 minuten',
     measureIntro:
       'Twee auto’s van hetzelfde model kunnen verschillen. Voordat je een matras koopt:',

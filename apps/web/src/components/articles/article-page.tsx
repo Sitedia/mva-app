@@ -16,7 +16,7 @@ import { markdownAlternate } from '@/seo/markdown-path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ContentLanguage, ForeignLanguage, GetArticleAnswer } from '@mva/shared';
-import { bedDrawingPaths } from '@/articles/bed-layouts';
+import { bedDrawingPaths, withBedSafety } from '@/articles/bed-layouts';
 import { SHEETS_AFTER_CAR, neighboursOf, numberedTitle } from '@/articles/sheets';
 import { readShops } from '@/backend/shops';
 import { readSheetSlugs } from '@/backend/translations';
@@ -190,6 +190,7 @@ export async function ArticlePage({
         }
         tiles={{
           articles: article.related,
+          hasOwnTitles: article.category === 'vehicules',
           kits: article.selections,
           roadtrips: roadtrips?.items ?? [],
           photos: new Map((photos?.items ?? []).map(photo => [photo.name, photo])),
@@ -205,7 +206,7 @@ export async function ArticlePage({
       />
       <Folds>
         <MethodPanel method={article.method} />
-        <SafetyPanel warnings={article.safety} />
+        <SafetyPanel warnings={withBedSafety(article.safety, article.vehicleSizes, messages)} />
         <TestimoniesPanel
           testimonies={testimonies}
           more={

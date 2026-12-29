@@ -183,13 +183,17 @@ export const messages: Messages = {
     },
     caution: 'bed on a wooden board, a projectile in a crash: do not copy',
     layouts: {
-      title: (name: string) => `Possible beds, ${name}`,
+      title: 'Possible configurations',
+      none: 'No configuration has been checked for this vehicle yet.',
       names: {
         'deux-places-arriere': 'Two people in the back',
         'une-place-arriere': 'One person in the back',
-        'une-place-passager': 'One person, passenger side',
+        'une-place-passager': 'One person, along the whole length',
         'plancher-fourgonnette': 'Bare floor of a small van',
       },
+      kitName: (name: string, maker: string) =>
+        `Two people in the back with the ${name} kit by ${maker}`,
+      homemadeName: (maker: string) => `Two people in the back with the homemade box of ${maker}`,
       variantNames: {
         pack: 'Two people in the back with a kit',
         'sieges-retires': 'Two people in the back, seats removed',
@@ -197,13 +201,31 @@ export const messages: Messages = {
       texts: {
         'deux-places-arriere':
           'The whole rear bench is folded; the mattress runs from the back of the front seats to the tailgate, over a seat bridge.',
-        'une-place-arriere': 'The larger part of the bench is folded; the other stays a real seat.',
+        'une-place-arriere': 'The larger part of the bench is folded; the other stays up.',
         'une-place-passager':
           'The passenger seat is lowered; the mattress runs from the dashboard to the tailgate.',
         'plancher-fourgonnette': 'The mattress lies on the load floor, behind the front seats.',
         pack: 'The bed unfolds from a box in the boot: it is higher, so closer to the ceiling.',
         caisson: 'The bed rests on a box, which folds into the boot, bench up, before driving.',
         'sieges-retires': 'The mattress lies on the floor, in place of the removed rear seats.',
+      },
+      /** DEC-422: what each kind of bed is good for, the same on every car. */
+      advantages: {
+        onePerson: ['You can use the rear bench to sit in the back'],
+        twoPeople: [
+          'You sleep as a couple, or have a large bed to yourself',
+          'Alone, you can store all your things along one side of the bed',
+        ],
+        kit: ['A ready-made solution', 'Comfort and storage'],
+        homemade: ['A bed made to your measurements, to build yourself'],
+      },
+      budget: (amount: string) => `Budget: about ${amount}`,
+      budgetCovers: {
+        'pont-1': 'A seat bridge and a mattress',
+        'pont-2': 'A seat bridge and two single mattresses',
+        'matelas-1': 'A single mattress',
+        'matelas-2': 'Two single mattresses',
+        kit: 'The kit with its mattress',
       },
       tooTight: 'Too tight',
       tallest: (size: string) => `Max height: ${size}`,
@@ -219,78 +241,37 @@ export const messages: Messages = {
         seat: 'Passenger seat',
       },
       notes: { monobloc: 'in one piece', option: 'split, as an option' },
-      scale: {
-        below: (size: string) => `under ${size}`,
-        between: (from: string, to: string) => `${from} to ${to}`,
-        from: (size: string) => `${size} and more`,
-        words: { tight: 'too tight', fine: 'fine', roomy: 'roomy' },
+      sizesTitle: 'Measurements',
+      warnings: {
+        driver:
+          'The driver’s seat must always stay free. If it is moved or tilted forward, it must be able to go back to the driving position in a few seconds, without being blocked by the conversion.',
+        stowing: 'Any kit must be stowed and secured in the boot before you get back on the road.',
+        sizes:
+          'The sizes can vary from one trim to another, or contain mistakes. Always check the measurements of the car before you buy.',
       },
-      warning:
-        'The sizes can vary from one trim to another, or contain mistakes. Always check the measurements of the car before you buy.',
-      seatsTitle: 'Position of the seats',
-      seats: {
-        'deux-places-arriere': [
-          'Front seats moved forward, backrests upright',
-          'Head towards the front, where the car is widest',
-          'Mattress lying flat on the bridge and the bench',
-        ],
-        'une-place-arriere': [
-          'The seat left up is for sitting, changing clothes, putting your things down',
-          'The side of the bed depends on the car: the larger part of the bench is on the left or on the right',
-        ],
-        'une-place-passager': [
-          'No seat bridge: there is no gap left to cover',
-          'The seat goes back in place before driving',
-        ],
-        'plancher-fourgonnette': [
-          'Version with two or three seats at the front only',
-          'Original partition kept, when there is one',
-        ],
-        pack: [
-          'Head towards the front, where the car is widest',
-          'Folded into the boot, bench up, for driving',
-        ],
-        caisson: ['Head towards the front, where the car is widest'],
-        'sieges-retires': ['Head towards the front, where the car is widest'],
-      },
-      bridgeTitle: 'Seat bridge',
-      bridge: [
-        'It covers the gap behind the front seat, 30 cm at most',
-        'It makes the bed longer only if the bench stops short of the back of the seat',
-      ],
       only: (names: string) => `${names} only`,
       atLeast: (size: string) => `${size} needed`,
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'split in two',
       flat: 'folds flat',
-      gearTitle: 'What this bed needs',
-      gear: {
-        pack: 'The manufacturer’s pack',
-        'pont-de-siege': 'A back seat bridge',
-        sacs: 'Bags of clothes to fill the gap: nothing to buy',
-      },
       open: 'See this bed',
       close: 'Close',
-      lesson: 'All about this bed',
       views: {
         volume: 'In volume',
         top: 'From above',
         side: 'From the side',
-        rear: 'Section, seen from the tailgate',
       },
       words: {
         front: 'front',
         tailgate: 'tailgate',
         bridge: 'seat bridge',
-        shortBridge: 'bridge',
         box: 'box',
         length: 'bed length',
         width: 'width',
         height: 'height',
       },
     },
-    sources: (names: string[]) =>
-      `${names.length === 1 ? 'Source: ' : 'Sources: '}${names.join(', ')}`,
+    sourcesLabel: (count: number) => (count === 1 ? 'Source: ' : 'Sources: '),
     measureTitle: 'Measure your car in 2 minutes',
     measureIntro: 'Two cars of the same model can differ. Before you buy a mattress:',
     measureSteps: [

@@ -184,13 +184,18 @@ export const messages: Messages = {
     },
     caution: 'Bett auf einem Brett, bei einem Aufprall ein Geschoss: nicht nachmachen',
     layouts: {
-      title: (name: string) => `Mögliche Betten, ${name}`,
+      title: 'Mögliche Konfigurationen',
+      none: 'Für dieses Fahrzeug wurde noch keine Konfiguration geprüft.',
       names: {
         'deux-places-arriere': 'Zwei Personen hinten',
         'une-place-arriere': 'Eine Person hinten',
-        'une-place-passager': 'Eine Person, Beifahrerseite',
+        'une-place-passager': 'Eine Person, über die ganze Länge',
         'plancher-fourgonnette': 'Nackter Boden eines Kastenwagens',
       },
+      kitName: (name: string, maker: string) =>
+        `Zwei Personen hinten mit dem Bausatz ${name} von ${maker}`,
+      homemadeName: (maker: string) =>
+        `Zwei Personen hinten mit der selbst gebauten Box von ${maker}`,
       variantNames: {
         pack: 'Zwei Personen hinten mit Bausatz',
         'sieges-retires': 'Zwei Personen hinten, Sitze ausgebaut',
@@ -199,7 +204,7 @@ export const messages: Messages = {
         'deux-places-arriere':
           'Die ganze Rückbank ist umgeklappt; die Matratze reicht von den Rückenlehnen vorn bis zur Heckklappe, über eine Sitzbrücke.',
         'une-place-arriere':
-          'Der größere Teil der Rückbank ist umgeklappt; der andere bleibt ein richtiger Sitzplatz.',
+          'Der größere Teil der Rückbank ist umgeklappt; der andere bleibt aufgestellt.',
         'une-place-passager':
           'Der Beifahrersitz ist umgelegt; die Matratze reicht vom Armaturenbrett bis zur Heckklappe.',
         'plancher-fourgonnette': 'Die Matratze liegt auf dem Ladeboden hinter den Vordersitzen.',
@@ -207,6 +212,24 @@ export const messages: Messages = {
         caisson:
           'Das Bett ruht auf einer Box, die vor der Fahrt bei hochgeklappter Rückbank in den Kofferraum geklappt wird.',
         'sieges-retires': 'Die Matratze liegt auf dem Boden, anstelle der ausgebauten Rücksitze.',
+      },
+      /** DEC-422: what each kind of bed is good for, the same on every car. */
+      advantages: {
+        onePerson: ['Du kannst die Rückbank nutzen, um hinten zu sitzen'],
+        twoPeople: [
+          'Du schläfst zu zweit oder hast ein großes Bett für dich allein',
+          'Allein verstaust du all deine Sachen auf einer Seite neben dem Bett',
+        ],
+        kit: ['Eine fertige Lösung', 'Komfort und Stauraum'],
+        homemade: ['Ein Bett nach deinen Maßen, zum Selberbauen'],
+      },
+      budget: (amount: string) => `Budget: etwa ${amount}`,
+      budgetCovers: {
+        'pont-1': 'Eine Sitzbrücke und eine Matratze',
+        'pont-2': 'Eine Sitzbrücke und zwei Einzelmatratzen',
+        'matelas-1': 'Eine Einzelmatratze',
+        'matelas-2': 'Zwei Einzelmatratzen',
+        kit: 'Der Bausatz mit seiner Matratze',
       },
       tooTight: 'Zu knapp',
       tallest: (size: string) => `Max. Körpergröße: ${size}`,
@@ -222,78 +245,37 @@ export const messages: Messages = {
         seat: 'Beifahrersitz',
       },
       notes: { monobloc: 'aus einem Stück', option: 'geteilt, als Option' },
-      scale: {
-        below: (size: string) => `unter ${size}`,
-        between: (from: string, to: string) => `${from} bis ${to}`,
-        from: (size: string) => `${size} und mehr`,
-        words: { tight: 'zu knapp', fine: 'passt', roomy: 'bequem' },
+      sizesTitle: 'Maße',
+      warnings: {
+        driver:
+          'Der Fahrersitz muss immer frei bleiben. Ist er nach vorn geschoben oder geneigt, muss er sich in wenigen Sekunden wieder in die Fahrposition bringen lassen, ohne vom Ausbau blockiert zu werden.',
+        stowing: 'Jedes Kit muss im Kofferraum verstaut und gesichert sein, bevor du weiterfährst.',
+        sizes:
+          'Die Maße können je nach Ausstattung abweichen oder Fehler enthalten. Prüfe vor dem Kauf immer die Maße des Autos.',
       },
-      warning:
-        'Die Maße können je nach Ausstattung abweichen oder Fehler enthalten. Prüfe vor dem Kauf immer die Maße des Autos.',
-      seatsTitle: 'Stellung der Sitze',
-      seats: {
-        'deux-places-arriere': [
-          'Vordersitze nach vorn geschoben, Lehnen aufrecht',
-          'Kopf nach vorn, wo das Auto am breitesten ist',
-          'Matratze flach auf der Brücke und der Rückbank',
-        ],
-        'une-place-arriere': [
-          'Der aufrechte Platz dient zum Sitzen, Umziehen und Ablegen',
-          'Die Seite des Betts hängt vom Auto ab: Der größere Teil der Rückbank ist links oder rechts',
-        ],
-        'une-place-passager': [
-          'Keine Sitzbrücke: Es gibt keine Lücke mehr abzudecken',
-          'Der Sitz kommt vor der Fahrt wieder in seine Stellung',
-        ],
-        'plancher-fourgonnette': [
-          'Nur die Version mit zwei oder drei Plätzen vorn',
-          'Originale Trennwand bleibt, wenn es eine gibt',
-        ],
-        pack: [
-          'Kopf nach vorn, wo das Auto am breitesten ist',
-          'Zum Fahren in den Kofferraum geklappt, Rückbank hochgeklappt',
-        ],
-        caisson: ['Kopf nach vorn, wo das Auto am breitesten ist'],
-        'sieges-retires': ['Kopf nach vorn, wo das Auto am breitesten ist'],
-      },
-      bridgeTitle: 'Sitzbrücke',
-      bridge: [
-        'Sie deckt die Lücke hinter dem Vordersitz ab, höchstens 30 cm',
-        'Sie verlängert das Bett nur, wenn die Rückbank vor der Lehne des Sitzes endet',
-      ],
       only: (names: string) => `nur ${names}`,
       atLeast: (size: string) => `nötig sind ${size}`,
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'geteilt',
       flat: 'lässt sich flach legen',
-      gearTitle: 'Was dieses Bett braucht',
-      gear: {
-        pack: 'Das Paket des Herstellers',
-        'pont-de-siege': 'Eine Rücksitzbrücke',
-        sacs: 'Taschen mit Kleidung, um die Lücke zu füllen: nichts zu kaufen',
-      },
       open: 'Dieses Bett ansehen',
       close: 'Schließen',
-      lesson: 'Alles über dieses Bett',
       views: {
         volume: 'Räumlich',
         top: 'Von oben',
         side: 'Von der Seite',
-        rear: 'Schnitt, von der Heckklappe aus',
       },
       words: {
         front: 'vorn',
         tailgate: 'Heckklappe',
         bridge: 'Sitzbrücke',
-        shortBridge: 'Brücke',
         box: 'Box',
         length: 'Länge des Betts',
         width: 'Breite',
         height: 'Höhe',
       },
     },
-    sources: (names: string[]) =>
-      `${names.length === 1 ? 'Quelle: ' : 'Quellen: '}${names.join(', ')}`,
+    sourcesLabel: (count: number) => (count === 1 ? 'Quelle: ' : 'Quellen: '),
     measureTitle: 'Miss dein Auto in 2 Minuten aus',
     measureIntro:
       'Zwei Autos desselben Modells können sich unterscheiden. Bevor du eine Matratze kaufst:',

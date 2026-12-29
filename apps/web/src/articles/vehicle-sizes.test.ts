@@ -2,7 +2,15 @@
 import type { BedLayout, StandardLayout, VehicleSizes } from '@mva/shared';
 import { describe, expect, it } from 'vitest';
 import { messages } from '@/messages/fr';
-import { blocksOf, cellNotes, setupName, sizeLines, sizeText, sourcesOf } from './vehicle-sizes';
+import {
+  blocksOf,
+  cellNotes,
+  setupName,
+  sizeLines,
+  sizeText,
+  sourcesOf,
+  sourcesText,
+} from './vehicle-sizes';
 
 const text = messages.vehicleSizes;
 const measured = (min: number, max = min) => ({
@@ -63,6 +71,8 @@ describe('the sizes of a vehicle sheet (DEC-373, DEC-387)', () => {
     const bed: StandardLayout = {
       layout: 'deux-places-arriere',
       variant: 'pont',
+      kit: null,
+      budget: null,
       status: 'juste',
       lesson: null,
       mattresses: [],
@@ -98,8 +108,8 @@ describe('the sizes of a vehicle sheet (DEC-373, DEC-387)', () => {
   });
 
   it('names the sources of a size (DEC-419)', () => {
-    expect(text.sources(['ADAC'])).toBe('Source : ADAC');
-    expect(text.sources(['ADAC', 'km77'])).toBe('Sources : ADAC, km77');
+    expect(sourcesText(['ADAC'], text)).toBe('Source : ADAC');
+    expect(sourcesText(['ADAC', 'km77'], text)).toBe('Sources : ADAC, km77');
   });
 
   it('names a setup with its version or its kit', () => {

@@ -185,13 +185,16 @@ export const messages: Messages = {
     },
     caution: 'cama sobre una tabla, un proyectil en un choque: no la reproduzcas',
     layouts: {
-      title: (name: string) => `Las camas posibles, ${name}`,
+      title: 'Las configuraciones posibles',
+      none: 'Todavía no se ha verificado ninguna configuración para este vehículo.',
       names: {
         'deux-places-arriere': 'Dos plazas detrás',
         'une-place-arriere': 'Una plaza detrás',
-        'une-place-passager': 'Una plaza, lado del pasajero',
+        'une-place-passager': 'Una plaza, a todo lo largo',
         'plancher-fourgonnette': 'Suelo desnudo de una furgoneta pequeña',
       },
+      kitName: (name: string, maker: string) => `Dos plazas detrás con el kit ${name} de ${maker}`,
+      homemadeName: (maker: string) => `Dos plazas detrás con el cajón casero de ${maker}`,
       variantNames: {
         pack: 'Dos plazas detrás con kit',
         'sieges-retires': 'Dos plazas detrás, asientos retirados',
@@ -200,7 +203,7 @@ export const messages: Messages = {
         'deux-places-arriere':
           'Toda la banqueta está abatida; el colchón va del respaldo de los asientos delanteros al portón, sobre un puente de asiento.',
         'une-place-arriere':
-          'La parte grande de la banqueta está abatida; la otra sigue siendo una plaza de verdad.',
+          'La parte grande de la banqueta está abatida; la otra queda levantada.',
         'une-place-passager':
           'El asiento del pasajero está bajado; el colchón va del salpicadero al portón.',
         'plancher-fourgonnette':
@@ -210,6 +213,24 @@ export const messages: Messages = {
           'La cama descansa sobre un cajón que se pliega en el maletero, con la banqueta levantada, antes de circular.',
         'sieges-retires':
           'El colchón se pone en el suelo, en el lugar de los asientos traseros retirados.',
+      },
+      /** DEC-422: what each kind of bed is good for, the same on every car. */
+      advantages: {
+        onePerson: ['Aprovechas la banqueta trasera para sentarte detrás'],
+        twoPeople: [
+          'Dormís dos personas, o tienes una cama grande para ti',
+          'Si vas por tu cuenta, guardas todas tus cosas a un lado, a lo largo de la cama',
+        ],
+        kit: ['Una solución lista para usar', 'Comodidad y espacio para guardar'],
+        homemade: ['Una cama a tu medida, para construirla tú'],
+      },
+      budget: (amount: string) => `Presupuesto: unos ${amount}`,
+      budgetCovers: {
+        'pont-1': 'Un puente de asiento y un colchón',
+        'pont-2': 'Un puente de asiento y dos colchones individuales',
+        'matelas-1': 'Un colchón individual',
+        'matelas-2': 'Dos colchones individuales',
+        kit: 'El kit con su colchón',
       },
       tooTight: 'Demasiado justo',
       tallest: (size: string) => `Estatura máx.: ${size}`,
@@ -225,78 +246,38 @@ export const messages: Messages = {
         seat: 'Asiento del pasajero',
       },
       notes: { monobloc: 'de una sola pieza', option: 'en dos partes, como opción' },
-      scale: {
-        below: (size: string) => `menos de ${size}`,
-        between: (from: string, to: string) => `${from} a ${to}`,
-        from: (size: string) => `${size} o más`,
-        words: { tight: 'demasiado justo', fine: 'correcto', roomy: 'cómodo' },
+      sizesTitle: 'Medidas',
+      warnings: {
+        driver:
+          'El asiento del conductor debe quedar siempre libre. Si está adelantado o inclinado hacia delante, debe poder volver a la posición de conducción en unos segundos, sin que el acondicionamiento lo bloquee.',
+        stowing:
+          'Todo kit debe estar guardado y asegurado en el maletero antes de volver a la carretera.',
+        sizes:
+          'Las dimensiones pueden variar de un acabado a otro o contener errores. Comprueba siempre las medidas del coche antes de comprar.',
       },
-      warning:
-        'Las dimensiones pueden variar de un acabado a otro o contener errores. Comprueba siempre las medidas del coche antes de comprar.',
-      seatsTitle: 'Posición de los asientos',
-      seats: {
-        'deux-places-arriere': [
-          'Asientos delanteros adelantados, respaldos rectos',
-          'Cabeza hacia delante, donde el coche es más ancho',
-          'Colchón plano sobre el puente y la banqueta',
-        ],
-        'une-place-arriere': [
-          'La plaza levantada sirve para sentarse, cambiarse y dejar las cosas',
-          'El lado de la cama depende del coche: la parte grande de la banqueta está a la izquierda o a la derecha',
-        ],
-        'une-place-passager': [
-          'Sin puente de asiento: ya no hay hueco que cubrir',
-          'El asiento vuelve a su sitio antes de circular',
-        ],
-        'plancher-fourgonnette': [
-          'Solo la versión de dos o tres plazas delante',
-          'Mampara original conservada, cuando la hay',
-        ],
-        pack: [
-          'Cabeza hacia delante, donde el coche es más ancho',
-          'Plegada en el maletero, con la banqueta levantada, para circular',
-        ],
-        caisson: ['Cabeza hacia delante, donde el coche es más ancho'],
-        'sieges-retires': ['Cabeza hacia delante, donde el coche es más ancho'],
-      },
-      bridgeTitle: 'Puente de asiento',
-      bridge: [
-        'Cubre el hueco detrás del asiento delantero, 30 cm como máximo',
-        'Alarga la cama solo si la banqueta termina antes del respaldo del asiento',
-      ],
       only: (names: string) => `solo ${names}`,
       atLeast: (size: string) => `hacen falta ${size}`,
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'en dos partes',
       flat: 'queda plano',
-      gearTitle: 'Lo que necesita esta cama',
-      gear: {
-        pack: 'El pack del fabricante',
-        'pont-de-siege': 'Un puente de asiento',
-        sacs: 'Bolsas de ropa para llenar el hueco: nada que comprar',
-      },
       open: 'Ver esta cama',
       close: 'Cerrar',
-      lesson: 'Todo sobre esta cama',
       views: {
         volume: 'En volumen',
         top: 'Vista desde arriba',
         side: 'Vista lateral',
-        rear: 'Sección, vista desde el portón',
       },
       words: {
         front: 'delante',
         tailgate: 'portón',
         bridge: 'puente de asiento',
-        shortBridge: 'puente',
         box: 'cajón',
         length: 'longitud de la cama',
         width: 'anchura',
         height: 'altura',
       },
     },
-    sources: (names: string[]) =>
-      `${names.length === 1 ? 'Fuente: ' : 'Fuentes: '}${names.join(', ')}`,
+    sourcesLabel: (count: number) => (count === 1 ? 'Fuente: ' : 'Fuentes: '),
     measureTitle: 'Mide tu coche en 2 minutos',
     measureIntro: 'Dos coches del mismo modelo pueden ser distintos. Antes de comprar un colchón:',
     measureSteps: [

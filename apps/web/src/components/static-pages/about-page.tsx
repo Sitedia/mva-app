@@ -50,7 +50,7 @@ export async function AboutPage({ language }: { language: Language }) {
     testimonies: localNumber(roundedDown(knowledge.testimonies), messages.site.locale),
   };
   return (
-    <Container component="main">
+    <Container component="main" className="has-own-profiles">
       <Stack spacing={3} sx={{ maxWidth: 620, mx: 'auto', pt: 5 }}>
         <AuthorHead language={language} current="about">
           <Image

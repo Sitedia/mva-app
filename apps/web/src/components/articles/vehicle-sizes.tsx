@@ -3,6 +3,7 @@
  * its own sizes in its drawer, then one table of the sizes of the car, the same on every sheet, with its sources under
  * it, and how the reader measures their own car.
  */
+import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Table from '@mui/material/Table';
@@ -11,13 +12,14 @@ import TableCell from '@mui/material/TableCell';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import type { Language, VehicleSizes as Sizes } from '@mva/shared';
-import { shownLayouts } from '@/articles/shown-layouts';
+import { isFitting, shownLayouts } from '@/articles/shown-layouts';
 import {
   blocksOf,
   cellNotes,
   sizeLines,
   sizeText,
   sourcesOf,
+  sourcesText,
   type SizeLine,
 } from '@/articles/vehicle-sizes';
 import type { Messages } from '@/messages/fr';
@@ -40,7 +42,12 @@ export function VehicleSizes({ sizes, name, code, language, messages }: Properti
   const sources = sourcesOf(lines);
   return (
     <Box component="aside" data-mva-section="cotes" sx={boxSx}>
-      {layouts.length > 0 && (
+      {layouts.length === 0 ? (
+        <Stack spacing={2}>
+          <h2>{text.layouts.title}</h2>
+          <Alert severity="info">{text.layouts.none}</Alert>
+        </Stack>
+      ) : (
         <BedLayouts
           layouts={layouts}
           code={code}
@@ -53,19 +60,26 @@ export function VehicleSizes({ sizes, name, code, language, messages }: Properti
         <Stack spacing={1}>
           <h2>{text.title(name)}</h2>
           <SizesTable lines={lines} messages={messages} />
-          {sources.length > 0 && <Box sx={noteSx}>{text.sources(sources)}</Box>}
+          {sources.length > 0 && <Box sx={noteSx}>{sourcesText(sources, text)}</Box>}
         </Stack>
       )}
-      <Stack spacing={1}>
-        <h2>{text.measureTitle}</h2>
-        <p>{text.measureIntro}</p>
-        <ol>
-          {text.measureSteps.map(step => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-      </Stack>
+      {layouts.every(({ layout }) => !isFitting(layout)) && <MeasureGuide text={text} />}
     </Box>
+  );
+}
+
+/** How to measure one's own car, for a car whose sheet shows no bed that fits (DEC-419). */
+function MeasureGuide({ text }: { text: Messages['vehicleSizes'] }) {
+  return (
+    <Stack spacing={1}>
+      <h2>{text.measureTitle}</h2>
+      <p>{text.measureIntro}</p>
+      <ol>
+        {text.measureSteps.map(step => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+    </Stack>
   );
 }
 

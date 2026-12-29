@@ -2,7 +2,8 @@
 /**
  * A card that opens a drawer from the bottom of the screen (DEC-419). The drawer closes by a swipe down, its cross, a tap
  * beside it, Escape, or the back button. Its content is in the HTML of the server, closed or not (no portal, always
- * mounted), so that a search engine reads it. The scroll bar of the page stays (DS-08), and the drawer always has its own.
+ * mounted), so that a search engine reads it. Open, the page behind it doesn't scroll (`data-drawer-open`, theme.css), and
+ * the place of its scroll bar stays kept (DS-08); the drawer always has its own.
  */
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -50,10 +51,12 @@ export function DrawerCard({ name, title, closeLabel, card, children }: Properti
         disableDiscovery
         ModalProps={{ keepMounted: true, disablePortal: true, disableScrollLock: true }}
         slotProps={{
+          // A finger beside the drawer or on its head never scrolls the page.
+          backdrop: { sx: { touchAction: 'none' } },
           paper: { role: 'dialog', 'aria-modal': true, 'aria-label': title, sx: paperSx },
         }}
       >
-        <Box sx={headSx}>
+        <Box sx={headSx} data-drawer-open={isOpen || undefined}>
           <Box aria-hidden sx={handleSx} />
           <IconButton aria-label={closeLabel} onClick={close} sx={closeSx}>
             <Icon name="close" />
@@ -89,6 +92,7 @@ const paperSx = {
 
 const headSx = {
   position: 'relative',
+  touchAction: 'none',
   flexShrink: 0,
   height: 52,
 } as const;
@@ -105,6 +109,7 @@ const handleSx = {
 
 const closeSx = { position: 'absolute', top: 6, right: 8 } as const;
 
+/** Never `overflowX: 'hidden'`: MUI would take a finger that scrolls the content for a swipe that closes the drawer. */
 const contentSx = {
   overflowY: 'scroll',
   overscrollBehavior: 'contain',
