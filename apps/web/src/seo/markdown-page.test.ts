@@ -169,15 +169,25 @@ describe('the beds of a vehicle in Markdown (DEC-419, DEC-429)', () => {
   it('writes the beds that fit, then the ones that are not recommended, with their reason', () => {
     const text = withBeds([bed({}), seat]);
     const order = [
-      '**Les configurations possibles**',
-      '**Deux places à l’arrière**',
-      '**Les configurations non recommandées**',
+      '### Les configurations possibles',
+      ': Deux places à l’arrière',
+      'le matelas va du dos des sièges avant au hayon',
+      '### Les configurations non recommandées',
       'Siège passager limité à 50 kg.',
       'Les configurations présentées plus haut conviennent mieux.',
     ].map(part => text.indexOf(part));
     expect(order).not.toContain(-1);
     expect(order).toEqual(order.toSorted((first, second) => first - second));
     expect(text).not.toContain(GUIDE);
+  });
+
+  it('says the sizes of the mattress, with who measured them', () => {
+    const sources = [
+      { name: 'Citroën', url: null },
+      { name: 'ADAC', url: 'https://www.adac.de' },
+    ];
+    const text = withBeds([bed({ checks: [check({ value: 1.92, sources })] })]);
+    expect(text).toContain('- Longueur du matelas : 1,92 m (Sources : Citroën, ADAC)');
   });
 
   it('says that no bed is recommended, without a chapter of the possible ones', () => {
@@ -190,7 +200,7 @@ describe('the beds of a vehicle in Markdown (DEC-419, DEC-429)', () => {
 
   it('says that no bed is known without any layout, nor any reason', () => {
     const text = withBeds([bed({ status: 'a-verifier', checks: [] })]);
-    expect(text).toContain('**Les configurations possibles**');
+    expect(text).toContain('### Les configurations possibles');
     expect(text).not.toContain('non recommandées');
     expect(text).toContain(GUIDE);
   });

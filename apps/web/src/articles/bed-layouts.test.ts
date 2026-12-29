@@ -65,11 +65,11 @@ describe('the drawings of the beds (DEC-415)', () => {
     expect(drawings.map(svg => createHash('sha256').update(svg).digest('hex').slice(0, 12)))
       .toMatchInlineSnapshot(`
         [
-          "73588ebe20c6",
-          "1941f349a613",
-          "4e5337f84fc8",
-          "f755b419c81f",
-          "f8572532f429",
+          "079a25a67207",
+          "8a27ed37da8c",
+          "029b4ef578a0",
+          "ae6d5be071d6",
+          "704e3d71dcda",
         ]
       `);
   });
@@ -274,7 +274,7 @@ describe('the words of a layout (DEC-415)', () => {
     expect(layoutAnswer(layout({ checks: [estimated] }), messages)).toBe(
       'Taille max : environ 2,00 m',
     );
-    expect(checkText(estimated, messages)).toBe('Longueur : environ 2,00 m');
+    expect(checkText(estimated, messages)).toBe('Longueur du matelas : environ 2,00 m');
     expect(carDrawing(layout({ checks: [estimated] }), 'top', messages)).toContain('environ 2,00');
   });
 
@@ -288,9 +288,11 @@ describe('the words of a layout (DEC-415)', () => {
   });
 
   it('say what decides it', () => {
-    expect(textOf({ status: 'juste', value: 1.5, note: 'taille' })).toBe('Longueur : 1,50 m');
+    expect(textOf({ status: 'juste', value: 1.5, note: 'taille' })).toBe(
+      'Longueur du matelas : 1,50 m',
+    );
     expect(textOf({ status: 'impossible', value: 1.16, minimum: 1.5 })).toBe(
-      'Longueur : 1,16 m, il en faut 1,50 m',
+      'Longueur du matelas : 1,16 m, il en faut 1,50 m',
     );
     expect(textOf({ criterion: 'headroom', value: 0.75, note: 'assis-courbe' })).toBe(
       'Hauteur au-dessus du lit : 0,75 m',
