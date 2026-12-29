@@ -6,16 +6,25 @@ base breaks, the second for a feature, the third for a fix.
 
 ## Unreleased
 
+## 1.5.0 - 2026-12-29
+
 ### Added
 
 - Every sheet of a car shows the beds that fit in it, one person first, each a card with its drawing in volume and the
   tallest person it takes. A card opens a drawer with the four views, the sizes of the bed, and what it asks for.
 - « Vérifier mon aménagement », in the eight languages: a few questions on your car, then what is to correct, what is to
   check, and what is already well done. The answers stay in your browser.
+- Under the beds of a car, those that are not recommended, each with its reason.
+- Each kit has its own bed, at its name, and each bed an approximate budget.
+- The drawer of a bed says the length and the width of the mattress, and the depth of the boot.
+- The Markdown version of the sheet of a car details its beds.
 
 ### Changed
 
 - The sizes of a car are in the drawer of each bed; a car without a bed that fits keeps them in a table.
+- The videos of a car are a list of cards, which open YouTube.
+- The cars are sorted by brand, then by model.
+- The former English and Dutch addresses of the Peugeot 206 lead to its new ones.
 
 ### Removed
 
