@@ -167,6 +167,7 @@ export const messages: Messages = {
     otherModels: 'Inne modele',
     bedLength: (meters: string) => `Leżanka ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Leżanka od ${shortest} do ${longest} m`,
+    bootDepth: (meters: string) => `Głębokość bagażnika ${meters} m`,
     seats: (count: number) => `${count} ${plural(count, 'miejsce', 'miejsca', 'miejsc')}`,
   },
   /** DEC-373: the table and the drawing of the sizes of a vehicle sheet. */

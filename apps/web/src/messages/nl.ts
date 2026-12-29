@@ -160,6 +160,7 @@ export const messages: Messages = {
     otherModels: 'Andere modellen',
     bedLength: (meters: string) => `Slaapplaats ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Slaapplaats ${shortest} tot ${longest} m`,
+    bootDepth: (meters: string) => `Diepte kofferbak ${meters} m`,
     seats: (count: number) => `${count} ${count === 1 ? 'zitplaats' : 'zitplaatsen'}`,
   },
   /** DEC-373: the table and the drawing of the sizes of a vehicle sheet. */

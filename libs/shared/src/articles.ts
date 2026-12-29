@@ -63,6 +63,8 @@ export const vehicleFigures = z.strictObject({
   length: meters,
   /** The volume of the boot with five seats, in liters. */
   bootVolume: z.number().min(0).max(10_000).nullable(),
+  /** DEC-431: the depth of the floor of the boot, the bench up; null, its default, when unknown or sent before it. */
+  bootDepth: meters.default(null),
   seats: z.number().int().min(1).max(9).nullable(),
   /** As the corpus writes it: « oui », « non », or « rang 3 seulement ». */
   removableRearSeats: z.string().min(1).max(100).nullable(),
