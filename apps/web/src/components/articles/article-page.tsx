@@ -329,7 +329,7 @@ function structuredData(
   const header = structuredImageOf(article, siteUrl, messages.site.name);
   const images = [
     ...(header ? [header] : []),
-    ...bedDrawingPaths(article, language).map(drawing => `${siteUrl}${drawing}`),
+    ...bedDrawingPaths(article, language, messages).map(drawing => `${siteUrl}${drawing}`),
   ];
   const crumbs: BreadcrumbItem[] = [{ name: messages.site.name, path: homePathOf(language) }];
   if (article.contentType === 'vehicle') {

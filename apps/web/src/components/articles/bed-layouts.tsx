@@ -250,12 +250,12 @@ function Drawing({
 }: LayoutProperties & { view: View }) {
   const source =
     view === 'volume'
-      ? sharedDrawingPath(language, drawnLayoutOf(layout))
-      : carDrawingPath(language, code, { index, view });
+      ? `${sharedDrawingPath(language, drawnLayoutOf(layout))}${FRESH}`
+      : carDrawingPath({ language, code, messages }, { layout, index, view });
   return (
     <Box
       component="img"
-      src={`${source}${FRESH}`}
+      src={source}
       alt={`${car}. ${layoutName(layout, messages)}. ${messages.vehicleSizes.layouts.views[view]}.`}
       width={FRAMES[view].width}
       height={FRAMES[view].height}
