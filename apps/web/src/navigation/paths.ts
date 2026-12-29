@@ -7,9 +7,11 @@ import type { SectionKey } from '@/messages/fr';
 import { messagesOf } from '@/messages/all';
 
 export const PATHS = {
-  /** DEC-242: the home page is the list of the guides. */
+  /** HOME-01, DEC-436: what the site is and who writes it. */
   home: '/',
-  /** The start of the address of a guide; the former list at this address redirects to the home page (DEC-242). */
+  /** LIST-01, DEC-436: the list of the numbered sheets, the home page before. */
+  sheets: '/fiches-pratiques',
+  /** The start of the address of a guide; the former list at this address redirects to `sheets`. */
   articles: '/guides-pratiques',
   /** DEC-282: the hub page listing every published vehicle model sheet (`contentType === 'vehicle'`). */
   vehicles: '/vehicules',
@@ -95,7 +97,7 @@ export function photoPagePath(name: string, language: ContentLanguage = 'fr'): s
   return `${sectionPath(language, 'photos')}/${name}`;
 }
 
-/** DEC-244, DEC-326: a stage of the path is the list of the sheets of the home page of a language filtered on it. */
+/** DEC-244, DEC-326: a stage of the path, the sheets filtered on it; it kept its address under the home page (DEC-436). */
 export function stagePath(code: string, language: Language = 'fr'): string {
   return `${homePathOf(language)}?etape=${code}`;
 }
@@ -117,10 +119,10 @@ const STAGE_OF_CATEGORY: Record<string, string> = {
   'vie-nomade': 'vivre-la-route',
 };
 
-/** DEC-244: the stage of the home page that replaces a former category, or the home page itself. */
+/** DEC-244: the stage that replaces a former category, or the whole list. */
 export function categoryPath(code: string): string {
   const stage = STAGE_OF_CATEGORY[code];
-  return stage ? stagePath(stage) : PATHS.home;
+  return stage ? stagePath(stage) : PATHS.sheets;
 }
 
 /**

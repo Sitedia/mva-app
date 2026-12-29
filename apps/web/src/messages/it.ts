@@ -22,10 +22,11 @@ export const messages: Messages = {
     homeTitle: "Camperizzare l'auto per dormirci | La mia auto camperizzata",
     titleTemplate: '%s | La mia auto camperizzata',
     description:
-      "Camperizzare l'auto senza forare nulla, dormirci tranquillo e partire per un road trip in Francia: schede pratiche, dalla scelta del materasso alla prima notte.",
+      "Un'auto camperizzata è un'auto di tutti i giorni in cui si appoggia il necessario per dormire e viaggiare. Definizione, schede pratiche e road trip, senza kit.",
     author: 'Cédric',
   },
   slugs: {
+    sheets: 'guide',
     about: 'chi-sono',
     architect: 'architetto-ia',
     services: 'servizi',
@@ -119,18 +120,51 @@ export const messages: Messages = {
   },
   home: {
     heading: 'Viaggia liberamente con la tua auto',
-    introStart: 'Camperizza la tua auto in',
-    introCount: (count: number) => `${count} schede`,
-    introEnd:
-      ', per dormirci tranquillo, cucinare, avere luce e partire per un road trip attraverso la Francia, senza cassone di allestimento.',
-    knowledgeStart: 'Questo sito contiene',
-    afterConcepts: 'concetti e',
-    afterTestimonies: 'testimonianze sui road trip in auto camperizzata.',
+    definition: {
+      start: "Un'",
+      term: 'auto camperizzata',
+      end: " è un'auto di tutti i giorni in cui si appoggia il necessario per dormire e viaggiare: un materasso, spesso su un ponte per sedili (un supporto che colma il vuoto dietro i sedili anteriori), e qualche borsa.",
+      more: "Che sia un multispazio (un'auto alta come il Berlingo), una station wagon, un SUV o un'utilitaria, mantiene il suo uso quotidiano: non è né un van né un camper.",
+    },
+    definitionLink: 'Scoprire le auto camperizzate',
+    author:
+      "Per me il road trip è libertà, riconnessione con la natura e il piacere di prendersi il proprio tempo. Qui racconto i miei viaggi, l'attrezzatura che porto e quello che imparo lungo la strada.",
+    authorLink: 'Il mio percorso e il mio modo di viaggiare',
+    kits: {
+      title: 'Perché evitare i kit?',
+      intro:
+        "Viaggio senza kit né cassone, per semplicità e per gusto del minimalismo: un materasso su un ponte per sedili e qualche borsa bastano per dormire in piano. In un'auto, un kit in commercio ha tre difetti:",
+      drawbacks: [
+        {
+          name: 'Il peso',
+          text: 'più di 50 kg per un kit su quattro, da sollevare a ogni installazione.',
+        },
+        { name: 'Il prezzo', text: 'più di 1.000 € per un kit su due.' },
+        {
+          name: 'Il pericolo',
+          text: "rimasto nell'abitacolo durante la marcia, diventa un proiettile in caso di urto.",
+        },
+      ],
+      choice:
+        'È la mia scelta. Un kit che si ripone e si fissa con le cinghie nel bagagliaio prima di partire, con il divano rialzato, può essere quello giusto per te.',
+      link: 'Valutare i cassoni',
+    },
+    sections: {
+      title: "Inizia l'avventura",
+      sheets: (count: number) =>
+        `Dormire, cucinare, avere luce, partire: ${count} schede, nell'ordine del percorso.`,
+      vehicles: 'La lunghezza del letto e le dimensioni, modello per modello.',
+      roadtrips: 'I miei road trip, in immagini.',
+      gear: 'Quello che porto davvero.',
+      documents: 'Le lezioni e le testimonianze di viaggiatori.',
+    },
   },
   articles: {
     metaTitle: "Guide pratiche per camperizzare l'auto",
     description:
       "Tutte le guide di La mia auto camperizzata, nate dall'esperienza: bivacco, letto, cucina, energia e organizzazione per dormire e viaggiare in auto.",
+    intro: (count: number) =>
+      `Camperizza la tua auto in ${count} schede, per dormirci tranquillo, cucinare, avere luce e partire per un road trip attraverso la Francia, senza cassone di allestimento.`,
     stages: 'Tappe del percorso',
     all: 'Tutto',
     empty: 'Nessun articolo per il momento.',
@@ -661,7 +695,7 @@ export const messages: Messages = {
       'Mi chiamo Cédric. Ingegnere del software, parto spesso in auto camperizzata nel sud della Francia, in montagna, al mare o in campagna.',
     blogTitle: 'Un blog personale',
     blogText:
-      'La mia auto camperizzata è un blog personale. Ci racconto il mio modo di viaggiare e dormire in auto, così come lo vivo sul campo. Quello che scrivo impegna solo me: sono le mie esperienze, non delle regole.',
+      'La mia auto camperizzata è un blog personale. Ci racconto il mio modo di viaggiare e dormire in auto, così come lo vivo sulla strada. Quello che scrivo impegna solo me: sono le mie esperienze, non delle regole.',
     philosophyTitle: 'La mia filosofia del road trip',
     philosophyText:
       "La mia filosofia del road trip sta in poche parole: il « No-kit », il minimalismo, la discrezione e il rispetto della natura. Porto poco, non fisso nulla nell'auto, resto discreto dove dormo e lascio ogni posto come l'ho trovato.",

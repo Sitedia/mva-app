@@ -26,8 +26,8 @@ describe('categoryPath (DEC-244)', () => {
     expect(categoryPath('vie-nomade')).toBe('/?etape=vivre-la-route');
   });
 
-  it('leads an unknown category to the home page', () => {
-    expect(categoryPath('inconnue')).toBe('/');
+  it('leads an unknown category to the whole list', () => {
+    expect(categoryPath('inconnue')).toBe('/fiches-pratiques');
   });
 });
 

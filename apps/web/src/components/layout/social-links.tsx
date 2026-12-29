@@ -1,6 +1,6 @@
 /**
  * The profiles of the site (DEC-356, DEC-369, DEC-398), each a link that opens the profile in a new tab: buttons with
- * the name of the network under the introduction of the home page, at the foot of every page and on « Qui suis-je ? »,
+ * the name of the network at the foot of every page and on « Qui suis-je ? »,
  * and wide icons in the menu. Never in the bar of the pages nor in a text, so that the reader isn't sent off the site
  * while reading.
  */

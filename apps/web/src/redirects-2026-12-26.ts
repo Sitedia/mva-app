@@ -28,7 +28,7 @@ const FORMER_PAGES: { source: string; destination: string }[] = [
   { source: '/sorties/etretat-cote-albatre', destination: '/road-trips' },
   { source: '/mes-experiences', destination: '/road-trips' },
   { source: '/home', destination: '/' },
-  { source: '/guide-pratique', destination: '/' },
+  { source: '/guide-pratique', destination: '/fiches-pratiques' },
   { source: '/guide-du-debutant', destination: '/guides-pratiques/premiere-nuit-en-voiture' },
   { source: '/philosophie', destination: '/guides-pratiques/zone-grise' },
   { source: '/privacy', destination: '/confidentialite' },

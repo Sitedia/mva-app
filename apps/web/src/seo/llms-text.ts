@@ -29,6 +29,8 @@ export function llmsText(
     '',
     '## Fiches pratiques',
     '',
+    `La liste : ${siteUrl}${PATHS.sheets}`,
+    '',
     ...sheets.map(sheet => {
       const rank = sheet.order ? `${sheet.order}. ` : '';
       const page = `${siteUrl}${articlePath(sheet.code)}`;

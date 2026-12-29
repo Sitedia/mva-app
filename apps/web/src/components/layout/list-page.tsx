@@ -1,5 +1,5 @@
 /**
- * The one page of a list (LIST-01 to LIST-08, DEC-220, DEC-334): the sheets of the home page, the cars, the showrooms,
+ * The one page of a list (LIST-01 to LIST-08, DEC-220, DEC-334): the numbered sheets, the cars, the showrooms,
  * the road trips, the lessons. Its title and its introduction, what comes before its items (a search), its filters, its
  * items in one column, the links of its pages, and what comes after. Without any item, it says so.
  */

@@ -22,10 +22,11 @@ export const messages: Messages = {
     homeTitle: 'Je auto ombouwen om in te slapen | Mijn omgebouwde auto',
     titleTemplate: '%s | Mijn omgebouwde auto',
     description:
-      'Je auto ombouwen zonder te boren, er rustig in slapen en op roadtrip gaan in Frankrijk: praktische fiches, van de keuze van het matras tot de eerste nacht.',
+      'Een omgebouwde auto is een gewone auto waarin je legt wat je nodig hebt om te slapen en te reizen. Definitie, praktische fiches en roadtrips, zonder kit.',
     author: 'Cédric',
   },
   slugs: {
+    sheets: 'gidsen',
     about: 'over-mij',
     architect: 'ai-architect',
     services: 'diensten',
@@ -120,18 +121,51 @@ export const messages: Messages = {
   },
   home: {
     heading: 'Reis vrij met je auto',
-    introStart: 'Bouw je auto om in',
-    introCount: (count: number) => `${count} fiches`,
-    introEnd:
-      ', om er rustig in te slapen, te koken, licht te hebben en op roadtrip te gaan door Frankrijk, zonder inbouwkist.',
-    knowledgeStart: 'Deze site bevat',
-    afterConcepts: 'concepten en',
-    afterTestimonies: 'getuigenissen over roadtrips in een omgebouwde auto.',
+    definition: {
+      start: 'Een ',
+      term: 'omgebouwde auto',
+      end: ' is een gewone auto waarin je legt wat je nodig hebt om te slapen en te reizen: een matras, vaak op een brug tussen de stoelen (een steun die de ruimte achter de voorstoelen opvult), en een paar tassen.',
+      more: 'Of het nu een ludospace (een hoge auto zoals de Berlingo), een stationwagen, een SUV of een stadsauto is, je blijft hem dagelijks gebruiken: het is geen busje en geen camper.',
+    },
+    definitionLink: "Ontdek omgebouwde auto's",
+    author:
+      'Voor mij is een roadtrip vrijheid, weer contact met de natuur en het plezier om de tijd te nemen. Hier vertel ik over mijn tochten, de uitrusting die ik meeneem en wat ik onderweg leer.',
+    authorLink: 'Mijn verhaal en mijn manier van reizen',
+    kits: {
+      title: 'Waarom kits vermijden?',
+      intro:
+        'Ik reis zonder kit en zonder kist, uit eenvoud en liefde voor minimalisme: een matras op een brug tussen de stoelen en een paar tassen zijn genoeg om vlak te slapen. In een auto heeft een kit uit de handel drie nadelen:',
+      drawbacks: [
+        {
+          name: 'Zijn gewicht',
+          text: 'meer dan 50 kg bij één op de vier kits, die je bij elke installatie moet optillen.',
+        },
+        { name: 'Zijn prijs', text: 'meer dan € 1.000 bij de helft van de kits.' },
+        {
+          name: 'Zijn gevaar',
+          text: 'blijft hij tijdens het rijden in de binnenruimte staan, dan wordt hij bij een botsing een projectiel.',
+        },
+      ],
+      choice:
+        'Dat is mijn keuze. Een kit die je vóór het rijden in de kofferbak opbergt en vastsjort, met de achterbank omhoog, kan voor jou de juiste zijn.',
+      link: 'Het nut van kisten afwegen',
+    },
+    sections: {
+      title: 'Begin het avontuur',
+      sheets: (count: number) =>
+        `Slapen, koken, licht hebben, vertrekken: ${count} fiches, in de volgorde van het traject.`,
+      vehicles: 'De lengte van het bed en de afmetingen, model per model.',
+      roadtrips: 'Mijn roadtrips, in beeld.',
+      gear: 'Wat ik echt meeneem.',
+      documents: 'Lessen en ervaringen van reizigers.',
+    },
   },
   articles: {
     metaTitle: 'Praktische gidsen om je auto om te bouwen',
     description:
       'Alle gidsen van Mijn omgebouwde auto, gevoed door ervaringen: bivak, slapen, koken, energie en organisatie om in je auto te slapen en te reizen.',
+    intro: (count: number) =>
+      `Bouw je auto om in ${count} fiches, om er rustig in te slapen, te koken, licht te hebben en op roadtrip te gaan door Frankrijk, zonder inrichtingskist.`,
     stages: 'Etappes van het traject',
     all: 'Alles',
     empty: 'Nog geen artikelen.',
@@ -657,7 +691,7 @@ export const messages: Messages = {
       'Ik heet Cédric. Ik ben software-ingenieur en trek vaak met mijn omgebouwde auto naar het zuiden van Frankrijk, de bergen, de zee of het platteland.',
     blogTitle: 'Een persoonlijke blog',
     blogText:
-      'Mijn omgebouwde auto is een persoonlijke blog. Ik vertel er over mijn manier van reizen en slapen in de auto, zoals ik die in de praktijk beleef. Wat ik schrijf, is alleen voor mijn rekening: het zijn mijn ervaringen, geen regels.',
+      'Mijn omgebouwde auto is een persoonlijke blog. Ik vertel er over mijn manier van reizen en slapen in de auto, zoals ik die onderweg beleef. Wat ik schrijf, is alleen voor mijn rekening: het zijn mijn ervaringen, geen regels.',
     philosophyTitle: 'Mijn roadtripfilosofie',
     philosophyText:
       'Mijn roadtripfilosofie past in een paar woorden: ‘No-kit’, minimalisme, discretie en respect voor de natuur. Ik neem weinig mee, ik maak niets vast in de auto, ik blijf onopvallend waar ik slaap en ik laat elke plek achter zoals ik hem heb aangetroffen.',

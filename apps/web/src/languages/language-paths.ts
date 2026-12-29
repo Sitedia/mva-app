@@ -13,9 +13,10 @@ export type AuthorPage = 'about' | 'architect' | 'services' | 'partners' | 'cont
 
 export const AUTHOR_PAGES: AuthorPage[] = ['about', 'architect', 'services', 'partners', 'contact'];
 
-export type StaticPage = AuthorPage | 'chat' | 'gearList' | 'layoutCheck' | 'privacy';
+export type StaticPage = 'sheets' | AuthorPage | 'chat' | 'gearList' | 'layoutCheck' | 'privacy';
 
 export const STATIC_PAGES: StaticPage[] = [
+  'sheets',
   ...AUTHOR_PAGES,
   'chat',
   'gearList',

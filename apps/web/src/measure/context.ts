@@ -3,7 +3,8 @@
  * the UTM parameters and the short code of a campaign `cf` only (`gclid`, `fbclid`, and the others are dropped), the domain of the page of origin, the
  * family of the device and of the browser, and a step of the width of the screen. Plain functions, without the DOM.
  */
-import { CAMPAIGN_CODE, type PageType, type ProductPlace } from '@mva/shared';
+import { CAMPAIGN_CODE, LANGUAGES, type PageType, type ProductPlace } from '@mva/shared';
+import { homePathOf } from '@/languages/languages';
 
 export type Utm = {
   source: string | null;
@@ -98,8 +99,7 @@ export function viewportStep(width: number): '<480' | '<768' | '<1280' | '>=1280
  * another page.
  */
 export function pageTypeOf(path: string): PageType {
-  if (path === '/') return 'home';
-  // DEC-242: the home page lists the guides; the other lists are the showrooms and the road trips.
+  if (LANGUAGES.some(language => homePathOf(language) === path)) return 'home';
   const lists = ['/tests-materiel', '/road-trips', '/savoir'];
   return lists.includes(path) ? 'list' : 'other';
 }

@@ -22,10 +22,11 @@ export const messages: Messages = {
     homeTitle: 'Camperizar tu coche para dormir | Mi coche camperizado',
     titleTemplate: '%s | Mi coche camperizado',
     description:
-      'Camperiza tu coche sin taladrar nada, duerme en él con tranquilidad y sal de road trip por Francia: fichas prácticas, desde elegir el colchón hasta la primera noche.',
+      'Un coche camperizado es un coche de todos los días en el que se pone lo necesario para dormir y viajar. Definición, fichas prácticas y road trips, sin kit.',
     author: 'Cédric',
   },
   slugs: {
+    sheets: 'guias',
     about: 'sobre-mi',
     architect: 'arquitecto-ia',
     services: 'servicios',
@@ -120,18 +121,51 @@ export const messages: Messages = {
   },
   home: {
     heading: 'Viaja libremente con tu coche',
-    introStart: 'Camperiza tu coche en',
-    introCount: (count: number) => `${count} fichas`,
-    introEnd:
-      ', para dormir en él con tranquilidad, cocinar, tener luz y salir de road trip por Francia, sin cajón de acondicionamiento.',
-    knowledgeStart: 'Este sitio contiene',
-    afterConcepts: 'conceptos y',
-    afterTestimonies: 'testimonios sobre road trips en coche camperizado.',
+    definition: {
+      start: 'Un ',
+      term: 'coche camperizado',
+      end: ' es un coche de todos los días en el que se pone lo necesario para dormir y viajar: un colchón, a menudo sobre un puente de asientos (un soporte que cubre el hueco detrás de los asientos delanteros), y unas cuantas bolsas.',
+      more: 'Ya sea una furgoneta de ocio (un coche alto como el Berlingo), un familiar, un SUV o un utilitario, conserva su uso diario: no es ni una furgoneta camper ni una autocaravana.',
+    },
+    definitionLink: 'Descubrir los coches camperizados',
+    author:
+      'Para mí, el road trip es libertad, reconexión con la naturaleza y el placer de tomarme mi tiempo. Aquí cuento mis salidas, el equipo que llevo y lo que aprendo por el camino.',
+    authorLink: 'Mi trayectoria y mi forma de viajar',
+    kits: {
+      title: '¿Por qué evitar los kits?',
+      intro:
+        'Viajo sin kit ni cajón, por sencillez y por gusto por el minimalismo: un colchón sobre un puente de asientos y unas cuantas bolsas bastan para dormir en horizontal. En un coche, un kit de tienda tiene tres defectos:',
+      drawbacks: [
+        {
+          name: 'Su peso',
+          text: 'más de 50 kg en uno de cada cuatro kits, que hay que levantar en cada instalación.',
+        },
+        { name: 'Su precio', text: 'más de 1000 € en uno de cada dos kits.' },
+        {
+          name: 'Su peligro',
+          text: 'si se queda en el habitáculo para circular, se convierte en un proyectil en un choque.',
+        },
+      ],
+      choice:
+        'Es mi elección. Un kit que se guarda y se sujeta con correas en el maletero antes de circular, con la banqueta levantada, puede ser el adecuado para ti.',
+      link: 'Valorar los cajones',
+    },
+    sections: {
+      title: 'Empieza la aventura',
+      sheets: (count: number) =>
+        `Dormir, cocinar, tener luz, salir: ${count} fichas, en el orden del recorrido.`,
+      vehicles: 'La longitud de la cama y las dimensiones, modelo a modelo.',
+      roadtrips: 'Mis road trips, en imágenes.',
+      gear: 'Lo que llevo de verdad.',
+      documents: 'Las lecciones y los testimonios de viajeros.',
+    },
   },
   articles: {
     metaTitle: 'Guías prácticas para camperizar tu coche',
     description:
       'Todas las guías de Mi coche camperizado, nutridas de experiencias reales: pernocta, cama, cocina, energía y organización para dormir y viajar en coche.',
+    intro: (count: number) =>
+      `Camperiza tu coche en ${count} fichas, para dormir en él con tranquilidad, cocinar, tener luz y salir de road trip por Francia, sin cajón de camperización.`,
     stages: 'Etapas del recorrido',
     all: 'Todo',
     empty: 'Todavía no hay artículos.',
@@ -662,7 +696,7 @@ export const messages: Messages = {
       'Me llamo Cédric. Soy ingeniero de software y a menudo salgo con mi coche camperizado al sur de Francia, a la montaña, al mar o al campo.',
     blogTitle: 'Un blog personal',
     blogText:
-      'Mi coche camperizado es un blog personal. En él cuento mi forma de viajar y dormir en el coche, tal como la vivo sobre el terreno. Lo que escribo solo me compromete a mí: son mis experiencias, no reglas.',
+      'Mi coche camperizado es un blog personal. En él cuento mi forma de viajar y dormir en el coche, tal como la vivo en la carretera. Lo que escribo solo me compromete a mí: son mis experiencias, no reglas.',
     philosophyTitle: 'Mi filosofía del road trip',
     philosophyText:
       'Mi filosofía del road trip cabe en pocas palabras: el «No-kit», el minimalismo, la discreción y el respeto por la naturaleza. Llevo poco, no fijo nada en el coche, soy discreto donde duermo y dejo cada lugar como lo encontré.',

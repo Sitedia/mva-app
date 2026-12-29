@@ -22,10 +22,11 @@ export const messages: Messages = {
     homeTitle: 'Auto zum Schlafen ausbauen | Mein Mini-Camper',
     titleTemplate: '%s | Mein Mini-Camper',
     description:
-      'Dein Auto ausbauen, ohne etwas zu bohren, ruhig darin schlafen und auf Roadtrip durch Frankreich gehen: praktische Ratgeber, von der Wahl der Matratze bis zur ersten Nacht.',
+      'Ein ausgebautes Auto ist ein Alltagsauto, in das du legst, was du zum Schlafen und Reisen brauchst. Definition, Ratgeber und Roadtrips, ohne Ausbauset.',
     author: 'Cédric',
   },
   slugs: {
+    sheets: 'ratgeber',
     about: 'ueber-mich',
     architect: 'ki-architekt',
     services: 'angebote',
@@ -120,18 +121,51 @@ export const messages: Messages = {
   },
   home: {
     heading: 'Reise frei mit deinem Auto',
-    introStart: 'Bau dein Auto aus, in',
-    introCount: (count: number) => `${count} Ratgebern`,
-    introEnd:
-      ', um ruhig darin zu schlafen, zu kochen, Licht zu haben und auf Roadtrip durch Frankreich zu gehen, ohne Einbaukiste.',
-    knowledgeStart: 'Diese Website enthält',
-    afterConcepts: 'Konzepte und',
-    afterTestimonies: 'Erfahrungsberichte über Roadtrips im ausgebauten Auto.',
+    definition: {
+      start: 'Ein ',
+      term: 'ausgebautes Auto',
+      end: ', ein Mini-Camper, ist ein Alltagsauto, in das du legst, was du zum Schlafen und Reisen brauchst: eine Matratze, oft auf einer Sitzbrücke (eine Stütze, die die Lücke hinter den Vordersitzen füllt), und ein paar Taschen.',
+      more: 'Ob Hochdachkombi (ein hohes Auto wie der Berlingo), Kombi, SUV oder Kleinwagen: Es bleibt dein Auto für jeden Tag und ist weder ein Van noch ein Wohnmobil.',
+    },
+    definitionLink: 'Ausgebaute Autos entdecken',
+    author:
+      'Ein Roadtrip bedeutet für mich Freiheit, neue Nähe zur Natur und die Freude, mir Zeit zu lassen. Hier erzähle ich von meinen Touren, von der Ausrüstung, die ich mitnehme, und von dem, was ich unterwegs lerne.',
+    authorLink: 'Mein Weg und meine Art zu reisen',
+    kits: {
+      title: 'Warum Ausbausets vermeiden?',
+      intro:
+        'Ich reise ohne Ausbauset und ohne Ausbaubox, aus Liebe zur Einfachheit und zum Minimalismus: Eine Matratze auf einer Sitzbrücke und ein paar Taschen genügen für einen ebenen Schlafplatz. In einem Auto hat ein Set aus dem Handel drei Nachteile:',
+      drawbacks: [
+        {
+          name: 'Sein Gewicht',
+          text: 'bei jedem vierten Set mehr als 50 kg, die bei jedem Einbau zu heben sind.',
+        },
+        { name: 'Sein Preis', text: 'mehr als 1.000 € bei jedem zweiten Set.' },
+        {
+          name: 'Seine Gefahr',
+          text: 'Bleibt es beim Fahren im Innenraum, wird es bei einem Aufprall zum Geschoss.',
+        },
+      ],
+      choice:
+        'Das ist meine Entscheidung. Ein Set, das vor der Fahrt bei hochgeklappter Rückbank im Kofferraum verstaut und festgegurtet wird, kann für dich das Richtige sein.',
+      link: 'Ausbauboxen abwägen',
+    },
+    sections: {
+      title: 'Beginne das Abenteuer',
+      sheets: (count: number) =>
+        `Schlafen, kochen, Licht haben, losfahren: ${count} Ratgeber in der Reihenfolge des Wegs.`,
+      vehicles: 'Die Länge des Betts und die Maße, Modell für Modell.',
+      roadtrips: 'Meine Roadtrips in Bildern.',
+      gear: 'Was ich wirklich mitnehme.',
+      documents: 'Lektionen und Erfahrungsberichte von Reisenden.',
+    },
   },
   articles: {
     metaTitle: 'Praktische Ratgeber zum Autoausbau',
     description:
       'Alle Ratgeber von Mein Mini-Camper, aus echter Erfahrung: Freistehen, Schlafen, Kochen, Energie und Organisation, um im Auto zu schlafen und zu reisen.',
+    intro: (count: number) =>
+      `Bau dein Auto aus, in ${count} Ratgebern, um ruhig darin zu schlafen, zu kochen, Licht zu haben und auf Roadtrip durch Frankreich zu gehen, ohne Ausbaubox.`,
     stages: 'Etappen des Wegs',
     all: 'Alle',
     empty: 'Noch keine Artikel.',

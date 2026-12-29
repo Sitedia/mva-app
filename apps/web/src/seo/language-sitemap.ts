@@ -1,5 +1,5 @@
 /**
- * TRANS-10, DEC-299: the sitemap of a language, `/<language>/sitemap.xml`: its home page, its three static pages, and
+ * TRANS-10, DEC-299: the sitemap of a language, `/<language>/sitemap.xml`: its home page, its static pages, and
  * its stages (DEC-326), and its translated sheets, each with its `hreflang` links to its equivalents. DEC-303: in a language where the whole site is
  * translated, also its vehicles, its base de connaissances, its road trips and its photos, its showrooms, and the images
  * of its sheets, its road trips and its photos, as the French sitemap has them. DEC-304: the French sitemap,

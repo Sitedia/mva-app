@@ -41,7 +41,7 @@ function Tile({ kind, children }: { kind: string; children: ReactNode }) {
 }
 
 /**
- * DEC-245: the tile of an article shows the photo that opens it, as its item on the home page. `href`: DEC-299, the page
+ * DEC-245: the tile of an article shows the photo that opens it, as its item in the list of the sheets. `href`: DEC-299, the page
  * of a translated sheet, instead of the French one. `title`: the words of the link, which the page chose for its reader
  * (the author, 2026-12-28), instead of the title of the article.
  */

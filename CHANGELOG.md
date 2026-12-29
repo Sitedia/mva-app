@@ -6,6 +6,12 @@ base breaks, the second for a feature, the third for a fix.
 
 ## Unreleased
 
+### Changed
+
+- The home page says what a converted car is, who writes the site, and why kits are avoided, then leads to the sections of
+  the site, in the eight languages.
+- The practical sheets have their own page, `/fiches-pratiques` (`/en/guides`), which the menu opens.
+
 ## 1.5.2 - 2026-12-29
 
 ### Changed

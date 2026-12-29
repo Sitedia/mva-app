@@ -22,10 +22,11 @@ export const messages: Messages = {
     homeTitle: 'Convert your car to sleep in it | My Car Camper',
     titleTemplate: '%s | My Car Camper',
     description:
-      'Fit out your car without drilling a hole, sleep in it peacefully and set off on a road trip in France: practical guides, from choosing the mattress to the first night.',
+      'A car camper is an everyday car in which you place what you need to sleep and travel. Definition, practical guides and road trips, without a kit.',
     author: 'Cédric',
   },
   slugs: {
+    sheets: 'guides',
     about: 'about',
     architect: 'ai-architect',
     services: 'services',
@@ -119,18 +120,51 @@ export const messages: Messages = {
   },
   home: {
     heading: 'Travel freely with your car',
-    introStart: 'Fit out your car in',
-    introCount: (count: number) => `${count} guides`,
-    introEnd:
-      ', to sleep in it peacefully, cook, have light and set off on a road trip across France, without a fitted storage box.',
-    knowledgeStart: 'This site contains',
-    afterConcepts: 'concepts and',
-    afterTestimonies: 'testimonies about road trips in a converted car.',
+    definition: {
+      start: 'A ',
+      term: 'car camper',
+      end: ', or converted car, is an everyday car in which you place what you need to sleep and travel: a mattress, often on a seat bridge (a support that fills the gap behind the front seats), and a few bags.',
+      more: 'Whether it is an MPV (a tall car like the Berlingo), an estate, an SUV or a city car, it keeps its everyday use: it is neither a van nor a motorhome.',
+    },
+    definitionLink: 'Discover car campers',
+    author:
+      'To me, a road trip means freedom, reconnecting with nature and the pleasure of taking my time. Here I write about my trips, the gear I take and what I learn along the way.',
+    authorLink: 'My story and my way of travelling',
+    kits: {
+      title: 'Why avoid kits?',
+      intro:
+        'I travel without a kit or a storage box, for simplicity and a taste for minimalism: a mattress on a seat bridge and a few bags are enough to sleep flat. In a car, a shop-bought kit has three drawbacks:',
+      drawbacks: [
+        {
+          name: 'Its weight',
+          text: 'over 50 kg for one kit in four, to be lifted at every installation.',
+        },
+        { name: 'Its price', text: 'more than €1,000 for one kit in two.' },
+        {
+          name: 'Its danger',
+          text: 'left in the passenger compartment while driving, it becomes a projectile in a collision.',
+        },
+      ],
+      choice:
+        "That's my choice. A kit that is stowed and strapped down in the boot before driving, with the rear seat up, may be the right one for you.",
+      link: 'Weigh up storage boxes',
+    },
+    sections: {
+      title: 'Start the adventure',
+      sheets: (count: number) =>
+        `Sleeping, cooking, lighting, setting off: ${count} guides, in the order of the journey.`,
+      vehicles: 'The length of the bed and the dimensions, model by model.',
+      roadtrips: 'My road trips, in pictures.',
+      gear: 'What I really take with me.',
+      documents: "Lessons and travellers' stories.",
+    },
   },
   articles: {
     metaTitle: 'Practical guides to converting your car',
     description:
       'All the guides of My Car Camper, drawn from real experience: wild camping, bedding, cooking, power and organisation for sleeping and travelling by car.',
+    intro: (count: number) =>
+      `Fit out your car in ${count} guides, to sleep in it peacefully, cook, have light and set off on a road trip across France, without a fitted storage box.`,
     stages: 'Stages of the journey',
     all: 'All',
     empty: 'No articles yet.',

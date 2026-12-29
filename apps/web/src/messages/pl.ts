@@ -29,10 +29,11 @@ export const messages: Messages = {
     homeTitle: 'Jak urządzić samochód do spania | Mój samochód do spania',
     titleTemplate: '%s | Mój samochód do spania',
     description:
-      'Urządź samochód bez wiercenia, śpij w nim spokojnie i ruszaj w podróż po Francji: praktyczne poradniki, od wyboru materaca po pierwszą noc.',
+      'Auto przerobione na kampera to zwykły samochód, w którym kładziesz to, czego trzeba do spania i podróży. Definicja, poradniki i road tripy, bez zestawu.',
     author: 'Cédric',
   },
   slugs: {
+    sheets: 'poradniki',
     about: 'o-mnie',
     architect: 'architekt-ai',
     services: 'uslugi',
@@ -125,19 +126,51 @@ export const messages: Messages = {
   },
   home: {
     heading: 'Podróżuj swobodnie swoim samochodem',
-    introStart: 'Urządź swój samochód w',
-    introCount: (count: number) =>
-      `${count} ${plural(count, 'poradniku', 'poradnikach', 'poradnikach')}`,
-    introEnd:
-      ', aby spać w nim spokojnie, gotować, mieć światło i ruszać w podróż po Francji, bez skrzyni zabudowy.',
-    knowledgeStart: 'Ta strona zawiera',
-    afterConcepts: 'pojęć i',
-    afterTestimonies: 'relacji z podróży urządzonym samochodem.',
+    definition: {
+      start: '',
+      term: 'Auto przerobione na kampera',
+      end: ' to zwykły samochód na co dzień, w którym kładziesz to, czego trzeba do spania i podróży: materac, często na mostku między siedzeniami (podporze, która wypełnia pustkę za przednimi fotelami), i kilka toreb.',
+      more: 'Czy to kombivan (wysokie auto jak Berlingo), kombi, SUV, czy auto miejskie, nadal służy na co dzień: to ani van, ani kamper.',
+    },
+    definitionLink: 'Poznaj auta przerobione na kampera',
+    author:
+      'Road trip to dla mnie wolność, powrót do natury i przyjemność podróżowania bez pośpiechu. Opowiadam tu o moich wyprawach, o sprzęcie, który zabieram, i o tym, czego uczę się po drodze.',
+    authorLink: 'Moja droga i mój sposób podróżowania',
+    kits: {
+      title: 'Dlaczego unikać zestawów?',
+      intro:
+        'Podróżuję bez zestawu i bez skrzyni, z prostoty i zamiłowania do minimalizmu: materac na mostku między siedzeniami i kilka toreb wystarczą, by spać na płasko. W samochodzie zestaw ze sklepu ma trzy wady:',
+      drawbacks: [
+        {
+          name: 'Waga',
+          text: 'w co czwartym zestawie ponad 50 kg, do podniesienia przy każdym montażu.',
+        },
+        { name: 'Cena', text: 'ponad 1000 € za co drugi zestaw.' },
+        {
+          name: 'Niebezpieczeństwo',
+          text: 'zostawiony w kabinie na czas jazdy, przy zderzeniu staje się pociskiem.',
+        },
+      ],
+      choice:
+        'To mój wybór. Zestaw, który przed jazdą chowa się i przypina pasami w bagażniku, z podniesioną kanapą, może być dobry dla ciebie.',
+      link: 'Rozważ, czy warto mieć skrzynie',
+    },
+    sections: {
+      title: 'Rozpocznij przygodę',
+      sheets: (count: number) =>
+        `Spanie, gotowanie, światło, wyjazd: ${count} ${plural(count, 'poradnik', 'poradniki', 'poradników')}, w kolejności ścieżki.`,
+      vehicles: 'Długość łóżka i wymiary, model po modelu.',
+      roadtrips: 'Moje road tripy w obrazach.',
+      gear: 'To, co naprawdę zabieram.',
+      documents: 'Lekcje i relacje podróżnych.',
+    },
   },
   articles: {
     metaTitle: 'Praktyczne przewodniki: jak urządzić samochód',
     description:
       'Wszystkie przewodniki, oparte na doświadczeniach z drogi: nocleg na dziko, spanie, gotowanie, energia i organizacja, by spać i podróżować samochodem.',
+    intro: (count: number) =>
+      `Urządź swój samochód w ${count} ${plural(count, 'poradniku', 'poradnikach', 'poradnikach')}, aby spać w nim spokojnie, gotować, mieć światło i ruszać w podróż po Francji, bez skrzyni do zabudowy.`,
     stages: 'Etapy ścieżki',
     all: 'Wszystko',
     empty: 'Na razie brak artykułów.',
@@ -661,7 +694,7 @@ export const messages: Messages = {
       'Nazywam się Cédric. Jestem inżynierem oprogramowania i często wyruszam urządzonym samochodem na południe Francji, w góry, nad morze lub na wieś.',
     blogTitle: 'Osobisty blog',
     blogText:
-      'Ma Voiture Aménagée to osobisty blog. Opowiadam w nim o moim sposobie podróżowania i spania w samochodzie, takim, jakiego doświadczam w terenie. To, co piszę, wyraża tylko moje zdanie: to moje doświadczenia, a nie reguły.',
+      'Ma Voiture Aménagée to osobisty blog. Opowiadam w nim o moim sposobie podróżowania i spania w samochodzie, takim, jakiego doświadczam w drodze. To, co piszę, wyraża tylko moje zdanie: to moje doświadczenia, a nie reguły.',
     philosophyTitle: 'Moja filozofia road tripu',
     philosophyText:
       'Moją filozofię road tripu da się ująć w kilku słowach: „No-kit”, minimalizm, dyskrecja i szacunek dla natury. Zabieram niewiele, niczego nie montuję na stałe w samochodzie, zachowuję dyskrecję tam, gdzie śpię, i zostawiam każde miejsce takim, jakim je zastałem.',
