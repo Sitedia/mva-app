@@ -1,8 +1,9 @@
 /**
- * DEC-419: the beds of a vehicle sheet, a card each, its drawing in volume and the tallest person it takes. A card opens a
+ * DEC-419: the beds of a vehicle sheet, a card each, its drawing in volume and about what it costs. A card opens a
  * drawer: how the bed is made, the three views of the author's board, then its own sizes, and nothing after. The warnings are
  * under the cards, once for all. DEC-429: under them, the beds that aren't recommended, each with a sign and its reason.
  */
+import ZoomOutMapIcon from '@mui/icons-material/ZoomOutMap';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
@@ -14,7 +15,6 @@ import {
   discouragedWords,
   drawnLayoutOf,
   layoutAdvantages,
-  layoutAnswer,
   layoutBudget,
   layoutName,
   layoutText,
@@ -24,7 +24,6 @@ import {
 } from '@/articles/bed-layouts';
 import { isIdea, type DiscouragedLayout, type ShownLayout } from '@/articles/shown-layouts';
 import { DrawerCard } from '@/components/layout/drawer-card';
-import { Icon } from '@/components/layout/icon';
 import type { Messages } from '@/messages/fr';
 import { BedSizes } from './bed-sizes';
 
@@ -144,10 +143,6 @@ function NotRecommendedSign() {
 /** Inside a button: only `span`s. The words at its foot look like a button, so that the card shows it opens. */
 function CardFace(properties: LayoutProperties) {
   const { layout, messages } = properties;
-  const isTrail = isIdea(layout);
-  const answer = isTrail
-    ? messages.vehicleSizes.layouts.idea.label
-    : layoutAnswer(layout, messages);
   const budget = layoutBudget(layout, messages);
   return (
     <Stack component="span" spacing={1.5}>
@@ -166,15 +161,14 @@ function CardFace(properties: LayoutProperties) {
         useFlexGap
         sx={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}
       >
-        {answer && (
-          <Chip
-            component="span"
-            size="small"
-            label={answer}
-            {...(!isTrail && { icon: <Icon name="person" size={16} /> })}
-          />
+        {isIdea(layout) && (
+          <Chip component="span" size="small" label={messages.vehicleSizes.layouts.idea.label} />
         )}
-        <Box component="span" sx={{ ...openSx, ml: 'auto' }}>
+        <Box
+          component="span"
+          sx={{ ...openSx, ml: 'auto', display: 'inline-flex', alignItems: 'center', gap: 1 }}
+        >
+          <ZoomOutMapIcon aria-hidden sx={{ fontSize: 18 }} />
           {messages.vehicleSizes.layouts.open}
         </Box>
       </Stack>

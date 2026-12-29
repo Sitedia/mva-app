@@ -293,7 +293,7 @@ export const messages: Messages = {
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'in due parti',
       flat: 'si mette in piano',
-      open: 'Vedi questo letto',
+      open: 'Vedi le misure',
       close: 'Chiudi',
       views: {
         volume: 'In volume',
