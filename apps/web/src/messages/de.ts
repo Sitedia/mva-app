@@ -160,7 +160,6 @@ export const messages: Messages = {
     otherModels: 'Weitere Modelle',
     bedLength: (meters: string) => `Liegefläche ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Liegefläche ${shortest} bis ${longest} m`,
-    bootDepth: (meters: string) => `Kofferraumtiefe ${meters} m`,
     seats: (count: number) => `${count} ${count === 1 ? 'Sitzplatz' : 'Sitzplätze'}`,
   },
   /** DEC-373: the table and the drawing of the sizes of a vehicle sheet. */
@@ -278,6 +277,7 @@ export const messages: Messages = {
         headroom: 'Höhe über dem Bett',
         bench: 'Rückbank',
         seat: 'Beifahrersitz',
+        bootDepth: 'Kofferraumtiefe, Rückbank aufgestellt',
       },
       notes: { monobloc: 'aus einem Stück', option: 'geteilt, als Option' },
       sizesTitle: 'Maße',

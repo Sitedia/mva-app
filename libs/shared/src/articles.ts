@@ -63,8 +63,6 @@ export const vehicleFigures = z.strictObject({
   length: meters,
   /** The volume of the boot with five seats, in liters. */
   bootVolume: z.number().min(0).max(10_000).nullable(),
-  /** DEC-431: the depth of the floor of the boot, the bench up; null, its default, when unknown or sent before it. */
-  bootDepth: meters.default(null),
   seats: z.number().int().min(1).max(9).nullable(),
   /** As the corpus writes it: « oui », « non », or « rang 3 seulement ». */
   removableRearSeats: z.string().min(1).max(100).nullable(),
@@ -191,7 +189,16 @@ const sizeSource = z.strictObject({
 });
 
 const layoutCheck = z.strictObject({
-  criterion: z.enum(['length', 'headWidth', 'footWidth', 'width', 'headroom', 'bench', 'seat']),
+  criterion: z.enum([
+    'length',
+    'headWidth',
+    'footWidth',
+    'width',
+    'headroom',
+    'bench',
+    'seat',
+    'bootDepth',
+  ]),
   status: z.enum(['possible', 'juste', 'a-verifier', 'impossible']),
   /** Measured, in meters; null for a missing measure, or a criterion that has none. */
   value: z.number().min(0).max(10).nullable(),

@@ -160,7 +160,6 @@ export const messages: Messages = {
     otherModels: 'Altri modelli',
     bedLength: (meters: string) => `Letto di ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Letto da ${shortest} a ${longest} m`,
-    bootDepth: (meters: string) => `Profondità del bagagliaio ${meters} m`,
     seats: (count: number) => `${count} ${count === 1 ? 'posto' : 'posti'}`,
   },
   /** DEC-373: the table and the drawing of the sizes of a vehicle sheet. */
@@ -277,6 +276,7 @@ export const messages: Messages = {
         headroom: 'Altezza sopra il letto',
         bench: 'Divanetto',
         seat: 'Sedile del passeggero',
+        bootDepth: 'Profondità del bagagliaio, divanetto alzato',
       },
       notes: { monobloc: 'in un solo pezzo', option: 'in due parti, come optional' },
       sizesTitle: 'Misure',
