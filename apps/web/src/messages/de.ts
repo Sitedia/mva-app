@@ -134,7 +134,7 @@ export const messages: Messages = {
     kits: {
       title: 'Meine „No-kit“-Philosophie',
       intro:
-        'Ich reise ohne Ausbauset und ohne Ausbaubox, aus Liebe zur Einfachheit und zum Minimalismus: Eine Matratze auf einer Sitzbrücke und ein paar Taschen genügen für einen ebenen Schlafplatz. In einem Auto hat ein Set aus dem Handel drei Nachteile:',
+        'Ich reise ohne Ausbauset und ohne Ausbaubox, aus Liebe zur Einfachheit und zum Minimalismus: Eine Matratze auf einer Sitzbrücke und ein paar Taschen genügen für einen ebenen Schlafplatz. In einem Auto hat ein Set aus dem Handel oft drei Nachteile:',
       drawbacks: [
         {
           name: 'Sein Gewicht',

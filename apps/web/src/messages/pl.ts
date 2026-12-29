@@ -139,7 +139,7 @@ export const messages: Messages = {
     kits: {
       title: 'Moja filozofia „No-kit”',
       intro:
-        'Podróżuję bez zestawu i bez skrzyni, z prostoty i zamiłowania do minimalizmu: materac na mostku między siedzeniami i kilka toreb wystarczą, by spać na płasko. W samochodzie zestaw ze sklepu ma trzy wady:',
+        'Podróżuję bez zestawu i bez skrzyni, z prostoty i zamiłowania do minimalizmu: materac na mostku między siedzeniami i kilka toreb wystarczą, by spać na płasko. W samochodzie zestaw ze sklepu ma często trzy wady:',
       drawbacks: [
         {
           name: 'Waga',

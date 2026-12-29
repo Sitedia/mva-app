@@ -133,7 +133,7 @@ export const messages: Messages = {
     kits: {
       title: 'La mia filosofia del «No-kit»',
       intro:
-        "Viaggio senza kit né cassone, per semplicità e per gusto del minimalismo: un materasso su un ponte per sedili e qualche borsa bastano per dormire in piano. In un'auto, un kit in commercio ha tre difetti:",
+        "Viaggio senza kit né cassone, per semplicità e per gusto del minimalismo: un materasso su un ponte per sedili e qualche borsa bastano per dormire in piano. In un'auto, un kit in commercio ha spesso tre difetti:",
       drawbacks: [
         {
           name: 'Il peso',

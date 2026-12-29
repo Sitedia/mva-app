@@ -134,7 +134,7 @@ export const messages: Messages = {
     kits: {
       title: 'Mi filosofía del «No-kit»',
       intro:
-        'Viajo sin kit ni cajón, por sencillez y por gusto por el minimalismo: un colchón sobre un puente de asientos y unas cuantas bolsas bastan para dormir en horizontal. En un coche, un kit de tienda tiene tres defectos:',
+        'Viajo sin kit ni cajón, por sencillez y por gusto por el minimalismo: un colchón sobre un puente de asientos y unas cuantas bolsas bastan para dormir en horizontal. En un coche, un kit de tienda suele tener tres defectos:',
       drawbacks: [
         {
           name: 'Su peso',

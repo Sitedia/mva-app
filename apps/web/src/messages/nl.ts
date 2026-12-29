@@ -134,7 +134,7 @@ export const messages: Messages = {
     kits: {
       title: 'Mijn ‘No-kit’-filosofie',
       intro:
-        'Ik reis zonder kit en zonder kist, uit eenvoud en liefde voor minimalisme: een matras op een brug tussen de stoelen en een paar tassen zijn genoeg om vlak te slapen. In een auto heeft een kit uit de handel drie nadelen:',
+        'Ik reis zonder kit en zonder kist, uit eenvoud en liefde voor minimalisme: een matras op een brug tussen de stoelen en een paar tassen zijn genoeg om vlak te slapen. In een auto heeft een kit uit de handel vaak drie nadelen:',
       drawbacks: [
         {
           name: 'Zijn gewicht',

@@ -133,7 +133,7 @@ export const messages: Messages = {
     kits: {
       title: 'My “No-kit” philosophy',
       intro:
-        'I travel without a kit or a storage box, for simplicity and a taste for minimalism: a mattress on a seat bridge and a few bags are enough to sleep flat. In a car, a shop-bought kit has three drawbacks:',
+        'I travel without a kit or a storage box, for simplicity and a taste for minimalism: a mattress on a seat bridge and a few bags are enough to sleep flat. In a car, a shop-bought kit often has three drawbacks:',
       drawbacks: [
         {
           name: 'Its weight',

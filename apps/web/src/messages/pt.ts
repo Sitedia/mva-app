@@ -134,7 +134,7 @@ export const messages: Messages = {
     kits: {
       title: 'A minha filosofia do «No-kit»',
       intro:
-        'Viajo sem kit nem caixa, por simplicidade e gosto pelo minimalismo: um colchão sobre uma ponte entre bancos e alguns sacos bastam para dormir na horizontal. Num carro, um kit comprado tem três defeitos:',
+        'Viajo sem kit nem caixa, por simplicidade e gosto pelo minimalismo: um colchão sobre uma ponte entre bancos e alguns sacos bastam para dormir na horizontal. Num carro, um kit comprado tem muitas vezes três defeitos:',
       drawbacks: [
         {
           name: 'O peso',
