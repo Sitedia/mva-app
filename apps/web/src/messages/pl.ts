@@ -157,8 +157,13 @@ export const messages: Messages = {
     },
     sections: {
       title: 'Rozpocznij przygodę!',
-      sheets: (count: number) =>
-        `Spanie, gotowanie, światło, wyjazd: ${count} ${plural(count, 'poradnik', 'poradniki', 'poradników')}, w kolejności ścieżki.`,
+      sheetsTitle: (count: number) =>
+        `${count} ${plural(count, 'praktyczny poradnik', 'praktyczne poradniki', 'praktycznych poradników')}`,
+      vehiclesTitle: (count: number) =>
+        `${count} ${plural(count, 'samochód', 'samochody', 'samochodów')} do zabudowy`,
+      roadtripsTitle: (count: number) =>
+        `${count} ${plural(count, 'album', 'albumy', 'albumów')} ze zdjęciami z wypraw`,
+      sheets: 'Spanie, gotowanie, światło, wyjazd, w kolejności ścieżki.',
       vehicles: 'Długość łóżka i wymiary, model po modelu.',
       roadtrips: 'Moje road tripy w obrazach.',
       gear: 'To, co naprawdę zabieram.',

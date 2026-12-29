@@ -13,7 +13,8 @@ import type { ReactNode } from 'react';
 import author from '../../../brand/author.webp';
 import share from '../../../brand/share.jpg';
 import { listPathSheets, type PathSheet } from '@/articles/path-sheets';
-import { listPhotos } from '@/backend/travels';
+import { listVehicleSheets } from '@/articles/vehicle-sheets';
+import { listPhotos, listRoadtrips } from '@/backend/travels';
 import { panelSx } from '@/components/articles/prose';
 import { photoImage } from '@/components/cards/card-items';
 import type { CardItem } from '@/components/cards/content-card';
@@ -50,9 +51,12 @@ export function homeMetadata(language: Language): Metadata {
 
 export async function HomePage({ language }: { language: Language }) {
   const { about, home, site } = messagesOf(language);
-  const [sheets, photos] = await Promise.all([
+  const content = contentLanguageOf(language);
+  const [sheets, vehicles, roadtrips, photos] = await Promise.all([
     listPathSheets(language),
-    listPhotos(true, contentLanguageOf(language)),
+    listVehicleSheets(content),
+    listRoadtrips(content),
+    listPhotos(true, content),
   ]);
   return (
     <Container component="main">
@@ -106,7 +110,14 @@ export async function HomePage({ language }: { language: Language }) {
         </Block>
         <Block name="sections">
           <Heading>{home.sections.title}</Heading>
-          <SectionList items={sectionCards(sheets, photos.items, language)} />
+          <SectionList
+            items={sectionCards(
+              sheets,
+              { vehicles: vehicles.length, roadtrips: roadtrips.items.length },
+              photos.items,
+              language,
+            )}
+          />
         </Block>
       </Stack>
       <HomeStructuredData language={language} />
@@ -163,8 +174,13 @@ function LinkButton({ href, label }: { href: string; label: string }) {
   );
 }
 
-/** HOME-03: the sections of the site, named as in the menu, each with a photo of the author. */
-function sectionCards(sheets: PathSheet[], photos: PhotoItem[], language: Language): CardItem[] {
+/** HOME-03: the sections of the site with their size, none when a list could not be read, and a photo of the author. */
+function sectionCards(
+  sheets: PathSheet[],
+  counts: { vehicles: number; roadtrips: number },
+  photos: PhotoItem[],
+  language: Language,
+): CardItem[] {
   const { home, navigation } = messagesOf(language);
   const content = contentLanguageOf(language);
   const imageOf = (order: number) => {
@@ -175,21 +191,23 @@ function sectionCards(sheets: PathSheet[], photos: PhotoItem[], language: Langua
     {
       key: 'sheets',
       href: staticPathOf(language, 'sheets'),
-      title: navigation.home,
-      description: home.sections.sheets(sheets.length),
+      title: sheets.length > 0 ? home.sections.sheetsTitle(sheets.length) : navigation.home,
+      description: home.sections.sheets,
       image: imageOf(SECTION_PHOTOS.sheets),
     },
     {
       key: 'vehicles',
       href: sectionPath(content, 'vehicles'),
-      title: navigation.vehicles,
+      title:
+        counts.vehicles > 0 ? home.sections.vehiclesTitle(counts.vehicles) : navigation.vehicles,
       description: home.sections.vehicles,
       image: imageOf(SECTION_PHOTOS.vehicles),
     },
     {
       key: 'roadtrips',
       href: sectionPath(content, 'roadtrips'),
-      title: navigation.travels,
+      title:
+        counts.roadtrips > 0 ? home.sections.roadtripsTitle(counts.roadtrips) : navigation.travels,
       description: home.sections.roadtrips,
       image: imageOf(SECTION_PHOTOS.roadtrips),
     },

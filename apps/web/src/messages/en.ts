@@ -151,8 +151,10 @@ export const messages: Messages = {
     },
     sections: {
       title: 'Start the adventure!',
-      sheets: (count: number) =>
-        `Sleeping, cooking, lighting, setting off: ${count} guides, in the order of the journey.`,
+      sheetsTitle: (count: number) => `${count} practical guides`,
+      vehiclesTitle: (count: number) => `${count} cars to convert`,
+      roadtripsTitle: (count: number) => `${count} trip photo albums`,
+      sheets: 'Sleeping, cooking, lighting, setting off, in the order of the journey.',
       vehicles: 'The length of the bed and the dimensions, model by model.',
       roadtrips: 'My road trips, in pictures.',
       gear: 'What I really take with me.',

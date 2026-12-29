@@ -168,8 +168,11 @@ export const messages = {
     },
     sections: {
       title: "Commencez l'aventure\u{A0}!",
-      sheets: (count: number) =>
-        `Dormir, cuisiner, s'éclairer, partir : ${count} fiches, dans l'ordre du chemin.`,
+      // The names of the sections with their size, always counted (HOME-03).
+      sheetsTitle: (count: number) => `${count} fiches pratiques`,
+      vehiclesTitle: (count: number) => `${count} voitures aménageables`,
+      roadtripsTitle: (count: number) => `${count} albums photos de sorties`,
+      sheets: "Dormir, cuisiner, s'éclairer, partir, dans l'ordre du chemin.",
       vehicles: 'La longueur du lit et les dimensions, modèle par modèle.',
       roadtrips: 'Mes road trips, en images.',
       gear: "Ce que j'emporte vraiment.",
