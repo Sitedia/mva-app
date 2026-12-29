@@ -1,7 +1,7 @@
 /**
  * SEO-10, DEC-376: the Markdown version of a sheet: its text whole, its links whole, its context after it, and a size.
  */
-import type { GetArticleAnswer } from '@mva/shared';
+import type { GetArticleAnswer, LayoutCheck, StandardLayout } from '@mva/shared';
 import { describe, expect, it } from 'vitest';
 import { FALLBACK_SHOPS } from '@/articles/shops';
 import { sheetMarkdown, type SheetReads } from './markdown-page';
@@ -122,5 +122,75 @@ describe('sheetMarkdown (SEO-10)', () => {
 
   it('says nothing of the context in a page that has none', () => {
     expect(sheetMarkdown({ ...article, context: null }, reads())).not.toContain('Contexte');
+  });
+});
+
+const check = (fields: Partial<LayoutCheck>): LayoutCheck => ({
+  criterion: 'length',
+  status: 'possible',
+  value: 1.8,
+  note: null,
+  versions: [],
+  minimum: null,
+  sources: [],
+  load: null,
+  ...fields,
+});
+const bed = (fields: Partial<StandardLayout>): StandardLayout => ({
+  layout: 'deux-places-arriere',
+  variant: 'pont',
+  kit: null,
+  budget: null,
+  status: 'possible',
+  lesson: null,
+  gear: [],
+  checks: [check({})],
+  ...fields,
+});
+const withBeds = (layouts: StandardLayout[]) =>
+  sheetMarkdown(
+    { ...article, vehicleSizes: { configurations: [], common: null, layouts } },
+    reads(),
+  );
+
+describe('the beds of a vehicle in Markdown (DEC-419, DEC-429)', () => {
+  const seat = bed({
+    layout: 'une-place-passager',
+    status: 'impossible',
+    checks: [check({ criterion: 'seat', status: 'impossible', value: null, load: 50 })],
+  });
+  const low = bed({
+    status: 'impossible',
+    checks: [check({ criterion: 'headroom', status: 'impossible', value: 0.62, minimum: 0.65 })],
+  });
+  const GUIDE = 'Mesurez votre voiture en 2 minutes';
+
+  it('writes the beds that fit, then the ones that are not recommended, with their reason', () => {
+    const text = withBeds([bed({}), seat]);
+    const order = [
+      '**Les configurations possibles**',
+      '**Deux places à l’arrière**',
+      '**Les configurations non recommandées**',
+      'Siège passager limité à 50 kg.',
+      'Les configurations présentées plus haut conviennent mieux.',
+    ].map(part => text.indexOf(part));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual(order.toSorted((first, second) => first - second));
+    expect(text).not.toContain(GUIDE);
+  });
+
+  it('says that no bed is recommended, without a chapter of the possible ones', () => {
+    const text = withBeds([low]);
+    expect(text).not.toContain('Les configurations possibles');
+    expect(text).toContain('environ 0,57 m au-dessus du matelas');
+    expect(text).toContain('Aucun lit n’est recommandé dans cette voiture.');
+    expect(text).toContain(GUIDE);
+  });
+
+  it('says that no bed is known without any layout, nor any reason', () => {
+    const text = withBeds([bed({ status: 'a-verifier', checks: [] })]);
+    expect(text).toContain('**Les configurations possibles**');
+    expect(text).not.toContain('non recommandées');
+    expect(text).toContain(GUIDE);
   });
 });
