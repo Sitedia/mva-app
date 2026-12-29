@@ -2,6 +2,7 @@
  * The home page of a language (HOME-01 to HOME-04, DEC-436), `/` and `/<language>`: what a car camper is, who writes the
  * site, why the author travels without a kit, then the sections of the site. Written in the first person, as « Qui suis-je ? ».
  */
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
@@ -62,7 +63,9 @@ export async function HomePage({ language }: { language: Language }) {
     <Container component="main">
       <Stack spacing={8} sx={{ width: '100%', maxWidth: 676, mx: 'auto', pt: 5 }}>
         <Block name="definition">
-          <PageHead title={home.heading}>{site.byline && <p>{site.byline}</p>}</PageHead>
+          <Box sx={{ pb: 2 }}>
+            <PageHead title={home.heading}>{site.byline && <p>{site.byline}</p>}</PageHead>
+          </Box>
           <Stack spacing={2} sx={panelSx}>
             <Typography>
               {home.definition.start}
