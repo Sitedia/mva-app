@@ -1,5 +1,5 @@
 /**
- * The French sitemap, `/fr/sitemap.xml` (SEO-01, DEC-304): the home page (the list of the guides), every category, the
+ * The French sitemap, `/fr/sitemap.xml` (SEO-01, DEC-304): the home page, the list of the sheets, every category, the
  * pages of the sections, the showrooms, the road trips with their photos (GAL-03), the base documentaire with its pages
  * and its indexable documents (DOC-13), and every guide (the guides of the kits included, DEC-213) with the date of its
  * last change and its images: its header and its photos (PHOTO-05). DEC-242: the site publishes guides only; the
@@ -41,18 +41,22 @@ export async function frenchSitemapPages(siteUrl: string): Promise<SitemapPage[]
   const items = all.filter(item => item.type === 'guide');
   const pillars = items.filter(item => item.contentType !== 'vehicle');
   const vehicles = items.filter(item => item.contentType === 'vehicle');
-  // DEC-244, DEC-282: only stages that have non-vehicle pillar sheets on the home page.
+  // DEC-244, DEC-282: only stages that have non-vehicle pillar sheets.
   const stages = new Set(pillars.map(item => item.stage).filter(stage => stage !== null));
   // TRAV-09: a photo not to reproduce is an image of its own page only (PHOTO-05).
   const photosByName = new Map(
     photos.items.filter(photo => !photo.caution).map(photo => [photo.name, photo]),
   );
-  const homeDate = latestDate(pillars);
+  const sheetsDate = latestDate(pillars);
   return [
     {
       path: PATHS.home,
       paths: homePaths(),
-      ...(homeDate && { lastModified: homeDate }),
+    },
+    {
+      path: PATHS.sheets,
+      paths: staticPaths('sheets'),
+      ...(sheetsDate && { lastModified: sheetsDate }),
     },
     vehiclesPage('fr', latestDate(vehicles)),
     // SHOW-10: the showrooms of « Showrooms »; SHOW-12: the pages of the tests of their products.

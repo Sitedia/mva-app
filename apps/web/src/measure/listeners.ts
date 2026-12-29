@@ -87,8 +87,8 @@ function countClick(target: Element, page: OpenPageView): void {
   if (network && clicks.social.length < 50) clicks.social.push(network);
   // The link of a list of the menu of a product is a click of a list, not a link of the text.
   const link = target.closest<HTMLAnchorElement>(
-    // ANN-06: the button of an announcement is a link of the page too.
-    '[data-mva-section^="chapitre-"] a[href^="/"]:not([data-mva-product]), [data-mva-section="announcement"] a[href^="/"]',
+    // ANN-06, HOME-04: the button of an announcement and the links of the home page are links of the page too.
+    '[data-mva-section^="chapitre-"] a[href^="/"]:not([data-mva-product]), [data-mva-section="announcement"] a[href^="/"], [data-mva-section^="accueil-"] a[href^="/"]',
   );
   // DEC-334: the actions of the page stand in its first chapter; they are no links of its text.
   if (link && !link.closest('[data-mva-actions]')) recordInternalLink(new URL(link.href).pathname);

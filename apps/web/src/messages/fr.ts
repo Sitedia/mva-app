@@ -32,6 +32,7 @@ export const messages = {
   },
   // DEC-299: the slugs of the translated static pages, after the prefix of the language (none in French).
   slugs: {
+    sheets: 'fiches-pratiques',
     about: 'qui-suis-je',
     architect: 'architecte-ia',
     services: 'services',
@@ -79,7 +80,7 @@ export const messages = {
     // NAV-05: the entries of the navigation, the same on a computer, on a phone, and in the side bar. DEC-262:
     // « Fiches pratiques » (DEC-285) is the list of the sheets, « Photos des sorties » the road trips, « Mon matériel » the showrooms.
     home: 'Fiches pratiques',
-    // DEC-242: « Guides pratiques » names the list of the home page in the page 404 and the manifest.
+    // DEC-242: « Guides pratiques » names the list of the sheets in the page 404 and the manifest.
     guides: 'Guides pratiques',
     // DEC-282: hub of all published vehicle model sheets, linked from the header and footer so none stay orphaned.
     vehicles: 'Voitures aménageables',
@@ -131,24 +132,62 @@ export const messages = {
     name: 'Léo',
   },
   home: {
-    // The visible <h1> of the home page, distinct from the site name in the top bar.
+    // HOME-01: what a car camper is, for a reader and for the search engines, then a link to its sheet.
     heading: 'Voyagez librement avec votre voiture',
-    // DEC-242, DEC-292: what the site is, under its heading, on the home page that lists the guides: a whole that has an
-    // end, its number of sheets said first; then the size of the knowledge of Léo, its numbers in bold.
-    introStart: 'Aménagez votre voiture en',
-    introCount: (count: number) => `${count} fiches`,
-    introEnd:
-      ', pour y dormir au calme, cuisiner, s’éclairer et partir en road trip à travers la France, sans caisson d’aménagement.',
-    knowledgeStart: 'Ce site contient',
-    afterConcepts: 'notions et',
-    afterTestimonies: 'témoignages sur les road trips en voiture aménagée.',
+    definition: {
+      start: 'Une ',
+      // The term that the page defines, in bold (HOME-01).
+      term: 'voiture aménagée',
+      end: " est une voiture de tous les jours où l'on pose de quoi dormir et voyager : un matelas, souvent sur un pont de siège (un support qui comble le vide derrière les sièges avant), et quelques sacs.",
+      more: "Ludospace (une voiture haute comme le Berlingo), break, SUV ou citadine, elle garde son usage du quotidien : ce n'est ni un van, ni un camping-car.",
+    },
+    definitionLink: 'Découvrir les voitures aménagées',
+    // The author, after the first sentence of « Qui suis-je ? » (`about.intro`).
+    author:
+      "Pour moi, le road trip, c'est la liberté, la reconnexion à la nature et le plaisir de prendre son temps. Je raconte ici mes sorties, le matériel que j'emporte et ce que j'apprends en route.",
+    authorLink: 'Mon parcours et ma façon de voyager',
+    // Its figures are those of the sheet on the storage boxes: they change together.
+    kits: {
+      title: 'Ma philosophie du «\u{A0}No-kit\u{A0}»',
+      intro:
+        'Je voyage sans kit ni caisson, par simplicité et par goût du minimalisme : un matelas sur un pont de siège et quelques sacs suffisent pour dormir à plat. Dans une voiture, un kit du commerce a souvent trois défauts :',
+      drawbacks: [
+        {
+          name: 'Son poids',
+          text: 'plus de 50 kg pour un kit sur quatre, à soulever à chaque installation.',
+        },
+        { name: 'Son prix', text: 'plus de 1 000 € pour un kit sur deux.' },
+        {
+          name: 'Son danger',
+          text: "certains ne sont pas pliables, alors qu'ils devraient être rangés en sécurité dans le coffre pour rouler.",
+        },
+      ],
+      choice:
+        'Voyager sans kit est le choix que je recommande en premier sur ce site : il apporte de la discrétion et beaucoup de simplicité en road trip.',
+      link: "Peser l'intérêt des caissons",
+    },
+    sections: {
+      title: "Commencez l'aventure\u{A0}!",
+      // The names of the sections with their size, always counted (HOME-03).
+      sheetsTitle: (count: number) => `${count} fiches pratiques sans kit`,
+      vehiclesTitle: (count: number) => `${count} voitures aménageables`,
+      roadtripsTitle: (count: number) => `${count} albums photos de sorties`,
+      sheets: "Dormir, cuisiner, s'éclairer, partir, dans l'ordre du chemin.",
+      vehicles: 'La longueur du lit et les dimensions, modèle par modèle.',
+      roadtrips: 'Mes road trips, en images.',
+      gear: "Ce que j'emporte vraiment.",
+      documents: 'Les leçons et les témoignages de voyageurs.',
+    },
   },
   articles: {
-    // DEC-242: the title of a page of the list beyond the first, on the home page; Google reads the words of the search.
+    // LIST-01: the title of the list of the sheets; Google reads the words of the search.
     metaTitle: 'Guides pratiques pour aménager sa voiture',
     description:
       'Tous les guides de Ma Voiture Aménagée, nourris de retours d’expérience : bivouac, couchage, cuisine, énergie et organisation pour dormir et voyager en voiture.',
-    // DEC-244: the filters of the home page are the stages of the path.
+    // LIST-01: what the list holds, a whole that has an end, its number of sheets said first.
+    intro: (count: number) =>
+      `Aménagez votre voiture en ${count} fiches, pour y dormir au calme, cuisiner, s’éclairer et partir en road trip à travers la France, sans caisson d’aménagement.`,
+    // DEC-244: the filters of the list are the stages of the path.
     stages: 'Étapes du parcours',
     all: 'Tout',
     empty: 'Aucun article pour le moment.',
@@ -723,7 +762,7 @@ export const messages = {
       "Je m'appelle Cédric. Ingénieur logiciel, je pars souvent en voiture aménagée dans le sud de la France, à la montagne, à la mer ou à la campagne.",
     blogTitle: 'Un blog personnel',
     blogText:
-      "Ma Voiture Aménagée est un blog personnel. J'y raconte ma façon de voyager et de dormir en voiture, telle que je la vis sur le terrain. Ce que j'écris n'engage que moi : ce sont mes retours d'expérience, pas des règles.",
+      "Ma Voiture Aménagée est un blog personnel. J'y raconte ma façon de voyager et de dormir en voiture, telle que je la vis sur la route. Ce que j'écris n'engage que moi : ce sont mes retours d'expérience, pas des règles.",
     philosophyTitle: 'Ma philosophie du roadtrip',
     philosophyText:
       'Ma philosophie du roadtrip tient en quelques mots : le « No-kit », le minimalisme, la discrétion et le respect de la nature. J’emporte peu, je ne fixe rien dans la voiture, je reste discret là où je dors, et je laisse chaque endroit comme je l’ai trouvé.',
@@ -758,7 +797,7 @@ export const messages = {
   },
   footer: {
     linksLabel: 'Informations sur le site',
-    followTitle: 'Suivez l’aventure',
+    followTitle: 'Suivez-moi',
     followLabel: 'Suivre Ma Voiture Aménagée',
     photoTerms: 'Conditions des photos',
     legal: 'Mentions légales',

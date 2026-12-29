@@ -17,6 +17,7 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getTranslation, listTranslations } from '@/backend/translations';
 import { ArticlePage, articleMetadata } from '@/components/articles/article-page';
+import { SheetsPage, sheetsMetadata } from '@/components/articles/sheets-page';
 import { VehiclesPage, vehiclesMetadata } from '@/components/articles/vehicles-page';
 import { DocumentsRoutePage, documentsRouteMetadata } from '@/components/documents/documents-page';
 import { ShowroomsPage, showroomsMetadata } from '@/components/showrooms/showrooms-page';
@@ -65,6 +66,7 @@ export async function generateMetadata({ params, searchParams }: Properties): Pr
   const page = await pageOf(params);
   if (!page) return { robots: { index: false } };
   if (page.kind === 'static') {
+    if (page.page === 'sheets') return sheetsMetadata(page.language);
     if (page.page === 'about') return aboutMetadata(page.language);
     if (page.page === 'contact') return contactMetadata(page.language);
     if (isAuthorTextPage(page.page)) return authorTextMetadata(page.language, page.page);
@@ -112,6 +114,7 @@ export default async function LanguagePage({ params, searchParams }: Properties)
   const page = await pageOf(params);
   if (!page) notFound();
   if (page.kind === 'static') {
+    if (page.page === 'sheets') return <SheetsPage language={page.language} />;
     if (page.page === 'about') return <AboutPage language={page.language} />;
     if (page.page === 'contact') return <ContactPage language={page.language} />;
     if (isAuthorTextPage(page.page))

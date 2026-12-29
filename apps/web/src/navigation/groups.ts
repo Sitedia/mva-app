@@ -4,7 +4,7 @@
  */
 import type { Language } from '@mva/shared';
 import { staticPathOf } from '@/languages/language-paths';
-import { contentLanguageOf, homePathOf } from '@/languages/languages';
+import { contentLanguageOf } from '@/languages/languages';
 import { messagesOf } from '@/messages/all';
 import { sectionPath } from './paths';
 
@@ -25,7 +25,7 @@ export function navigationEntries(
   const text = messagesOf(language).navigation;
   const content = contentLanguageOf(language);
   return [
-    { label: text.home, path: homePathOf(language) },
+    { label: text.home, path: staticPathOf(language, 'sheets') },
     { label: text.chat, path: staticPathOf(language, 'chat') },
     { label: text.vehicles, path: sectionPath(content, 'vehicles') },
     { label: text.travels, path: sectionPath(content, 'roadtrips') },

@@ -26,6 +26,7 @@ export const messages: Messages = {
     author: 'Cédric',
   },
   slugs: {
+    sheets: 'guias',
     about: 'sobre-mim',
     architect: 'arquiteto-ia',
     services: 'servicos',
@@ -120,18 +121,53 @@ export const messages: Messages = {
   },
   home: {
     heading: 'Viaje livremente com o seu carro',
-    introStart: 'Camperize o seu carro em',
-    introCount: (count: number) => `${count} ${count === 1 ? 'ficha' : 'fichas'}`,
-    introEnd:
-      ', para nele dormir com tranquilidade, cozinhar, ter luz e partir em road trip por França, sem caixa de adaptação.',
-    knowledgeStart: 'Este site contém',
-    afterConcepts: 'conceitos e',
-    afterTestimonies: 'testemunhos sobre road trips em carro camperizado.',
+    definition: {
+      start: 'Um ',
+      term: 'carro camperizado',
+      end: ' é um carro de todos os dias onde se pousa o necessário para dormir e viajar: um colchão, muitas vezes sobre uma ponte entre bancos (um suporte que preenche o vazio atrás dos bancos da frente), e alguns sacos.',
+      more: 'Seja um ludospace (um carro alto como o Berlingo), uma carrinha, um SUV ou um citadino, mantém o uso do dia a dia: não é nem uma furgoneta nem uma autocaravana.',
+    },
+    definitionLink: 'Descobrir os carros camperizados',
+    author:
+      'Para mim, o road trip é a liberdade, a reconexão com a natureza e o prazer de viajar sem pressa. Conto aqui as minhas saídas, o equipamento que levo e o que aprendo pelo caminho.',
+    authorLink: 'O meu percurso e a minha forma de viajar',
+    kits: {
+      title: 'A minha filosofia do «No-kit»',
+      intro:
+        'Viajo sem kit nem caixa, por simplicidade e gosto pelo minimalismo: um colchão sobre uma ponte entre bancos e alguns sacos bastam para dormir na horizontal. Num carro, um kit comprado tem muitas vezes três defeitos:',
+      drawbacks: [
+        {
+          name: 'O peso',
+          text: 'mais de 50 kg num kit em cada quatro, que é preciso levantar em cada instalação.',
+        },
+        { name: 'O preço', text: 'mais de 1 000 € num em cada dois kits.' },
+        {
+          name: 'O perigo',
+          text: 'alguns kits não são dobráveis, quando deviam ir arrumados em segurança na bagageira durante a condução.',
+        },
+      ],
+      choice:
+        'Viajar sem kit é a escolha que recomendo em primeiro lugar neste site: traz discrição e muita simplicidade num road trip.',
+      link: 'Avaliar o interesse das caixas',
+    },
+    sections: {
+      title: 'Comece a aventura!',
+      sheetsTitle: (count: number) => `${count} fichas práticas sem kit`,
+      vehiclesTitle: (count: number) => `${count} carros adaptáveis`,
+      roadtripsTitle: (count: number) => `${count} álbuns de fotos das saídas`,
+      sheets: 'Dormir, cozinhar, ter luz, partir, pela ordem do percurso.',
+      vehicles: 'O comprimento da cama e as dimensões, modelo a modelo.',
+      roadtrips: 'Os meus road trips, em imagens.',
+      gear: 'O que levo mesmo.',
+      documents: 'As lições e os testemunhos de viajantes.',
+    },
   },
   articles: {
     metaTitle: 'Guias práticos para camperizar o carro',
     description:
       'Todos os guias, alimentados por experiências reais: pernoita, cama, cozinha, energia e organização para dormir e viajar de carro.',
+    intro: (count: number) =>
+      `Camperize o seu carro em ${count} ${count === 1 ? 'ficha' : 'fichas'}, para nele dormir com tranquilidade, cozinhar, ter luz e partir em road trip por França, sem caixa de arrumação.`,
     stages: 'Etapas do percurso',
     all: 'Tudo',
     empty: 'Ainda não há artigos.',
@@ -657,7 +693,7 @@ export const messages: Messages = {
       'Chamo-me Cédric. Engenheiro de software, parto muitas vezes no meu carro camperizado pelo sul de França, para a montanha, o mar ou o campo.',
     blogTitle: 'Um blogue pessoal',
     blogText:
-      'Ma Voiture Aménagée é um blogue pessoal. Conto nele a minha forma de viajar e de dormir no carro, tal como a vivo no terreno. O que escrevo só me vincula a mim: são as minhas experiências, não regras.',
+      'Ma Voiture Aménagée é um blogue pessoal. Conto nele a minha forma de viajar e de dormir no carro, tal como a vivo na estrada. O que escrevo só me vincula a mim: são as minhas experiências, não regras.',
     philosophyTitle: 'A minha filosofia de road trip',
     philosophyText:
       'A minha filosofia de road trip resume-se em poucas palavras: o «No-kit», o minimalismo, a discrição e o respeito pela natureza. Levo pouco, não fixo nada no carro, mantenho-me discreto onde durmo e deixo cada lugar tal como o encontrei.',
@@ -691,7 +727,7 @@ export const messages: Messages = {
   },
   footer: {
     linksLabel: 'Informações sobre o site',
-    followTitle: 'Siga a aventura',
+    followTitle: 'Siga-me',
     followLabel: 'Seguir a Ma Voiture Aménagée',
     photoTerms: 'Condições das fotos',
     legal: 'Informações legais',

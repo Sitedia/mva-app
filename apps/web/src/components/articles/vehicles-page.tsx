@@ -8,18 +8,16 @@
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import type { Metadata } from 'next';
-import type { ArticleItem, ContentLanguage, ForeignLanguage } from '@mva/shared';
+import type { ContentLanguage } from '@mva/shared';
 import { vehicleFigureList } from '@/articles/vehicle-figures';
 import { groupsOfBrand, vehicleGroups, type VehicleGroup } from '@/articles/vehicle-groups';
-import { listAllArticles } from '@/backend/articles';
-import { listTranslations } from '@/backend/translations';
+import { listVehicleSheets, type VehicleSheet } from '@/articles/vehicle-sheets';
 import { listPhotos } from '@/backend/travels';
 import { articleCard } from '@/components/cards/card-items';
 import { ListPage } from '@/components/layout/list-page';
-import { translationPath } from '@/languages/language-paths';
 import { homePathOf } from '@/languages/languages';
 import { messagesOf } from '@/messages/all';
-import { articlePath, sectionPath } from '@/navigation/paths';
+import { sectionPath } from '@/navigation/paths';
 import { alternatesOf, contentPaths } from '@/seo/alternates';
 import { breadcrumbList } from '@/seo/breadcrumb-json-ld';
 import { openGraphOf, twitterOf } from '@/seo/open-graph';
@@ -30,8 +28,6 @@ import { LinkBehaviour } from '@/theme/theme';
 
 /** The brand of a filtered list, in its address (`/vehicules?marque=dacia`), the same in every language. */
 const BRAND_PARAMETER = 'marque';
-
-type Vehicle = { item: ArticleItem; href: string };
 
 export function vehiclesMetadata(language: ContentLanguage): Metadata {
   const { vehicles: text, site } = messagesOf(language);
@@ -54,24 +50,9 @@ export function vehiclesMetadata(language: ContentLanguage): Metadata {
 }
 
 /** The vehicle sheets of the language, by brand (SEO-09): the French guides, or the translated sheets (DEC-303). */
-async function vehicleGroupsOf(language: ContentLanguage): Promise<VehicleGroup<Vehicle>[]> {
+async function vehicleGroupsOf(language: ContentLanguage): Promise<VehicleGroup<VehicleSheet>[]> {
   const { site, vehicles: text } = messagesOf(language);
-  const vehicles = await (language === 'fr' ? frenchVehicles() : translatedVehicles(language));
-  return vehicleGroups(vehicles, site.locale, text.otherModels);
-}
-
-async function frenchVehicles(): Promise<Vehicle[]> {
-  const guides = await listAllArticles('guide');
-  return guides
-    .filter(item => item.contentType === 'vehicle')
-    .map(item => ({ item, href: articlePath(item.code) }));
-}
-
-async function translatedVehicles(language: ForeignLanguage): Promise<Vehicle[]> {
-  const sheets = await listTranslations(language);
-  return sheets
-    .filter(item => item.contentType === 'vehicle')
-    .map(item => ({ item, href: translationPath(language, item.code) }));
+  return vehicleGroups(await listVehicleSheets(language), site.locale, text.otherModels);
 }
 
 export async function VehiclesPage({
@@ -87,7 +68,7 @@ export async function VehiclesPage({
     listPhotos(true, language),
   ]);
   const photos = new Map(items.map(photo => [photo.name, photo]));
-  const cardOf = ({ item, href }: Vehicle) => {
+  const cardOf = ({ item, href }: VehicleSheet) => {
     const facts = vehicleFigureList(item.vehicle, text, site.locale);
     return {
       ...articleCard(item, { photo: item.photo ? photos.get(item.photo) : undefined, href }),
@@ -139,8 +120,8 @@ function BrandChips({
   path,
   text,
 }: {
-  groups: VehicleGroup<Vehicle>[];
-  shown: VehicleGroup<Vehicle>[];
+  groups: VehicleGroup<VehicleSheet>[];
+  shown: VehicleGroup<VehicleSheet>[];
   path: string;
   text: Messages['vehicles'];
 }) {
@@ -182,7 +163,11 @@ function BrandChips({
   );
 }
 
-function structuredData(vehicles: Vehicle[], siteUrl: string, language: ContentLanguage): object {
+function structuredData(
+  vehicles: VehicleSheet[],
+  siteUrl: string,
+  language: ContentLanguage,
+): object {
   const { vehicles: text, site } = messagesOf(language);
   const path = sectionPath(language, 'vehicles');
   return {

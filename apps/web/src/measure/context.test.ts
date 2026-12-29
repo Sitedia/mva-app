@@ -105,6 +105,7 @@ describe('deviceOf, browserOf, viewportStep (ANA-03)', () => {
 describe('pageTypeOf, productPlaceOf (ANA-03, ANA-04)', () => {
   it('reads the type of a page that declares none from its path', () => {
     expect(pageTypeOf('/')).toBe('home');
+    expect(pageTypeOf('/en')).toBe('home');
     expect(pageTypeOf('/road-trips')).toBe('list');
     expect(pageTypeOf('/qui-suis-je')).toBe('other');
   });

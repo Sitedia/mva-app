@@ -5,6 +5,7 @@
 import type { Language } from '@mva/shared';
 import type { Metadata } from 'next';
 import type { Stage } from '@/articles/stages';
+import { staticPathOf } from '@/languages/language-paths';
 import { homePathOf } from '@/languages/languages';
 import { messagesOf } from '@/messages/all';
 import { stagePath } from '@/navigation/paths';
@@ -30,7 +31,7 @@ export function stageMetadata(stage: Stage, language: Language): Metadata {
 
 export function StageStructuredData({ stage, language }: { stage: Stage; language: Language }) {
   const { siteUrl } = readSettings();
-  const { articles, site } = messagesOf(language);
+  const { articles, navigation, site } = messagesOf(language);
   const path = stagePath(stage.code, language);
   return (
     <JsonLd
@@ -47,6 +48,7 @@ export function StageStructuredData({ stage, language }: { stage: Stage; languag
           breadcrumbList(
             [
               { name: site.name, path: homePathOf(language) },
+              { name: navigation.home, path: staticPathOf(language, 'sheets') },
               { name: stage.name, path },
             ],
             siteUrl,

@@ -1,5 +1,5 @@
 /**
- * DEC-244, DEC-326: the stages of the path, filters of the home page in every language.
+ * DEC-244, DEC-326: the stages of the path, filters of its sheets in every language.
  */
 import { describe, expect, it } from 'vitest';
 import { stageFilters, stagesOf } from './stages';
@@ -26,14 +26,14 @@ describe('stageFilters', () => {
     expect(stageFilters(stages, stages[1], 'en')).toEqual({
       label: 'Stages of the journey',
       tabs: [
-        { label: 'All', href: '/en', current: false },
+        { label: 'All', href: '/en/guides', current: false },
         { label: 'Discover', href: '/en?etape=decouvrir', current: false },
         { label: 'Sleep', href: '/en?etape=dormir', current: true },
       ],
     });
     expect(stageFilters(stages, undefined, 'fr').tabs[0]).toEqual({
       label: 'Tout',
-      href: '/',
+      href: '/fiches-pratiques',
       current: true,
     });
   });

@@ -1,6 +1,6 @@
 /**
  * The page of a showroom of « Showrooms », `/tests-materiel/<code>` (SHOW-08 to SHOW-11, DEC-186, DEC-209), very simple:
- * its title, its short introduction, then one list, as the home page, without pagination nor titles of categories
+ * its title, its short introduction, then one list, as the sheets, without pagination nor titles of categories
  * (DEC-249): first its kits (the showroom of Amazon carries the one list of the gear of the author), each
  * card opening the list at its shop (counted as a list opened from a row, `selection-row`), then the articles and the
  * products of its sections in their order, each product card leading to the page of its test (SHOW-12, DEC-339). DEC-303: the same page in a full language, under `/<language>/gear/<code>`; its guides are the

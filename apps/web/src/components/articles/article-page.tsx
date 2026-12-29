@@ -248,7 +248,7 @@ function neighbourOf(
   return sheet && { href: pagePathOf(sheet.code, translation), label: sheet.title };
 }
 
-/** The list that a page belongs to: the cars for a model of car, else the sheets of the home page. */
+/** The list that a page belongs to: the cars for a model of car, else the numbered sheets. */
 function listOf(
   article: GetArticleAnswer,
   language: ContentLanguage | ForeignLanguage,
@@ -259,7 +259,7 @@ function listOf(
         href: sectionPath(contentLanguageOf(language), 'vehicles'),
         back: text.vehicles.back,
       }
-    : { href: homePathOf(language), back: text.article.back };
+    : { href: staticPathOf(language, 'sheets'), back: text.article.back };
 }
 
 /**
@@ -337,8 +337,11 @@ function structuredData(
       name: messages.vehicles.title,
       path: sectionPath(contentLanguageOf(language), 'vehicles'),
     });
-  } else if (!translation && article.stage && article.stageName) {
-    crumbs.push({ name: article.stageName, path: stagePath(article.stage) });
+  } else {
+    crumbs.push({ name: messages.navigation.home, path: staticPathOf(language, 'sheets') });
+    if (!translation && article.stage && article.stageName) {
+      crumbs.push({ name: article.stageName, path: stagePath(article.stage) });
+    }
   }
   crumbs.push({ name: article.title, path });
   return {

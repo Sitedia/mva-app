@@ -6,7 +6,7 @@ import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 import type { Metadata } from 'next';
 import { PageHead } from '@/components/layout/page-head';
-import { homePathOf } from '@/languages/languages';
+import { staticPathOf } from '@/languages/language-paths';
 import { requestLanguage, requestMessages } from '@/messages/request';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NotFound() {
   const messages = await requestMessages();
-  const home = homePathOf(await requestLanguage());
+  const sheets = staticPathOf(await requestLanguage(), 'sheets');
   return (
     <Container component="main">
       <Stack spacing={5} sx={{ maxWidth: 620, mx: 'auto', pt: 5 }}>
@@ -24,7 +24,7 @@ export default async function NotFound() {
           <p>{messages.errors.notFoundText}</p>
         </PageHead>
         <Stack direction="row" spacing={1.5} sx={{ flexWrap: 'wrap', justifyContent: 'center' }}>
-          <Button variant="contained" href={home}>
+          <Button variant="contained" href={sheets}>
             {messages.navigation.guides}
           </Button>
         </Stack>

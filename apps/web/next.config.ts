@@ -54,7 +54,7 @@ const RETURNED_PRODUCT_ADDRESSES = RETURNED_PRODUCTS.flatMap(code =>
 
 // DEC-242: the pages withdrawn, with the code 301 that the author asked for (the older rules answer 308).
 const WITHDRAWN_PAGES = [
-  { source: '/guides-pratiques', destination: '/' },
+  { source: '/guides-pratiques', destination: '/fiches-pratiques' },
   // DEC-309: the addresses still shown by the Search Console, before the generic rule of /actualites/:code.
   ...SEARCH_CONSOLE_REDIRECTS,
   // DEC-405: before the generic rule of /base-de-connaissances/:code.
@@ -113,14 +113,14 @@ const nextConfig: NextConfig = {
     // LIST-06, DEC-282: direct 301 rules for withdrawn guides come before the generic :code rules so former
     // /articles/<code> and /retours-experience/<code> URLs land on their final page in a single hop.
     return [
-      // DEC-242: the site centred on its guides, its vehicles, and its road trips. The list of the guides became the
-      // home page (the guides keep their address); the news, the galleries and the photos, the testimonies, and the
+      // DEC-242: the site centred on its guides, its vehicles, and its road trips. The list of the guides moved to
+      // `/fiches-pratiques` (DEC-436; the guides keep their address); the news, the galleries and the photos, the testimonies, and the
       // page of the outdoor activities left the site; each article withdrawn leads to its new page. Every address is
       // exact: no rule touches the showrooms /tests-materiel/amazon, /decathlon, and /dacia.
       ...WITHDRAWN_PAGES.map(redirection => ({ ...redirection, statusCode: 301 as const })),
-      { source: '/articles', destination: '/', permanent: true },
+      { source: '/articles', destination: '/fiches-pratiques', permanent: true },
       { source: '/articles/:code', destination: '/guides-pratiques/:code', permanent: true },
-      { source: '/retours-experience', destination: '/', permanent: true },
+      { source: '/retours-experience', destination: '/fiches-pratiques', permanent: true },
       {
         source: '/retours-experience/:code',
         destination: '/guides-pratiques/:code',
