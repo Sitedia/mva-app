@@ -143,7 +143,7 @@ export const messages: Messages = {
         { name: 'O preço', text: 'mais de 1 000 € num em cada dois kits.' },
         {
           name: 'O perigo',
-          text: 'se ficar no habitáculo para circular, torna-se um projétil num choque.',
+          text: 'alguns não são dobráveis, quando deviam ir arrumados em segurança na bagageira durante a condução.',
         },
       ],
       choice:

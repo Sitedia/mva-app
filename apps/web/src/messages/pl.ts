@@ -148,7 +148,7 @@ export const messages: Messages = {
         { name: 'Cena', text: 'ponad 1000 € za co drugi zestaw.' },
         {
           name: 'Niebezpieczeństwo',
-          text: 'zostawiony w kabinie na czas jazdy, przy zderzeniu staje się pociskiem.',
+          text: 'niektórych nie da się złożyć, a na czas jazdy powinny być bezpiecznie schowane w bagażniku.',
         },
       ],
       choice:

@@ -143,7 +143,7 @@ export const messages: Messages = {
         { name: 'Sein Preis', text: 'mehr als 1.000 € bei jedem zweiten Set.' },
         {
           name: 'Seine Gefahr',
-          text: 'Bleibt es beim Fahren im Innenraum, wird es bei einem Aufprall zum Geschoss.',
+          text: 'Manche lassen sich nicht zusammenklappen, obwohl sie während der Fahrt sicher im Kofferraum verstaut sein sollten.',
         },
       ],
       choice:

@@ -142,7 +142,7 @@ export const messages: Messages = {
         { name: 'Il prezzo', text: 'più di 1.000 € per un kit su due.' },
         {
           name: 'Il pericolo',
-          text: "rimasto nell'abitacolo durante la marcia, diventa un proiettile in caso di urto.",
+          text: 'alcuni non sono pieghevoli, mentre dovrebbero essere riposti in sicurezza nel bagagliaio durante la guida.',
         },
       ],
       choice:

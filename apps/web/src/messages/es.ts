@@ -143,7 +143,7 @@ export const messages: Messages = {
         { name: 'Su precio', text: 'más de 1000 € en uno de cada dos kits.' },
         {
           name: 'Su peligro',
-          text: 'si se queda en el habitáculo para circular, se convierte en un proyectil en un choque.',
+          text: 'algunos no son plegables, cuando deberían ir guardados de forma segura en el maletero para circular.',
         },
       ],
       choice:

@@ -143,7 +143,7 @@ export const messages: Messages = {
         { name: 'Zijn prijs', text: 'meer dan € 1.000 bij de helft van de kits.' },
         {
           name: 'Zijn gevaar',
-          text: 'blijft hij tijdens het rijden in de binnenruimte staan, dan wordt hij bij een botsing een projectiel.',
+          text: 'sommige zijn niet opvouwbaar, terwijl ze tijdens het rijden veilig in de kofferbak opgeborgen zouden moeten zijn.',
         },
       ],
       choice:

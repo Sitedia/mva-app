@@ -142,7 +142,7 @@ export const messages: Messages = {
         { name: 'Its price', text: 'more than €1,000 for one kit in two.' },
         {
           name: 'Its danger',
-          text: 'left in the passenger compartment while driving, it becomes a projectile in a collision.',
+          text: "some don't fold, although they should be stowed safely in the boot for driving.",
         },
       ],
       choice:

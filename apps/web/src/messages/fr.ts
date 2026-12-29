@@ -159,7 +159,7 @@ export const messages = {
         { name: 'Son prix', text: 'plus de 1 000 € pour un kit sur deux.' },
         {
           name: 'Son danger',
-          text: "resté dans l'habitacle pour rouler, il devient un projectile lors d'un choc.",
+          text: "certains ne sont pas pliables, alors qu'ils devraient être rangés en sécurité dans le coffre pour rouler.",
         },
       ],
       choice:
