@@ -9,7 +9,7 @@ function vehicle(title: string, brand: string | null) {
 }
 
 describe('vehicleGroups', () => {
-  it('SEO-09: groups the sheets by brand, in alphabetical order, each brand by title', () => {
+  it('SEO-09: groups the sheets by brand, in alphabetical order, each brand by model', () => {
     const groups = vehicleGroups(
       [
         vehicle('Renault Kangoo 3', 'Renault'),
@@ -28,6 +28,26 @@ describe('vehicleGroups', () => {
     expect(groups[1]?.vehicles.map(({ item }) => item.title)).toEqual([
       'Dacia Duster 3',
       'Dacia Jogger',
+    ]);
+  });
+
+  it('DEC-430: sorts a brand by model, whatever the first words of the title', () => {
+    const titles = [
+      'Matelas pour Renault Kangoo 3 aménagé',
+      'Dormir dans une Renault Twingo 3 aménagée',
+      'Matelas pour Renault Captur 2 aménagé',
+      'Dormir dans une Renault Clio 5 aménagée',
+    ];
+    const [renault] = vehicleGroups(
+      titles.map(title => vehicle(title, 'Renault')),
+      'fr-FR',
+      'Autres modèles',
+    );
+    expect(renault?.vehicles.map(({ item }) => item.title)).toEqual([
+      'Matelas pour Renault Captur 2 aménagé',
+      'Dormir dans une Renault Clio 5 aménagée',
+      'Matelas pour Renault Kangoo 3 aménagé',
+      'Dormir dans une Renault Twingo 3 aménagée',
     ]);
   });
 

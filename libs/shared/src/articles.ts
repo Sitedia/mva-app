@@ -220,6 +220,8 @@ const layoutCheck = z.strictObject({
   minimum: z.number().min(0).max(10).nullable(),
   /** DEC-419: who measured this very value; none on a sheet published before. */
   sources: z.array(sizeSource).max(20).default([]),
+  /** DEC-429: what the folded backrest of the passenger seat bears, in kilograms, when it bears less than an adult. */
+  load: z.number().int().min(1).max(500).nullable().default(null),
 });
 export type LayoutCheck = z.infer<typeof layoutCheck>;
 

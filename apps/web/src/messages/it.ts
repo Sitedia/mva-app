@@ -231,7 +231,32 @@ export const messages: Messages = {
         kit: 'Il kit con il suo materasso',
         'kit-maison': 'Il legno, la ferramenta e il materasso',
       },
-      tooTight: 'Troppo stretto',
+      /** DEC-429: the beds that were studied and set aside. */
+      discouraged: {
+        title: 'Configurazioni non consigliate',
+        rear: 'Dietro, per una o due persone',
+        open: 'Perché?',
+        ceiling: {
+          short: (size: string) => `Tetto troppo basso: ${size} sopra il materasso`,
+          why: (size: string, least: string) =>
+            `Servono almeno ${least} tra il materasso e il tetto per girarsi e sistemarsi. Qui, con un materasso sottile di 5 cm, restano ${size}.`,
+        },
+        seat: {
+          short: (weight: string) => `Sedile del passeggero limitato a ${weight}`,
+          why: (weight: string) =>
+            `Secondo il manuale, lo schienale del sedile del passeggero, ribaltato in avanti, regge al massimo ${weight}: meno del peso di un adulto. Sdraiarcisi sopra può danneggiare l’auto.`,
+        },
+        length: {
+          short: (size: string) => `Letto troppo corto: ${size}`,
+          why: (size: string, least: string) =>
+            `Servono almeno ${least} per sdraiarsi, anche rannicchiati. Qui il letto misura ${size}.`,
+        },
+        seeOthers: 'Le configurazioni mostrate più in alto sono più adatte.',
+        noOther:
+          'Non consigliamo nessun letto in quest’auto. Sdraiati dentro per farti la tua idea.',
+      },
+      weight: (kilograms: number) => `${kilograms} kg`,
+      atMost: (kilograms: number) => `al massimo ${kilograms} kg`,
       tallest: (size: string) => `Statura max: ${size}`,
       anySize: 'Tutte le stature',
       about: size => `circa ${size}`,

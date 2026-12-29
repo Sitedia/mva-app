@@ -1,7 +1,7 @@
 /**
  * DEC-419: the beds of a vehicle sheet, a card each, its drawing in volume and the tallest person it takes. A card opens a
  * drawer: how the bed is made, the three views of the author's board, then its own sizes, and nothing after. The warnings are
- * under the cards, once for all.
+ * under the cards, once for all. DEC-429: under them, the beds that aren't recommended, each with a sign and its reason.
  */
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
@@ -11,6 +11,7 @@ import type { Language } from '@mva/shared';
 import {
   FRAMES,
   carDrawingPath,
+  discouragedWords,
   drawnLayoutOf,
   layoutAdvantages,
   layoutAnswer,
@@ -21,7 +22,7 @@ import {
   sharedDrawingPath,
   type View,
 } from '@/articles/bed-layouts';
-import { isFitting, isIdea, type ShownLayout } from '@/articles/shown-layouts';
+import { isIdea, type DiscouragedLayout, type ShownLayout } from '@/articles/shown-layouts';
 import { DrawerCard } from '@/components/layout/drawer-card';
 import { Icon } from '@/components/layout/icon';
 import type { Messages } from '@/messages/fr';
@@ -58,6 +59,88 @@ export function BedLayouts({ layouts, ...sheet }: Sheet & { layouts: ShownLayout
   );
 }
 
+type Discouraged = Sheet & { bed: DiscouragedLayout; hasOther: boolean };
+
+export function DiscouragedLayouts({
+  layouts,
+  hasOther,
+  ...sheet
+}: Sheet & { layouts: DiscouragedLayout[]; hasOther: boolean }) {
+  const text = sheet.messages.vehicleSizes.layouts;
+  return (
+    <Stack spacing={2} data-mva-section="non-recommandees">
+      <h2>{text.discouraged.title}</h2>
+      <Box sx={gridSx}>
+        {layouts.map(bed => (
+          <DrawerCard
+            key={bed.index}
+            name={`lit-${bed.index + 1}`}
+            title={discouragedWords(bed, { hasOther, messages: sheet.messages }).name}
+            closeLabel={text.close}
+            card={<DiscouragedFace bed={bed} hasOther={hasOther} {...sheet} />}
+          >
+            <DiscouragedDetails bed={bed} hasOther={hasOther} {...sheet} />
+          </DrawerCard>
+        ))}
+      </Box>
+    </Stack>
+  );
+}
+
+function DiscouragedFace({ bed, hasOther, ...sheet }: Discouraged) {
+  const words = discouragedWords(bed, { hasOther, messages: sheet.messages });
+  return (
+    <Stack component="span" spacing={1.5}>
+      <Box component="span" sx={{ position: 'relative', display: 'block' }}>
+        <Drawing view="volume" {...bed} {...sheet} />
+        <NotRecommendedSign />
+      </Box>
+      <Box component="span" sx={{ fontWeight: 500, fontSize: 17, lineHeight: 1.35 }}>
+        {words.name}
+      </Box>
+      <Box component="span" sx={{ fontSize: 15, color: 'text.secondary' }}>
+        {words.short}
+      </Box>
+      <Box component="span" sx={{ ...openSx, alignSelf: 'flex-end' }}>
+        {sheet.messages.vehicleSizes.layouts.discouraged.open}
+      </Box>
+    </Stack>
+  );
+}
+
+function DiscouragedDetails({ bed, hasOther, ...sheet }: Discouraged) {
+  const { messages } = sheet;
+  const words = discouragedWords(bed, { hasOther, messages });
+  const sizes = orderedChecks(bed.layout).filter(
+    ({ value, load }) => value !== null || load !== null,
+  );
+  return (
+    <Stack spacing={2} data-mva-layout={bed.layout.status}>
+      <Box sx={{ fontSize: 18, fontWeight: 500 }}>{words.name}</Box>
+      <Box sx={{ position: 'relative', maxWidth: 420 }}>
+        <Drawing view="volume" {...bed} {...sheet} />
+        <NotRecommendedSign />
+      </Box>
+      <p>
+        <strong>{words.short}.</strong> {words.why}
+      </p>
+      <p>{words.instead}</p>
+      <BedSizes sizes={sizes} messages={messages} />
+    </Stack>
+  );
+}
+
+/** The sign of the road that forbids to park, over a corner of the drawing, whose colors stay (the author, 2026-12-29). */
+function NotRecommendedSign() {
+  return (
+    <Box component="svg" viewBox="0 0 48 48" aria-hidden sx={signSx}>
+      <circle cx="24" cy="24" r="23" fill="#ffffff" />
+      <circle cx="24" cy="24" r="18.5" fill="#2563b0" stroke="#d3242b" strokeWidth="6" />
+      <path d="M11.5 11.5l25 25" stroke="#d3242b" strokeWidth="6" />
+    </Box>
+  );
+}
+
 /** Inside a button: only `span`s. The words at its foot look like a button, so that the card shows it opens. */
 function CardFace(properties: LayoutProperties) {
   const { layout, messages } = properties;
@@ -88,7 +171,7 @@ function CardFace(properties: LayoutProperties) {
             component="span"
             size="small"
             label={answer}
-            {...(isFitting(layout) && !isTrail && { icon: <Icon name="person" size={16} /> })}
+            {...(!isTrail && { icon: <Icon name="person" size={16} /> })}
           />
         )}
         <Box component="span" sx={{ ...openSx, ml: 'auto' }}>
@@ -177,11 +260,12 @@ function Drawing({
       width={FRAMES[view].width}
       height={FRAMES[view].height}
       loading="lazy"
-      sx={isFitting(layout) ? imageSx : { ...imageSx, filter: 'grayscale(1)', opacity: 0.55 }}
+      sx={imageSx}
     />
   );
 }
 
+const signSx = { position: 'absolute', top: 8, right: 8, width: 52, height: 52 } as const;
 const gridSx = {
   display: 'grid',
   gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },

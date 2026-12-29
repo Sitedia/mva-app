@@ -12,7 +12,7 @@ import TableCell from '@mui/material/TableCell';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import type { Language, VehicleSizes as Sizes } from '@mva/shared';
-import { isFitting, isIdea, shownLayouts } from '@/articles/shown-layouts';
+import { discouragedLayouts, isIdea, shownLayouts } from '@/articles/shown-layouts';
 import {
   blocksOf,
   cellNotes,
@@ -23,7 +23,7 @@ import {
   type SizeLine,
 } from '@/articles/vehicle-sizes';
 import type { Messages } from '@/messages/fr';
-import { BedLayouts } from './bed-layouts';
+import { BedLayouts, DiscouragedLayouts } from './bed-layouts';
 import { sizesTableSx } from './sizes-table-style';
 
 type Properties = {
@@ -38,23 +38,21 @@ type Properties = {
 export function VehicleSizes({ sizes, name, code, language, messages }: Properties) {
   const text = messages.vehicleSizes;
   const layouts = shownLayouts(blocksOf(sizes).layouts);
+  const discouraged = discouragedLayouts(blocksOf(sizes).layouts);
+  const sheet = { code, car: name, language, messages };
   const lines = sizeLines(sizes, { text, car: name });
   const sources = sourcesOf(lines);
   return (
     <Box component="aside" data-mva-section="cotes" sx={boxSx}>
-      {layouts.length === 0 ? (
+      {layouts.length > 0 && <BedLayouts layouts={layouts} {...sheet} />}
+      {layouts.length === 0 && discouraged.length === 0 && (
         <Stack spacing={2}>
           <h2>{text.layouts.title}</h2>
           <Alert severity="info">{text.layouts.none}</Alert>
         </Stack>
-      ) : (
-        <BedLayouts
-          layouts={layouts}
-          code={code}
-          car={name}
-          language={language}
-          messages={messages}
-        />
+      )}
+      {discouraged.length > 0 && (
+        <DiscouragedLayouts layouts={discouraged} hasOther={layouts.length > 0} {...sheet} />
       )}
       {lines.length > 0 && (
         <Stack spacing={1}>
@@ -63,9 +61,7 @@ export function VehicleSizes({ sizes, name, code, language, messages }: Properti
           {sources.length > 0 && <Box sx={noteSx}>{sourcesText(sources, text)}</Box>}
         </Stack>
       )}
-      {layouts.every(({ layout }) => !isFitting(layout) || isIdea(layout)) && (
-        <MeasureGuide text={text} />
-      )}
+      {layouts.every(({ layout }) => isIdea(layout)) && <MeasureGuide text={text} />}
     </Box>
   );
 }

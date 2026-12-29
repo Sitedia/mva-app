@@ -1,5 +1,5 @@
 /** DEC-415, DEC-419: which layouts of the bed a vehicle sheet shows. Plain functions, without the DOM. */
-import type { StandardLayout } from '@mva/shared';
+import type { LayoutCheck, StandardLayout } from '@mva/shared';
 
 export function isFitting({ status }: StandardLayout): boolean {
   return status === 'possible' || status === 'juste';
@@ -16,13 +16,49 @@ export type ShownLayout = { layout: StandardLayout; index: number };
 const isForTwo = ({ layout }: ShownLayout): boolean => layout.layout === 'deux-places-arriere';
 
 /**
- * DEC-419: only the beds that fit, those for one person first, the most frequent case; without any, the ones that are too
- * tight, which say why the car isn't one to sleep in.
+ * DEC-419: only the beds that fit, those for one person first, the most frequent case.
  */
 export function shownLayouts(layouts: StandardLayout[]): ShownLayout[] {
-  const ranked = layouts.map((layout, index) => ({ layout, index }));
-  const fitting = ranked.filter(({ layout }) => isFitting(layout));
-  const shown =
-    fitting.length > 0 ? fitting : ranked.filter(({ layout }) => layout.status === 'impossible');
-  return shown.toSorted((first, second) => Number(isForTwo(first)) - Number(isForTwo(second)));
+  return layouts
+    .map((layout, index) => ({ layout, index }))
+    .filter(({ layout }) => isFitting(layout))
+    .toSorted((first, second) => Number(isForTwo(first)) - Number(isForTwo(second)));
+}
+
+/** Why a bed isn't recommended: always a size, or a limit of the manual; never a missing measure. */
+export type Reason = LayoutCheck & { criterion: 'length' | 'headroom' | 'seat' };
+
+export function reasonOf({ status, checks }: StandardLayout): Reason | undefined {
+  return status === 'impossible' ? checks.find(check => isReason(check)) : undefined;
+}
+
+function isReason(check: LayoutCheck): check is Reason {
+  const { status, criterion, value, load } = check;
+  if (status !== 'impossible') return false;
+  return criterion === 'seat'
+    ? load !== null
+    : (criterion === 'length' || criterion === 'headroom') && value !== null;
+}
+
+export type DiscouragedLayout = ShownLayout & { reason: Reason; isWholeRear: boolean };
+
+/**
+ * DEC-429: the beds that were studied and set aside, one per reason: in the back, one place and two that fail for the same
+ * reason are one card.
+ */
+export function discouragedLayouts(layouts: StandardLayout[]): DiscouragedLayout[] {
+  const found = layouts.flatMap((layout, index) => {
+    const reason = reasonOf(layout);
+    return reason ? { layout, index, reason } : [];
+  });
+  const isSame = (first: (typeof found)[number], second: (typeof found)[number]) =>
+    first.reason.criterion === second.reason.criterion;
+  return found
+    .filter((item, rank) => found.findIndex(other => isSame(other, item)) === rank)
+    .map(item => ({
+      ...item,
+      isWholeRear:
+        isForTwo(item) &&
+        found.some(other => isSame(other, item) && other.layout.layout === 'une-place-arriere'),
+    }));
 }

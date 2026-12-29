@@ -228,7 +228,31 @@ export const messages: Messages = {
         kit: 'The kit with its mattress',
         'kit-maison': 'The wood, the hardware, and the mattress',
       },
-      tooTight: 'Too tight',
+      /** DEC-429: the beds that were studied and set aside. */
+      discouraged: {
+        title: 'Configurations we don’t recommend',
+        rear: 'In the back, for one or two people',
+        open: 'Why?',
+        ceiling: {
+          short: (size: string) => `Ceiling too low: ${size} above the mattress`,
+          why: (size: string, least: string) =>
+            `You need at least ${least} between the top of the mattress and the ceiling to turn over and settle in. Here, with a thin 5 cm mattress, ${size} is left.`,
+        },
+        seat: {
+          short: (weight: string) => `Passenger seat limited to ${weight}`,
+          why: (weight: string) =>
+            `According to the owner’s manual, the backrest of the passenger seat, folded forward, bears ${weight} at most: less than the weight of an adult. Lying on it can damage the car.`,
+        },
+        length: {
+          short: (size: string) => `Bed too short: ${size}`,
+          why: (size: string, least: string) =>
+            `You need at least ${least} to lie down, even curled up. Here, the bed is ${size} long.`,
+        },
+        seeOthers: 'The configurations shown above suit this car better.',
+        noOther: 'We don’t recommend any bed in this car. Lie down in it to make up your own mind.',
+      },
+      weight: (kilograms: number) => `${kilograms} kg`,
+      atMost: (kilograms: number) => `${kilograms} kg at most`,
       tallest: (size: string) => `Max height: ${size}`,
       anySize: 'Any height',
       about: size => `about ${size}`,

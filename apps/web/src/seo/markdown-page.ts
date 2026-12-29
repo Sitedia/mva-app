@@ -26,13 +26,14 @@ import { AFFILIATE_RELATION, relationOf } from '@/articles/shops';
 import { numberedTitle } from '@/articles/sheets';
 import {
   checkText,
+  discouragedWords,
   layoutAnswer,
   layoutBudget,
   layoutName,
   orderedChecks,
   withBedSafety,
 } from '@/articles/bed-layouts';
-import { isFitting, shownLayouts } from '@/articles/shown-layouts';
+import { discouragedLayouts, shownLayouts } from '@/articles/shown-layouts';
 import {
   blocksOf,
   cellNotes,
@@ -313,7 +314,17 @@ function sizesTable(sizes: VehicleSizes, car: string, messages: Messages): strin
     const answer = [`**${layoutName(layout, messages)}**`, ...facts].filter(Boolean).join('. ');
     return [answer, checks].filter(Boolean).join('\n\n');
   });
-  const intro = `**${text.layouts.title}**${beds.length > 0 ? '' : `\n\n${text.layouts.none}`}`;
+  const discouraged = discouragedLayouts(blocksOf(sizes).layouts).map(bed => {
+    const words = discouragedWords(bed, { hasOther: beds.length > 0, messages });
+    return `**${words.name}**. ${words.short}. ${words.why} ${words.instead}`;
+  });
+  const isEmpty = beds.length === 0 && discouraged.length === 0;
+  const intro = [
+    (beds.length > 0 || isEmpty) && `**${text.layouts.title}**`,
+    isEmpty && text.layouts.none,
+  ];
+  const warned =
+    discouraged.length > 0 ? [`**${text.layouts.discouraged.title}**`, ...discouraged] : [];
   const lines = sizeLines(sizes, { text, car });
   const sources = sourcesOf(lines);
   const table = lines.length > 0 && [
@@ -323,10 +334,8 @@ function sizesTable(sizes: VehicleSizes, car: string, messages: Messages): strin
   ];
   const steps = text.measureSteps.map((step, index) => `${index + 1}. ${step}`).join('\n');
   // DEC-419: only for a car whose sheet shows no bed that fits.
-  const guide = layouts.some(({ layout }) => isFitting(layout))
-    ? []
-    : [`**${text.measureTitle}**`, text.measureIntro, steps];
-  return [intro, ...beds, ...(table || []), ...guide].filter(Boolean).join('\n\n');
+  const guide = layouts.length > 0 ? [] : [`**${text.measureTitle}**`, text.measureIntro, steps];
+  return [...intro, ...beds, ...warned, ...(table || []), ...guide].filter(Boolean).join('\n\n');
 }
 
 function markdownTable(lines: SizeLine[], messages: Messages): string {

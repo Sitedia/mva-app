@@ -8,6 +8,7 @@ import {
   bedDrawingPaths,
   carDrawing,
   checkText,
+  discouragedWords,
   drawnLayoutOf,
   layoutAdvantages,
   layoutAnswer,
@@ -24,7 +25,7 @@ import { DRAWN_LAYOUTS } from './bed-scene';
 import { WARNING } from './bed-svg';
 import { sideView, topView } from './bed-views';
 import { volumeView } from './bed-volume';
-import { shownLayouts } from './shown-layouts';
+import { discouragedLayouts, shownLayouts } from './shown-layouts';
 
 const check = (fields: Partial<LayoutCheck>): LayoutCheck => ({
   criterion: 'length',
@@ -34,6 +35,7 @@ const check = (fields: Partial<LayoutCheck>): LayoutCheck => ({
   versions: [],
   minimum: null,
   sources: [],
+  load: null,
   ...fields,
 });
 const layout = (fields: Partial<StandardLayout> = {}): StandardLayout => ({
@@ -137,19 +139,49 @@ describe('the words of a layout (DEC-415)', () => {
     expect(layoutAnswer(layout(), messages)).toBe('Taille max : 1,75 m');
     const long = check({ value: 2.41 });
     expect(layoutAnswer(layout({ checks: [long] }), messages)).toBe('Toutes les tailles');
-    expect(layoutAnswer(layout({ status: 'impossible' }), messages)).toBe(
-      messages.vehicleSizes.layouts.tooTight,
-    );
   });
 
-  it('are shown for the beds that fit only, or for the tight ones without any (DEC-419)', () => {
+  it('are shown for the beds that fit only (DEC-419)', () => {
     const tight = layout({ status: 'impossible' });
     const unknown = layout({ status: 'a-verifier' });
     expect(ranks([unknown, layout(), tight])).toEqual([1]);
-    expect(ranks([unknown, tight])).toEqual([1]);
+    expect(ranks([unknown, tight])).toEqual([]);
     expect(ranks([unknown])).toEqual([]);
     const alone = layout({ layout: 'une-place-arriere' });
     expect(ranks([layout(), layout({ variant: 'pack' }), alone])).toEqual([2, 0, 1]);
+  });
+
+  it('say why a bed is not recommended, one card per reason (DEC-429)', () => {
+    const fails = (fields: Partial<LayoutCheck>) => [check({ status: 'impossible', ...fields })];
+    const low = fails({ criterion: 'headroom', value: 0.61, minimum: 0.65 });
+    const beds = discouragedLayouts([
+      layout(),
+      layout({ status: 'impossible', checks: low }),
+      layout({ layout: 'une-place-arriere', status: 'impossible', checks: low }),
+      layout({
+        layout: 'une-place-passager',
+        status: 'impossible',
+        checks: fails({ criterion: 'seat', load: 30 }),
+      }),
+      layout({ status: 'impossible', checks: fails({ criterion: 'bench', note: 'monobloc' }) }),
+      layout({ status: 'a-verifier', checks: [check({ status: 'a-verifier' })] }),
+    ]);
+    expect(beds.map(({ index }) => index)).toEqual([1, 3]);
+    const [ceiling, seat] = beds.map(bed => discouragedWords(bed, { hasOther: true, messages }));
+    expect(ceiling?.name).toBe('À l’arrière, pour une ou deux personnes');
+    expect(ceiling?.short).toBe('Plafond trop bas : environ 0,56 m au-dessus du matelas');
+    expect(ceiling?.why).toContain('au moins 0,60 m');
+    expect(seat?.short).toBe('Siège passager limité à 30 kg');
+    expect(textOf({ criterion: 'seat', load: 30 })).toBe('Siège passager : 30 kg au plus');
+    const short = discouragedLayouts([
+      layout({
+        status: 'impossible',
+        checks: fails({ value: 1.35, note: 'estimee', minimum: 1.5 }),
+      }),
+    ]);
+    expect(short.map(bed => discouragedWords(bed, { hasOther: false, messages }).short)).toEqual([
+      'Lit trop court : environ 1,35 m',
+    ]);
   });
 
   it('measure a bed in the same order on every sheet', () => {
