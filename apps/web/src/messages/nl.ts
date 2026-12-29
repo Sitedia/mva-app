@@ -132,7 +132,7 @@ export const messages: Messages = {
       'Voor mij is een roadtrip vrijheid, weer contact met de natuur en het plezier om de tijd te nemen. Hier vertel ik over mijn tochten, de uitrusting die ik meeneem en wat ik onderweg leer.',
     authorLink: 'Mijn verhaal en mijn manier van reizen',
     kits: {
-      title: 'Waarom kits vermijden?',
+      title: 'Mijn ‘No-kit’-filosofie',
       intro:
         'Ik reis zonder kit en zonder kist, uit eenvoud en liefde voor minimalisme: een matras op een brug tussen de stoelen en een paar tassen zijn genoeg om vlak te slapen. In een auto heeft een kit uit de handel drie nadelen:',
       drawbacks: [
@@ -151,7 +151,7 @@ export const messages: Messages = {
       link: 'Het nut van kisten afwegen',
     },
     sections: {
-      title: 'Begin het avontuur',
+      title: 'Begin het avontuur!',
       sheets: (count: number) =>
         `Slapen, koken, licht hebben, vertrekken: ${count} fiches, in de volgorde van het traject.`,
       vehicles: 'De lengte van het bed en de afmetingen, model per model.',

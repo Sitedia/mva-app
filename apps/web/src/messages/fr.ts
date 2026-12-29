@@ -148,7 +148,7 @@ export const messages = {
     authorLink: 'Mon parcours et ma façon de voyager',
     // Its figures are those of the sheet on the storage boxes: they change together.
     kits: {
-      title: 'Pourquoi éviter les kits ?',
+      title: 'Ma philosophie du «\u{A0}No-kit\u{A0}»',
       intro:
         'Je voyage sans kit ni caisson, par simplicité et par goût du minimalisme : un matelas sur un pont de siège et quelques sacs suffisent pour dormir à plat. Dans une voiture, un kit du commerce a trois défauts :',
       drawbacks: [
@@ -167,7 +167,7 @@ export const messages = {
       link: "Peser l'intérêt des caissons",
     },
     sections: {
-      title: "Commencez l'aventure",
+      title: "Commencez l'aventure\u{A0}!",
       sheets: (count: number) =>
         `Dormir, cuisiner, s'éclairer, partir : ${count} fiches, dans l'ordre du chemin.`,
       vehicles: 'La longueur du lit et les dimensions, modèle par modèle.',

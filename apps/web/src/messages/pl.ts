@@ -137,7 +137,7 @@ export const messages: Messages = {
       'Road trip to dla mnie wolność, powrót do natury i przyjemność podróżowania bez pośpiechu. Opowiadam tu o moich wyprawach, o sprzęcie, który zabieram, i o tym, czego uczę się po drodze.',
     authorLink: 'Moja droga i mój sposób podróżowania',
     kits: {
-      title: 'Dlaczego unikać zestawów?',
+      title: 'Moja filozofia „No-kit”',
       intro:
         'Podróżuję bez zestawu i bez skrzyni, z prostoty i zamiłowania do minimalizmu: materac na mostku między siedzeniami i kilka toreb wystarczą, by spać na płasko. W samochodzie zestaw ze sklepu ma trzy wady:',
       drawbacks: [
@@ -156,7 +156,7 @@ export const messages: Messages = {
       link: 'Rozważ, czy warto mieć skrzynie',
     },
     sections: {
-      title: 'Rozpocznij przygodę',
+      title: 'Rozpocznij przygodę!',
       sheets: (count: number) =>
         `Spanie, gotowanie, światło, wyjazd: ${count} ${plural(count, 'poradnik', 'poradniki', 'poradników')}, w kolejności ścieżki.`,
       vehicles: 'Długość łóżka i wymiary, model po modelu.',

@@ -132,7 +132,7 @@ export const messages: Messages = {
       'Para mí, el road trip es libertad, reconexión con la naturaleza y el placer de tomarme mi tiempo. Aquí cuento mis salidas, el equipo que llevo y lo que aprendo por el camino.',
     authorLink: 'Mi trayectoria y mi forma de viajar',
     kits: {
-      title: '¿Por qué evitar los kits?',
+      title: 'Mi filosofía del «No-kit»',
       intro:
         'Viajo sin kit ni cajón, por sencillez y por gusto por el minimalismo: un colchón sobre un puente de asientos y unas cuantas bolsas bastan para dormir en horizontal. En un coche, un kit de tienda tiene tres defectos:',
       drawbacks: [
@@ -151,7 +151,7 @@ export const messages: Messages = {
       link: 'Valorar los cajones',
     },
     sections: {
-      title: 'Empieza la aventura',
+      title: '¡Empieza la aventura!',
       sheets: (count: number) =>
         `Dormir, cocinar, tener luz, salir: ${count} fichas, en el orden del recorrido.`,
       vehicles: 'La longitud de la cama y las dimensiones, modelo a modelo.',

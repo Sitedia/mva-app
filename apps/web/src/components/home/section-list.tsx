@@ -50,7 +50,7 @@ const photoSx = {
   minWidth: 0,
   width: PHOTO_SIZE,
   height: PHOTO_SIZE,
-  borderRadius: 1,
+  borderRadius: '8px',
   overflow: 'hidden',
   bgcolor: 'background.fill',
   '& img': { display: 'block', width: '100%', height: '100%', objectFit: 'cover' },

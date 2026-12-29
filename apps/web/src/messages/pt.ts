@@ -132,7 +132,7 @@ export const messages: Messages = {
       'Para mim, o road trip é a liberdade, a reconexão com a natureza e o prazer de viajar sem pressa. Conto aqui as minhas saídas, o equipamento que levo e o que aprendo pelo caminho.',
     authorLink: 'O meu percurso e a minha forma de viajar',
     kits: {
-      title: 'Porquê evitar os kits?',
+      title: 'A minha filosofia do «No-kit»',
       intro:
         'Viajo sem kit nem caixa, por simplicidade e gosto pelo minimalismo: um colchão sobre uma ponte entre bancos e alguns sacos bastam para dormir na horizontal. Num carro, um kit comprado tem três defeitos:',
       drawbacks: [
@@ -151,7 +151,7 @@ export const messages: Messages = {
       link: 'Pesar o interesse das caixas',
     },
     sections: {
-      title: 'Comece a aventura',
+      title: 'Comece a aventura!',
       sheets: (count: number) =>
         `Dormir, cozinhar, ter luz, partir: ${count} ${count === 1 ? 'ficha' : 'fichas'}, pela ordem do percurso.`,
       vehicles: 'O comprimento da cama e as dimensões, modelo a modelo.',

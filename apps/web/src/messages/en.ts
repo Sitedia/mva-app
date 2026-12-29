@@ -131,7 +131,7 @@ export const messages: Messages = {
       'To me, a road trip means freedom, reconnecting with nature and the pleasure of taking my time. Here I write about my trips, the gear I take and what I learn along the way.',
     authorLink: 'My story and my way of travelling',
     kits: {
-      title: 'Why avoid kits?',
+      title: 'My “No-kit” philosophy',
       intro:
         'I travel without a kit or a storage box, for simplicity and a taste for minimalism: a mattress on a seat bridge and a few bags are enough to sleep flat. In a car, a shop-bought kit has three drawbacks:',
       drawbacks: [
@@ -150,7 +150,7 @@ export const messages: Messages = {
       link: 'Weigh up storage boxes',
     },
     sections: {
-      title: 'Start the adventure',
+      title: 'Start the adventure!',
       sheets: (count: number) =>
         `Sleeping, cooking, lighting, setting off: ${count} guides, in the order of the journey.`,
       vehicles: 'The length of the bed and the dimensions, model by model.',

@@ -132,7 +132,7 @@ export const messages: Messages = {
       'Ein Roadtrip bedeutet für mich Freiheit, neue Nähe zur Natur und die Freude, mir Zeit zu lassen. Hier erzähle ich von meinen Touren, von der Ausrüstung, die ich mitnehme, und von dem, was ich unterwegs lerne.',
     authorLink: 'Mein Weg und meine Art zu reisen',
     kits: {
-      title: 'Warum Ausbausets vermeiden?',
+      title: 'Meine „No-kit“-Philosophie',
       intro:
         'Ich reise ohne Ausbauset und ohne Ausbaubox, aus Liebe zur Einfachheit und zum Minimalismus: Eine Matratze auf einer Sitzbrücke und ein paar Taschen genügen für einen ebenen Schlafplatz. In einem Auto hat ein Set aus dem Handel drei Nachteile:',
       drawbacks: [
@@ -151,7 +151,7 @@ export const messages: Messages = {
       link: 'Ausbauboxen abwägen',
     },
     sections: {
-      title: 'Beginne das Abenteuer',
+      title: 'Beginne das Abenteuer!',
       sheets: (count: number) =>
         `Schlafen, kochen, Licht haben, losfahren: ${count} Ratgeber in der Reihenfolge des Wegs.`,
       vehicles: 'Die Länge des Betts und die Maße, Modell für Modell.',
