@@ -63,4 +63,20 @@ export const articleSx = {
     bgcolor: 'var(--mui-palette-error-light)',
     borderColor: 'var(--mui-palette-error-main)',
   },
+  // PAGE-12, DEC-420: the card of a video, its good points, and what isn't recommended.
+  '& section': {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 1.5,
+    p: 2,
+    border: 1,
+    borderColor: 'divider',
+    borderRadius: '12px',
+    '& strong': { fontWeight: 600 },
+    '& ul': { listStyle: 'none', pl: 0 },
+    '& li': { position: 'relative', pl: 3 },
+    '& li::before': { position: 'absolute', left: 0, fontWeight: 600 },
+    '& .good-points li::before': { content: '"✓" / ""', color: 'success.main' },
+    '& .bad-points li::before': { content: '"✕" / ""', color: 'error.main' },
+  },
 } as const;

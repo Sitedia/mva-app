@@ -1,8 +1,13 @@
 /** DEC-415: the bed in volume, seen from the back of the car, its driver's side open: the drawing of the author's board. */
 import {
+  ARCHES,
+  BRIDGE_END,
   CABIN,
   MATTRESS,
   SCENES,
+  outlineOf,
+  piecesOf,
+  profileOf,
   type Bed,
   type Box,
   type DrawnLayout,
@@ -48,13 +53,20 @@ function polygon(
   return `<polygon points="${pointsOf(points)}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" opacity="${opacity}"/>`;
 }
 
-function block([x0, x1, y0, y1, z0, z1]: Box, faces: Faces, stroke: Stroke): string {
+function block(box: Box, faces: Faces, stroke: Stroke): string {
+  return partBlock({ kind: 'seat', box }, faces, stroke);
+}
+
+function partBlock(part: Part, faces: Faces, stroke: Stroke): string {
+  type Corners = [Point, Point, Point, Point];
   const p = project;
-  const side: Point[] = [p(x0, y1, z0), p(x1, y1, z0), p(x1, y1, z1), p(x0, y1, z1)];
-  const back: Point[] = [p(x0, y0, z0), p(x0, y1, z0), p(x0, y1, z1), p(x0, y0, z1)];
-  const top: Point[] = [p(x0, y0, z1), p(x1, y0, z1), p(x1, y1, z1), p(x0, y1, z1)];
+  const [y0, y1] = part.box.slice(2, 4) as [number, number];
+  const at = (y: number) => profileOf(part).map(([x, z]) => p(x, y, z)) as Corners;
+  const [far, near] = [at(y0), at(y1)];
+  const back = [far[0], near[0], near[3], far[3]];
+  const top = [far[3], far[2], near[2], near[3]];
   return (
-    polygon(side, faces.side, stroke) +
+    polygon(near, faces.side, stroke) +
     polygon(back, faces.back, stroke) +
     polygon(top, faces.top, stroke)
   );
@@ -74,16 +86,28 @@ function cabin(): string {
 }
 
 /** What is drawn first is behind: the boot, the folded bench, the bed, then the seats, the nearest last. */
-function furniture({ parts, beds, level, bridge }: Scene): string[] {
+function furniture(scene: Scene): string[] {
+  const { parts, beds, level, bridge } = scene;
   const drawn = [
     ...parts.map(item => ({
       rank: rankOf(item),
       z: item.box[4],
-      svg: block(item.box, FACES[item.kind], { stroke: FACES[item.kind].stroke }),
+      svg: partBlock(item, FACES[item.kind], { stroke: FACES[item.kind].stroke }),
     })),
-    ...beds.map(bed => ({ rank: 2, z: level, svg: mattress(bed, level, bridge !== null) })),
+    ...archesOf(scene),
+    ...beds.map(bed => ({ rank: 2, z: level, svg: mattress(bed, level, bridge) })),
   ];
   return drawn.toSorted((a, b) => a.rank - b.rank || a.z - b.z).map(item => item.svg);
+}
+
+/** The wheel arches: the far one, only what stands out beside the mattress; the near one, through which its cut is seen. */
+function archesOf({ level }: Scene): { rank: number; z: number; svg: string }[] {
+  const [[x0, x1, y0, y1, , height], near] = ARCHES;
+  const far: Box = [x0, x1, y0, y1, level, height];
+  return [
+    { rank: 1, z: 0, svg: block(far, FACES.head, { stroke: MUTED }) },
+    { rank: 3, z: 0, svg: block(near, FACES.head, { stroke: MUTED, opacity: 0.55 }) },
+  ];
 }
 
 function rankOf({ kind, box }: Part): number {
@@ -93,21 +117,52 @@ function rankOf({ kind, box }: Part): number {
   return box[3] < 70 ? 4 : 5;
 }
 
-function mattress([x0, x1, y0, y1]: Bed, level: number, hasBridge: boolean): string {
-  const faces = { top: LIGHT_BLUE, side: '#c5d6f3', back: '#d3e0f7' };
+function mattress(bed: Bed, level: number, bridge: Scene['bridge']): string {
+  const p = project;
+  const [x0, , y0, y1] = bed;
   const top = level + MATTRESS;
+  const stroke = { stroke: BLUE, width: 1.6 };
+  const front = [p(x0, y0, level), p(x0, y1, level), p(x0, y1, top), p(x0, y0, top)];
   return (
-    block([x0, x1, y0, y1, level, top], faces, { stroke: BLUE, width: 1.6 }) +
-    (hasBridge ? seatBridge(y0, y1, level) : '') +
-    person([x0, x1, y0, y1], top)
+    nearSides(bed)
+      .map(([from, to, y]) =>
+        polygon(
+          [p(from, y, level), p(to, y, level), p(to, y, top), p(from, y, top)],
+          '#c5d6f3',
+          stroke,
+        ),
+      )
+      .join('') +
+    polygon(front, '#d3e0f7', stroke) +
+    polygon(
+      outlineOf(bed).map(([x, y]) => p(x, y, top)),
+      LIGHT_BLUE,
+      stroke,
+    ) +
+    (bridge ? seatBridge(bridge.x + 1, [y0, y1], level) : '') +
+    person(bed, top)
   );
 }
 
-function seatBridge(y0: number, y1: number, level: number): string {
+/** The sides of a mattress on the open side of the car: one when it is straight, else one a piece, the hindmost first. */
+function nearSides(bed: Bed): [from: number, to: number, y: number][] {
+  const [x0, x1, , y1] = bed;
+  const pieces = piecesOf(bed);
+  return pieces.every(piece => piece[3] === y1)
+    ? [[x0, x1, y1]]
+    : pieces.toReversed().map(([from, to, , y]) => [from, to, y]);
+}
+
+function seatBridge(x: number, [y0, y1]: [number, number], level: number): string {
   const p = project;
   const top = level + MATTRESS;
-  const shade = [p(90, y0, top), p(115, y0, top), p(115, y1, top), p(90, y1, top)];
-  const edge = [p(90, y1, level - 5), p(115, y1, level - 5), p(115, y1, level), p(90, y1, level)];
+  const shade = [p(x, y0, top), p(BRIDGE_END, y0, top), p(BRIDGE_END, y1, top), p(x, y1, top)];
+  const edge = [
+    p(x, y1, level - 5),
+    p(BRIDGE_END, y1, level - 5),
+    p(BRIDGE_END, y1, level),
+    p(x, y1, level),
+  ];
   return (
     polygon(shade, INK, { stroke: 'none', width: 0, opacity: 0.18 }) +
     polygon(edge, INK, { stroke: INK, width: 0.5 })

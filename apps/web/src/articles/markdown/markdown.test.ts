@@ -127,6 +127,35 @@ describe('chapterBoxes (PAGE-10)', () => {
       quotation(text('Une citation')),
     ]);
   });
+
+  it('makes the card of a video, with its good points and its bad ones (PAGE-12)', () => {
+    const list = { type: 'list', children: [] };
+    const tree = {
+      type: 'root',
+      children: [
+        {
+          ...quotation(text('[!VIDEO]\nUn lit')),
+          children: [
+            { type: 'paragraph', children: [text('[!VIDEO]\nUn lit')] },
+            { ...list },
+            { ...list },
+          ],
+        },
+      ],
+    };
+    chapterBoxes()(tree);
+    expect(tree.children).toEqual([
+      {
+        type: 'blockquote',
+        children: [
+          { type: 'paragraph', children: [text('Un lit')] },
+          { ...list, data: { hProperties: { className: 'good-points' } } },
+          { ...list, data: { hProperties: { className: 'bad-points' } } },
+        ],
+        data: { hName: 'section' },
+      },
+    ]);
+  });
 });
 
 describe('splitCaution (PAGE-07)', () => {

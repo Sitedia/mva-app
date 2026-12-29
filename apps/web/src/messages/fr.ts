@@ -82,7 +82,7 @@ export const messages = {
     // DEC-242: « Guides pratiques » names the list of the home page in the page 404 and the manifest.
     guides: 'Guides pratiques',
     // DEC-282: hub of all published vehicle model sheets, linked from the header and footer so none stay orphaned.
-    vehicles: 'Voitures aménageables (ou pas)',
+    vehicles: 'Voitures aménageables',
     travels: 'Photos des sorties',
     // DEC-278: the page of a conversation with Léo, in the side bar only.
     chat: 'Créer mon aménagement',
@@ -169,15 +169,13 @@ export const messages = {
   },
   // DEC-282: the hub page of vehicle model sheets (/vehicules).
   vehicles: {
-    title: 'Voitures aménageables (ou pas) pour dormir, modèle par modèle',
+    title: 'Voitures aménageables pour dormir, modèle par modèle',
     metaTitle: 'Voiture aménagée pour dormir : quel modèle choisir ?',
     description:
       'Longueur du couchage, largeur entre les passages de roues, hauteur intérieure et matelas de chaque modèle : Dacia, Renault, Citroën, Peugeot, Volkswagen, Tesla…',
     intro: (count: number) =>
       `${count} modèles rangés par marque, chacun avec la longueur de son couchage, ses dimensions intérieures et un aménagement sans rien percer.`,
     empty: 'Aucune fiche véhicule pour le moment.',
-    otherGenerations: 'Autres générations :',
-    since: (year: number) => `depuis ${year}`,
     back: 'Revenir aux voitures',
     // SEO-09: the row of the chips of the brands, the last group, and the line of the figures of a card.
     brands: 'Marques',
@@ -192,7 +190,6 @@ export const messages = {
     title: (name: string) => `Les cotes du lit, ${name}`,
     size: 'Cote',
     measure: 'Mesure',
-    common: 'Les autres cotes',
     setups: {
       banquette: 'Banquette rabattue',
       pont: 'Banquette rabattue et pont de siège',
@@ -207,29 +204,32 @@ export const messages = {
       footWidth: 'Largeur aux pieds, entre les passages de roues',
       headWidth: 'Largeur à la tête',
       headroom: 'Hauteur libre au-dessus du lit',
-      bootVolume: 'Coffre, banquette en place',
     },
     caution: 'lit posé sur une planche, un projectile lors d’un choc : à ne pas reproduire',
     /** DEC-415: the four layouts of the bed, each with the tallest person it takes. */
     layouts: {
-      title: (name: string) => `Les lits possibles, ${name}`,
+      title: 'Les configurations possibles',
+      none: 'Aucune configuration n’a encore été vérifiée pour ce véhicule.',
       names: {
         'deux-places-arriere': 'Deux places à l’arrière',
-        'une-place-arriere': 'Une place, un siège arrière relevé',
-        'une-place-passager': 'Une place, côté passager',
+        'une-place-arriere': 'Une place à l’arrière',
+        'une-place-passager': 'Une place, sur toute la longueur',
         'plancher-fourgonnette': 'Plancher nu d’une fourgonnette',
       },
-      variants: {
-        pont: 'avec un pont de siège',
-        pack: 'avec le pack du constructeur',
-        caisson: 'avec un caisson replié dans le coffre pour rouler',
-        'sieges-retires': 'sièges arrière retirés, comme la notice le prévoit',
+      /** DEC-424: a kit bears its name, or that of who built it. */
+      kitName: (name: string, maker: string) =>
+        `Deux places à l’arrière avec le kit ${name} de ${maker}`,
+      homemadeName: (maker: string) =>
+        `Deux places à l’arrière avec le caisson fait maison de ${maker}`,
+      variantNames: {
+        pack: 'Deux places à l’arrière avec kit',
+        'sieges-retires': 'Deux places à l’arrière, sièges retirés',
       },
       texts: {
         'deux-places-arriere':
           'Toute la banquette est rabattue ; le matelas va du dos des sièges avant au hayon, sur un pont de siège.',
         'une-place-arriere':
-          'La grande partie de la banquette est rabattue ; l’autre reste une vraie place assise.',
+          'La grande partie de la banquette est rabattue ; l’autre reste relevée.',
         'une-place-passager':
           'Le siège passager est baissé ; le matelas va du tableau de bord au hayon.',
         'plancher-fourgonnette':
@@ -240,76 +240,75 @@ export const messages = {
         'sieges-retires':
           'Le matelas se pose sur le plancher, à la place des sièges arrière retirés.',
       },
-      statuses: {
-        'a-verifier': 'À vérifier par l’auteur',
-        impossible: 'Trop juste',
+      /** DEC-422: what each kind of bed is good for, the same on every car. */
+      advantages: {
+        onePerson: ['Vous profitez de la banquette arrière pour vous asseoir à l’arrière'],
+        twoPeople: [
+          'Vous dormez à deux, ou dans un grand lit pour vous seul',
+          'Seul, vous rangez toutes vos affaires le long du lit, sur un côté',
+        ],
+        kit: ['Une solution clé en main', 'Du confort et des rangements'],
+        homemade: ['Un lit à vos mesures, à construire vous-même'],
       },
+      /** DEC-425: about what a bed costs, and what that covers. */
+      budget: (amount: string) => `Budget : environ ${amount}`,
+      budgetCovers: {
+        'pont-1': 'Un pont de siège et un matelas',
+        'pont-2': 'Un pont de siège et deux matelas une place',
+        'matelas-1': 'Un matelas une place',
+        'matelas-2': 'Deux matelas une place',
+        kit: 'Le kit avec son matelas',
+        'kit-maison': 'Le bois, la quincaillerie et le matelas',
+      },
+      tooTight: 'Trop juste',
       tallest: (size: string) => `Taille max : ${size}`,
       anySize: 'Toutes les tailles',
+      /** DEC-427: a length that nobody measured. */
+      about: (size: string) => `environ ${size}`,
+      estimated: 'Estimation, à vérifier dans votre voiture',
+      /** DEC-428: a kit to try, on a car that shows no bed. */
+      idea: {
+        label: 'Une piste à essayer',
+        two: 'Deux places à l’arrière, à créer vous-même',
+        one: 'Une place, sur toute la longueur, à créer vous-même',
+        text: 'Un kit en plusieurs éléments, à vos mesures, qui se range entièrement dans le coffre, banquette relevée, avant de reprendre la route.',
+      },
       allViews: 'Les vues, à faire glisser',
-      vanOnly: 'Pour les fourgonnettes sans banquette.',
-      benchOnly: 'Pour les voitures à banquette.',
       criteria: {
         length: 'Longueur',
-        headWidth: 'Largeur à la tête',
+        headWidth: 'Largeur aux épaules',
         footWidth: 'Largeur aux pieds',
         width: 'Largeur du lit',
-        headroom: 'Hauteur',
+        headroom: 'Hauteur au-dessus du lit',
         bench: 'Banquette',
         seat: 'Siège passager',
       },
-      notes: {
-        'sans-pont': 'mesurée sans pont de siège',
-        pont: 'avec un pont de siège',
-        'tableau-de-bord': 'jusqu’au tableau de bord',
-        serre: 'serré',
-        'une-personne': 'pour une seule personne',
-        couche: 'couché seulement',
-        'assis-courbe': 'assis, dos rond',
-        'assis-droit': 'assis droit',
-        matelas: 'sans matelas',
-        caisson: 'mesurée sans le caisson',
-        monobloc: 'd’un seul bloc',
-        option: 'en deux parties, en option',
+      notes: { monobloc: 'd’un seul bloc', option: 'en deux parties, en option' },
+      sizesTitle: 'Mesures',
+      /** DEC-423: the first two in the panel « Sécurité », the last one under the beds. */
+      warnings: {
+        driver:
+          'Le siège conducteur doit toujours rester libre. S’il est avancé ou incliné vers l’avant, il doit pouvoir se remettre en position de conduite en quelques secondes, sans être bloqué par l’aménagement.',
+        stowing: 'Tout kit doit être rangé et sécurisé dans le coffre avant de reprendre la route.',
+        sizes:
+          'Les dimensions peuvent varier d’une finition à l’autre, ou contenir des erreurs. Vérifiez toujours les mesures du véhicule avant l’achat.',
       },
       only: (names: string) => `${names} seulement`,
       atLeast: (size: string) => `il en faut ${size}`,
       criterion: (name: string, text: string) => `${name} : ${text}`,
-      missing: 'à vérifier par l’auteur',
       split: 'en deux parties',
       flat: 'se met à plat',
-      mattressTitle: 'Quel matelas',
-      mattresses: {
-        pack: 'Celui du pack, fait pour ce lit',
-        pliable: 'Pliable en mousse, 190 cm, sans rien couper',
-        'deux-pliables': 'Deux matelas pliables de 60 cm, côte à côte',
-        'mousse-a-couper': 'En mousse, pliable, à couper à la longueur du lit',
-        autogonflant: 'Autogonflant : il se roule le jour',
-        gonflable: 'Gonflable : le plus compact',
-        'sur-mesure': 'Sur mesure, après quelques nuits d’essai',
-      },
-      gearTitle: 'Ce qu’il faut acheter, dans l’ordre',
-      gear: {
-        pack: 'Le pack du constructeur',
-        'matelas-pliable': 'Un matelas pliable',
-        'deux-matelas-pliables': 'Deux matelas pliables',
-        occultants: 'Des occultants pour les vitres',
-        'pont-de-siege': 'Un pont de siège',
-        sacs: 'Des sacs d’habits pour combler le vide : rien à acheter',
-        'matelas-sur-mesure': 'Plus tard, un matelas sur mesure',
-      },
-      lesson: 'Tout savoir sur ce lit',
+      open: 'Voir ce lit',
+      close: 'Fermer',
       views: {
         volume: 'En volume',
         top: 'Vue de dessus',
         side: 'Vue de côté',
-        rear: 'Coupe, vue du hayon',
       },
       words: {
         front: 'avant',
         tailgate: 'hayon',
         bridge: 'pont de siège',
-        shortBridge: 'pont',
         box: 'caisson',
         length: 'longueur du lit',
         width: 'largeur',
@@ -317,8 +316,7 @@ export const messages = {
       },
     },
     /** The names of the sources of a size, in its tooltip. */
-    sources: (names: string[]) =>
-      `${names.length === 1 ? 'Source : ' : 'Sources : '}${names.join(', ')}`,
+    sourcesLabel: (count: number): string => (count === 1 ? 'Source : ' : 'Sources : '),
     measureTitle: 'Mesurez votre voiture en 2 minutes',
     measureIntro: 'Deux voitures du même modèle peuvent différer. Avant d’acheter un matelas :',
     measureSteps: [

@@ -9,16 +9,22 @@ import {
   carDrawing,
   checkText,
   drawnLayoutOf,
+  layoutAdvantages,
   layoutAnswer,
+  layoutBudget,
   layoutName,
   layoutText,
+  orderedChecks,
   sharedDrawing,
   sharedDrawingOf,
   sharedDrawingPath,
+  withBedSafety,
 } from './bed-layouts';
 import { DRAWN_LAYOUTS } from './bed-scene';
-import { rearView, sideView, topView } from './bed-views';
+import { WARNING } from './bed-svg';
+import { sideView, topView } from './bed-views';
 import { volumeView } from './bed-volume';
+import { shownLayouts } from './shown-layouts';
 
 const check = (fields: Partial<LayoutCheck>): LayoutCheck => ({
   criterion: 'length',
@@ -27,11 +33,14 @@ const check = (fields: Partial<LayoutCheck>): LayoutCheck => ({
   note: null,
   versions: [],
   minimum: null,
+  sources: [],
   ...fields,
 });
 const layout = (fields: Partial<StandardLayout> = {}): StandardLayout => ({
   layout: 'deux-places-arriere',
   variant: 'pont',
+  kit: null,
+  budget: null,
   status: 'possible',
   lesson: null,
   mattresses: [],
@@ -42,41 +51,65 @@ const layout = (fields: Partial<StandardLayout> = {}): StandardLayout => ({
   ],
   ...fields,
 });
+const ranks = (layouts: StandardLayout[]) => shownLayouts(layouts).map(({ index }) => index);
 const textOf = (fields: Partial<LayoutCheck>) => checkText(check(fields), messages);
 const words = messages.vehicleSizes.layouts.words;
 
 describe('the drawings of the beds (DEC-415)', () => {
   it('are those of the board of the author', () => {
     const drawings = DRAWN_LAYOUTS.map(name =>
-      [volumeView, topView, sideView, rearView].map(view => view(name, words)).join(''),
+      [volumeView, topView, sideView].map(view => view(name, words)).join(''),
     );
     expect(drawings.map(svg => createHash('sha256').update(svg).digest('hex').slice(0, 12)))
       .toMatchInlineSnapshot(`
         [
-          "3fdc95892f47",
-          "c766c63ce9b4",
-          "c4304ffefc1e",
-          "643ab26b9dd7",
-          "b61038f72d39",
+          "73588ebe20c6",
+          "1941f349a613",
+          "4e5337f84fc8",
+          "f755b419c81f",
+          "f8572532f429",
         ]
       `);
   });
 
-  it('write the sizes of the car on the view from above', () => {
-    const svg = carDrawing(layout(), messages);
-    expect(svg).toContain('longueur du lit 1,75 m');
-    expect(svg).toContain('>0,98 m</text>');
-    expect(carDrawing(layout({ checks: [] }), messages)).toContain('>longueur du lit</text>');
-    expect(sharedDrawing('caisson', 'side', messagesOf('en'))).toContain('>box</text>');
+  it('write the sizes of the car on its views, and draw no line without a size', () => {
+    const checks = [
+      ...layout().checks,
+      check({ criterion: 'headWidth', value: 1.25 }),
+      check({ criterion: 'headroom', value: 0.75 }),
+    ];
+    const bed = layout({ checks });
+    const top = carDrawing(bed, 'top', messages);
+    expect(top).toContain('>1,75 m</text>');
+    expect(top).toContain('>0,98 m</text>');
+    expect(top).toContain('>1,25 m</text>');
+    const side = carDrawing(bed, 'side', messages);
+    expect(side).toContain('>0,75 m</text>');
+    expect(side).toContain('>1,75 m</text>');
+    const unknown = carDrawing(layout({ checks: [] }), 'side', messages);
+    expect(unknown).not.toContain(' m</text>');
+    expect(unknown).not.toContain('false');
+    expect(carDrawing(layout({ variant: 'pack' }), 'side', messagesOf('en'))).toContain(
+      '>box</text>',
+    );
   });
 
-  it('have an address for each view that every car shares, and no other', () => {
+  it('put a sign on the seat of the driver for two people only, and never write a missing piece', () => {
+    const two = carDrawing(layout(), 'top', messages);
+    const one = carDrawing(layout({ layout: 'une-place-arriere' }), 'top', messages);
+    expect(two).toContain(WARNING);
+    expect(one).not.toContain(WARNING);
+    expect(two + one).not.toContain('false');
+  });
+
+  it('have an address in volume that every car shares, and no other', () => {
     for (const drawn of DRAWN_LAYOUTS) {
-      const file = sharedDrawingPath('fr', drawn, 'rear').split('/').at(-1) ?? '';
-      expect(sharedDrawingOf(file)).toEqual({ layout: drawn, view: 'rear' });
+      const file = sharedDrawingPath('fr', drawn).split('/').at(-1) ?? '';
+      expect(sharedDrawingOf(file)).toBe(drawn);
+      expect(sharedDrawing(drawn)).toContain('<svg');
     }
-    expect(sharedDrawingOf('schema-hamac-rear.svg')).toBeNull();
-    expect(sharedDrawingOf('dacia-duster-3-1.svg')).toBeNull();
+    expect(sharedDrawingOf('dessin-hamac.svg')).toBeUndefined();
+    expect(sharedDrawingOf('dacia-duster-3-1.svg')).toBeUndefined();
   });
 
   it('show the kit as a box, and the removed seats as a bare floor', () => {
@@ -98,23 +131,122 @@ describe('the drawings of the beds (DEC-415)', () => {
 
 describe('the words of a layout (DEC-415)', () => {
   it('name it, describe it, and answer with the tallest person', () => {
-    expect(layoutName(layout(), messages)).toBe('Deux places à l’arrière, avec un pont de siège');
+    expect(layoutName(layout(), messages)).toBe('Deux places à l’arrière');
     expect(layoutText(layout(), messages)).toContain('sur un pont de siège');
     expect(layoutText(layout({ variant: 'pack' }), messages)).toContain('caisson');
     expect(layoutAnswer(layout(), messages)).toBe('Taille max : 1,75 m');
     const long = check({ value: 2.41 });
     expect(layoutAnswer(layout({ checks: [long] }), messages)).toBe('Toutes les tailles');
-    expect(layoutAnswer(layout({ status: 'a-verifier' }), messages)).toBe(
-      'À vérifier par l’auteur',
+    expect(layoutAnswer(layout({ status: 'impossible' }), messages)).toBe(
+      messages.vehicleSizes.layouts.tooTight,
     );
   });
 
-  it('say which cars a layout is for', () => {
-    const other = { variant: null, status: 'sans-objet' as const, checks: [] };
-    expect(layoutAnswer(layout({ ...other, layout: 'plancher-fourgonnette' }), messages)).toBe(
-      'Pour les fourgonnettes sans banquette.',
+  it('are shown for the beds that fit only, or for the tight ones without any (DEC-419)', () => {
+    const tight = layout({ status: 'impossible' });
+    const unknown = layout({ status: 'a-verifier' });
+    expect(ranks([unknown, layout(), tight])).toEqual([1]);
+    expect(ranks([unknown, tight])).toEqual([1]);
+    expect(ranks([unknown])).toEqual([]);
+    const alone = layout({ layout: 'une-place-arriere' });
+    expect(ranks([layout(), layout({ variant: 'pack' }), alone])).toEqual([2, 0, 1]);
+  });
+
+  it('measure a bed in the same order on every sheet', () => {
+    const checks = [
+      check({ criterion: 'bench' }),
+      check({ criterion: 'headroom' }),
+      check({ criterion: 'headWidth' }),
+      check({}),
+      check({ criterion: 'footWidth' }),
+      check({ criterion: 'width', status: 'a-verifier' }),
+    ];
+    expect(orderedChecks(layout({ checks })).map(({ criterion }) => criterion)).toEqual([
+      'length',
+      'headWidth',
+      'footWidth',
+      'headroom',
+      'bench',
+    ]);
+    const single = [check({ criterion: 'width', value: 0.65 }), check({})];
+    expect(
+      orderedChecks(layout({ checks: single })).map(({ criterion, value }) => [criterion, value]),
+    ).toEqual([
+      ['length', null],
+      ['headWidth', 0.65],
+    ]);
+  });
+
+  it('open the panel « Sécurité » of a car with a bed (DEC-423)', () => {
+    const rule = { rule: 'planche', text: 'Une planche', link: null };
+    const rulesOf = (...layouts: StandardLayout[]) => {
+      const sizes = { configurations: [], common: null, layouts };
+      return withBedSafety([rule], sizes, messages).map(warning => warning.rule);
+    };
+    const bridge = layout();
+    const kit = layout({ variant: 'pack' });
+    expect(rulesOf()).toEqual(['planche']);
+    expect(rulesOf(bridge)).toEqual(['siege-conducteur-libre', 'planche']);
+    expect(rulesOf(bridge, kit)).toEqual([
+      'siege-conducteur-libre',
+      'kit-range-avant-de-rouler',
+      'planche',
+    ]);
+  });
+
+  it('say what each kind of bed is good for (DEC-422)', () => {
+    const { kit, onePerson, twoPeople } = messages.vehicleSizes.layouts.advantages;
+    expect(layoutAdvantages(layout(), messages)).toBe(twoPeople);
+    expect(layoutAdvantages(layout({ variant: 'pack' }), messages)).toBe(kit);
+    for (const place of ['une-place-arriere', 'une-place-passager'] as const) {
+      expect(layoutAdvantages(layout({ layout: place }), messages)).toBe(onePerson);
+    }
+  });
+
+  it('say about what the bed costs, when somebody published it (DEC-425)', () => {
+    const bridge = layout({ budget: { amount: 100, covers: 'pont-2' } });
+    expect(layoutBudget(bridge, messages)).toBe('Budget : environ 100\u{A0}€');
+    expect(layoutBudget(bridge, messagesOf('en'))).toBe('Budget: about €100');
+    expect(layoutBudget(layout(), messages)).toBeNull();
+  });
+
+  it('name the kit of a maker, or who built the box (DEC-424)', () => {
+    const made = layout({ variant: 'pack', kit: { name: 'Voiture', maker: 'Tchao Tchao' } });
+    const built = layout({ variant: 'caisson', kit: { name: null, maker: 'H4D' }, checks: [] });
+    expect(layoutName(made, messages)).toBe(
+      'Deux places à l’arrière avec le kit Voiture de Tchao Tchao',
     );
-    expect(layoutAnswer(layout({ ...other }), messages)).toBe('Pour les voitures à banquette.');
+    expect(layoutName(built, messages)).toBe(
+      'Deux places à l’arrière avec le caisson fait maison de H4D',
+    );
+    expect(layoutAnswer(built, messages)).toBeNull();
+    expect(layoutAdvantages(built, messages)).toBe(
+      messages.vehicleSizes.layouts.advantages.homemade,
+    );
+  });
+
+  it('name the bed of a kit apart from the one on a seat bridge', () => {
+    expect(layoutName(layout({ variant: 'pack' }), messages)).toBe(
+      'Deux places à l’arrière avec kit',
+    );
+  });
+
+  it('say an estimated length as one, and never that it takes everybody (DEC-427)', () => {
+    const estimated = check({ status: 'juste', value: 2, note: 'estimee' });
+    expect(layoutAnswer(layout({ checks: [estimated] }), messages)).toBe(
+      'Taille max : environ 2,00 m',
+    );
+    expect(checkText(estimated, messages)).toBe('Longueur : environ 2,00 m');
+    expect(carDrawing(layout({ checks: [estimated] }), 'top', messages)).toContain('environ 2,00');
+  });
+
+  it('present a kit to try as one to build, without any size (DEC-428)', () => {
+    const idea = layout({ variant: 'a-creer', status: 'juste', checks: [] });
+    expect(layoutName(idea, messages)).toBe('Deux places à l’arrière, à créer vous-même');
+    expect(layoutText(idea, messages)).toContain('se range entièrement dans le coffre');
+    expect(layoutAnswer(idea, messages)).toBeNull();
+    expect(drawnLayoutOf(idea)).toBe('caisson');
+    expect(drawnLayoutOf({ ...idea, layout: 'une-place-passager' })).toBe('une-place-passager');
   });
 
   it('say what decides it', () => {
@@ -122,8 +254,8 @@ describe('the words of a layout (DEC-415)', () => {
     expect(textOf({ status: 'impossible', value: 1.16, minimum: 1.5 })).toBe(
       'Longueur : 1,16 m, il en faut 1,50 m',
     );
-    expect(textOf({ criterion: 'headroom', status: 'a-verifier' })).toBe(
-      'Hauteur : à vérifier par l’auteur',
+    expect(textOf({ criterion: 'headroom', value: 0.75, note: 'assis-courbe' })).toBe(
+      'Hauteur au-dessus du lit : 0,75 m',
     );
     expect(textOf({ criterion: 'bench' })).toBe('Banquette : en deux parties');
     expect(textOf({ criterion: 'seat', note: 'version', versions: ['7 places'] })).toBe(

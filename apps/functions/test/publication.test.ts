@@ -697,6 +697,7 @@ describe('the sheet of a model of car (PUB-26, PUB-27)', () => {
               note: 'pont',
               versions: ['Pack Sleep'],
               minimum: 1.75,
+              sources: [{ name: 'Dacia', url: 'https://www.dacia.fr/duster.html' }],
             },
           ],
           mattresses: ['mousse-a-couper'],

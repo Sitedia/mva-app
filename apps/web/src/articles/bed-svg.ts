@@ -5,6 +5,7 @@ export const LIGHT_BLUE = '#e3ecfa';
 export const GREY = '#efefef';
 export const LINE = '#c9c9c9';
 export const MUTED = '#5d5d5d';
+export const WARNING = '#ed6c02';
 export const DASHED = ' stroke-dasharray="4 3"';
 
 type Anchor = 'start' | 'middle' | 'end';

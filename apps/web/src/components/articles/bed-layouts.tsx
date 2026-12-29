@@ -1,152 +1,152 @@
 /**
- * DEC-415: the four layouts of the bed of a vehicle sheet, the best first, each folded under its name and the tallest
- * person it takes; the first one is open. A layout holds the drawing in volume, then the other views of the author's
- * board on the side, what decides it, and its lesson. The drawings of a layout that doesn't fit stay grey.
+ * DEC-419: the beds of a vehicle sheet, a card each, its drawing in volume and the tallest person it takes. A card opens a
+ * drawer: how the bed is made, the three views of the author's board, then its own sizes, and nothing after. The warnings are
+ * under the cards, once for all.
  */
+import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
-import type { Language, StandardLayout } from '@mva/shared';
-import Link from 'next/link';
+import type { Language } from '@mva/shared';
 import {
   FRAMES,
   carDrawingPath,
-  checkText,
   drawnLayoutOf,
-  isFitting,
+  layoutAdvantages,
   layoutAnswer,
+  layoutBudget,
   layoutName,
   layoutText,
+  orderedChecks,
   sharedDrawingPath,
   type View,
 } from '@/articles/bed-layouts';
-import { PlainAccordion } from '@/components/layout/plain-accordion';
+import { isFitting, isIdea, type ShownLayout } from '@/articles/shown-layouts';
+import { DrawerCard } from '@/components/layout/drawer-card';
+import { Icon } from '@/components/layout/icon';
 import type { Messages } from '@/messages/fr';
-import { showroomPath } from '@/navigation/paths';
+import { BedSizes } from './bed-sizes';
 
 type Sheet = { code: string; car: string; language: Language; messages: Messages };
-type Properties = Sheet & { layouts: StandardLayout[] };
+type LayoutProperties = Sheet & ShownLayout;
 
-const VIEWS: View[] = ['volume', 'top', 'side', 'rear'];
+/** On the workstation, an address that no browser has kept: a drawing changes with the code. */
+const FRESH = process.env['NODE_ENV'] === 'development' ? '?local' : '';
+const VIEWS: View[] = ['volume', 'top', 'side'];
 
-export function BedLayouts({ layouts, ...sheet }: Properties) {
+export function BedLayouts({ layouts, ...sheet }: Sheet & { layouts: ShownLayout[] }) {
   const { messages } = sheet;
   return (
-    <div>
-      <h3>{messages.vehicleSizes.layouts.title(sheet.car)}</h3>
-      {layouts.map((layout, index) => (
-        <PlainAccordion
-          key={layoutName(layout, messages)}
-          isOpenAtFirst={index === 0}
-          title={<Head layout={layout} messages={messages} />}
-        >
-          <LayoutDetails layout={layout} index={index} {...sheet} />
-        </PlainAccordion>
-      ))}
-    </div>
+    <Stack spacing={2}>
+      <h2>{messages.vehicleSizes.layouts.title}</h2>
+      <Box sx={gridSx}>
+        {layouts.map(shown => (
+          <DrawerCard
+            key={shown.index}
+            name={`lit-${shown.index + 1}`}
+            title={layoutName(shown.layout, messages)}
+            closeLabel={messages.vehicleSizes.layouts.close}
+            card={<CardFace {...shown} {...sheet} />}
+            isDashed={isIdea(shown.layout)}
+          >
+            <LayoutDetails {...shown} {...sheet} />
+          </DrawerCard>
+        ))}
+      </Box>
+      <Alert severity="warning">{messages.vehicleSizes.layouts.warnings.sizes}</Alert>
+    </Stack>
   );
 }
 
-function Head({ layout, messages }: { layout: StandardLayout; messages: Messages }) {
-  const answer = layoutAnswer(layout, messages);
+/** Inside a button: only `span`s. The words at its foot look like a button, so that the card shows it opens. */
+function CardFace(properties: LayoutProperties) {
+  const { layout, messages } = properties;
+  const isTrail = isIdea(layout);
+  const answer = isTrail
+    ? messages.vehicleSizes.layouts.idea.label
+    : layoutAnswer(layout, messages);
+  const budget = layoutBudget(layout, messages);
   return (
-    <Stack useFlexGap spacing={0.5} sx={{ alignItems: 'flex-start' }}>
-      <Box component="span" sx={{ fontWeight: 500 }}>
+    <Stack component="span" spacing={1.5}>
+      <Drawing view="volume" {...properties} />
+      <Box component="span" sx={{ fontWeight: 500, fontSize: 17, lineHeight: 1.35 }}>
         {layoutName(layout, messages)}
       </Box>
-      {layout.status === 'sans-objet' ? (
-        <Box component="span" sx={{ fontSize: 14, color: 'text.secondary' }}>
-          {answer}
+      {budget && (
+        <Box component="span" sx={{ fontSize: 15, color: 'text.secondary' }}>
+          {budget}
         </Box>
-      ) : (
-        <Chip size="small" label={answer} variant={isFitting(layout) ? 'filled' : 'outlined'} />
       )}
+      <Stack
+        component="span"
+        direction="row"
+        useFlexGap
+        sx={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}
+      >
+        {answer && (
+          <Chip
+            component="span"
+            size="small"
+            label={answer}
+            {...(isFitting(layout) && !isTrail && { icon: <Icon name="person" size={16} /> })}
+          />
+        )}
+        <Box component="span" sx={{ ...openSx, ml: 'auto' }}>
+          {messages.vehicleSizes.layouts.open}
+        </Box>
+      </Stack>
     </Stack>
   );
 }
 
-type LayoutProperties = Sheet & { layout: StandardLayout; index: number };
-
-function LayoutDetails({ layout, index, ...sheet }: LayoutProperties) {
-  const { messages } = sheet;
-  const text = messages.vehicleSizes.layouts;
+function LayoutDetails(properties: LayoutProperties) {
+  const { layout, messages } = properties;
+  const budget = layoutBudget(layout, messages);
+  const sizes = orderedChecks(layout).filter(({ value }) => value !== null);
   return (
-    <Stack spacing={1.5} data-mva-layout={layout.status}>
+    <Stack spacing={2} data-mva-layout={layout.status}>
+      <Box sx={{ fontSize: 18, fontWeight: 500 }}>{layoutName(layout, messages)}</Box>
       <p>{layoutText(layout, messages)}</p>
-      <Views layout={layout} index={index} {...sheet} />
-      {layout.checks.length > 0 && (
-        <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
-          {layout.checks.map(check => (
-            <li key={check.criterion}>{checkText(check, messages)}</li>
-          ))}
+      {budget && layout.budget && (
+        <Box>
+          <Box sx={{ fontWeight: 500 }}>{budget}</Box>
+          <Box sx={{ fontSize: 14, color: 'text.secondary' }}>
+            {messages.vehicleSizes.layouts.budgetCovers[layout.budget.covers]}
+          </Box>
         </Box>
       )}
-      <Bedding layout={layout} language={sheet.language} messages={messages} />
-      {layout.lesson && <Link href={layout.lesson}>{text.lesson}</Link>}
+      <Box component="ul" sx={advantagesSx}>
+        {layoutAdvantages(layout, messages).map(advantage => (
+          <li key={advantage}>{advantage}</li>
+        ))}
+      </Box>
+      <Views {...properties} />
+      {sizes.length > 0 && <BedSizes sizes={sizes} messages={messages} />}
     </Stack>
   );
 }
 
-/** DEC-417: the mattresses of this bed, then what to buy for it; a product leads to its page, never to a shop. */
-function Bedding({
-  layout,
-  language,
-  messages,
-}: Pick<LayoutProperties, 'layout' | 'language' | 'messages'>) {
-  const text = messages.vehicleSizes.layouts;
-  return (
-    <>
-      {layout.mattresses.length > 0 && (
-        <div>
-          <Box sx={{ fontWeight: 500 }}>{text.mattressTitle}</Box>
-          <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
-            {layout.mattresses.map(kind => (
-              <li key={kind}>{text.mattresses[kind]}</li>
-            ))}
-          </Box>
-        </div>
-      )}
-      {layout.gear.length > 0 && (
-        <div>
-          <Box sx={{ fontWeight: 500 }}>{text.gearTitle}</Box>
-          <Box component="ol" sx={{ m: 0, pl: 2.5 }}>
-            {layout.gear.map(({ item, product }) => (
-              <li key={item}>
-                {product ? (
-                  <Link href={showroomPath(product, language)}>{text.gear[item]}</Link>
-                ) : (
-                  text.gear[item]
-                )}
-              </li>
-            ))}
-          </Box>
-        </div>
-      )}
-    </>
-  );
-}
+/** The ticks of the good points of a video (`articleSx`); « && »: over the lists of an article. */
+const advantagesSx = {
+  '&&': { listStyle: 'none', m: 0, p: 0, fontSize: 15 },
+  '& li': { position: 'relative', pl: 3 },
+  '& li::before': {
+    content: '"✓" / ""',
+    position: 'absolute',
+    left: 0,
+    fontWeight: 600,
+    color: 'success.main',
+  },
+} as const;
 
 /** One view at a time, the edge of the next one in sight; the keyboard scrolls them too. */
-function Views({ layout, index, code, car, language, messages }: LayoutProperties) {
-  const text = messages.vehicleSizes.layouts;
-  const greyed = isFitting(layout) ? {} : { filter: 'grayscale(1)', opacity: 0.55 };
+function Views(properties: LayoutProperties) {
+  const text = properties.messages.vehicleSizes.layouts;
   return (
     <Box role="region" aria-label={text.allViews} tabIndex={0} sx={viewsSx}>
       {VIEWS.map(view => (
         <Box key={view} component="figure" sx={figureSx}>
-          <Box
-            component="img"
-            src={
-              view === 'top'
-                ? carDrawingPath(language, code, index)
-                : sharedDrawingPath(language, drawnLayoutOf(layout), view)
-            }
-            alt={`${car}. ${layoutName(layout, messages)}. ${text.views[view]}.`}
-            width={FRAMES[view].width}
-            height={FRAMES[view].height}
-            loading="lazy"
-            sx={{ ...imageSx, ...greyed }}
-          />
+          <Drawing view={view} {...properties} />
           <Box component="figcaption" sx={{ mt: 0.5, fontSize: 13, color: 'text.secondary' }}>
             {text.views[view]}
           </Box>
@@ -156,12 +156,54 @@ function Views({ layout, index, code, car, language, messages }: LayoutPropertie
   );
 }
 
+function Drawing({
+  view,
+  layout,
+  index,
+  code,
+  car,
+  language,
+  messages,
+}: LayoutProperties & { view: View }) {
+  const source =
+    view === 'volume'
+      ? sharedDrawingPath(language, drawnLayoutOf(layout))
+      : carDrawingPath(language, code, { index, view });
+  return (
+    <Box
+      component="img"
+      src={`${source}${FRESH}`}
+      alt={`${car}. ${layoutName(layout, messages)}. ${messages.vehicleSizes.layouts.views[view]}.`}
+      width={FRAMES[view].width}
+      height={FRAMES[view].height}
+      loading="lazy"
+      sx={isFitting(layout) ? imageSx : { ...imageSx, filter: 'grayscale(1)', opacity: 0.55 }}
+    />
+  );
+}
+
+const gridSx = {
+  display: 'grid',
+  gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+  gap: 2,
+} as const;
+const openSx = {
+  px: 2,
+  py: 0.75,
+  borderRadius: 999,
+  bgcolor: 'text.primary',
+  color: 'background.default',
+  fontSize: 15,
+  fontWeight: 500,
+} as const;
 const viewsSx = {
   display: 'flex',
   gap: 1.5,
   overflowX: 'auto',
   overscrollBehaviorX: 'contain',
   scrollSnapType: 'x mandatory',
+  // Under a finger, its bar flashed each time a fold of the drawer opened; the edge of the next view says it slides.
+  '@media (pointer: coarse)': { scrollbarWidth: 'none' },
   pb: 1,
 } as const;
 const figureSx = {

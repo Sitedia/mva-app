@@ -4,7 +4,7 @@
  * Every name is in the HTML of the server, the others hidden, so that the search engines read them all; each is a button,
  * never a link: nothing to follow, and no question to Léo from a robot (DEC-378).
  */
-import Link from '@mui/material/Link';
+import Button from '@mui/material/Button';
 import { useState } from 'react';
 import { FoldLine } from '@/components/layout/fold';
 import { useMessages } from '@/messages/messages-provider';
@@ -24,15 +24,10 @@ export function NotionList({ names }: { names: string[] }) {
         </FoldLine>
       ))}
       {isCut && (
-        <li style={{ listStyle: 'none' }}>
-          <Link
-            component="button"
-            type="button"
-            onClick={() => setWhole(true)}
-            sx={{ font: 'inherit' }}
-          >
+        <li style={{ listStyle: 'none', textAlign: 'center' }}>
+          <Button variant="outlined" size="small" onClick={() => setWhole(true)}>
             {text.allNotions(names.length)}
-          </Link>
+          </Button>
         </li>
       )}
     </>

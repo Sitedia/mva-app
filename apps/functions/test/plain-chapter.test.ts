@@ -25,5 +25,6 @@ describe('plainChapter', () => {
     expect(
       plainChapter('Un lit.\n\n> [!TIP]\n> **Les atouts**\n\n> [!CAUTION]\n> - Une planche'),
     ).toBe('Un lit.\n\n> **Les atouts**\n\n> - Une planche');
+    expect(plainChapter('> [!VIDEO]\n> **Un lit**')).toBe('> **Un lit**');
   });
 });

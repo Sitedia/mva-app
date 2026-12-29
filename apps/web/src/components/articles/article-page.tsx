@@ -16,11 +16,10 @@ import { markdownAlternate } from '@/seo/markdown-path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ContentLanguage, ForeignLanguage, GetArticleAnswer } from '@mva/shared';
-import { bedDrawingPaths } from '@/articles/bed-layouts';
+import { bedDrawingPaths, withBedSafety } from '@/articles/bed-layouts';
 import { SHEETS_AFTER_CAR, neighboursOf, numberedTitle } from '@/articles/sheets';
 import { readShops } from '@/backend/shops';
 import { readSheetSlugs } from '@/backend/translations';
-import { Generations, generationLinks } from './generations';
 import { getTestimonyTopic } from '@/backend/testimonies';
 import { listPhotos, listRoadtrips } from '@/backend/travels';
 import { VehicleSizes } from '@/components/articles/vehicle-sizes';
@@ -172,18 +171,6 @@ export async function ArticlePage({
                 next: neighbourOf(article.next, translation),
               })}
             />
-            <Generations
-              label={messages.vehicles.otherGenerations}
-              links={generationLinks(
-                article.vehicle?.generations ?? [],
-                code => {
-                  if (!translation) return articlePath(code);
-                  const slug = slugs.get(code);
-                  return slug && translationPath(translation.language, slug);
-                },
-                messages.vehicles,
-              )}
-            />
             <SafetySign messages={messages.safetySign} reasons={messages.markdown.safetyReasons} />
           </>
         }
@@ -203,6 +190,7 @@ export async function ArticlePage({
         }
         tiles={{
           articles: article.related,
+          hasOwnTitles: article.category === 'vehicules',
           kits: article.selections,
           roadtrips: roadtrips?.items ?? [],
           photos: new Map((photos?.items ?? []).map(photo => [photo.name, photo])),
@@ -218,7 +206,7 @@ export async function ArticlePage({
       />
       <Folds>
         <MethodPanel method={article.method} />
-        <SafetyPanel warnings={article.safety} />
+        <SafetyPanel warnings={withBedSafety(article.safety, article.vehicleSizes, messages)} />
         <TestimoniesPanel
           testimonies={testimonies}
           more={

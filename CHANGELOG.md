@@ -8,16 +8,18 @@ base breaks, the second for a feature, the third for a fix.
 
 ### Added
 
-- Every sheet of a car shows the same four layouts of the bed, drawn in volume, from above, from the side, and in
-  section, with the tallest person it takes and what decides it.
-- Each layout of the bed has its own mattresses and its own list of things to buy.
-- Every size of a car names its sources in a tooltip.
+- Every sheet of a car shows the beds that fit in it, one person first, each a card with its drawing in volume and the
+  tallest person it takes. A card opens a drawer with the four views, the sizes of the bed, and what it asks for.
 - « Vérifier mon aménagement », in the eight languages: a few questions on your car, then what is to correct, what is to
   check, and what is already well done. The answers stay in your browser.
 
 ### Changed
 
-- The list of the cars is called « Voitures aménageables (ou pas) ».
+- The sizes of a car are in the drawer of each bed; a car without a bed that fits keeps them in a table.
+
+### Removed
+
+- The line « Autres générations » and the volume of the boot, in the sheets of the cars.
 
 ## 1.4.2 - 2026-12-28
 
