@@ -186,6 +186,7 @@ describe('the words of a layout (DEC-415)', () => {
 
   it('measure a bed in the same order on every sheet', () => {
     const checks = [
+      check({ criterion: 'bootDepth' }),
       check({ criterion: 'bench' }),
       check({ criterion: 'headroom' }),
       check({ criterion: 'headWidth' }),
@@ -199,7 +200,12 @@ describe('the words of a layout (DEC-415)', () => {
       'footWidth',
       'headroom',
       'bench',
+      'bootDepth',
     ]);
+    // DEC-431: the depth of the boot, under the sizes of every bed.
+    expect(textOf({ criterion: 'bootDepth', value: 0.86 })).toBe(
+      'Profondeur du coffre, banquette en place : 0,86 m',
+    );
     const single = [check({ criterion: 'width', value: 0.65 }), check({})];
     expect(
       orderedChecks(layout({ checks: single })).map(({ criterion, value }) => [criterion, value]),

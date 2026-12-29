@@ -16,7 +16,6 @@ function figures(values: Partial<VehicleFigures>): VehicleFigures {
     wheelArchWidth: null,
     length: null,
     bootVolume: null,
-    bootDepth: null,
     seats: null,
     removableRearSeats: null,
     generations: [],
@@ -40,15 +39,6 @@ describe('vehicleFigureList', () => {
     ).toEqual(['Couchage 1,80 m']);
     expect(vehicleFigureList(figures({ bedLengthMax: 1.8 }), french, 'fr-FR')).toEqual([
       'Couchage 1,80 m',
-    ]);
-  });
-
-  it('DEC-431: says the depth of the boot, between the bed and the seats', () => {
-    expect(
-      vehicleFigureList(figures({ bedLengthMax: 1.8, bootDepth: 0.98, seats: 5 }), french, 'fr-FR'),
-    ).toEqual(['Couchage 1,80 m', 'Profondeur du coffre 0,98 m', '5 places']);
-    expect(vehicleFigureList(figures({ bootDepth: 0.98 }), english, 'en-GB')).toEqual([
-      'Boot depth 0.98 m',
     ]);
   });
 

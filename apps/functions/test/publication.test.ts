@@ -541,7 +541,6 @@ describe('list-articles and get-article', () => {
       wheelArchWidth: 1.17,
       length: null,
       bootVolume: 660,
-      bootDepth: 0.98,
       seats: 5,
       removableRearSeats: 'non',
       generations: [{ code: 'renault-kangoo-1', name: 'Renault Kangoo', from: 1997, to: 2007 }],

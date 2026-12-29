@@ -208,7 +208,7 @@ function reasonWords(reason: Reason, messages: Messages): { short: string; why: 
   return { short: short(size), why: why(size, meters(least, messages)) };
 }
 
-const CRITERIA = ['length', 'headWidth', 'footWidth', 'headroom', 'bench', 'seat'];
+const CRITERIA = ['length', 'headWidth', 'footWidth', 'headroom', 'bench', 'seat', 'bootDepth'];
 
 /**
  * The width of a bed for one is said at its shoulders, where it is whole: every mattress is narrower between the wheel

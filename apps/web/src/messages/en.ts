@@ -159,7 +159,6 @@ export const messages: Messages = {
     otherModels: 'Other models',
     bedLength: (meters: string) => `Bed ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Bed ${shortest} to ${longest} m`,
-    bootDepth: (meters: string) => `Boot depth ${meters} m`,
     seats: (count: number) => `${count} ${count === 1 ? 'seat' : 'seats'}`,
   },
   /** DEC-373: the table and the drawing of the sizes of a vehicle sheet. */
@@ -273,6 +272,7 @@ export const messages: Messages = {
         headroom: 'Height above the bed',
         bench: 'Rear bench',
         seat: 'Passenger seat',
+        bootDepth: 'Boot depth, rear seat up',
       },
       notes: { monobloc: 'in one piece', option: 'split, as an option' },
       sizesTitle: 'Measurements',
