@@ -7,7 +7,7 @@
 import type { NextConfig } from 'next';
 import { RETURNED_PRODUCTS, WITHDRAWN_ARTICLES } from './src/redirects-2026-11-24';
 import { FORMER_GUIDES } from './src/redirects-2026-12-14';
-import { RENAMED_GUIDES } from './src/redirects-renamed-guides';
+import { RENAMED_GUIDES, RENAMED_TRANSLATIONS } from './src/redirects-renamed-guides';
 import { SEARCH_CONSOLE_REDIRECTS } from './src/redirects-2026-12-09';
 import { NOT_FOUND_REDIRECTS } from './src/redirects-2026-12-26';
 
@@ -59,6 +59,7 @@ const WITHDRAWN_PAGES = [
   ...SEARCH_CONSOLE_REDIRECTS,
   // DEC-405: before the generic rule of /base-de-connaissances/:code.
   ...NOT_FOUND_REDIRECTS,
+  ...RENAMED_TRANSLATIONS,
   { source: '/actualites', destination: '/' },
   { source: '/actualites/:code', destination: '/' },
   ...DIRECT_WITHDRAWN_ARTICLES,
