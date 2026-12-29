@@ -231,6 +231,24 @@ describe('the words of a layout (DEC-415)', () => {
     );
   });
 
+  it('say an estimated length as one, and never that it takes everybody (DEC-427)', () => {
+    const estimated = check({ status: 'juste', value: 2, note: 'estimee' });
+    expect(layoutAnswer(layout({ checks: [estimated] }), messages)).toBe(
+      'Taille max : environ 2,00 m',
+    );
+    expect(checkText(estimated, messages)).toBe('Longueur : environ 2,00 m');
+    expect(carDrawing(layout({ checks: [estimated] }), 'top', messages)).toContain('environ 2,00');
+  });
+
+  it('present a kit to try as one to build, without any size (DEC-428)', () => {
+    const idea = layout({ variant: 'a-creer', status: 'juste', checks: [] });
+    expect(layoutName(idea, messages)).toBe('Deux places à l’arrière, à créer vous-même');
+    expect(layoutText(idea, messages)).toContain('se range entièrement dans le coffre');
+    expect(layoutAnswer(idea, messages)).toBeNull();
+    expect(drawnLayoutOf(idea)).toBe('caisson');
+    expect(drawnLayoutOf({ ...idea, layout: 'une-place-passager' })).toBe('une-place-passager');
+  });
+
   it('say what decides it', () => {
     expect(textOf({ status: 'juste', value: 1.5, note: 'taille' })).toBe('Longueur : 1,50 m');
     expect(textOf({ status: 'impossible', value: 1.16, minimum: 1.5 })).toBe(

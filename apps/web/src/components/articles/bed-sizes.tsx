@@ -16,6 +16,11 @@ export function BedSizes({ sizes, messages }: { sizes: LayoutCheck[]; messages: 
           <Box key={check.criterion} sx={rowSx}>
             <dt>
               {text.criteria[check.criterion]}
+              {check.note === 'estimee' && (
+                <Box component="span" sx={sourceSx}>
+                  {text.estimated}
+                </Box>
+              )}
               {check.sources.length > 0 && (
                 <Box component="span" sx={sourceSx}>
                   {messages.vehicleSizes.sourcesLabel(check.sources.length)}

@@ -5,6 +5,11 @@ export function isFitting({ status }: StandardLayout): boolean {
   return status === 'possible' || status === 'juste';
 }
 
+/** DEC-428: a kit to try, that nobody made in this car. */
+export function isIdea({ variant }: StandardLayout): boolean {
+  return variant === 'a-creer';
+}
+
 /** A layout to show, with its rank among all of them, which its drawing from above bears in its address. */
 export type ShownLayout = { layout: StandardLayout; index: number };
 

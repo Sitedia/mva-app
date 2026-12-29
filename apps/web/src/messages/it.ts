@@ -234,6 +234,14 @@ export const messages: Messages = {
       tooTight: 'Troppo stretto',
       tallest: (size: string) => `Statura max: ${size}`,
       anySize: 'Tutte le stature',
+      about: size => `circa ${size}`,
+      estimated: 'Stima, da verificare nella tua auto',
+      idea: {
+        label: 'Un’idea da provare',
+        two: 'Due posti dietro, da costruire da te',
+        one: 'Un posto, su tutta la lunghezza, da costruire da te',
+        text: 'Un kit in più elementi, su misura per te, che si ripone interamente nel bagagliaio, con il divano posteriore rialzato, prima di rimettersi in viaggio.',
+      },
       allViews: 'Le viste, da scorrere',
       criteria: {
         length: 'Lunghezza',

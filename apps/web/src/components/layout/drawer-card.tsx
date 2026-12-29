@@ -20,10 +20,19 @@ type Properties = {
   title: string;
   closeLabel: string;
   card: ReactNode;
+  /** A dashed border, for what nobody has made yet. */
+  isDashed?: boolean;
   children: ReactNode;
 };
 
-export function DrawerCard({ name, title, closeLabel, card, children }: Properties) {
+export function DrawerCard({
+  name,
+  title,
+  closeLabel,
+  card,
+  isDashed = false,
+  children,
+}: Properties) {
   const [isOpen, setIsOpen] = useState(false);
   useHistoryEntry(name, setIsOpen);
 
@@ -39,7 +48,12 @@ export function DrawerCard({ name, title, closeLabel, card, children }: Properti
 
   return (
     <>
-      <ButtonBase onClick={open} aria-haspopup="dialog" aria-expanded={isOpen} sx={cardSx}>
+      <ButtonBase
+        onClick={open}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        sx={isDashed ? dashedSx : cardSx}
+      >
         {card}
       </ButtonBase>
       <SwipeableDrawer
@@ -80,6 +94,8 @@ const cardSx = {
   transition: 'border-color 150ms',
   '&:hover, &:focus-visible': { borderColor: 'text.primary' },
 } as const;
+
+const dashedSx = { ...cardSx, borderStyle: 'dashed', borderColor: 'text.disabled' } as const;
 
 const paperSx = {
   maxWidth: 700,

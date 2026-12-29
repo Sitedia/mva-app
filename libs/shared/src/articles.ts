@@ -197,6 +197,8 @@ const layoutCheck = z.strictObject({
   note: z
     .enum([
       'taille',
+      // DEC-427: not measured: the depth of the boot, the backrest, and the seat bridge.
+      'estimee',
       'sans-pont',
       'version',
       'pont',
@@ -238,7 +240,8 @@ const BED_BUDGETS = ['pont-1', 'pont-2', 'matelas-1', 'matelas-2', 'kit', 'kit-m
 
 const standardLayout = z.strictObject({
   layout: z.enum(STANDARD_LAYOUTS),
-  variant: z.enum(['pont', 'pack', 'caisson', 'sieges-retires']).nullable(),
+  /** DEC-428: `a-creer` is no bed that somebody made: a kit to try, on a car without any. */
+  variant: z.enum(['pont', 'pack', 'caisson', 'sieges-retires', 'a-creer']).nullable(),
   /** DEC-424: the kit of this bed, that of a maker, or a box that its owner built (no name); null for a bed without a kit. */
   kit: z
     .strictObject({ name: z.string().min(1).max(60).nullable(), maker: z.string().min(1).max(60) })

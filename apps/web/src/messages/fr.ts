@@ -263,6 +263,16 @@ export const messages = {
       tooTight: 'Trop juste',
       tallest: (size: string) => `Taille max : ${size}`,
       anySize: 'Toutes les tailles',
+      /** DEC-427: a length that nobody measured. */
+      about: (size: string) => `environ ${size}`,
+      estimated: 'Estimation, à vérifier dans votre voiture',
+      /** DEC-428: a kit to try, on a car that shows no bed. */
+      idea: {
+        label: 'Une piste à essayer',
+        two: 'Deux places à l’arrière, à créer vous-même',
+        one: 'Une place, sur toute la longueur, à créer vous-même',
+        text: 'Un kit en plusieurs éléments, à vos mesures, qui se range entièrement dans le coffre, banquette relevée, avant de reprendre la route.',
+      },
       allViews: 'Les vues, à faire glisser',
       criteria: {
         length: 'Longueur',

@@ -240,6 +240,14 @@ export const messages: Messages = {
       tooTight: 'Za ciasno',
       tallest: (size: string) => `Maks. wzrost: ${size}`,
       anySize: 'Każdy wzrost',
+      about: size => `około ${size}`,
+      estimated: 'Wartość szacunkowa, do sprawdzenia w twoim aucie',
+      idea: {
+        label: 'Pomysł do wypróbowania',
+        two: 'Dwie osoby z tyłu, do samodzielnego wykonania',
+        one: 'Jedna osoba, na całej długości, do samodzielnego wykonania',
+        text: 'Zestaw z kilku elementów, na twój wymiar, który przed dalszą jazdą w całości chowa się w bagażniku, przy podniesionej tylnej kanapie.',
+      },
       allViews: 'Widoki, przesuń, aby zobaczyć',
       criteria: {
         length: 'Długość',

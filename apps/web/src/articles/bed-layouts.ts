@@ -32,6 +32,7 @@ export const FRAMES = {
 
 /** The box of a kit is drawn as a box; a car without its rear seats, as the bare floor that they leave. */
 export function drawnLayoutOf({ layout, variant }: StandardLayout): DrawnLayout {
+  if (variant === 'a-creer') return layout === 'deux-places-arriere' ? 'caisson' : layout;
   if (variant === 'pack' || variant === 'caisson') return 'caisson';
   return variant === 'sieges-retires' ? 'plancher-fourgonnette' : layout;
 }
@@ -66,8 +67,8 @@ export function sharedDrawing(layout: DrawnLayout): string {
 export function carDrawing(layout: StandardLayout, view: CarView, messages: Messages): string {
   const { words } = messages.vehicleSizes.layouts;
   const sizeOf = (criterion: LayoutCheck['criterion']) => {
-    const value = layout.checks.find(check => check.criterion === criterion)?.value ?? null;
-    return value === null ? '' : meters(value, messages);
+    const check = layout.checks.find(item => item.criterion === criterion);
+    return !check || check.value === null ? '' : sizeOfCheck(check, messages);
   };
   const footWidth = sizeOf('footWidth');
   const draw = { top: topView, side: sideView }[view];
@@ -97,14 +98,17 @@ export function bedDrawingPaths(
 
 /** « Deux places à l’arrière », « Deux places à l’arrière avec le kit Voiture de Tchao Tchao » (DEC-424). */
 export function layoutName({ layout, variant, kit }: StandardLayout, messages: Messages): string {
-  const { names, variantNames, kitName, homemadeName } = messages.vehicleSizes.layouts;
+  const { names, variantNames, kitName, homemadeName, idea } = messages.vehicleSizes.layouts;
+  if (variant === 'a-creer') return layout === 'deux-places-arriere' ? idea.two : idea.one;
   if (kit) return kit.name === null ? homemadeName(kit.maker) : kitName(kit.name, kit.maker);
   return variant === 'pack' || variant === 'sieges-retires' ? variantNames[variant] : names[layout];
 }
 
 /** How the bed is made: that of its variant when it has its own, else that of its layout. */
 export function layoutText(bed: StandardLayout, messages: Messages): string {
-  return messages.vehicleSizes.layouts.texts[layoutVariant(bed)];
+  const { texts, idea } = messages.vehicleSizes.layouts;
+  const key = layoutVariant(bed);
+  return key === 'a-creer' ? idea.text : texts[key];
 }
 
 /**
@@ -120,7 +124,8 @@ export function withBedSafety(
   if (layouts.length === 0) return safety;
   const { driver, stowing } = messages.vehicleSizes.layouts.warnings;
   const hasKit = layouts.some(
-    ({ layout }) => layout.variant === 'pack' || layout.variant === 'caisson',
+    ({ layout: { variant } }) =>
+      variant === 'pack' || variant === 'caisson' || variant === 'a-creer',
   );
   return [
     { rule: 'siege-conducteur-libre', text: driver, link: null },
@@ -136,7 +141,7 @@ export function layoutAdvantages(
 ): readonly string[] {
   const { kit, homemade, onePerson, twoPeople } = messages.vehicleSizes.layouts.advantages;
   if (variant === 'pack') return kit;
-  if (variant === 'caisson') return homemade;
+  if (variant === 'caisson' || variant === 'a-creer') return homemade;
   return layout === 'une-place-arriere' || layout === 'une-place-passager' ? onePerson : twoPeople;
 }
 
@@ -166,9 +171,10 @@ const ANY_SIZE = 2;
 export function layoutAnswer(bed: StandardLayout, messages: Messages): string | null {
   const text = messages.vehicleSizes.layouts;
   if (!isFitting(bed)) return text.tooTight;
-  const length = bed.checks.find(check => check.criterion === 'length')?.value ?? null;
-  if (length === null) return null;
-  return length < ANY_SIZE ? text.tallest(meters(length, messages)) : text.anySize;
+  const check = bed.checks.find(item => item.criterion === 'length');
+  if (!check || check.value === null) return null;
+  const isSure = check.value >= ANY_SIZE && check.note !== 'estimee';
+  return isSure ? text.anySize : text.tallest(sizeOfCheck(check, messages));
 }
 
 const CRITERIA = ['length', 'headWidth', 'footWidth', 'headroom', 'bench', 'seat'];
@@ -206,13 +212,19 @@ export function checkValue(check: LayoutCheck, messages: Messages): string {
   const { criterion, value, note, versions } = check;
   const seats =
     note === 'monobloc' || note === 'option' ? notes[note] : goodWords(criterion, messages);
-  const main = value === null ? seats : meters(value, messages);
+  const main = value === null ? seats : sizeOfCheck(check, messages);
   return versions.length > 0 ? `${main}, ${only(versions.join(', '))}` : main;
 }
 
 function goodWords(criterion: LayoutCheck['criterion'], messages: Messages): string {
   const { split, flat } = messages.vehicleSizes.layouts;
   return criterion === 'bench' ? split : flat;
+}
+
+/** « 1,90 m », or « environ 1,90 m » for an estimated length (DEC-427). */
+function sizeOfCheck({ value, note }: LayoutCheck, messages: Messages): string {
+  const size = meters(value ?? 0, messages);
+  return note === 'estimee' ? messages.vehicleSizes.layouts.about(size) : size;
 }
 
 export function meters(value: number, { site, vehicleSizes }: Messages): string {

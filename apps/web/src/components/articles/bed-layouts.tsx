@@ -21,7 +21,7 @@ import {
   sharedDrawingPath,
   type View,
 } from '@/articles/bed-layouts';
-import { isFitting, type ShownLayout } from '@/articles/shown-layouts';
+import { isFitting, isIdea, type ShownLayout } from '@/articles/shown-layouts';
 import { DrawerCard } from '@/components/layout/drawer-card';
 import { Icon } from '@/components/layout/icon';
 import type { Messages } from '@/messages/fr';
@@ -47,6 +47,7 @@ export function BedLayouts({ layouts, ...sheet }: Sheet & { layouts: ShownLayout
             title={layoutName(shown.layout, messages)}
             closeLabel={messages.vehicleSizes.layouts.close}
             card={<CardFace {...shown} {...sheet} />}
+            isDashed={isIdea(shown.layout)}
           >
             <LayoutDetails {...shown} {...sheet} />
           </DrawerCard>
@@ -60,7 +61,10 @@ export function BedLayouts({ layouts, ...sheet }: Sheet & { layouts: ShownLayout
 /** Inside a button: only `span`s. The words at its foot look like a button, so that the card shows it opens. */
 function CardFace(properties: LayoutProperties) {
   const { layout, messages } = properties;
-  const answer = layoutAnswer(layout, messages);
+  const isTrail = isIdea(layout);
+  const answer = isTrail
+    ? messages.vehicleSizes.layouts.idea.label
+    : layoutAnswer(layout, messages);
   const budget = layoutBudget(layout, messages);
   return (
     <Stack component="span" spacing={1.5}>
@@ -84,7 +88,7 @@ function CardFace(properties: LayoutProperties) {
             component="span"
             size="small"
             label={answer}
-            {...(isFitting(layout) && { icon: <Icon name="person" size={16} /> })}
+            {...(isFitting(layout) && !isTrail && { icon: <Icon name="person" size={16} /> })}
           />
         )}
         <Box component="span" sx={{ ...openSx, ml: 'auto' }}>

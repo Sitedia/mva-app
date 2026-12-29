@@ -231,6 +231,14 @@ export const messages: Messages = {
       tooTight: 'Too tight',
       tallest: (size: string) => `Max height: ${size}`,
       anySize: 'Any height',
+      about: size => `about ${size}`,
+      estimated: 'An estimate, to check in your car',
+      idea: {
+        label: 'An idea to try',
+        two: 'Two people in the back, to build yourself',
+        one: 'One person, along the whole length, to build yourself',
+        text: 'A kit in several parts, made to your measurements, that stows entirely in the boot, with the rear bench up, before you drive off.',
+      },
       allViews: 'The views, swipe to see them',
       criteria: {
         length: 'Length',

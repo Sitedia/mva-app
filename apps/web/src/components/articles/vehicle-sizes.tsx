@@ -12,7 +12,7 @@ import TableCell from '@mui/material/TableCell';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import type { Language, VehicleSizes as Sizes } from '@mva/shared';
-import { isFitting, shownLayouts } from '@/articles/shown-layouts';
+import { isFitting, isIdea, shownLayouts } from '@/articles/shown-layouts';
 import {
   blocksOf,
   cellNotes,
@@ -63,12 +63,14 @@ export function VehicleSizes({ sizes, name, code, language, messages }: Properti
           {sources.length > 0 && <Box sx={noteSx}>{sourcesText(sources, text)}</Box>}
         </Stack>
       )}
-      {layouts.every(({ layout }) => !isFitting(layout)) && <MeasureGuide text={text} />}
+      {layouts.every(({ layout }) => !isFitting(layout) || isIdea(layout)) && (
+        <MeasureGuide text={text} />
+      )}
     </Box>
   );
 }
 
-/** How to measure one's own car, for a car whose sheet shows no bed that fits (DEC-419). */
+/** How to measure one's own car, for a car whose sheet shows no bed that fits (DEC-419), or a kit to try (DEC-428). */
 function MeasureGuide({ text }: { text: Messages['vehicleSizes'] }) {
   return (
     <Stack spacing={1}>

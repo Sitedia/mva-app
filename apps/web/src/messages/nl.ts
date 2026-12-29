@@ -236,6 +236,14 @@ export const messages: Messages = {
       tooTight: 'Te krap',
       tallest: (size: string) => `Max. lengte: ${size}`,
       anySize: 'Elke lichaamslengte',
+      about: size => `ongeveer ${size}`,
+      estimated: 'Schatting, na te meten in je auto',
+      idea: {
+        label: 'Een idee om te proberen',
+        two: 'Twee personen achterin, om zelf te maken',
+        one: 'Eén persoon, over de hele lengte, om zelf te maken',
+        text: 'Een kit in meerdere delen, op jouw maat, die volledig in de kofferbak wordt opgeborgen, met de achterbank omhoog, voordat je weer gaat rijden.',
+      },
       allViews: 'De aanzichten, veeg om ze te zien',
       criteria: {
         length: 'Lengte',

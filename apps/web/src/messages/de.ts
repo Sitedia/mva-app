@@ -235,6 +235,14 @@ export const messages: Messages = {
       tooTight: 'Zu knapp',
       tallest: (size: string) => `Max. Körpergröße: ${size}`,
       anySize: 'Jede Körpergröße',
+      about: size => `etwa ${size}`,
+      estimated: 'Schätzung, in deinem Auto nachzumessen',
+      idea: {
+        label: 'Eine Idee zum Ausprobieren',
+        two: 'Zwei Personen hinten, zum Selberbauen',
+        one: 'Eine Person, über die ganze Länge, zum Selberbauen',
+        text: 'Ein mehrteiliges Kit nach deinen Maßen, das vor der Weiterfahrt vollständig im Kofferraum verstaut wird, bei hochgeklappter Rückbank.',
+      },
       allViews: 'Die Ansichten, zum Wischen',
       criteria: {
         length: 'Länge',
