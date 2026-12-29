@@ -6,6 +6,13 @@ base breaks, the second for a feature, the third for a fix.
 
 ## Unreleased
 
+## 1.5.2 - 2026-12-29
+
+### Changed
+
+- The card of a bed, in the sheet of a car, says « Voir les dimensions » with an icon to enlarge, and no longer shows the
+  tallest person.
+
 ## 1.5.1 - 2026-12-29
 
 The tag 1.5.0 was withdrawn before anything was deployed: this version is the one that brings its content.

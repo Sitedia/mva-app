@@ -13,7 +13,7 @@ describe('a card and its drawer (DEC-419)', () => {
         name: 'lit-1',
         title: 'Deux places',
         closeLabel: 'Fermer',
-        card: 'Voir ce lit',
+        card: 'Voir les dimensions',
         children: 'Longueur : 1,75 m',
       }),
     );

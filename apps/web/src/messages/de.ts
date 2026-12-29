@@ -293,7 +293,7 @@ export const messages: Messages = {
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'geteilt',
       flat: 'lässt sich flach legen',
-      open: 'Dieses Bett ansehen',
+      open: 'Maße ansehen',
       close: 'Schließen',
       views: {
         volume: 'Räumlich',
