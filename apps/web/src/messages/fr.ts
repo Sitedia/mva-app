@@ -183,6 +183,7 @@ export const messages = {
     otherModels: 'Autres modèles',
     bedLength: (meters: string) => `Couchage ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Couchage ${shortest} à ${longest} m`,
+    bootDepth: (meters: string) => `Profondeur du coffre ${meters} m`,
     seats: (count: number) => `${count} ${count === 1 ? 'place' : 'places'}`,
   },
   /** DEC-373: the table and the drawing of the sizes of a vehicle sheet. */
@@ -260,7 +261,32 @@ export const messages = {
         kit: 'Le kit avec son matelas',
         'kit-maison': 'Le bois, la quincaillerie et le matelas',
       },
-      tooTight: 'Trop juste',
+      /** DEC-429: the beds that were studied and set aside. */
+      discouraged: {
+        title: 'Les configurations non recommandées',
+        rear: 'À l’arrière, pour une ou deux personnes',
+        open: 'Pourquoi ?',
+        ceiling: {
+          short: (size: string) => `Plafond trop bas : ${size} au-dessus du matelas`,
+          why: (size: string, least: string) =>
+            `Il faut au moins ${least} entre le dessus du matelas et le plafond pour se tourner et s’installer. Ici, avec un matelas fin de 5 cm, il reste ${size}.`,
+        },
+        seat: {
+          short: (weight: string) => `Siège passager limité à ${weight}`,
+          why: (weight: string) =>
+            `D’après la notice, le dossier du siège passager, rabattu vers l’avant, porte ${weight} au plus : moins que le poids d’un adulte. S’y allonger peut abîmer la voiture.`,
+        },
+        length: {
+          short: (size: string) => `Lit trop court : ${size}`,
+          why: (size: string, least: string) =>
+            `Il faut au moins ${least} pour s’allonger, même replié. Ici, le lit mesure ${size}.`,
+        },
+        seeOthers: 'Les configurations présentées plus haut conviennent mieux.',
+        noOther:
+          'Aucun lit n’est recommandé dans cette voiture. Allongez-vous dedans pour vous faire votre propre avis.',
+      },
+      weight: (kilograms: number) => `${kilograms} kg`,
+      atMost: (kilograms: number) => `${kilograms} kg au plus`,
       tallest: (size: string) => `Taille max : ${size}`,
       anySize: 'Toutes les tailles',
       /** DEC-427: a length that nobody measured. */

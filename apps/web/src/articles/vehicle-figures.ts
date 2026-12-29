@@ -1,12 +1,13 @@
 /**
  * SEO-09 (DEC-353): the figures of a vehicle sheet on its card of `/vehicules`, « Couchage 1,75 à 1,90 m » and
- * « 5 places », read from its length of bed and its seats only, never a guessed figure.
+ * « 5 places », and the depth of its boot, the bench up (DEC-431), never a guessed figure.
  */
 import type { VehicleFigures } from '@mva/shared';
 
 export type FigureTexts = {
   bedLength: (meters: string) => string;
   bedRange: (shortest: string, longest: string) => string;
+  bootDepth: (meters: string) => string;
   seats: (count: number) => string;
 };
 
@@ -19,6 +20,8 @@ export function vehicleFigureList(
   const facts: string[] = [];
   const bed = bedFact(figures, texts, locale);
   if (bed) facts.push(bed);
+  // An article stored before DEC-431 has no such field.
+  if (figures.bootDepth) facts.push(texts.bootDepth(meters(figures.bootDepth, locale)));
   if (figures.seats !== null) facts.push(texts.seats(figures.seats));
   return facts;
 }

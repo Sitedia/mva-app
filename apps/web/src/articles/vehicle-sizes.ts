@@ -4,7 +4,7 @@
  */
 import type { BedLayout, SizesTable, StandardLayout, VehicleSizes } from '@mva/shared';
 import type { Messages } from '@/messages/fr';
-import { isFitting } from './shown-layouts';
+import { isFitting, reasonOf } from './shown-layouts';
 
 export type Table = Pick<SizesTable, 'versions' | 'rows'>;
 export type Cell = NonNullable<SizesTable['rows'][number]['cells'][number]>;
@@ -42,15 +42,15 @@ export type SizeValue = { cell: Cell; of: string };
 export type SizeLine = { size: ShownSize; values: SizeValue[] };
 
 /**
- * DEC-419: the table of a car without a bed that fits, a line per size that was measured. The sizes of a car with one are
- * in the drawers of its beds, and it has no table.
+ * DEC-419, DEC-429: the table of a car without any bed to show, a line per size that was measured. The sizes of a car with
+ * one, recommended or not, are in the drawers of its beds, and it has no table.
  */
 export function sizeLines(
   sizes: VehicleSizes,
   { text, car }: { text: Text; car: string },
 ): SizeLine[] {
   const { layouts, configurations, common } = blocksOf(sizes);
-  if (layouts.some(layout => isFitting(layout))) return [];
+  if (layouts.some(layout => isFitting(layout) || reasonOf(layout))) return [];
   const tables = [
     ...(common ? [{ table: common, setup: '' }] : []),
     ...configurations.map(table => ({ table, setup: setupName(table, text) })),

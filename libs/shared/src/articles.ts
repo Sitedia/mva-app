@@ -63,6 +63,8 @@ export const vehicleFigures = z.strictObject({
   length: meters,
   /** The volume of the boot with five seats, in liters. */
   bootVolume: z.number().min(0).max(10_000).nullable(),
+  /** DEC-431: the depth of the floor of the boot, the bench up; null, its default, when unknown or sent before it. */
+  bootDepth: meters.default(null),
   seats: z.number().int().min(1).max(9).nullable(),
   /** As the corpus writes it: « oui », « non », or « rang 3 seulement ». */
   removableRearSeats: z.string().min(1).max(100).nullable(),
@@ -220,6 +222,8 @@ const layoutCheck = z.strictObject({
   minimum: z.number().min(0).max(10).nullable(),
   /** DEC-419: who measured this very value; none on a sheet published before. */
   sources: z.array(sizeSource).max(20).default([]),
+  /** DEC-429: what the folded backrest of the passenger seat bears, in kilograms, when it bears less than an adult. */
+  load: z.number().int().min(1).max(500).nullable().default(null),
 });
 export type LayoutCheck = z.infer<typeof layoutCheck>;
 

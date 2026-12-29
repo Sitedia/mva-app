@@ -17,7 +17,7 @@ import { DRAWN_LAYOUTS, type DrawnLayout } from './bed-scene';
 import { svgImage } from './bed-svg';
 import { SIDE_FRAME, TOP_FRAME, sideView, topView } from './bed-views';
 import { VOLUME_FRAME, volumeView } from './bed-volume';
-import { isFitting, shownLayouts } from './shown-layouts';
+import { isFitting, shownLayouts, type DiscouragedLayout, type Reason } from './shown-layouts';
 import { sizeText } from './vehicle-sizes';
 
 /** The views that bear the sizes of the car. */
@@ -165,16 +165,47 @@ export function layoutVariant({ layout, variant }: StandardLayout) {
 const ANY_SIZE = 2;
 
 /**
- * The tallest person that the bed takes, its measured length; or that it is too tight; null for a bed seen in a video that
- * nobody measured (DEC-424).
+ * The tallest person that the bed takes, its measured length; null for a bed seen in a video that nobody measured (DEC-424).
  */
 export function layoutAnswer(bed: StandardLayout, messages: Messages): string | null {
   const text = messages.vehicleSizes.layouts;
-  if (!isFitting(bed)) return text.tooTight;
   const check = bed.checks.find(item => item.criterion === 'length');
   if (!check || check.value === null) return null;
   const isSure = check.value >= ANY_SIZE && check.note !== 'estimee';
   return isSure ? text.anySize : text.tallest(sizeOfCheck(check, messages));
+}
+
+/** DEC-429: the words of a bed that isn't recommended: why, in a few words then in full, and what to do instead. */
+export function discouragedWords(
+  { layout, reason, isWholeRear }: DiscouragedLayout,
+  { hasOther, messages }: { hasOther: boolean; messages: Messages },
+): { name: string; short: string; why: string; instead: string } {
+  const text = messages.vehicleSizes.layouts.discouraged;
+  return {
+    name: isWholeRear ? text.rear : layoutName(layout, messages),
+    ...reasonWords(reason, messages),
+    instead: hasOther ? text.seeOthers : text.noOther,
+  };
+}
+
+/** Under a mattress of 5 cm, what is left below the ceiling, when it was measured without one. */
+const LEAST_ABOVE_MATTRESS = 0.6;
+
+function reasonWords(reason: Reason, messages: Messages): { short: string; why: string } {
+  const text = messages.vehicleSizes.layouts.discouraged;
+  const { criterion, value, load, minimum } = reason;
+  if (criterion === 'seat') {
+    const weight = messages.vehicleSizes.layouts.weight(load ?? 0);
+    return { short: text.seat.short(weight), why: text.seat.why(weight) };
+  }
+  const least = criterion === 'headroom' ? LEAST_ABOVE_MATTRESS : (minimum ?? 0);
+  const mattress = criterion === 'headroom' ? (minimum ?? least) - least : 0;
+  const size =
+    mattress > 0
+      ? messages.vehicleSizes.layouts.about(meters((value ?? 0) - mattress, messages))
+      : sizeOfCheck(reason, messages);
+  const { short, why } = criterion === 'headroom' ? text.ceiling : text.length;
+  return { short: short(size), why: why(size, meters(least, messages)) };
 }
 
 const CRITERIA = ['length', 'headWidth', 'footWidth', 'headroom', 'bench', 'seat'];
@@ -209,7 +240,8 @@ export function checkText(check: LayoutCheck, messages: Messages): string {
 /** « 1,16 m », and the only versions it holds for: a size has no other word (the author, 2026-12-28). */
 export function checkValue(check: LayoutCheck, messages: Messages): string {
   const { only, notes } = messages.vehicleSizes.layouts;
-  const { criterion, value, note, versions } = check;
+  const { criterion, value, note, versions, load } = check;
+  if (load !== null) return messages.vehicleSizes.layouts.atMost(load);
   const seats =
     note === 'monobloc' || note === 'option' ? notes[note] : goodWords(criterion, messages);
   const main = value === null ? seats : sizeOfCheck(check, messages);

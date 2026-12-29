@@ -160,6 +160,7 @@ export const messages: Messages = {
     otherModels: 'Andere modellen',
     bedLength: (meters: string) => `Slaapplaats ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Slaapplaats ${shortest} tot ${longest} m`,
+    bootDepth: (meters: string) => `Diepte kofferbak ${meters} m`,
     seats: (count: number) => `${count} ${count === 1 ? 'zitplaats' : 'zitplaatsen'}`,
   },
   /** DEC-373: the table and the drawing of the sizes of a vehicle sheet. */
@@ -233,7 +234,32 @@ export const messages: Messages = {
         kit: 'De kit met zijn matras',
         'kit-maison': 'Het hout, het beslag en het matras',
       },
-      tooTight: 'Te krap',
+      /** DEC-429: the beds that were studied and set aside. */
+      discouraged: {
+        title: 'Niet aanbevolen configuraties',
+        rear: 'Achterin, voor één of twee personen',
+        open: 'Waarom?',
+        ceiling: {
+          short: (size: string) => `Plafond te laag: ${size} boven het matras`,
+          why: (size: string, least: string) =>
+            `Tussen de bovenkant van het matras en het plafond is minstens ${least} nodig om je om te draaien en te installeren. Hier blijft met een dun matras van 5 cm ${size} over.`,
+        },
+        seat: {
+          short: (weight: string) => `Passagiersstoel beperkt tot ${weight}`,
+          why: (weight: string) =>
+            `Volgens de handleiding draagt de naar voren geklapte rugleuning van de passagiersstoel hoogstens ${weight}: minder dan het gewicht van een volwassene. Erop liggen kan de auto beschadigen.`,
+        },
+        length: {
+          short: (size: string) => `Bed te kort: ${size}`,
+          why: (size: string, least: string) =>
+            `Er is minstens ${least} nodig om te liggen, zelfs opgerold. Hier meet het bed ${size}.`,
+        },
+        seeOthers: 'De configuraties hierboven zijn geschikter.',
+        noOther:
+          'Wij raden in deze auto geen enkel bed aan. Ga erin liggen om je eigen oordeel te vormen.',
+      },
+      weight: (kilograms: number) => `${kilograms} kg`,
+      atMost: (kilograms: number) => `hoogstens ${kilograms} kg`,
       tallest: (size: string) => `Max. lengte: ${size}`,
       anySize: 'Elke lichaamslengte',
       about: size => `ongeveer ${size}`,

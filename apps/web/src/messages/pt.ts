@@ -161,6 +161,7 @@ export const messages: Messages = {
     otherModels: 'Outros modelos',
     bedLength: (meters: string) => `Cama de ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Cama de ${shortest} a ${longest} m`,
+    bootDepth: (meters: string) => `Profundidade da bagageira ${meters} m`,
     seats: (count: number) => `${count} ${count === 1 ? 'lugar' : 'lugares'}`,
   },
   /** DEC-373: the table and the drawing of the sizes of a vehicle sheet. */
@@ -231,7 +232,32 @@ export const messages: Messages = {
         kit: 'O kit com o seu colchão',
         'kit-maison': 'A madeira, as ferragens e o colchão',
       },
-      tooTight: 'Demasiado justo',
+      /** DEC-429: the beds that were studied and set aside. */
+      discouraged: {
+        title: 'Configurações não recomendadas',
+        rear: 'Atrás, para uma ou duas pessoas',
+        open: 'Porquê?',
+        ceiling: {
+          short: (size: string) => `Teto demasiado baixo: ${size} acima do colchão`,
+          why: (size: string, least: string) =>
+            `São precisos pelo menos ${least} entre o colchão e o teto para se virar e se instalar. Aqui, com um colchão fino de 5 cm, restam ${size}.`,
+        },
+        seat: {
+          short: (weight: string) => `Banco do passageiro limitado a ${weight}`,
+          why: (weight: string) =>
+            `Segundo o manual, o encosto do banco do passageiro, rebatido para a frente, suporta no máximo ${weight}: menos do que o peso de um adulto. Deitar-se em cima pode danificar o carro.`,
+        },
+        length: {
+          short: (size: string) => `Cama demasiado curta: ${size}`,
+          why: (size: string, least: string) =>
+            `São precisos pelo menos ${least} para se deitar, mesmo encolhido. Aqui, a cama mede ${size}.`,
+        },
+        seeOthers: 'As configurações apresentadas mais acima são mais adequadas.',
+        noOther:
+          'Não recomendamos nenhuma cama neste carro. Deite-se lá dentro para formar a sua própria opinião.',
+      },
+      weight: (kilograms: number) => `${kilograms} kg`,
+      atMost: (kilograms: number) => `no máximo ${kilograms} kg`,
       tallest: (size: string) => `Altura máx.: ${size}`,
       anySize: 'Todas as alturas',
       about: size => `cerca de ${size}`,

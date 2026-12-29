@@ -160,6 +160,7 @@ export const messages: Messages = {
     otherModels: 'Weitere Modelle',
     bedLength: (meters: string) => `Liegefläche ${meters} m`,
     bedRange: (shortest: string, longest: string) => `Liegefläche ${shortest} bis ${longest} m`,
+    bootDepth: (meters: string) => `Kofferraumtiefe ${meters} m`,
     seats: (count: number) => `${count} ${count === 1 ? 'Sitzplatz' : 'Sitzplätze'}`,
   },
   /** DEC-373: the table and the drawing of the sizes of a vehicle sheet. */
@@ -232,7 +233,32 @@ export const messages: Messages = {
         kit: 'Der Bausatz mit seiner Matratze',
         'kit-maison': 'Das Holz, die Beschläge und die Matratze',
       },
-      tooTight: 'Zu knapp',
+      /** DEC-429: the beds that were studied and set aside. */
+      discouraged: {
+        title: 'Nicht empfohlene Konfigurationen',
+        rear: 'Hinten, für eine oder zwei Personen',
+        open: 'Warum?',
+        ceiling: {
+          short: (size: string) => `Dach zu niedrig: ${size} über der Matratze`,
+          why: (size: string, least: string) =>
+            `Zwischen Matratze und Dachhimmel braucht es mindestens ${least}, um sich umzudrehen und einzurichten. Hier bleiben mit einer dünnen Matratze von 5 cm ${size}.`,
+        },
+        seat: {
+          short: (weight: string) => `Beifahrersitz bis ${weight} belastbar`,
+          why: (weight: string) =>
+            `Laut Betriebsanleitung trägt die nach vorn geklappte Lehne des Beifahrersitzes höchstens ${weight}: weniger als das Gewicht eines Erwachsenen. Wer sich darauf legt, kann das Auto beschädigen.`,
+        },
+        length: {
+          short: (size: string) => `Bett zu kurz: ${size}`,
+          why: (size: string, least: string) =>
+            `Zum Liegen braucht es mindestens ${least}, selbst mit angezogenen Beinen. Hier misst das Bett ${size}.`,
+        },
+        seeOthers: 'Die weiter oben gezeigten Konfigurationen passen besser.',
+        noOther:
+          'Wir empfehlen in diesem Auto kein Bett. Leg dich hinein und mach dir selbst ein Bild.',
+      },
+      weight: (kilograms: number) => `${kilograms} kg`,
+      atMost: (kilograms: number) => `höchstens ${kilograms} kg`,
       tallest: (size: string) => `Max. Körpergröße: ${size}`,
       anySize: 'Jede Körpergröße',
       about: size => `etwa ${size}`,
