@@ -22,7 +22,7 @@ export const messages: Messages = {
     homeTitle: 'Convert your car to sleep in it | My Car Camper',
     titleTemplate: '%s | My Car Camper',
     description:
-      'A car camper is an everyday car in which you place what you need to sleep and travel. Definition, practical guides and road trips, without a kit.',
+      'Fit out your car without drilling a hole, sleep in it peacefully and set off on a road trip in France: practical guides, from choosing the mattress to the first night.',
     author: 'Cédric',
   },
   slugs: {
@@ -137,16 +137,16 @@ export const messages: Messages = {
       drawbacks: [
         {
           name: 'Its weight',
-          text: 'over 50 kg for one kit in four, to be lifted at every installation.',
+          text: 'over 50 kg for one kit in four, to be lifted every time you fit it.',
         },
         { name: 'Its price', text: 'more than €1,000 for one kit in two.' },
         {
           name: 'Its danger',
-          text: "some don't fold, although they should be stowed safely in the boot for driving.",
+          text: "some kits don't fold, although they should be stowed safely in the boot for driving.",
         },
       ],
       choice:
-        'Travelling without a kit is the choice I recommend first on this site: it brings discretion and a lot of simplicity on a road trip.',
+        'Travelling without a kit is the choice I recommend first on this site: it keeps you discreet and makes a road trip much simpler.',
       link: 'Weigh up storage boxes',
     },
     sections: {

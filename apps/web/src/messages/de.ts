@@ -22,7 +22,7 @@ export const messages: Messages = {
     homeTitle: 'Auto zum Schlafen ausbauen | Mein Mini-Camper',
     titleTemplate: '%s | Mein Mini-Camper',
     description:
-      'Ein ausgebautes Auto ist ein Alltagsauto, in das du legst, was du zum Schlafen und Reisen brauchst. Definition, Ratgeber und Roadtrips, ohne Ausbauset.',
+      'Dein Auto ausbauen, ohne etwas zu bohren, ruhig darin schlafen und auf Roadtrip durch Frankreich gehen: praktische Ratgeber, von der Wahl der Matratze bis zur ersten Nacht.',
     author: 'Cédric',
   },
   slugs: {
@@ -143,7 +143,7 @@ export const messages: Messages = {
         { name: 'Sein Preis', text: 'mehr als 1.000 € bei jedem zweiten Set.' },
         {
           name: 'Seine Gefahr',
-          text: 'Manche lassen sich nicht zusammenklappen, obwohl sie während der Fahrt sicher im Kofferraum verstaut sein sollten.',
+          text: 'Manche Sets lassen sich nicht zusammenklappen, obwohl sie während der Fahrt sicher im Kofferraum verstaut sein sollten.',
         },
       ],
       choice:

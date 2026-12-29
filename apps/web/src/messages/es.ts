@@ -22,7 +22,7 @@ export const messages: Messages = {
     homeTitle: 'Camperizar tu coche para dormir | Mi coche camperizado',
     titleTemplate: '%s | Mi coche camperizado',
     description:
-      'Un coche camperizado es un coche de todos los días en el que se pone lo necesario para dormir y viajar. Definición, fichas prácticas y road trips, sin kit.',
+      'Camperiza tu coche sin taladrar nada, duerme en él con tranquilidad y sal de road trip por Francia: fichas prácticas, desde elegir el colchón hasta la primera noche.',
     author: 'Cédric',
   },
   slugs: {
@@ -143,7 +143,7 @@ export const messages: Messages = {
         { name: 'Su precio', text: 'más de 1000 € en uno de cada dos kits.' },
         {
           name: 'Su peligro',
-          text: 'algunos no son plegables, cuando deberían ir guardados de forma segura en el maletero para circular.',
+          text: 'algunos kits no son plegables, cuando deberían ir guardados de forma segura en el maletero para circular.',
         },
       ],
       choice:

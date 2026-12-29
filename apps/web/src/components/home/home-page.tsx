@@ -44,7 +44,8 @@ export function homeMetadata(language: Language): Metadata {
   return {
     title: { absolute: page.title },
     description: page.description,
-    alternates: alternatesOf(path, homePaths()),
+    // The French home page gives its canonical address alone: its equivalents are in the sitemap.
+    alternates: language === 'fr' ? { canonical: path } : alternatesOf(path, homePaths()),
     openGraph: openGraphOf(path, page, undefined, site),
     twitter: twitterOf(page, site),
   };

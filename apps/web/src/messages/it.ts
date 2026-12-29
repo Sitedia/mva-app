@@ -22,7 +22,7 @@ export const messages: Messages = {
     homeTitle: "Camperizzare l'auto per dormirci | La mia auto camperizzata",
     titleTemplate: '%s | La mia auto camperizzata',
     description:
-      "Un'auto camperizzata è un'auto di tutti i giorni in cui si appoggia il necessario per dormire e viaggiare. Definizione, schede pratiche e road trip, senza kit.",
+      "Camperizzare l'auto senza forare nulla, dormirci tranquillo e partire per un road trip in Francia: schede pratiche, dalla scelta del materasso alla prima notte.",
     author: 'Cédric',
   },
   slugs: {
@@ -128,7 +128,7 @@ export const messages: Messages = {
     },
     definitionLink: 'Scoprire le auto camperizzate',
     author:
-      "Per me il road trip è libertà, riconnessione con la natura e il piacere di prendersi il proprio tempo. Qui racconto i miei viaggi, l'attrezzatura che porto e quello che imparo lungo la strada.",
+      "Per me il road trip è libertà, riconnessione con la natura e il piacere di prendersela con calma. Qui racconto i miei viaggi, l'attrezzatura che porto e quello che imparo lungo la strada.",
     authorLink: 'Il mio percorso e il mio modo di viaggiare',
     kits: {
       title: 'La mia filosofia del «No-kit»',
@@ -142,7 +142,7 @@ export const messages: Messages = {
         { name: 'Il prezzo', text: 'più di 1.000 € per un kit su due.' },
         {
           name: 'Il pericolo',
-          text: 'alcuni non sono pieghevoli, mentre dovrebbero essere riposti in sicurezza nel bagagliaio durante la guida.',
+          text: 'alcuni kit non sono pieghevoli, mentre dovrebbero essere riposti in sicurezza nel bagagliaio durante la guida.',
         },
       ],
       choice:

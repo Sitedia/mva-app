@@ -22,7 +22,7 @@ export const messages: Messages = {
     homeTitle: 'Je auto ombouwen om in te slapen | Mijn omgebouwde auto',
     titleTemplate: '%s | Mijn omgebouwde auto',
     description:
-      'Een omgebouwde auto is een gewone auto waarin je legt wat je nodig hebt om te slapen en te reizen. Definitie, praktische fiches en roadtrips, zonder kit.',
+      'Je auto ombouwen zonder te boren, er rustig in slapen en op roadtrip gaan in Frankrijk: praktische fiches, van de keuze van het matras tot de eerste nacht.',
     author: 'Cédric',
   },
   slugs: {
@@ -143,7 +143,7 @@ export const messages: Messages = {
         { name: 'Zijn prijs', text: 'meer dan € 1.000 bij de helft van de kits.' },
         {
           name: 'Zijn gevaar',
-          text: 'sommige zijn niet opvouwbaar, terwijl ze tijdens het rijden veilig in de kofferbak opgeborgen zouden moeten zijn.',
+          text: 'sommige kits zijn niet opvouwbaar, terwijl ze tijdens het rijden veilig in de kofferbak opgeborgen zouden moeten zijn.',
         },
       ],
       choice:

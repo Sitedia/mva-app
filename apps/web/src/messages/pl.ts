@@ -29,7 +29,7 @@ export const messages: Messages = {
     homeTitle: 'Jak urządzić samochód do spania | Mój samochód do spania',
     titleTemplate: '%s | Mój samochód do spania',
     description:
-      'Auto przerobione na kampera to zwykły samochód, w którym kładziesz to, czego trzeba do spania i podróży. Definicja, poradniki i road tripy, bez zestawu.',
+      'Urządź samochód bez wiercenia, śpij w nim spokojnie i ruszaj w podróż po Francji: praktyczne poradniki, od wyboru materaca po pierwszą noc.',
     author: 'Cédric',
   },
   slugs: {
@@ -139,7 +139,7 @@ export const messages: Messages = {
     kits: {
       title: 'Moja filozofia „No-kit”',
       intro:
-        'Podróżuję bez zestawu i bez skrzyni, z prostoty i zamiłowania do minimalizmu: materac na mostku między siedzeniami i kilka toreb wystarczą, by spać na płasko. W samochodzie zestaw ze sklepu ma często trzy wady:',
+        'Podróżuję bez zestawu i bez skrzyni, dla prostoty i z zamiłowania do minimalizmu: materac na mostku między siedzeniami i kilka toreb wystarczą, by spać na płasko. W samochodzie zestaw ze sklepu ma często trzy wady:',
       drawbacks: [
         {
           name: 'Waga',
@@ -148,7 +148,7 @@ export const messages: Messages = {
         { name: 'Cena', text: 'ponad 1000 € za co drugi zestaw.' },
         {
           name: 'Niebezpieczeństwo',
-          text: 'niektórych nie da się złożyć, a na czas jazdy powinny być bezpiecznie schowane w bagażniku.',
+          text: 'niektórych zestawów nie da się złożyć, a na czas jazdy powinny być bezpiecznie schowane w bagażniku.',
         },
       ],
       choice:
@@ -167,7 +167,7 @@ export const messages: Messages = {
       vehicles: 'Długość łóżka i wymiary, model po modelu.',
       roadtrips: 'Moje road tripy w obrazach.',
       gear: 'To, co naprawdę zabieram.',
-      documents: 'Lekcje i relacje podróżnych.',
+      documents: 'Lekcje i relacje podróżników.',
     },
   },
   articles: {

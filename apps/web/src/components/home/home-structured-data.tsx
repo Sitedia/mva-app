@@ -1,10 +1,8 @@
 /**
- * The structured data of a home page (SEO-06, DEC-282, DEC-357, DEC-364): in French, the site, its page, its publisher,
- * and its author (DEC-436); in another language, the site in that language, of the same publisher and author.
+ * The structured data of a home page (SEO-06, DEC-282, DEC-357, DEC-364): in French, the site, its page, and its
+ * publisher; in another language, the site in that language, of the same publisher.
  */
 import type { Language } from '@mva/shared';
-import author from '../../../brand/author.webp';
-import { staticPathOf } from '@/languages/language-paths';
 import { homePathOf } from '@/languages/languages';
 import { messagesOf } from '@/messages/all';
 import { JsonLd } from '@/seo/json-ld';
@@ -19,7 +17,7 @@ export function HomeStructuredData({ language }: { language: Language }) {
     <JsonLd
       data={{
         '@context': 'https://schema.org',
-        '@graph': language === 'fr' ? frenchNodes(root) : [translatedSite(root, language)],
+        ...(language === 'fr' ? { '@graph': frenchNodes(root) } : translatedSite(root, language)),
       }}
     />
   );
@@ -33,7 +31,6 @@ function translatedSite(root: string, language: Language): object {
     url: `${root}${homePathOf(language)}`,
     inLanguage: site.locale,
     publisher: { '@id': `${root}/#organization` },
-    author: { '@id': `${root}/#author` },
   };
 }
 
@@ -44,7 +41,6 @@ function frenchNodes(root: string): object[] {
   const homeUrl = `${root}/`;
   const websiteId = `${root}/#website`;
   const organizationId = `${root}/#organization`;
-  const authorId = `${root}/#author`;
   return [
     {
       '@type': 'WebSite',
@@ -54,7 +50,6 @@ function frenchNodes(root: string): object[] {
       url: homeUrl,
       inLanguage: site.locale,
       publisher: { '@id': organizationId },
-      author: { '@id': authorId },
     },
     {
       '@type': 'WebPage',
@@ -79,14 +74,6 @@ function frenchNodes(root: string): object[] {
       url: homeUrl,
       sameAs: SAME_AS,
       logo: { '@type': 'ImageObject', url: `${root}/icon/large`, width: 512, height: 512 },
-    },
-    {
-      '@type': 'Person',
-      '@id': authorId,
-      name: site.author,
-      url: `${root}${staticPathOf('fr', 'about')}`,
-      image: `${root}${author.src}`,
-      sameAs: SAME_AS,
     },
   ];
 }

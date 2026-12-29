@@ -22,7 +22,7 @@ export const messages: Messages = {
     homeTitle: 'Camperizar o carro para dormir | O meu carro camperizado',
     titleTemplate: '%s | O meu carro camperizado',
     description:
-      'Um carro camperizado é um carro de todos os dias onde se pousa o necessário para dormir e viajar. Definição, fichas práticas e road trips, sem kit.',
+      'Camperizar o carro sem furar nada, dormir nele com tranquilidade e partir em road trip por França: fichas práticas, da escolha do colchão à primeira noite.',
     author: 'Cédric',
   },
   slugs: {
@@ -138,17 +138,17 @@ export const messages: Messages = {
       drawbacks: [
         {
           name: 'O peso',
-          text: 'mais de 50 kg num kit em cada quatro, a levantar em cada instalação.',
+          text: 'mais de 50 kg num kit em cada quatro, que é preciso levantar em cada instalação.',
         },
         { name: 'O preço', text: 'mais de 1 000 € num em cada dois kits.' },
         {
           name: 'O perigo',
-          text: 'alguns não são dobráveis, quando deviam ir arrumados em segurança na bagageira durante a condução.',
+          text: 'alguns kits não são dobráveis, quando deviam ir arrumados em segurança na bagageira durante a condução.',
         },
       ],
       choice:
         'Viajar sem kit é a escolha que recomendo em primeiro lugar neste site: traz discrição e muita simplicidade num road trip.',
-      link: 'Pesar o interesse das caixas',
+      link: 'Avaliar o interesse das caixas',
     },
     sections: {
       title: 'Comece a aventura!',

@@ -27,7 +27,7 @@ export const messages = {
     homeTitle: 'Ma Voiture Aménagée : aménager sa voiture pour dormir',
     titleTemplate: '%s | Ma Voiture Aménagée',
     description:
-      "Une voiture aménagée est une voiture de tous les jours où l'on pose de quoi dormir et voyager. Définition, fiches pratiques et road trips, sans kit.",
+      'Aménager sa voiture sans rien percer, y dormir au calme et partir en road trip en France : des fiches pratiques, du choix du matelas à la première nuit.',
     author: 'Cédric',
   },
   // DEC-299: the slugs of the translated static pages, after the prefix of the language (none in French).
