@@ -726,7 +726,7 @@ export const messages: Messages = {
   },
   footer: {
     linksLabel: 'Informatie over de site',
-    followTitle: 'Volg het avontuur',
+    followTitle: 'Volg mij',
     followLabel: 'Volg Ma Voiture Aménagée',
     photoTerms: "Voorwaarden voor de foto's",
     legal: 'Juridische informatie',
