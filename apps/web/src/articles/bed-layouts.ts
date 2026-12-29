@@ -1,6 +1,6 @@
 /**
  * DEC-415: what the page says of the four layouts of a vehicle sheet, and the addresses of their drawings. The views from
- * above and from the side bear the sizes of the car (`/images/lit/<language>/<sheet>-<n>.svg`, DEC-400,
+ * above and from the side bear the sizes of the car (`/images/lit/<language>/<sheet>-<n>.svg?v=<version>`, DEC-400,
  * then `-side`); the one in volume is the same for every car (`/images/lit/<language>/dessin-<layout>.svg`).
  * Plain functions, no DOM.
  */
@@ -37,14 +37,30 @@ export function drawnLayoutOf({ layout, variant }: StandardLayout): DrawnLayout 
   return variant === 'sieges-retires' ? 'plancher-fourgonnette' : layout;
 }
 
-/** The nth bed of a sheet: from above by default, the address that the search engines know (DEC-400). */
+/** A bed of a sheet: its rank among all of them, and what its drawing says. */
+type Drawn = { layout: StandardLayout; index: number; view?: CarView };
+type Place = { language: Language; code: string; messages: Messages };
+
+/**
+ * The nth bed of a sheet, from above by default (DEC-400), with the version of its drawing: another bed may take its rank
+ * and its sizes may change, and a cache would then show the former drawing for a day (DEC-434).
+ */
 export function carDrawingPath(
-  language: Language,
-  code: string,
-  { index, view = 'top' }: { index: number; view?: CarView },
+  { language, code, messages }: Place,
+  { layout, index, view = 'top' }: Drawn,
 ): string {
   const suffix = view === 'top' ? '' : `-${view}`;
-  return `/images/lit/${language}/${code}-${index + 1}${suffix}.svg`;
+  const version = drawingVersion(carDrawing(layout, view, messages));
+  return `/images/lit/${language}/${code}-${index + 1}${suffix}.svg?v=${version}`;
+}
+
+/** A short fingerprint of a drawing (FNV-1a, 32 bits): it tells two drawings apart, and protects nothing. */
+export function drawingVersion(svg: string): string {
+  let hash = 0x81_1c_9d_c5;
+  for (const character of svg) {
+    hash = Math.imul(hash ^ (character.codePointAt(0) ?? 0), 0x01_00_01_93);
+  }
+  return (hash >>> 0).toString(36);
 }
 
 export function sharedDrawingPath(language: Language, layout: DrawnLayout): string {
@@ -89,10 +105,13 @@ export function carDrawing(layout: StandardLayout, view: CarView, messages: Mess
 export function bedDrawingPaths(
   { code, vehicleSizes }: Pick<GetArticleAnswer, 'code' | 'vehicleSizes'>,
   language: Language,
+  messages: Messages,
 ): string[] {
   const layouts = vehicleSizes && 'layouts' in vehicleSizes ? vehicleSizes.layouts : [];
   return layouts
-    .map((layout, index) => (isFitting(layout) ? carDrawingPath(language, code, { index }) : null))
+    .map((layout, index) =>
+      isFitting(layout) ? carDrawingPath({ language, code, messages }, { layout, index }) : null,
+    )
     .filter(path => path !== null);
 }
 

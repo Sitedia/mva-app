@@ -6,6 +6,7 @@ import { messagesOf } from '@/messages/all';
 import { messages } from '@/messages/fr';
 import {
   bedDrawingPaths,
+  carDrawingPath,
   carDrawing,
   checkText,
   discouragedWords,
@@ -123,11 +124,24 @@ describe('the drawings of the beds (DEC-415)', () => {
   it('are given to the search engines for the beds that fit only', () => {
     const layouts = [layout(), layout({ status: 'impossible' }), layout({ status: 'juste' })];
     const vehicleSizes = { configurations: [], common: null, layouts };
-    expect(bedDrawingPaths({ code: 'dacia-duster-3', vehicleSizes }, 'fr')).toEqual([
+    const paths = bedDrawingPaths({ code: 'dacia-duster-3', vehicleSizes }, 'fr', messages);
+    expect(paths.map(path => path.replace(/\?v=.*$/, ''))).toEqual([
       '/images/lit/fr/dacia-duster-3-1.svg',
       '/images/lit/fr/dacia-duster-3-3.svg',
     ]);
-    expect(bedDrawingPaths({ code: 'dacia-duster-3', vehicleSizes: null }, 'fr')).toEqual([]);
+    const none = { code: 'dacia-duster-3', vehicleSizes: null };
+    expect(bedDrawingPaths(none, 'fr', messages)).toEqual([]);
+  });
+
+  it('change their address with the bed that takes a rank, and with its sizes (DEC-434)', () => {
+    const sheet = { language: 'fr', code: 'peugeot-206', messages } as const;
+    const addressOf = (bed: StandardLayout) => carDrawingPath(sheet, { layout: bed, index: 0 });
+    const two = addressOf(layout());
+    expect(two).toMatch(/^\/images\/lit\/fr\/peugeot-206-1\.svg\?v=[\da-z]+$/);
+    expect(addressOf(layout())).toBe(two);
+    expect(addressOf(layout({ layout: 'une-place-arriere' }))).not.toBe(two);
+    const shorter = check({ value: 1.62 });
+    expect(addressOf(layout({ checks: [shorter] }))).not.toBe(two);
   });
 });
 

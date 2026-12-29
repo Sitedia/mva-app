@@ -6,7 +6,9 @@ base breaks, the second for a feature, the third for a fix.
 
 ## Unreleased
 
-## 1.5.0 - 2026-12-29
+## 1.5.1 - 2026-12-29
+
+The tag 1.5.0 was withdrawn before anything was deployed: this version is the one that brings its content.
 
 ### Added
 
