@@ -226,6 +226,7 @@ export const messages: Messages = {
         'matelas-1': 'A single mattress',
         'matelas-2': 'Two single mattresses',
         kit: 'The kit with its mattress',
+        'kit-maison': 'The wood, the hardware, and the mattress',
       },
       tooTight: 'Too tight',
       tallest: (size: string) => `Max height: ${size}`,

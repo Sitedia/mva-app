@@ -235,6 +235,7 @@ export const messages: Messages = {
         'matelas-1': 'Materac jednoosobowy',
         'matelas-2': 'Dwa materace jednoosobowe',
         kit: 'Zestaw z materacem',
+        'kit-maison': 'Drewno, okucia i materac',
       },
       tooTight: 'Za ciasno',
       tallest: (size: string) => `Maks. wzrost: ${size}`,

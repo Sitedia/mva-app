@@ -258,6 +258,7 @@ export const messages = {
         'matelas-1': 'Un matelas une place',
         'matelas-2': 'Deux matelas une place',
         kit: 'Le kit avec son matelas',
+        'kit-maison': 'Le bois, la quincaillerie et le matelas',
       },
       tooTight: 'Trop juste',
       tallest: (size: string) => `Taille max : ${size}`,

@@ -231,6 +231,7 @@ export const messages: Messages = {
         'matelas-1': 'Un colchón individual',
         'matelas-2': 'Dos colchones individuales',
         kit: 'El kit con su colchón',
+        'kit-maison': 'La madera, los herrajes y el colchón',
       },
       tooTight: 'Demasiado justo',
       tallest: (size: string) => `Estatura máx.: ${size}`,

@@ -231,6 +231,7 @@ export const messages: Messages = {
         'matelas-1': 'Een eenpersoonsmatras',
         'matelas-2': 'Twee eenpersoonsmatrassen',
         kit: 'De kit met zijn matras',
+        'kit-maison': 'Het hout, het beslag en het matras',
       },
       tooTight: 'Te krap',
       tallest: (size: string) => `Max. lengte: ${size}`,

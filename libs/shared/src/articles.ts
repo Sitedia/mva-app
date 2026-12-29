@@ -234,7 +234,7 @@ const bedGear = z.strictObject({
 const mattressKind = z.enum(BED_MATTRESSES);
 
 /** What a budget covers: a seat bridge and a mattress, for one or two; the mattress alone; a kit with its mattress. */
-const BED_BUDGETS = ['pont-1', 'pont-2', 'matelas-1', 'matelas-2', 'kit'] as const;
+const BED_BUDGETS = ['pont-1', 'pont-2', 'matelas-1', 'matelas-2', 'kit', 'kit-maison'] as const;
 
 const standardLayout = z.strictObject({
   layout: z.enum(STANDARD_LAYOUTS),

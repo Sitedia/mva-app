@@ -230,6 +230,7 @@ export const messages: Messages = {
         'matelas-1': 'Eine Einzelmatratze',
         'matelas-2': 'Zwei Einzelmatratzen',
         kit: 'Der Bausatz mit seiner Matratze',
+        'kit-maison': 'Das Holz, die Beschläge und die Matratze',
       },
       tooTight: 'Zu knapp',
       tallest: (size: string) => `Max. Körpergröße: ${size}`,
