@@ -8,6 +8,7 @@ import type {
   GetArticleAnswer,
   GetDocumentAnswer,
   Language,
+  LayoutCheck,
   PageContext,
   ProductLinkItem,
   SelectionItem,
@@ -30,6 +31,7 @@ import {
   layoutAnswer,
   layoutBudget,
   layoutName,
+  layoutText,
   orderedChecks,
   withBedSafety,
 } from '@/articles/bed-layouts';
@@ -308,23 +310,26 @@ function sizesTable(sizes: VehicleSizes, car: string, messages: Messages): strin
   const layouts = shownLayouts(blocksOf(sizes).layouts);
   const beds = layouts.map(({ layout }) => {
     const checks = orderedChecks(layout)
-      .map(check => `- ${checkText(check, messages)}`)
+      .map(check => `- ${checkText(check, messages)}${namesOf(check, messages)}`)
       .join('\n');
     const facts = [layoutAnswer(layout, messages), layoutBudget(layout, messages)];
-    const answer = [`**${layoutName(layout, messages)}**`, ...facts].filter(Boolean).join('. ');
-    return [answer, checks].filter(Boolean).join('\n\n');
+    const answer = [layoutText(layout, messages), facts.filter(Boolean).join('. ')];
+    // DEC-432: a heading that names the car, for an agent that reads this part alone.
+    const heading = `#### ${messages.vehicleSizes.layouts.criterion(car, layoutName(layout, messages))}`;
+    return [heading, ...answer, checks].filter(Boolean).join('\n\n');
   });
   const discouraged = discouragedLayouts(blocksOf(sizes).layouts).map(bed => {
     const words = discouragedWords(bed, { hasOther: beds.length > 0, messages });
-    return `**${words.name}**. ${words.short}. ${words.why} ${words.instead}`;
+    const heading = `#### ${text.layouts.criterion(car, words.name)}`;
+    return [heading, `${words.short}. ${words.why} ${words.instead}`].join('\n\n');
   });
   const isEmpty = beds.length === 0 && discouraged.length === 0;
   const intro = [
-    (beds.length > 0 || isEmpty) && `**${text.layouts.title}**`,
+    (beds.length > 0 || isEmpty) && `### ${text.layouts.title}`,
     isEmpty && text.layouts.none,
   ];
   const warned =
-    discouraged.length > 0 ? [`**${text.layouts.discouraged.title}**`, ...discouraged] : [];
+    discouraged.length > 0 ? [`### ${text.layouts.discouraged.title}`, ...discouraged] : [];
   const lines = sizeLines(sizes, { text, car });
   const sources = sourcesOf(lines);
   const table = lines.length > 0 && [
@@ -336,6 +341,12 @@ function sizesTable(sizes: VehicleSizes, car: string, messages: Messages): strin
   // DEC-419: only for a car whose sheet shows no bed that fits.
   const guide = layouts.length > 0 ? [] : [`**${text.measureTitle}**`, text.measureIntro, steps];
   return [...intro, ...beds, ...warned, ...(table || []), ...guide].filter(Boolean).join('\n\n');
+}
+
+/** Who measured a size: « (Source : Citroën) ». */
+function namesOf({ sources }: LayoutCheck, { vehicleSizes }: Messages): string {
+  const names = [...new Set(sources.map(({ name }) => name))];
+  return names.length > 0 ? ` (${sourcesText(names, vehicleSizes)})` : '';
 }
 
 function markdownTable(lines: SizeLine[], messages: Messages): string {
