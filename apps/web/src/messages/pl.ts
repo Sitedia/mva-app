@@ -152,7 +152,7 @@ export const messages: Messages = {
         },
       ],
       choice:
-        'To mój wybór. Zestaw, który przed jazdą chowa się i przypina pasami w bagażniku, z podniesioną kanapą, może być dobry dla ciebie.',
+        'Podróż bez zestawu to wybór, który na tej stronie polecam w pierwszej kolejności: daje dyskrecję i dużo prostoty w road tripie.',
       link: 'Rozważ, czy warto mieć skrzynie',
     },
     sections: {

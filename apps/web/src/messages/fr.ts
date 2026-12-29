@@ -163,7 +163,7 @@ export const messages = {
         },
       ],
       choice:
-        "C'est mon choix. Un kit qui se range et se sangle dans le coffre avant de rouler, banquette relevée, peut être le bon pour vous.",
+        'Voyager sans kit est le choix que je recommande en premier sur ce site : il apporte de la discrétion et beaucoup de simplicité en road trip.',
       link: "Peser l'intérêt des caissons",
     },
     sections: {

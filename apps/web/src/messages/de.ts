@@ -147,7 +147,7 @@ export const messages: Messages = {
         },
       ],
       choice:
-        'Das ist meine Entscheidung. Ein Set, das vor der Fahrt bei hochgeklappter Rückbank im Kofferraum verstaut und festgegurtet wird, kann für dich das Richtige sein.',
+        'Ohne Ausbauset zu reisen ist die Wahl, die ich auf dieser Website zuerst empfehle: Sie macht den Roadtrip diskret und viel einfacher.',
       link: 'Ausbauboxen abwägen',
     },
     sections: {

@@ -147,7 +147,7 @@ export const messages: Messages = {
         },
       ],
       choice:
-        'Dat is mijn keuze. Een kit die je vóór het rijden in de kofferbak opbergt en vastsjort, met de achterbank omhoog, kan voor jou de juiste zijn.',
+        'Reizen zonder kit is de keuze die ik op deze site als eerste aanraad: het maakt een roadtrip discreet en een stuk eenvoudiger.',
       link: 'Het nut van kisten afwegen',
     },
     sections: {

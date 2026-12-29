@@ -147,7 +147,7 @@ export const messages: Messages = {
         },
       ],
       choice:
-        'Es mi elección. Un kit que se guarda y se sujeta con correas en el maletero antes de circular, con la banqueta levantada, puede ser el adecuado para ti.',
+        'Viajar sin kit es la opción que recomiendo en primer lugar en este sitio: aporta discreción y mucha sencillez en un road trip.',
       link: 'Valorar los cajones',
     },
     sections: {

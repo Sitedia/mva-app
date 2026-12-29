@@ -146,7 +146,7 @@ export const messages: Messages = {
         },
       ],
       choice:
-        "That's my choice. A kit that is stowed and strapped down in the boot before driving, with the rear seat up, may be the right one for you.",
+        'Travelling without a kit is the choice I recommend first on this site: it brings discretion and a lot of simplicity on a road trip.',
       link: 'Weigh up storage boxes',
     },
     sections: {

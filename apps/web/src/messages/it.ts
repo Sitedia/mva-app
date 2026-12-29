@@ -146,7 +146,7 @@ export const messages: Messages = {
         },
       ],
       choice:
-        'È la mia scelta. Un kit che si ripone e si fissa con le cinghie nel bagagliaio prima di partire, con il divano rialzato, può essere quello giusto per te.',
+        'Viaggiare senza kit è la scelta che consiglio per prima su questo sito: porta discrezione e molta semplicità in un road trip.',
       link: 'Valutare i cassoni',
     },
     sections: {

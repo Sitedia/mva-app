@@ -147,7 +147,7 @@ export const messages: Messages = {
         },
       ],
       choice:
-        'É a minha escolha. Um kit que se arruma e se prende com cintas na bagageira antes de circular, com o banco traseiro levantado, pode ser o certo para si.',
+        'Viajar sem kit é a escolha que recomendo em primeiro lugar neste site: traz discrição e muita simplicidade num road trip.',
       link: 'Pesar o interesse das caixas',
     },
     sections: {
