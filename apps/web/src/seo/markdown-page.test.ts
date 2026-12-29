@@ -144,6 +144,7 @@ const bed = (fields: Partial<StandardLayout>): StandardLayout => ({
   status: 'possible',
   lesson: null,
   gear: [],
+  mattresses: [],
   checks: [check({})],
   ...fields,
 });
