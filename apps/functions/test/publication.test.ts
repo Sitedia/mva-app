@@ -163,7 +163,8 @@ describe('publish-articles', () => {
     if (!chapter) throw new Error('The fixtures hold chapters.');
     first.related = ['absent-article'];
     first.entities = [...first.entities, ...first.entities];
-    chapter.content += '\n\nVoir [ailleurs](/autre-absent).';
+    // The list of the cars is a page of the site: its link is no problem.
+    chapter.content += '\n\nVoir [ailleurs](/autre-absent), ou [les voitures](/vehicules).';
     chapter.blocks.push({
       type: 'product',
       name: 'Bouilloire',
