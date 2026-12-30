@@ -193,7 +193,7 @@ function LinkButton({
       sx={{
         alignSelf: 'center',
         ...(outlined
-          ? { borderColor: 'divider' }
+          ? { '&&': { borderColor: 'divider' } }
           : { bgcolor: 'secondary.light', '&:hover': { bgcolor: 'secondary.light' } }),
       }}
     >
