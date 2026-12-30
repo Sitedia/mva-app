@@ -70,7 +70,10 @@ export async function execute(
       },
     });
   }
-  const images = input.articles.flatMap(article => (article.image ? [article.image] : []));
+  const images = [
+    ...input.articles.flatMap(article => (article.image ? [article.image] : [])),
+    ...(input.productImages ?? []),
+  ];
   return {
     added: added.map(article => article.code),
     changed: changed.map(article => article.code),

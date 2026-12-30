@@ -162,9 +162,24 @@ describe('get-translation', () => {
       testimonies: null,
       wall: [],
     });
+    // PUB-30: a translation sent without a summary has none.
+    expect(sheet.summary).toBeNull();
     expect(sheet.safety).toEqual([
       { rule: 'par-sujet', text: 'Warning en.', link: `/en/en-${second.code}` },
     ]);
+
+    const state = translations([first, second], true);
+    const summary = 'A window left ajar is enough.';
+    await publish({
+      ...state,
+      languages: state.languages.map(language => ({
+        ...language,
+        articles: language.articles.map(article => ({ ...article, summary })),
+      })),
+    });
+    expect(
+      await getTranslation.execute({ language: 'en', code: `en-${first.code}` }),
+    ).toMatchObject({ summary });
 
     const missing = await rejectionOf(getTranslation.execute({ language: 'de', code: 'absente' }));
     expect((missing as ProblemError).definition.code).toBe('TRANSLATION_NOT_FOUND');

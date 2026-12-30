@@ -2,8 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import type { ArticleItem } from '@mva/shared';
 import {
+  type SheetToRead,
   carsAround,
-  neighboursOf,
+  sheetsAfterSheet,
   numberedTitle,
   sheetsAfterLesson,
   sheetsInOrder,
@@ -39,7 +40,7 @@ describe('sheetsOfPath (DEC-334)', () => {
     item('a', 1),
     item('duster', 1, 'vehicle'),
     item('b', 2),
-    item('gear', 36),
+    item('equipement-complet-road-trip', 36),
     item('s35', 35),
     item('s37', 37),
     item('s38', 38),
@@ -47,26 +48,30 @@ describe('sheetsOfPath (DEC-334)', () => {
     item('s41', 41),
     item('hors', null),
   ];
-  const codes = (orders: number[]) => sheetsOfPath(sheets, orders).map(sheet => sheet.code);
+  const codes = (reads: SheetToRead[]) =>
+    sheetsOfPath(sheets, reads).map(sheet =>
+      sheet.code === 'equipement-complet-road-trip' ? 'gear' : sheet.code,
+    );
 
-  it('gives sheet 36 first, then the next sheet and the previous one', () => {
-    expect(codes(neighboursOf(2))).toEqual(['gear', 'c', 'a']);
-    expect(codes(neighboursOf(40))).toEqual(['gear', 's41', 's39']);
+  it('gives the complete gear list after a sheet, then the previous one', () => {
+    expect(codes(sheetsAfterSheet(2, 'b'))).toEqual(['gear', 'a']);
+    expect(codes(sheetsAfterSheet(1, 'a'))).toEqual(['gear']);
+    expect(codes(sheetsAfterSheet(38, 's38'))).toEqual(['gear', 's37']);
   });
 
-  it('does not repeat sheet 36 on sheets 35, 36, or 37', () => {
-    expect(codes(neighboursOf(35))).toEqual(['gear']);
-    expect(codes(neighboursOf(36))).toEqual(['s37', 's35']);
-    expect(codes(neighboursOf(37))).toEqual(['gear', 's38']);
-  });
-
-  it('gives sheet 36, then the only neighbour of the first sheet', () => {
-    expect(codes(neighboursOf(1))).toEqual(['gear', 'b']);
+  it('never gives the complete gear list under itself, nor twice', () => {
+    expect(codes(sheetsAfterSheet(36, 'equipement-complet-road-trip'))).toEqual(['s35']);
+    expect(codes(sheetsAfterSheet(37, 's37'))).toEqual(['gear']);
   });
 
   it('gives the sheet that a lesson deepens, then sheet 36, once', () => {
     expect(codes(sheetsAfterLesson(3))).toEqual(['c', 'gear']);
     expect(codes(sheetsAfterLesson(36))).toEqual(['gear']);
+  });
+
+  it('finds a sheet by its French code, whatever its rank, and a translated one by its source', () => {
+    const translated = { ...item('full-gear', 40), source: 'equipement-complet-road-trip' };
+    expect(sheetsOfPath([translated], ['equipement-complet-road-trip'])).toEqual([translated]);
   });
 
   it('keeps the order asked, without the models of car', () => {

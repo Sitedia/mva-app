@@ -1,10 +1,11 @@
 /**
- * DEC-334, DEC-399: « Continuer la lecture », five pages at most to read after a page, always the same ones: the sheets
+ * DEC-440: « Passer à la fiche suivante », the next sheet of the path alone; then DEC-334, DEC-399:
+ * « Continuer la lecture », five pages at most to read after a page, always the same ones: the sheets
  * asked for, the cars around a model of car, then the lessons of the subject (DOC-19). DEC-299: on a translated page,
  * the translated sheets.
  */
 import type { ArticleItem, Language, TranslationItem } from '@mva/shared';
-import { carsAround, sheetsOfPath } from '@/articles/sheets';
+import { type SheetToRead, carsAround, frenchCodeOf, sheetsOfPath } from '@/articles/sheets';
 import { listAllArticles } from '@/backend/articles';
 import { listSheetLessons } from '@/backend/documents';
 import { listTranslations } from '@/backend/translations';
@@ -22,12 +23,16 @@ type Lessons = { sheet: string; except?: string };
 
 export async function NextReads({
   language,
-  orders,
+  next = [],
+  reads: asked,
   lessons,
   car,
 }: {
   language: Language;
-  orders: number[];
+  /** DEC-440: the next sheet, alone in its own section, never repeated in the others. */
+  next?: SheetToRead[];
+  /** The sheets to read first, by their rank or their French code. */
+  reads: SheetToRead[];
   lessons?: Lessons;
   /** The French code of the model of car of the page, whose neighbours are listed. */
   car?: string;
@@ -38,39 +43,45 @@ export async function NextReads({
     listPhotos(true, content),
     lessons ? listSheetLessons(lessons.sheet, lessons.except, content) : [],
   ]);
+  const nextSheets = sheetsOfPath(sheets, next);
   const reads: (ArticleItem | TranslationItem)[] = [
-    ...sheetsOfPath(sheets, orders),
+    ...sheetsOfPath(sheets, asked).filter(sheet => !nextSheets.includes(sheet)),
     ...(car ? carsAround(sheets, car, frenchCodeOf) : []),
   ];
-  if (reads.length === 0 && sheetLessons.length === 0) return null;
   const photosByName = new Map(photos.items.map(photo => [photo.name, photo]));
+  const messages = messagesOf(language).article;
+  const cardOf = (sheet: ArticleItem | TranslationItem) => ({
+    ...articleCard(sheet, {
+      photo: photoOf(sheet, photosByName),
+      href: language === 'fr' ? articlePath(sheet.code) : translationPath(language, sheet.code),
+    }),
+    measure: { 'data-mva-continue': 'wall' },
+  });
   return (
-    <Section id="continuer" title={messagesOf(language).article.nextTitle} measure="pour-continuer">
-      <CardList
-        items={[
-          ...reads.map(sheet => ({
-            ...articleCard(sheet, {
-              photo: photoOf(sheet, photosByName),
-              href:
-                language === 'fr' ? articlePath(sheet.code) : translationPath(language, sheet.code),
-            }),
-            measure: { 'data-mva-continue': 'wall' },
-          })),
-          ...sheetLessons.map(lesson => ({
-            ...lessonCard(lesson, content, photosByName),
-            measure: { 'data-mva-continue': 'lesson' },
-          })),
-        ]}
-      />
-    </Section>
+    <>
+      {nextSheets.length > 0 && (
+        <Section id="fiche-suivante" title={messages.nextSheetTitle} measure="fiche-suivante">
+          <CardList items={nextSheets.map(sheet => cardOf(sheet))} />
+        </Section>
+      )}
+      {reads.length + sheetLessons.length > 0 && (
+        <Section id="continuer" title={messages.nextTitle} measure="pour-continuer">
+          <CardList
+            items={[
+              ...reads.map(sheet => cardOf(sheet)),
+              ...sheetLessons.map(lesson => ({
+                ...lessonCard(lesson, content, photosByName),
+                measure: { 'data-mva-continue': 'lesson' },
+              })),
+            ]}
+          />
+        </Section>
+      )}
+    </>
   );
 }
 
 /** The guides in French; the translated sheets of the language otherwise. */
 async function sheetsOf(language: Language): Promise<(ArticleItem | TranslationItem)[]> {
   return language === 'fr' ? listAllArticles('guide') : listTranslations(language);
-}
-
-function frenchCodeOf(sheet: ArticleItem | TranslationItem): string {
-  return 'source' in sheet ? sheet.source : sheet.code;
 }

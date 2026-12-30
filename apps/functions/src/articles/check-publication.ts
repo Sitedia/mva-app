@@ -6,6 +6,8 @@ import { ERROR_CODES, ProblemError, type PublishArticlesInput, type Violation } 
 
 // The internal links of an article, as the corpus writes them: [text](/code).
 const LINK = /\]\(\/([a-z0-9-]+)\)/g;
+// The pages of the site, not articles, that a text may link: the list of the cars.
+const SITE_PAGES = new Set(['vehicules']);
 // SEL-03: the links of a product in the text, as the corpus writes them: [text](produit:code).
 const PRODUCT_LINK = /\]\(produit:([a-z0-9-]+)\)/g;
 
@@ -47,7 +49,7 @@ function checkArticles(input: PublishArticlesInput): Violation[] {
         ? ''
         : `Activity article ${article.activity} is not sent.`,
       ...linkedCodes(text, LINK)
-        .filter(code => !codes.has(code))
+        .filter(code => !codes.has(code) && !SITE_PAGES.has(code))
         .map(code => `Link /${code} names no article sent.`),
       ...linkedCodes(text, PRODUCT_LINK)
         .filter(code => !productLinks.includes(code))

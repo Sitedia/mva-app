@@ -152,7 +152,9 @@ export const messages: Messages = {
     },
     sections: {
       title: 'Begin het avontuur!',
-      sheetsTitle: (count: number) => `${count} praktische fiches zonder kit`,
+      sheetsTitle: (count: number) => `${count} praktische fiches, zonder kit`,
+      gearTitle: 'Mijn uitrustingstests',
+      documentsTitle: 'Mijn kennisbank',
       vehiclesTitle: (count: number) => `${count} auto's om in te richten`,
       roadtripsTitle: (count: number) => `${count} fotoalbums van de tochten`,
       sheets: 'Slapen, koken, licht hebben, vertrekken, in de volgorde van het traject.',
@@ -164,6 +166,7 @@ export const messages: Messages = {
   },
   articles: {
     metaTitle: 'Praktische gidsen om je auto om te bouwen',
+    heading: (count: number) => `De ${count} onmisbare praktische fiches om je auto om te bouwen`,
     description:
       'Alle gidsen van Mijn omgebouwde auto, gevoed door ervaringen: bivak, slapen, koken, energie en organisatie om in je auto te slapen en te reizen.',
     intro: (count: number) =>
@@ -362,6 +365,8 @@ export const messages: Messages = {
   },
   article: {
     updated: (date: string) => `Bijgewerkt op ${date}`,
+    summary: 'In het kort',
+    contents: 'Inhoud',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Bron',
     caution: (subject: string) => `⚠ Niet nadoen: ${subject}`,
@@ -373,7 +378,8 @@ export const messages: Messages = {
       `Video online op ${new Intl.DateTimeFormat('nl-NL', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Niet nadoen: de fiche over ${subject} legt uit waarom`,
     gear: 'Kits om je uit te rusten',
-    madeByAi: 'door AI gemaakte afbeelding',
+    nextSheetTitle: 'Naar de volgende gids',
+    seeOuting: 'Bekijk de trip',
     nextTitle: 'Verder lezen',
     back: 'Terug naar de fiches',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -535,6 +541,7 @@ export const messages: Messages = {
       'Ervaring en bronnen: de roadtrips van de auteur, getuigenissen met de naam van wie ze schreef en maten met hun bron; de site inspireert, en ieder kiest vrij.',
     ],
     product: 'Product: ',
+    photo: 'Foto: ',
     panorama: '360-gradenfoto: ',
     context: 'Context uit de kennisbank',
     contextIntro: 'Wat de kennisbank van de site nog meer over dit onderwerp weet.',
@@ -608,7 +615,7 @@ export const messages: Messages = {
     partner: 'Partnerlink, kan een commissie opleveren',
   },
   gear: {
-    title: 'De showrooms',
+    title: 'Mijn uitrustingstests voor een roadtrip',
     metaTitle: 'Uitrusting voor een omgebouwde auto',
     description:
       'Kits met uitrusting om in je auto te slapen en te reizen, per gebruik gebundeld bij elke winkel. Alleen de links naar Amazon zijn partnerlinks: ze kosten je niets extra en steunen de site.',

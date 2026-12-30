@@ -169,7 +169,9 @@ export const messages = {
     sections: {
       title: "Commencez l'aventure\u{A0}!",
       // The names of the sections with their size, always counted (HOME-03).
-      sheetsTitle: (count: number) => `${count} fiches pratiques sans kit`,
+      sheetsTitle: (count: number) => `${count} fiches pratiques, sans kit`,
+      gearTitle: 'Mes tests matériel',
+      documentsTitle: 'Ma base de connaissances',
       vehiclesTitle: (count: number) => `${count} voitures aménageables`,
       roadtripsTitle: (count: number) => `${count} albums photos de sorties`,
       sheets: "Dormir, cuisiner, s'éclairer, partir, dans l'ordre du chemin.",
@@ -182,6 +184,9 @@ export const messages = {
   articles: {
     // LIST-01: the title of the list of the sheets; Google reads the words of the search.
     metaTitle: 'Guides pratiques pour aménager sa voiture',
+    // LIST-01: the title that the page of the list shows, its number of sheets counted.
+    heading: (count: number) =>
+      `Les ${count} fiches pratiques indispensables pour aménager sa voiture`,
     description:
       'Tous les guides de Ma Voiture Aménagée, nourris de retours d’expérience : bivouac, couchage, cuisine, énergie et organisation pour dormir et voyager en voiture.',
     // LIST-01: what the list holds, a whole that has an end, its number of sheets said first.
@@ -394,6 +399,9 @@ export const messages = {
   },
   article: {
     updated: (date: string) => `Mis à jour le ${date}`,
+    // PAGE-13, PAGE-14: the label of the summary of a sheet, and its table of contents.
+    summary: 'En bref',
+    contents: 'Sommaire',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Source',
     caution: (subject: string) => `⚠ À ne pas reproduire : ${subject}`,
@@ -413,7 +421,8 @@ export const messages = {
     gear: "Kits pour s'équiper",
     // NEXT-01: « Pour continuer », up to four reads after an article, each with its reason (DEC-176, DEC-209).
     // DEC-228: « Continuer la lecture » instead of « Pour continuer ».
-    madeByAi: 'image générée par IA',
+    nextSheetTitle: 'Passer à la fiche suivante',
+    seeOuting: 'Voir la sortie',
     nextTitle: 'Continuer la lecture',
     // DEC-334: the link back to the list, under a page.
     back: 'Revenir aux fiches pratiques',
@@ -600,6 +609,7 @@ export const messages = {
       "Du vécu et des sources : les road trips de l'auteur, des témoignages attribués à leurs auteurs et des mesures sourcées ; le site inspire, et chacun reste libre de ses choix.",
     ],
     product: 'Produit : ',
+    photo: 'Photo : ',
     panorama: 'Photo à 360 degrés : ',
     context: 'Contexte de la base',
     contextIntro:
@@ -676,7 +686,7 @@ export const messages = {
   },
   gear: {
     // DEC-242: the page of the showrooms, each with its kits.
-    title: 'Les showrooms',
+    title: 'Mes tests matériel pour partir en road trip',
     // DEC-282: search-oriented <title> for /tests-materiel while keeping the page heading concise.
     metaTitle: 'Matériel pour voiture aménagée',
     description:

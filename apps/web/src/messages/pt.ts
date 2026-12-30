@@ -152,7 +152,9 @@ export const messages: Messages = {
     },
     sections: {
       title: 'Comece a aventura!',
-      sheetsTitle: (count: number) => `${count} fichas práticas sem kit`,
+      sheetsTitle: (count: number) => `${count} fichas práticas, sem kit`,
+      gearTitle: 'Os meus testes de equipamento',
+      documentsTitle: 'A minha base de conhecimento',
       vehiclesTitle: (count: number) => `${count} carros adaptáveis`,
       roadtripsTitle: (count: number) => `${count} álbuns de fotos das saídas`,
       sheets: 'Dormir, cozinhar, ter luz, partir, pela ordem do percurso.',
@@ -164,6 +166,8 @@ export const messages: Messages = {
   },
   articles: {
     metaTitle: 'Guias práticos para camperizar o carro',
+    heading: (count: number) =>
+      `As ${count} fichas práticas indispensáveis para camperizar o carro`,
     description:
       'Todos os guias, alimentados por experiências reais: pernoita, cama, cozinha, energia e organização para dormir e viajar de carro.',
     intro: (count: number) =>
@@ -358,6 +362,8 @@ export const messages: Messages = {
   },
   article: {
     updated: (date: string) => `Atualizado a ${date}`,
+    summary: 'Em resumo',
+    contents: 'Índice',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Fonte',
     caution: (subject: string) => `⚠ Não reproduzir: ${subject}`,
@@ -369,7 +375,8 @@ export const messages: Messages = {
       `Vídeo disponível a ${new Intl.DateTimeFormat('pt-PT', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Não reproduzir: a ficha sobre ${subject} explica porquê`,
     gear: 'Kits para se equipar',
-    madeByAi: 'imagem gerada por IA',
+    nextSheetTitle: 'Passar à ficha seguinte',
+    seeOuting: 'Ver a saída',
     nextTitle: 'Continuar a leitura',
     back: 'Voltar às fichas práticas',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -535,6 +542,7 @@ export const messages: Messages = {
       'Experiência e fontes: as viagens do autor, testemunhos atribuídos aos seus autores e medidas com a respetiva fonte; o site inspira, e cada um continua livre de escolher.',
     ],
     product: 'Produto: ',
+    photo: 'Fotografia: ',
     panorama: 'Fotografia de 360 graus: ',
     context: 'Contexto da base de conhecimento',
     contextIntro: 'O que a base de conhecimento do site também sabe sobre este tema.',
@@ -607,7 +615,7 @@ export const messages: Messages = {
     partner: 'Link de parceiro, pode gerar uma comissão',
   },
   gear: {
-    title: 'Os showrooms',
+    title: 'Os meus testes de equipamento para partir em road trip',
     metaTitle: 'Equipamento para carro camperizado',
     description:
       'Kits de equipamento para dormir e viajar de carro, reunidos por utilização em cada loja. Só as ligações para a Amazon são ligações de afiliado: não lhe custam nada a mais e apoiam o site.',

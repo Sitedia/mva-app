@@ -11,6 +11,7 @@ const SHAPES = {
   previous: 'M15 5l-7 7 7 7',
   next: 'M9 5l7 7-7 7',
   more: 'M12 5v14M5 12h14',
+  external: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5',
   search: 'M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0zM16 16l4.5 4.5',
 } as const;
 

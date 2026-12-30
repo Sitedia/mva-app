@@ -22,6 +22,7 @@ import type { CardItem } from '@/components/cards/content-card';
 import { Icon } from '@/components/layout/icon';
 import { PageHead } from '@/components/layout/page-head';
 import { staticPathOf } from '@/languages/language-paths';
+import { frenchCodeOf } from '@/articles/sheets';
 import { contentLanguageOf, homePathOf } from '@/languages/languages';
 import { messagesOf } from '@/messages/all';
 import { sectionPath } from '@/navigation/paths';
@@ -30,12 +31,18 @@ import { openGraphOf, twitterOf } from '@/seo/open-graph';
 import { HomeStructuredData } from './home-structured-data';
 import { SectionList } from './section-list';
 
-/** The numbers of the sheets that the home page leads to: what a car camper is, and the storage boxes. */
-const DEFINITION_SHEET = 1;
-const KITS_SHEET = 13;
+/** The French codes of the sheets that the home page leads to: what a car camper is, and the storage boxes. */
+const DEFINITION_SHEET = 'voiture-amenagee-definition';
+const KITS_SHEET = 'caissons-amenagement';
 
-/** The numbers of the sheets whose photo illustrates each section. */
-const SECTION_PHOTOS = { sheets: 16, vehicles: 4, roadtrips: 45, gear: 36, documents: 47 };
+/** The French codes of the sheets whose photo illustrates each section. */
+const SECTION_PHOTOS = {
+  sheets: 'dormir-dans-sa-voiture',
+  vehicles: 'choisir-voiture-pour-dormir',
+  roadtrips: 'vie-nomade-en-voiture',
+  gear: 'equipement-complet-road-trip',
+  documents: 'vivre-dans-sa-voiture',
+};
 
 export function homeMetadata(language: Language): Metadata {
   const { site } = messagesOf(language);
@@ -75,7 +82,12 @@ export async function HomePage({ language }: { language: Language }) {
             </Typography>
             <Typography>{home.definition.more}</Typography>
           </Stack>
-          <SheetButton sheets={sheets} order={DEFINITION_SHEET} label={home.definitionLink} />
+          <SheetButton
+            sheets={sheets}
+            code={DEFINITION_SHEET}
+            label={home.definitionLink}
+            outlined
+          />
           <Image
             src={share}
             alt={site.shareImageAlt}
@@ -110,7 +122,7 @@ export async function HomePage({ language }: { language: Language }) {
             ))}
           </Typography>
           <Typography>{home.kits.choice}</Typography>
-          <SheetButton sheets={sheets} order={KITS_SHEET} label={home.kits.link} />
+          <SheetButton sheets={sheets} code={KITS_SHEET} label={home.kits.link} />
         </Block>
         <Block name="sections">
           <Heading>{home.sections.title}</Heading>
@@ -149,28 +161,40 @@ function Heading({ children }: { children: string }) {
 /** The link to a numbered sheet; none while the language doesn't have it. */
 function SheetButton({
   sheets,
-  order,
+  code,
   label,
+  outlined,
 }: {
   sheets: PathSheet[];
-  order: number;
+  code: string;
   label: string;
+  outlined?: boolean;
 }) {
-  const sheet = sheets.find(({ item }) => item.order === order);
-  return sheet && <LinkButton href={sheet.href} label={label} />;
+  const sheet = sheets.find(({ item }) => frenchCodeOf(item) === code);
+  return sheet && <LinkButton href={sheet.href} label={label} outlined={outlined} />;
 }
 
-/** DEC-337: the pale blue of what invites to act. */
-function LinkButton({ href, label }: { href: string; label: string }) {
+/** DEC-337: the pale blue of what invites to act; `outlined`, a pale grey line, under a box already in that blue (DEC-440). */
+function LinkButton({
+  href,
+  label,
+  outlined = false,
+}: {
+  href: string;
+  label: string;
+  outlined?: boolean | undefined;
+}) {
   return (
     <Button
       href={href}
       color="inherit"
+      variant={outlined ? 'outlined' : 'text'}
       endIcon={<Icon name="next" size={17} />}
       sx={{
         alignSelf: 'center',
-        bgcolor: 'secondary.light',
-        '&:hover': { bgcolor: 'secondary.light' },
+        ...(outlined
+          ? { '&&': { borderColor: 'divider' } }
+          : { bgcolor: 'secondary.light', '&:hover': { bgcolor: 'secondary.light' } }),
       }}
     >
       {label}
@@ -187,8 +211,8 @@ function sectionCards(
 ): CardItem[] {
   const { home, navigation } = messagesOf(language);
   const content = contentLanguageOf(language);
-  const imageOf = (order: number) => {
-    const name = sheets.find(({ item }) => item.order === order)?.item.photo;
+  const imageOf = (code: string) => {
+    const name = sheets.find(({ item }) => frenchCodeOf(item) === code)?.item.photo;
     return photoImage(photos.find(photo => photo.name === name));
   };
   return [
@@ -218,14 +242,14 @@ function sectionCards(
     {
       key: 'gear',
       href: sectionPath(content, 'gear'),
-      title: navigation.gear,
+      title: home.sections.gearTitle,
       description: home.sections.gear,
       image: imageOf(SECTION_PHOTOS.gear),
     },
     {
       key: 'documents',
       href: sectionPath(content, 'knowledge'),
-      title: navigation.documents,
+      title: home.sections.documentsTitle,
       description: home.sections.documents,
       image: imageOf(SECTION_PHOTOS.documents),
     },

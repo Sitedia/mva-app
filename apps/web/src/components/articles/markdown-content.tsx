@@ -5,8 +5,9 @@
  * its product (SEL-06); without its product, its words stay plain text. A link alone in its paragraph, to an article,
  * to a kit (`kit:<code>`), or to a product, is a tile (TILE-01); links alone on lines that follow one another are tiles
  * one under the other (DEC-250); without its article or its kit, it stays a link, or its words. A link
+ * `photo:<name>` alone is a photo of the author, its words as its caption (PHOTO-04); a link
  * `panorama:<name>` alone is a photo at 360 degrees (PANO-01), its words the name of the photo; the quotation after it
- * is the box of what it shows (PANO-03); a quotation that starts with `[!TIP]` or `[!CAUTION]` is a box too (PAGE-10). A link `video:<id>?t=<seconds>` alone is a YouTube video that plays from that
+ * is the box of what it shows (PANO-03); a quotation that starts with `[!TIP]` or `[!CAUTION]` is a box too (PAGE-10); lines cut by bars are a table (PAGE-15). A link `video:<id>?t=<seconds>` alone is a YouTube video that plays from that
  * moment, its words as its caption (VIDEO-10); inside a sentence, a kit, a panorama, or a video keeps only its words.
  */
 import Box from '@mui/material/Box';
@@ -27,15 +28,19 @@ import { chapterBoxes } from '@/articles/markdown/boxes';
 import { headingLevels } from '@/articles/markdown/heading-levels';
 import {
   isTileOnlyLink,
+  isYouTubeLink,
   kitCodeOf,
   panoramaNameOf,
+  photoNameOf,
   productCodeOf,
   resolveLink,
   videoOf,
 } from '@/articles/markdown/links';
 import { panoramaNotes } from '@/articles/markdown/panorama-notes';
+import { chapterTables } from '@/articles/markdown/tables';
 import { relationOf } from '@/articles/shops';
 import { readShops } from '@/backend/shops';
+import { Icon } from '@/components/layout/icon';
 import { ProductMenu } from '@/components/selections/product-menu';
 import { contentLanguageOf } from '@/languages/languages';
 import { requestLanguage } from '@/messages/request';
@@ -43,6 +48,7 @@ import { articlePath, roadtripPath } from '@/navigation/paths';
 import { photoOf } from '@/components/cards/card-items';
 import { ArticleTile, KitTile, ProductTile, RoadtripTile } from './text-tile';
 import { Panorama } from './panorama';
+import { TextPhoto } from './text-photo';
 import { TextVideo } from './text-video';
 import { proseSx } from './prose';
 
@@ -61,6 +67,8 @@ export type TextTiles = {
   roadtrips?: RoadtripItem[];
   /** DEC-245: the photos of the author that open the sheets of the article tiles, by name. */
   photos?: Map<string, PhotoItem>;
+  /** PHOTO-04: the photos of the author that the text shows. */
+  shown?: PhotoItem[];
   /** DEC-419: on the sheet of a car, the words of the link are the title of the tile of an article. */
   hasOwnTitles?: boolean;
 };
@@ -93,6 +101,12 @@ function tileOf(
 ): ReactNode {
   const panorama = panoramaNameOf(href);
   if (panorama) return <Panorama name={panorama} title={text} />;
+  const name = photoNameOf(href);
+  if (name) {
+    const photo = tiles.shown?.find(candidate => candidate.name === name);
+    // A photo that isn't published leaves nothing behind: its caption alone would say nothing.
+    return photo ? <TextPhoto photo={photo} caption={text} /> : <Fragment />;
+  }
   const video = videoOf(href);
   if (video) return <TextVideo video={video} caption={text} />;
   const productCode = productCodeOf(href);
@@ -167,6 +181,7 @@ function linkOf(
   return (
     <Link component="a" href={href} target="_blank" rel={relation}>
       {children}
+      {isYouTubeLink(href) && <Icon name="external" size={18} className="external" />}
     </Link>
   );
 }
@@ -192,7 +207,12 @@ export async function MarkdownText({
   const language = contentLanguageOf(await requestLanguage());
   return (
     <Markdown
-      remarkPlugins={[...(shiftHeadings ? [headingLevels] : []), panoramaNotes, chapterBoxes]}
+      remarkPlugins={[
+        ...(shiftHeadings ? [headingLevels] : []),
+        panoramaNotes,
+        chapterBoxes,
+        chapterTables,
+      ]}
       urlTransform={url => resolveLink(url)}
       disallowedElements={['img']}
       skipHtml

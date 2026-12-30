@@ -1,6 +1,6 @@
 /**
  * The one page of a detail (section 4.4, DEC-179, DEC-334): a sheet, the sheet of a car, a lesson, a road trip, a photo.
- * Its title in italics, centered, over its metadata on the left, its photo, its text, then what follows the
+ * Its title in italics, centered, over its metadata on the left, its summary, its photo, its text, then what follows the
  * text, one under the other in one column of 620 px, the same space between all of them. The title and the photo make
  * the section `en-tete` of the measure of the audience (ANA-03).
  */
@@ -25,9 +25,11 @@ type Properties = {
   note?: ReactNode;
   /** The signature of a sheet of the path, its photo and its text (`AuthorLine`). */
   signature?: ReactNode;
+  /** PAGE-13: the summary of a sheet, over its photo (`SummaryBox`). */
+  summary?: ReactNode;
   photo?: ReactNode;
   /** PHOTO-03: the caption of a photo of the author, under it. */
-  caption?: string | null | undefined;
+  caption?: ReactNode;
   structuredData?: object;
   children: ReactNode;
 };
@@ -38,6 +40,7 @@ export function DetailPage({
   meta = [],
   note,
   signature,
+  summary,
   photo,
   caption,
   structuredData,
@@ -70,6 +73,7 @@ export function DetailPage({
             </Box>
           )}
         </Stack>
+        {summary}
         {photo && (
           <Box component="figure" data-mva-section="en-tete" sx={figureSx}>
             {photo}

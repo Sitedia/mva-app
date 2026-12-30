@@ -2,7 +2,7 @@
  * The numbered sheets of the path (DEC-243): the visible title of a sheet with its number (DEC-253), and the sheets to
  * read after a page (DEC-334).
  */
-import type { ArticleItem } from '@mva/shared';
+import type { ArticleItem, TranslationItem } from '@mva/shared';
 
 /** DEC-253: the `<h1>` of a numbered sheet, « 17. <title> »; the title of the document and the shares keep no number. */
 export function numberedTitle(title: string, order: number | null): string {
@@ -16,16 +16,24 @@ export function sheetsInOrder(articles: ArticleItem[]): ArticleItem[] {
     .toSorted((first, second) => (first.order ?? 1000) - (second.order ?? 1000));
 }
 
-const COMPLETE_GEAR_SHEET = 36;
-const MATTRESS_SHEET = 12;
-const FIRST_SHEET = 1;
+/** A sheet to read: its rank in the path, or its French code, which stays the same when the sheets are renumbered. */
+export type SheetToRead = number | string;
+
+const COMPLETE_GEAR_SHEET = 'equipement-complet-road-trip';
+const MATTRESS_SHEET = 'choisir-matelas';
+const FIRST_SHEET = 'voiture-amenagee-definition';
 
 /** DEC-399: the sheets to read after the one of a model of car: the gear, the mattress, what a camper car is. */
 export const SHEETS_AFTER_CAR = [COMPLETE_GEAR_SHEET, MATTRESS_SHEET, FIRST_SHEET];
 
 /** DEC-399: the sheets to read after a lesson: the one it deepens, then the complete gear list. */
-export function sheetsAfterLesson(order: number): number[] {
-  return order === COMPLETE_GEAR_SHEET ? [order] : [order, COMPLETE_GEAR_SHEET];
+export function sheetsAfterLesson(order: number): SheetToRead[] {
+  return [order, COMPLETE_GEAR_SHEET];
+}
+
+/** The French code of a sheet, translated or not. */
+export function frenchCodeOf(sheet: ArticleItem | TranslationItem): string {
+  return 'source' in sheet ? sheet.source : sheet.code;
 }
 
 /**
@@ -46,23 +54,20 @@ export function carsAround<Item extends ArticleItem>(
   return [...new Set(around)].filter(car => car !== undefined && car !== cars[index]) as Item[];
 }
 
-/**
- * The numbers of the sheets to read after one: the complete gear list (sheet 36) first, then the next and the
- * previous, without repeating sheet 36 nor showing it under itself.
- */
-export function neighboursOf(order: number): number[] {
-  const around = [order + 1, order - 1].filter(neighbour => neighbour !== COMPLETE_GEAR_SHEET);
-  return order === COMPLETE_GEAR_SHEET ? around : [COMPLETE_GEAR_SHEET, ...around];
+/** DEC-399, DEC-440: after a sheet, the complete gear list, never under itself, then the previous sheet. The next one has its own section. */
+export function sheetsAfterSheet(order: number, frenchCode: string): SheetToRead[] {
+  const gear = frenchCode === COMPLETE_GEAR_SHEET ? [] : [COMPLETE_GEAR_SHEET];
+  return [...gear, order - 1];
 }
 
-/** The sheets of the path that have these numbers, in the order asked, without the models of car. */
-export function sheetsOfPath<Item extends ArticleItem>(sheets: Item[], orders: number[]): Item[] {
-  const byOrder = new Map<number, Item>();
-  for (const sheet of sheets) {
-    if (sheet.contentType !== 'vehicle' && sheet.order !== null) byOrder.set(sheet.order, sheet);
-  }
-  return orders.flatMap(order => {
-    const match = byOrder.get(order);
-    return match ? [match] : [];
-  });
+/** The sheets of the path asked for, in this order, each one once, without the models of car. */
+export function sheetsOfPath<Item extends ArticleItem | TranslationItem>(
+  sheets: Item[],
+  reads: SheetToRead[],
+): Item[] {
+  const path = sheets.filter(sheet => sheet.contentType !== 'vehicle' && sheet.order !== null);
+  const found = reads.map(read =>
+    path.find(sheet => (typeof read === 'number' ? sheet.order : frenchCodeOf(sheet)) === read),
+  );
+  return [...new Set(found)].filter(sheet => sheet !== undefined);
 }
