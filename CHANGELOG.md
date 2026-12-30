@@ -12,6 +12,7 @@ base breaks, the second for a feature, the third for a fix.
 - « Sommaire », in the practical sheets of four chapters or more: a folded list that leads to each chapter.
 - Tables in the text of a sheet, readable on a phone.
 - Photos of the author in the text of a sheet, with their caption, their place, their month, and the link to their outing.
+- « Passer à la fiche suivante » at the end of a practical sheet: the next one alone, before « Continuer la lecture ».
 - The icon of an outside link after the title of a YouTube video, in the sheets of the cars.
 
 ### Changed

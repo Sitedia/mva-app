@@ -247,6 +247,7 @@ export async function ArticlePage({
         {...(article.order === null
           ? { reads: SHEETS_AFTER_CAR, car: translation?.source ?? article.code }
           : {
+              next: [article.order + 1],
               reads: sheetsAfterSheet(article.order, translation?.source ?? article.code),
               lessons: { sheet: translation?.source ?? article.code },
             })}

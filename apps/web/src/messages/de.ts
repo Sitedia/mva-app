@@ -377,6 +377,7 @@ export const messages: Messages = {
     videoCaution: (subject: string) =>
       `⚠ Nicht nachmachen: Der Ratgeber zu ${subject} erklärt, warum`,
     gear: 'Sets zum Ausrüsten',
+    nextSheetTitle: 'Weiter zum nächsten Ratgeber',
     seeOuting: 'Zum Ausflug',
     nextTitle: 'Weiterlesen',
     back: 'Zurück zu den Ratgebern',

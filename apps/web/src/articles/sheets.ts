@@ -54,10 +54,10 @@ export function carsAround<Item extends ArticleItem>(
   return [...new Set(around)].filter(car => car !== undefined && car !== cars[index]) as Item[];
 }
 
-/** DEC-399, DEC-440: after a sheet, the complete gear list, never under itself, the next sheet, then the previous one. */
+/** DEC-399, DEC-440: after a sheet, the complete gear list, never under itself, then the previous sheet. The next one has its own section. */
 export function sheetsAfterSheet(order: number, frenchCode: string): SheetToRead[] {
   const gear = frenchCode === COMPLETE_GEAR_SHEET ? [] : [COMPLETE_GEAR_SHEET];
-  return [...gear, order + 1, order - 1];
+  return [...gear, order - 1];
 }
 
 /** The sheets of the path asked for, in this order, each one once, without the models of car. */

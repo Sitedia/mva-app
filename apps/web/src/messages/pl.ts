@@ -384,6 +384,7 @@ export const messages: Messages = {
     videoCaution: (subject: string) =>
       `⚠ Nie powtarzaj tego: karta o temacie „${subject}” wyjaśnia dlaczego`,
     gear: 'Zestawy do wyposażenia się',
+    nextSheetTitle: 'Przejdź do następnego poradnika',
     seeOuting: 'Zobacz wyjazd',
     nextTitle: 'Czytaj dalej',
     back: 'Wróć do poradników',

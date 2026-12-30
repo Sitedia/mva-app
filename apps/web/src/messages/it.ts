@@ -377,6 +377,7 @@ export const messages: Messages = {
       `Video online il ${new Intl.DateTimeFormat('it-IT', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Da non imitare: la scheda su ${subject} spiega perché`,
     gear: 'Kit per attrezzarsi',
+    nextSheetTitle: 'Passa alla scheda successiva',
     seeOuting: 'Vedi l’uscita',
     nextTitle: 'Continua a leggere',
     back: 'Torna alle schede pratiche',

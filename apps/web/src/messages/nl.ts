@@ -378,6 +378,7 @@ export const messages: Messages = {
       `Video online op ${new Intl.DateTimeFormat('nl-NL', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Niet nadoen: de fiche over ${subject} legt uit waarom`,
     gear: 'Kits om je uit te rusten',
+    nextSheetTitle: 'Naar de volgende gids',
     seeOuting: 'Bekijk de trip',
     nextTitle: 'Verder lezen',
     back: 'Terug naar de fiches',

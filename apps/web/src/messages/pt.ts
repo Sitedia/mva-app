@@ -375,6 +375,7 @@ export const messages: Messages = {
       `Vídeo disponível a ${new Intl.DateTimeFormat('pt-PT', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Não reproduzir: a ficha sobre ${subject} explica porquê`,
     gear: 'Kits para se equipar',
+    nextSheetTitle: 'Passar à ficha seguinte',
     seeOuting: 'Ver a saída',
     nextTitle: 'Continuar a leitura',
     back: 'Voltar às fichas práticas',

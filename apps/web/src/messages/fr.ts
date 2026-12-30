@@ -421,6 +421,7 @@ export const messages = {
     gear: "Kits pour s'équiper",
     // NEXT-01: « Pour continuer », up to four reads after an article, each with its reason (DEC-176, DEC-209).
     // DEC-228: « Continuer la lecture » instead of « Pour continuer ».
+    nextSheetTitle: 'Passer à la fiche suivante',
     seeOuting: 'Voir la sortie',
     nextTitle: 'Continuer la lecture',
     // DEC-334: the link back to the list, under a page.

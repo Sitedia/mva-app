@@ -370,6 +370,7 @@ export const messages: Messages = {
       `Video online on ${new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Do not copy: the guide on ${subject} explains why`,
     gear: 'Kits to get equipped',
+    nextSheetTitle: 'Go to the next guide',
     seeOuting: 'See the trip',
     nextTitle: 'Keep reading',
     back: 'Back to the practical guides',

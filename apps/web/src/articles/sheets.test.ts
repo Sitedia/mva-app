@@ -53,15 +53,15 @@ describe('sheetsOfPath (DEC-334)', () => {
       sheet.code === 'equipement-complet-road-trip' ? 'gear' : sheet.code,
     );
 
-  it('gives the complete gear list after a sheet, then the next one and the previous one', () => {
-    expect(codes(sheetsAfterSheet(2, 'b'))).toEqual(['gear', 'c', 'a']);
-    expect(codes(sheetsAfterSheet(1, 'a'))).toEqual(['gear', 'b']);
-    expect(codes(sheetsAfterSheet(38, 's38'))).toEqual(['gear', 's39', 's37']);
+  it('gives the complete gear list after a sheet, then the previous one', () => {
+    expect(codes(sheetsAfterSheet(2, 'b'))).toEqual(['gear', 'a']);
+    expect(codes(sheetsAfterSheet(1, 'a'))).toEqual(['gear']);
+    expect(codes(sheetsAfterSheet(38, 's38'))).toEqual(['gear', 's37']);
   });
 
   it('never gives the complete gear list under itself, nor twice', () => {
-    expect(codes(sheetsAfterSheet(36, 'equipement-complet-road-trip'))).toEqual(['s37', 's35']);
-    expect(codes(sheetsAfterSheet(37, 's37'))).toEqual(['gear', 's38']);
+    expect(codes(sheetsAfterSheet(36, 'equipement-complet-road-trip'))).toEqual(['s35']);
+    expect(codes(sheetsAfterSheet(37, 's37'))).toEqual(['gear']);
   });
 
   it('gives the sheet that a lesson deepens, then sheet 36, once', () => {
