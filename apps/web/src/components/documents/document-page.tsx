@@ -8,7 +8,7 @@
  * experiences shows them all, after its sections. DEC-303: the same pages in a full language, under
  * `/<language>/knowledge/<code>`, in the language of the document.
  */
-import { panelSx } from '@/components/articles/prose';
+import { shortAnswerSx } from '@/components/articles/prose';
 import { pageTitle } from '@/seo/page-title';
 import { SHARE_IMAGE, openGraphOf, twitterOf } from '@/seo/open-graph';
 import { alternatesOf, contentPaths } from '@/seo/alternates';
@@ -171,7 +171,7 @@ export async function DocumentPage({
       structuredData={structuredData(document, language)}
     >
       {document.goal && (
-        <Typography component="p" sx={goalSx}>
+        <Typography component="p" sx={shortAnswerSx}>
           {document.goal}
         </Typography>
       )}
@@ -259,7 +259,7 @@ export async function DocumentPage({
       {/* DEC-399: the sheet that the document deepens, the complete gear list, then the lessons that follow it. */}
       <NextReads
         language={language}
-        orders={sheetsAfterLesson(document.pillar.order)}
+        reads={sheetsAfterLesson(document.pillar.order)}
         lessons={{ sheet: document.pillar.slug, except: document.code }}
       />
       {/* DEC-333, DOC-14: the document is the context of the window of Léo. */}
@@ -274,17 +274,6 @@ function headerOf(document: GetDocumentAnswer) {
   if (document.image) return <HeaderImage image={articleImage(document)} />;
   return null;
 }
-
-/**
- * The short answer of a lesson, in the letters of its paragraphs (DEC-334); DEC-338: in a pale box of the secondary
- * color, ruled on its left, its only color with the chips.
- */
-const goalSx = {
-  fontSize: 16,
-  lineHeight: 1.65,
-  m: 0,
-  ...panelSx,
-} as const;
 
 /** DEC-287: the testimonies of a page of testimonies or of lived experiences, whole, one under the other. */
 function AllTestimonies({

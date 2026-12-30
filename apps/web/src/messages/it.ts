@@ -360,6 +360,8 @@ export const messages: Messages = {
   },
   article: {
     updated: (date: string) => `Aggiornato il ${date}`,
+    summary: 'In breve',
+    contents: 'Indice',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Fonte',
     caution: (subject: string) => `⚠ Da non imitare: ${subject}`,
@@ -371,7 +373,8 @@ export const messages: Messages = {
       `Video online il ${new Intl.DateTimeFormat('it-IT', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Da non imitare: la scheda su ${subject} spiega perché`,
     gear: 'Kit per attrezzarsi',
-    madeByAi: 'immagine generata dall’IA',
+    nextSheetTitle: 'Passa alla scheda successiva',
+    seeOuting: 'Vedi l’uscita',
     nextTitle: 'Continua a leggere',
     back: 'Torna alle schede pratiche',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -541,6 +544,7 @@ export const messages: Messages = {
       "Esperienza e fonti: i road trip dell'autore, testimonianze attribuite ai loro autori e misure con la loro fonte; il sito ispira, e ognuno resta libero di scegliere.",
     ],
     product: 'Prodotto: ',
+    photo: 'Foto: ',
     panorama: 'Foto a 360 gradi: ',
     context: 'Contesto della base di conoscenze',
     contextIntro: 'Che cosa sa ancora la base di conoscenze del sito su questo tema.',

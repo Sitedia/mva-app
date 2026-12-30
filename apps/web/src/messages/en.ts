@@ -354,6 +354,8 @@ export const messages: Messages = {
   },
   article: {
     updated: (date: string) => `Updated on ${date}`,
+    summary: 'In short',
+    contents: 'Contents',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Source',
     caution: (subject: string) => `⚠ Do not copy: ${subject}`,
@@ -365,7 +367,8 @@ export const messages: Messages = {
       `Video online on ${new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Do not copy: the guide on ${subject} explains why`,
     gear: 'Kits to get equipped',
-    madeByAi: 'AI-generated image',
+    nextSheetTitle: 'Go to the next guide',
+    seeOuting: 'See the trip',
     nextTitle: 'Keep reading',
     back: 'Back to the practical guides',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -527,6 +530,7 @@ export const messages: Messages = {
       "Real experience and sources: the author's road trips, testimonies credited to their authors and sourced measurements; the site inspires, and everyone remains free to choose.",
     ],
     product: 'Product: ',
+    photo: 'Photo: ',
     panorama: '360-degree photo: ',
     context: 'Context from the knowledge base',
     contextIntro: "What the site's knowledge base also knows about this topic.",

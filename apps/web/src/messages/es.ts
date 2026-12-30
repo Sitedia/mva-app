@@ -361,6 +361,8 @@ export const messages: Messages = {
   },
   article: {
     updated: (date: string) => `Actualizado el ${date}`,
+    summary: 'En resumen',
+    contents: 'Índice',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Fuente',
     caution: (subject: string) => `⚠ No reproducir: ${subject}`,
@@ -372,7 +374,8 @@ export const messages: Messages = {
       `Vídeo disponible el ${new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ No reproducir: la ficha sobre ${subject} explica por qué`,
     gear: 'Kits para equiparse',
-    madeByAi: 'imagen generada por IA',
+    nextSheetTitle: 'Pasar a la ficha siguiente',
+    seeOuting: 'Ver la salida',
     nextTitle: 'Seguir leyendo',
     back: 'Volver a las fichas prácticas',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -542,6 +545,7 @@ export const messages: Messages = {
       'Experiencia y fuentes: los viajes por carretera del autor, testimonios atribuidos a sus autores y medidas con su fuente; el sitio inspira, y cada cual elige libremente.',
     ],
     product: 'Producto: ',
+    photo: 'Foto: ',
     panorama: 'Foto de 360 grados: ',
     context: 'Contexto de la base de conocimientos',
     contextIntro: 'Lo que la base de conocimientos del sitio también sabe sobre este tema.',

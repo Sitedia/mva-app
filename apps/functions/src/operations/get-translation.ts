@@ -34,7 +34,7 @@ export async function execute(input: GetTranslationInput): Promise<GetTranslatio
     readTranslationPublication(input.language),
     readShownPhotos(
       translation.source,
-      translation.photo ? [translation.photo] : [],
+      [...(translation.photo ? [translation.photo] : []), ...(translation.photos ?? [])],
       input.language,
     ),
     readSafety({
@@ -71,6 +71,8 @@ export async function execute(input: GetTranslationInput): Promise<GetTranslatio
     ...article,
     categoryName,
     label: article.label ?? null,
+    // PUB-30: none in an article published before the summaries.
+    summary: article.summary ?? null,
     order: article.order ?? null,
     previous: article.previous ?? null,
     next: article.next ?? null,
@@ -80,7 +82,8 @@ export async function execute(input: GetTranslationInput): Promise<GetTranslatio
     legalNotice: article.legalNotice ?? false,
     safety: safety.map(warning => warningInLanguage(warning, glossary, slugs)),
     photo: article.photo ? (photos.get(article.photo) ?? null) : null,
-    photos: [],
+    // PHOTO-04: the photos of its text, whose links name them.
+    photos: (article.photos ?? []).flatMap(name => photos.get(name) ?? []),
     video: article.video ?? null,
     related: items
       .filter(item => article.related.includes(item.code))

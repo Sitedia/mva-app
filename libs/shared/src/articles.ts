@@ -11,6 +11,7 @@ import { photoItem } from './photos';
 import { articleImage, mediaVariants, type VariantUpload } from './media';
 import { methodFields } from './method';
 import { contextRequest, pageContextField } from './page-context';
+import { plainText } from './plain-text';
 import { MAX_PAGE_SELECTIONS, productLink, productLinkItem, selectionItem } from './selections';
 
 export const ARTICLE_TYPES = ['guide', 'product'] as const;
@@ -362,6 +363,9 @@ export const MAX_FOLLOW_UPS = 3;
 /** PUB-23, DEC-231: the longest opener that the backend keeps. */
 export const MAX_OPENER_LENGTH = 400;
 
+/** PUB-30, DEC-437: the longest summary of a sheet, 110 words at most in the corpus. */
+export const MAX_ARTICLE_SUMMARY_LENGTH = 900;
+
 /** CONV-11, DEC-255: the longest question of the chip at the end of a chapter. */
 export const MAX_CHAPTER_CHIP_LENGTH = 40;
 
@@ -425,6 +429,8 @@ export const publishedArticle = z.strictObject({
   stage: kebabCode.nullable().default(null),
   stageName: z.string().min(1).max(40).nullable().default(null),
   description: z.string().min(1).max(160),
+  /** PUB-30, DEC-437: the direct answer of the sheet, in plain text, shown over its photo; null without one. */
+  summary: plainText.min(1).max(MAX_ARTICLE_SUMMARY_LENGTH).nullable().default(null),
   writtenOn: z.iso.date(),
   updatedOn: z.iso.date(),
   reviewed: z.boolean(),
@@ -480,6 +486,8 @@ export const publishArticlesInput = z.strictObject({
   force: z.boolean().default(false),
   categories: z.array(articleCategory).max(100),
   articles: z.array(publishedArticle).max(2000),
+  /** DEC-439: the illustrations of the products that have no photo, for their upload only. */
+  productImages: z.array(articleImage).max(200).default([]),
   /** IMG-08: the variants of the illustrations, for their upload only. */
   variants: mediaVariants,
 });
@@ -578,6 +586,8 @@ export const articleTestimonies = z.object({
 
 // An older backend doesn't send the notice: the site reads its default.
 export const getArticleAnswer = articleItem.extend({
+  /** PUB-30: none from an older backend or publication. */
+  summary: z.string().nullable().default(null),
   /** DEC-334: none from an older backend or publication. */
   previous: z.object({ code: z.string(), title: z.string() }).nullable().default(null),
   next: z.object({ code: z.string(), title: z.string() }).nullable().default(null),

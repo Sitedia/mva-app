@@ -360,6 +360,8 @@ export const messages: Messages = {
   },
   article: {
     updated: (date: string) => `Aktualisiert am ${date}`,
+    summary: 'Kurz gesagt',
+    contents: 'Inhalt',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Quelle',
     caution: (subject: string) => `⚠ Nicht nachmachen: ${subject}`,
@@ -372,7 +374,8 @@ export const messages: Messages = {
     videoCaution: (subject: string) =>
       `⚠ Nicht nachmachen: Der Ratgeber zu ${subject} erklärt, warum`,
     gear: 'Sets zum Ausrüsten',
-    madeByAi: 'KI-generiertes Bild',
+    nextSheetTitle: 'Weiter zum nächsten Ratgeber',
+    seeOuting: 'Zum Ausflug',
     nextTitle: 'Weiterlesen',
     back: 'Zurück zu den Ratgebern',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -538,6 +541,7 @@ export const messages: Messages = {
       'Erfahrung und Quellen: die Roadtrips des Autors, Erfahrungsberichte mit Namen ihrer Verfasser und belegte Maße; die Website inspiriert, und jeder entscheidet frei.',
     ],
     product: 'Produkt: ',
+    photo: 'Foto: ',
     panorama: '360-Grad-Foto: ',
     context: 'Kontext aus der Wissensdatenbank',
     contextIntro: 'Was die Wissensdatenbank der Website außerdem zu diesem Thema weiß.',

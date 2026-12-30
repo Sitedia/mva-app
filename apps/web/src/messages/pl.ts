@@ -367,6 +367,8 @@ export const messages: Messages = {
   },
   article: {
     updated: (date: string) => `Zaktualizowano ${date}`,
+    summary: 'W skrócie',
+    contents: 'Spis treści',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Źródło',
     caution: (subject: string) => `⚠ Nie powtarzaj tego: ${subject}`,
@@ -379,7 +381,8 @@ export const messages: Messages = {
     videoCaution: (subject: string) =>
       `⚠ Nie powtarzaj tego: karta o temacie „${subject}” wyjaśnia dlaczego`,
     gear: 'Zestawy do wyposażenia się',
-    madeByAi: 'obraz wygenerowany przez AI',
+    nextSheetTitle: 'Przejdź do następnego poradnika',
+    seeOuting: 'Zobacz wyjazd',
     nextTitle: 'Czytaj dalej',
     back: 'Wróć do poradników',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -541,6 +544,7 @@ export const messages: Messages = {
       'Doświadczenie i źródła: podróże autora, relacje podpisane przez ich autorów i wymiary z podanym źródłem; strona inspiruje, a każdy wybiera sam.',
     ],
     product: 'Produkt: ',
+    photo: 'Zdjęcie: ',
     panorama: 'Zdjęcie 360 stopni: ',
     context: 'Kontekst z bazy wiedzy',
     contextIntro: 'Co jeszcze baza wiedzy tej strony mówi na ten temat.',

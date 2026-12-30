@@ -122,7 +122,7 @@ export async function ProductTestPage({
       </Section>
       <NextReads
         language={language}
-        orders={page.product.reads}
+        reads={page.product.reads}
         // DEC-358: a product belongs to no sheet: its lessons are drawn at random.
         lessons={{ sheet: page.product.code }}
       />

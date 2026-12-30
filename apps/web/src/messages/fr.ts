@@ -394,6 +394,9 @@ export const messages = {
   },
   article: {
     updated: (date: string) => `Mis à jour le ${date}`,
+    // PAGE-13, PAGE-14: the label of the summary of a sheet, and its table of contents.
+    summary: 'En bref',
+    contents: 'Sommaire',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Source',
     caution: (subject: string) => `⚠ À ne pas reproduire : ${subject}`,
@@ -413,7 +416,8 @@ export const messages = {
     gear: "Kits pour s'équiper",
     // NEXT-01: « Pour continuer », up to four reads after an article, each with its reason (DEC-176, DEC-209).
     // DEC-228: « Continuer la lecture » instead of « Pour continuer ».
-    madeByAi: 'image générée par IA',
+    nextSheetTitle: 'Passer à la fiche suivante',
+    seeOuting: 'Voir la sortie',
     nextTitle: 'Continuer la lecture',
     // DEC-334: the link back to the list, under a page.
     back: 'Revenir aux fiches pratiques',
@@ -600,6 +604,7 @@ export const messages = {
       "Du vécu et des sources : les road trips de l'auteur, des témoignages attribués à leurs auteurs et des mesures sourcées ; le site inspire, et chacun reste libre de ses choix.",
     ],
     product: 'Produit : ',
+    photo: 'Photo : ',
     panorama: 'Photo à 360 degrés : ',
     context: 'Contexte de la base',
     contextIntro:

@@ -66,6 +66,14 @@ describe('sheetMarkdown (SEO-10)', () => {
     expect(text).toContain('Pourquoi les vitres se couvrent de buée.');
   });
 
+  it('PUB-30: gives the summary of the sheet after its description, its paragraphs in one quotation', () => {
+    const summary = 'L’air chaud touche une vitre froide.\n\nUne vitre entrouverte suffit.';
+    expect(sheetMarkdown({ ...article, summary }, reads())).toContain(
+      'Pourquoi les vitres se couvrent de buée.\n\n> L’air chaud touche une vitre froide.\n>\n> Une vitre entrouverte suffit.\n\n',
+    );
+    expect(sheetMarkdown({ ...article, summary: null }, reads())).not.toContain('\n> ');
+  });
+
   it('writes the links whole, and the first tile of a group with its partnership', () => {
     expect(text).toContain(`[respiration](${SITE}/guides-pratiques/aerer)`);
     expect(text).toContain(

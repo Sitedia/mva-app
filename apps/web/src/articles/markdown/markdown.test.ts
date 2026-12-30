@@ -7,11 +7,13 @@ import {
   isTileOnlyLink,
   kitCodeOf,
   panoramaNameOf,
+  photoNameOf,
   productCodeOf,
   resolveLink,
   videoOf,
 } from './links';
 import { panoramaNotes } from './panorama-notes';
+import { chapterTables } from './tables';
 
 describe('resolveLink (MD-01, MD-10)', () => {
   it('leads a path of one code to its article', () => {
@@ -55,6 +57,13 @@ describe('resolveLink (MD-01, MD-10)', () => {
     expect(panoramaNameOf('panorama:duster-amenage-360')).toBe('duster-amenage-360');
     expect(resolveLink('panorama:../secret')).toBe('');
     expect(panoramaNameOf('kit:selection-cuisine')).toBeNull();
+  });
+
+  it('PHOTO-04: keeps the link of a photo of the author, a tile alone on its line', () => {
+    expect(resolveLink('photo:puycelsi-parking')).toBe('photo:puycelsi-parking');
+    expect(photoNameOf('photo:puycelsi-parking')).toBe('puycelsi-parking');
+    expect(resolveLink('photo:../secret')).toBe('');
+    expect(isTileOnlyLink('photo:puycelsi-parking')).toBe(true);
   });
 
   it('VIDEO-10: keeps the link of a video cited in the text, and reads its identifier and its moment', () => {
@@ -155,6 +164,39 @@ describe('chapterBoxes (PAGE-10)', () => {
         data: { hName: 'section' },
       },
     ]);
+  });
+});
+
+type InlineNode = { type: string; value?: string; children?: InlineNode[] };
+
+function paragraph(...children: InlineNode[]) {
+  return { type: 'root', children: [{ type: 'paragraph', children }] };
+}
+
+describe('chapterTables (PAGE-15)', () => {
+  it('turns lines cut by bars into a table, and keeps the link of a cell', () => {
+    const link = { type: 'link', children: [{ type: 'text', value: 'Pont' }] };
+    const tree = paragraph(
+      { type: 'text', value: '| Creux | Remède |\n|---|---|\n| Pieds | ' },
+      link,
+      { type: 'text', value: ' |\n| Coffre | Mousse |' },
+    );
+    chapterTables()(tree);
+    const [table] = tree.children as { data?: object; children: { children: object[] }[] }[];
+    expect(table?.data).toEqual({ hName: 'table' });
+    expect(table?.children[0]?.children).toHaveLength(1);
+    expect(table?.children[1]?.children).toHaveLength(2);
+    expect(JSON.stringify(table)).toContain(JSON.stringify(link));
+    expect(JSON.stringify(table)).not.toContain('---');
+  });
+
+  it('leaves a sentence with a bar, and a table whose rows are uneven, as they are', () => {
+    for (const value of ['Avec | ou sans', '| a | b |\n|---|---|\n| seul |']) {
+      const tree = paragraph({ type: 'text', value });
+      const before = structuredClone(tree);
+      chapterTables()(tree);
+      expect(tree).toEqual(before);
+    }
   });
 });
 

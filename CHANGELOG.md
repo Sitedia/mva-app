@@ -6,6 +6,20 @@ base breaks, the second for a feature, the third for a fix.
 
 ## Unreleased
 
+### Added
+
+- A practical sheet can open with its answer in a few sentences, one by line, over its photo.
+- « Sommaire », in the practical sheets of four chapters or more: a folded list that leads to each chapter.
+- Tables in the text of a sheet, readable on a phone.
+- Photos of the author in the text of a sheet, with their caption, their place, their month, and the link to their outing.
+- « Passer à la fiche suivante » at the end of a practical sheet, before « Continuer la lecture ».
+
+### Changed
+
+- The practical sheets can be renumbered: the site finds a sheet by its address, no longer by its number.
+- The photo of the header of a sheet has its caption when the author took it; an illustration, that of a car included, has
+  none.
+
 ## 1.6.0 - 2026-12-29
 
 ### Changed

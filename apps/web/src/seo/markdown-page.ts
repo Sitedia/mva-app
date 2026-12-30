@@ -18,6 +18,7 @@ import type {
 import {
   kitCodeOf,
   panoramaNameOf,
+  photoNameOf,
   productCodeOf,
   resolveLink,
   videoOf,
@@ -72,6 +73,7 @@ type MarkdownPage = {
   updatedOn: string;
   reviewedOn: string | null;
   description: string;
+  /** The short answer: the goal of a lesson, the summary of a sheet (PUB-30). */
   goal: string | null;
   chapters: Pick<ArticleChapter, 'title' | 'content' | 'chip'>[];
   products: ProductLinkItem[];
@@ -119,7 +121,7 @@ export function sheetMarkdown(article: GetArticleAnswer, reads: SheetReads): str
     updatedOn: article.updatedOn,
     reviewedOn: reads.language === 'fr' ? article.reviewedOn : null,
     description: article.description,
-    goal: null,
+    goal: article.summary,
     chapters: article.chapters.map(chapter => ({
       ...chapter,
       content: oneTilePerGroup(chapter.content),
@@ -233,10 +235,18 @@ function head(page: MarkdownPage, messages: Messages): string {
       `- ${markdown.scope}`,
     ].join('\n'),
     page.description,
-    page.goal && `> ${page.goal}`,
+    page.goal && quotation(page.goal),
   ]
     .filter(Boolean)
     .join('\n\n');
+}
+
+/** Each line of a text behind its mark, the empty lines between its paragraphs too. */
+function quotation(text: string): string {
+  return text
+    .split('\n')
+    .map(line => `> ${line}`.trimEnd())
+    .join('\n');
 }
 
 /** The chapters, the table of the sizes after the first one, and the warnings of « Sécurité ». */
@@ -384,6 +394,7 @@ function tileLine(words: string, url: string, page: MarkdownPage, messages: Mess
   if (panoramaNameOf(url)) {
     return `${messages.markdown.panorama}${words} (${page.siteUrl}${page.path})`;
   }
+  if (photoNameOf(url)) return `${messages.markdown.photo}${words}`;
   return inline(words, url, page);
 }
 
@@ -394,7 +405,7 @@ function inline(words: string, url: string, page: MarkdownPage): string {
     const start = video.start > 0 ? `&t=${video.start}s` : '';
     return `[${words}](https://www.youtube.com/watch?v=${video.id}${start})`;
   }
-  const tile = productCodeOf(url) ?? kitCodeOf(url) ?? panoramaNameOf(url);
+  const tile = productCodeOf(url) ?? kitCodeOf(url) ?? panoramaNameOf(url) ?? photoNameOf(url);
   const href = tile ? soldBy(url, page)?.url : resolveLink(url);
   return href ? linkText({ text: words, href }, page.siteUrl) : words;
 }

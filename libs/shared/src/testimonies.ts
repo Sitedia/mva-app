@@ -7,6 +7,7 @@ import { articleItem } from './articles';
 import { articleImage } from './media';
 import { kebabCode } from './codes';
 import { contentLanguage } from './languages';
+import { plainText } from './plain-text';
 import { MAX_PAGE_SELECTIONS, selectionItem } from './selections';
 
 /** TESTI-04: a sheet shows 10 testimonies at most. */
@@ -39,11 +40,7 @@ export const publishedTestimony = z.strictObject({
 export type PublishedTestimony = z.infer<typeof publishedTestimony>;
 
 /** TESTI-05: the summary of a sheet is plain text, its paragraphs apart by an empty line: no Markdown, no HTML. */
-export const plainSummary = z
-  .string()
-  .min(40)
-  .max(700)
-  .regex(/^[^*_`#<>[\]|]*$/, 'The summary is plain text, without Markdown.');
+export const plainSummary = plainText.min(40).max(700);
 
 /** TESTI-02: a sheet of testimonies on one topic of the corpus (a concept, a place, or a vehicle). */
 export const publishedTestimonyTopic = z.strictObject({

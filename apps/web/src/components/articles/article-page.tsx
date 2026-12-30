@@ -1,7 +1,7 @@
 /**
  * The page of a sheet of the path or of a model of car (PAGE-01 to TAG-01, `/guides-pratiques/<code>`), rendered on the
- * server (DEC-334): its numbered title over its date and, for a sheet of the path, the signature of the author; the
- * image of its header, which a click opens in large (PHOTO-03, DEC-250); the link back to its list and « Sauvegarder »;
+ * server (DEC-334): its numbered title over its date and, for a sheet of the path, the signature of the author; its
+ * summary (PAGE-13); the image of its header, which a click opens in large (PHOTO-03, DEC-250); the link back to its list and « Sauvegarder »;
  * its text and its tiles (TILE-01), then its folded panels, « Sécurité », « Témoignages » and « Sources », its notice
  * (LEGAL-01), and « Continuer la lecture ». The page is the
  * context of the window of Léo (DEC-333). DEC-299: a translated sheet, `/<language>/<slug>`, is the same page in its
@@ -17,7 +17,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ContentLanguage, ForeignLanguage, GetArticleAnswer } from '@mva/shared';
 import { bedDrawingPaths, withBedSafety } from '@/articles/bed-layouts';
-import { SHEETS_AFTER_CAR, neighboursOf, numberedTitle } from '@/articles/sheets';
+import { SHEETS_AFTER_CAR, numberedTitle, sheetsAround, sheetsAfterSheet } from '@/articles/sheets';
 import { readShops } from '@/backend/shops';
 import { readSheetSlugs } from '@/backend/translations';
 import { getTestimonyTopic } from '@/backend/testimonies';
@@ -32,6 +32,9 @@ import { oneTilePerGroup } from '@/articles/one-tile-per-group';
 import { AuthorLine } from '@/components/articles/author-line';
 import { type NeighbourPage, PageActions } from '@/components/articles/page-actions';
 import { SafetySign } from '@/components/articles/safety-sign';
+import { SummaryBox } from '@/components/articles/summary-box';
+import { PhotoCaption } from '@/components/articles/text-photo';
+import { TableOfContents } from '@/components/articles/table-of-contents';
 import { VideoFacade } from '@/components/articles/video-facade';
 import { videoObject } from '@/components/articles/video-object';
 import { articleImage, photoImage } from '@/components/cards/card-items';
@@ -136,7 +139,6 @@ export async function ArticlePage({
   ]);
   const list = listOf(article, language, messages);
   const testimonies = articleTestimonies(article, topic, messages, content, slugs);
-  const caption = article.contentType === 'vehicle' && illustrationCaption(article, messages);
   return (
     <DetailPage
       // DEC-239: no breadcrumb on the site.
@@ -150,8 +152,20 @@ export async function ArticlePage({
       ]}
       // DEC-253, DEC-334: the signature of the author under the date of a sheet of the path.
       {...(article.order !== null && { signature: <AuthorLine /> })}
+      {...(article.summary && {
+        summary: (
+          <SummaryBox
+            label={messages.article.summary}
+            summary={article.summary}
+            language={language}
+          />
+        ),
+      })}
       photo={<ArticleHeader article={article} />}
-      {...(caption && { caption })}
+      // DEC-439: under a photo of the author only; an illustration has none, on the sheet of a car too.
+      {...(article.photo && {
+        caption: <PhotoCaption photo={article.photo} caption={article.photo.caption} />,
+      })}
       structuredData={structuredData(article, messages, translation)}
     >
       <ArticleBody
@@ -172,6 +186,7 @@ export async function ArticlePage({
               })}
             />
             <SafetySign messages={messages.safetySign} reasons={messages.markdown.safetyReasons} />
+            <TableOfContents label={messages.article.contents} article={article} />
           </>
         }
         afterFirstChapter={
@@ -193,6 +208,7 @@ export async function ArticlePage({
           hasOwnTitles: article.category === 'vehicules',
           kits: article.selections,
           roadtrips: roadtrips?.items ?? [],
+          shown: article.photos,
           photos: new Map((photos?.items ?? []).map(photo => [photo.name, photo])),
         }}
       />
@@ -228,9 +244,10 @@ export async function ArticlePage({
         language={language}
         // DEC-399: a sheet of the path leads to its lessons, a model of car to the cars around it.
         {...(article.order === null
-          ? { orders: SHEETS_AFTER_CAR, car: translation?.source ?? article.code }
+          ? { reads: SHEETS_AFTER_CAR, car: translation?.source ?? article.code }
           : {
-              orders: neighboursOf(article.order),
+              around: sheetsAround(article.order),
+              reads: sheetsAfterSheet(translation?.source ?? article.code),
               lessons: { sheet: translation?.source ?? article.code },
             })}
       />
@@ -260,19 +277,6 @@ function listOf(
         back: text.vehicles.back,
       }
     : { href: staticPathOf(language, 'sheets'), back: text.article.back };
-}
-
-/**
- * DEC-400: under the illustration of a model of car, what it shows, and that an AI made it. A translated sheet has its
- * title for the text of its illustration: it isn't said twice.
- */
-function illustrationCaption(article: GetArticleAnswer, messages: Messages): string | undefined {
-  if (article.photo || !article.image) return undefined;
-  const { madeByAi } = messages.article;
-  const { alt } = article.image;
-  return alt === article.title
-    ? `${madeByAi.charAt(0).toUpperCase()}${madeByAi.slice(1)}.`
-    : `${alt} (${madeByAi}).`;
 }
 
 /**

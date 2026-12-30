@@ -59,6 +59,8 @@ export async function execute(input: GetArticleInput): Promise<GetArticleAnswer>
     stage: article.stage ?? null,
     stageName: article.stageName ?? null,
     description: article.description,
+    // PUB-30: none in an article published before the summaries.
+    summary: article.summary ?? null,
     writtenOn: article.writtenOn,
     updatedOn: article.updatedOn,
     reviewed: article.reviewed,

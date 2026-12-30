@@ -5,6 +5,7 @@ import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { describe, expect, it } from 'vitest';
 import {
   ProblemError,
+  publishedArticle,
   quoteBlock,
   type ComplianceRule,
   type PublishArticlesInput,
@@ -366,6 +367,33 @@ describe('list-articles and get-article', () => {
       previous: null,
       next: null,
     });
+  });
+
+  it('PUB-30: the summary of a sheet, read back; null without it', async () => {
+    const input = publication();
+    const summary = 'Une vitre entrouverte suffit.\n\nElle évacue l’air humide.';
+    await publish({
+      ...input,
+      articles: input.articles.map(item =>
+        item.code === 'chaussettes-pare-soleil' ? { ...item, summary } : item,
+      ),
+    });
+    expect(await getArticle.execute({ code: 'chaussettes-pare-soleil' })).toMatchObject({
+      summary,
+    });
+    expect(await getArticle.execute({ code: 'buee-voiture' })).toMatchObject({ summary: null });
+  });
+
+  it('PUB-30: refuses an empty summary, one past 900 characters, and Markdown, in the schema', () => {
+    const [article] = publication().articles;
+    const isAccepted = (summary: string | null) =>
+      publishedArticle.safeParse({ ...article, summary }).success;
+    expect([null, 'a'.repeat(900)].map(text => isAccepted(text))).toEqual([true, true]);
+    expect(['', 'a'.repeat(901), 'Un mot **en gras**.'].map(text => isAccepted(text))).toEqual([
+      false,
+      false,
+      false,
+    ]);
   });
 
   it('GART-01, DEC-193: a product sheet without a purchase link leaves `related`, a guide stays', async () => {

@@ -362,6 +362,8 @@ export const messages: Messages = {
   },
   article: {
     updated: (date: string) => `Bijgewerkt op ${date}`,
+    summary: 'In het kort',
+    contents: 'Inhoud',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Bron',
     caution: (subject: string) => `⚠ Niet nadoen: ${subject}`,
@@ -373,7 +375,8 @@ export const messages: Messages = {
       `Video online op ${new Intl.DateTimeFormat('nl-NL', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Niet nadoen: de fiche over ${subject} legt uit waarom`,
     gear: 'Kits om je uit te rusten',
-    madeByAi: 'door AI gemaakte afbeelding',
+    nextSheetTitle: 'Naar de volgende gids',
+    seeOuting: 'Bekijk de trip',
     nextTitle: 'Verder lezen',
     back: 'Terug naar de fiches',
     // DEC-253: the signature under the date of a sheet, beside the photo of the author: « Cédric, concepteur de… ».
@@ -535,6 +538,7 @@ export const messages: Messages = {
       'Ervaring en bronnen: de roadtrips van de auteur, getuigenissen met de naam van wie ze schreef en maten met hun bron; de site inspireert, en ieder kiest vrij.',
     ],
     product: 'Product: ',
+    photo: 'Foto: ',
     panorama: '360-gradenfoto: ',
     context: 'Context uit de kennisbank',
     contextIntro: 'Wat de kennisbank van de site nog meer over dit onderwerp weet.',
