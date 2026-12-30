@@ -53,6 +53,11 @@ export function isTileOnlyLink(url: string): boolean {
   return [kitCodeOf, panoramaNameOf, photoNameOf, videoOf].some(read => read(url) !== null);
 }
 
+/** PAGE-12, DEC-440: a link to YouTube, whose icon says that it opens the video: without it, it reads as a title. */
+export function isYouTubeLink(url: string): boolean {
+  return /^https:\/\/(?:www\.youtube\.com|youtu\.be)\//.test(url);
+}
+
 /** The address to render for a link of the text, or an empty text for a link that isn't allowed. */
 export function resolveLink(url: string): string {
   const [path = '', fragment] = url.split('#', 2);

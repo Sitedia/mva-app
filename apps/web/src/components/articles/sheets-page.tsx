@@ -46,7 +46,7 @@ export async function SheetsPage({ language }: { language: Language }) {
   return (
     <ListPage
       measure={{ page: 'list', slug: 'fiches-pratiques' }}
-      title={navigation.home}
+      title={sheets.length > 0 ? articles.heading(sheets.length) : navigation.home}
       intro={<p>{articles.intro(sheets.length)}</p>}
       items={await cardsOf(sheets, language)}
       empty={articles.empty}

@@ -12,13 +12,15 @@ base breaks, the second for a feature, the third for a fix.
 - « Sommaire », in the practical sheets of four chapters or more: a folded list that leads to each chapter.
 - Tables in the text of a sheet, readable on a phone.
 - Photos of the author in the text of a sheet, with their caption, their place, their month, and the link to their outing.
-- « Passer à la fiche suivante » at the end of a practical sheet, before « Continuer la lecture ».
+- The icon of an outside link after the title of a YouTube video, in the sheets of the cars.
 
 ### Changed
 
 - The practical sheets can be renumbered: the site finds a sheet by its address, no longer by its number.
-- The photo of the header of a sheet has its caption when the author took it; an illustration, that of a car included, has
-  none.
+- The photo of the header of a practical sheet has its caption when the author took it; an illustration has none, nor does
+  the sheet of a car.
+- The list of the sheets, the page of the gear, and the sections of the home page have more telling names, in the eight
+  languages, and the first button of the home page is quieter.
 
 ## 1.6.0 - 2026-12-29
 

@@ -152,7 +152,9 @@ export const messages: Messages = {
     },
     sections: {
       title: '¡Empieza la aventura!',
-      sheetsTitle: (count: number) => `${count} fichas prácticas sin kit`,
+      sheetsTitle: (count: number) => `${count} fichas prácticas, sin kit`,
+      gearTitle: 'Mis pruebas de equipo',
+      documentsTitle: 'Mi base de conocimientos',
       vehiclesTitle: (count: number) => `${count} coches acondicionables`,
       roadtripsTitle: (count: number) => `${count} álbumes de fotos de salidas`,
       sheets: 'Dormir, cocinar, tener luz, salir, en el orden del recorrido.',
@@ -164,6 +166,8 @@ export const messages: Messages = {
   },
   articles: {
     metaTitle: 'Guías prácticas para camperizar tu coche',
+    heading: (count: number) =>
+      `Las ${count} fichas prácticas indispensables para camperizar tu coche`,
     description:
       'Todas las guías de Mi coche camperizado, nutridas de experiencias reales: pernocta, cama, cocina, energía y organización para dormir y viajar en coche.',
     intro: (count: number) =>
@@ -374,7 +378,6 @@ export const messages: Messages = {
       `Vídeo disponible el ${new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ No reproducir: la ficha sobre ${subject} explica por qué`,
     gear: 'Kits para equiparse',
-    nextSheetTitle: 'Pasar a la ficha siguiente',
     seeOuting: 'Ver la salida',
     nextTitle: 'Seguir leyendo',
     back: 'Volver a las fichas prácticas',
@@ -617,7 +620,7 @@ export const messages: Messages = {
     partner: 'Enlace de afiliado, puede generar una comisión',
   },
   gear: {
-    title: 'Los showrooms',
+    title: 'Mis pruebas de equipo para salir de road trip',
     metaTitle: 'Equipo para coche camperizado',
     description:
       'Kits de equipo para dormir y viajar en coche, reunidos por uso en cada tienda. Solo los enlaces a Amazon son enlaces de afiliado: no te cuestan nada más y apoyan el sitio.',

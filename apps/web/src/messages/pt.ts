@@ -152,7 +152,9 @@ export const messages: Messages = {
     },
     sections: {
       title: 'Comece a aventura!',
-      sheetsTitle: (count: number) => `${count} fichas práticas sem kit`,
+      sheetsTitle: (count: number) => `${count} fichas práticas, sem kit`,
+      gearTitle: 'Os meus testes de equipamento',
+      documentsTitle: 'A minha base de conhecimento',
       vehiclesTitle: (count: number) => `${count} carros adaptáveis`,
       roadtripsTitle: (count: number) => `${count} álbuns de fotos das saídas`,
       sheets: 'Dormir, cozinhar, ter luz, partir, pela ordem do percurso.',
@@ -164,6 +166,8 @@ export const messages: Messages = {
   },
   articles: {
     metaTitle: 'Guias práticos para camperizar o carro',
+    heading: (count: number) =>
+      `As ${count} fichas práticas indispensáveis para camperizar o carro`,
     description:
       'Todos os guias, alimentados por experiências reais: pernoita, cama, cozinha, energia e organização para dormir e viajar de carro.',
     intro: (count: number) =>
@@ -371,7 +375,6 @@ export const messages: Messages = {
       `Vídeo disponível a ${new Intl.DateTimeFormat('pt-PT', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Não reproduzir: a ficha sobre ${subject} explica porquê`,
     gear: 'Kits para se equipar',
-    nextSheetTitle: 'Passar à ficha seguinte',
     seeOuting: 'Ver a saída',
     nextTitle: 'Continuar a leitura',
     back: 'Voltar às fichas práticas',
@@ -611,7 +614,7 @@ export const messages: Messages = {
     partner: 'Link de parceiro, pode gerar uma comissão',
   },
   gear: {
-    title: 'Os showrooms',
+    title: 'Os meus testes de equipamento para partir em road trip',
     metaTitle: 'Equipamento para carro camperizado',
     description:
       'Kits de equipamento para dormir e viajar de carro, reunidos por utilização em cada loja. Só as ligações para a Amazon são ligações de afiliado: não lhe custam nada a mais e apoiam o site.',

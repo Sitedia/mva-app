@@ -10,10 +10,20 @@ import {
   photoNameOf,
   productCodeOf,
   resolveLink,
+  isYouTubeLink,
   videoOf,
 } from './links';
 import { panoramaNotes } from './panorama-notes';
 import { chapterTables } from './tables';
+
+describe('isYouTubeLink (DEC-440)', () => {
+  it('knows a link to YouTube, and no other', () => {
+    expect(isYouTubeLink('https://www.youtube.com/watch?v=AAstKFN3Lp4')).toBe(true);
+    expect(isYouTubeLink('https://youtu.be/AAstKFN3Lp4')).toBe(true);
+    expect(isYouTubeLink('https://www.youtube.com.example.org/')).toBe(false);
+    expect(isYouTubeLink('/choisir-matelas')).toBe(false);
+  });
+});
 
 describe('resolveLink (MD-01, MD-10)', () => {
   it('leads a path of one code to its article', () => {

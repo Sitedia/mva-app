@@ -88,6 +88,7 @@ export const articleSx = {
     borderColor: 'divider',
     borderRadius: '12px',
     '& strong': { fontWeight: 600 },
+    '& .external': { ml: 0.75, verticalAlign: '-3px' },
     '& ul': { listStyle: 'none', pl: 0 },
     '& li': { position: 'relative', pl: 3 },
     '& li::before': { position: 'absolute', left: 0, fontWeight: 600 },

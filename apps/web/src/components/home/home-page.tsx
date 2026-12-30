@@ -82,7 +82,12 @@ export async function HomePage({ language }: { language: Language }) {
             </Typography>
             <Typography>{home.definition.more}</Typography>
           </Stack>
-          <SheetButton sheets={sheets} code={DEFINITION_SHEET} label={home.definitionLink} />
+          <SheetButton
+            sheets={sheets}
+            code={DEFINITION_SHEET}
+            label={home.definitionLink}
+            outlined
+          />
           <Image
             src={share}
             alt={site.shareImageAlt}
@@ -158,26 +163,38 @@ function SheetButton({
   sheets,
   code,
   label,
+  outlined,
 }: {
   sheets: PathSheet[];
   code: string;
   label: string;
+  outlined?: boolean;
 }) {
   const sheet = sheets.find(({ item }) => frenchCodeOf(item) === code);
-  return sheet && <LinkButton href={sheet.href} label={label} />;
+  return sheet && <LinkButton href={sheet.href} label={label} outlined={outlined} />;
 }
 
-/** DEC-337: the pale blue of what invites to act. */
-function LinkButton({ href, label }: { href: string; label: string }) {
+/** DEC-337: the pale blue of what invites to act; `outlined`, a pale grey line, under a box already in that blue (DEC-440). */
+function LinkButton({
+  href,
+  label,
+  outlined = false,
+}: {
+  href: string;
+  label: string;
+  outlined?: boolean | undefined;
+}) {
   return (
     <Button
       href={href}
       color="inherit"
+      variant={outlined ? 'outlined' : 'text'}
       endIcon={<Icon name="next" size={17} />}
       sx={{
         alignSelf: 'center',
-        bgcolor: 'secondary.light',
-        '&:hover': { bgcolor: 'secondary.light' },
+        ...(outlined
+          ? { borderColor: 'divider' }
+          : { bgcolor: 'secondary.light', '&:hover': { bgcolor: 'secondary.light' } }),
       }}
     >
       {label}
@@ -225,14 +242,14 @@ function sectionCards(
     {
       key: 'gear',
       href: sectionPath(content, 'gear'),
-      title: navigation.gear,
+      title: home.sections.gearTitle,
       description: home.sections.gear,
       image: imageOf(SECTION_PHOTOS.gear),
     },
     {
       key: 'documents',
       href: sectionPath(content, 'knowledge'),
-      title: navigation.documents,
+      title: home.sections.documentsTitle,
       description: home.sections.documents,
       image: imageOf(SECTION_PHOTOS.documents),
     },

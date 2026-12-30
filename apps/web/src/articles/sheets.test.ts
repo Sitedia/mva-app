@@ -5,7 +5,6 @@ import {
   type SheetToRead,
   carsAround,
   sheetsAfterSheet,
-  sheetsAround,
   numberedTitle,
   sheetsAfterLesson,
   sheetsInOrder,
@@ -54,15 +53,15 @@ describe('sheetsOfPath (DEC-334)', () => {
       sheet.code === 'equipement-complet-road-trip' ? 'gear' : sheet.code,
     );
 
-  it('gives the next sheet, then the previous one, and only one at the end of the path', () => {
-    expect(codes(sheetsAround(2))).toEqual(['c', 'a']);
-    expect(codes(sheetsAround(1))).toEqual(['b']);
-    expect(codes(sheetsAround(38))).toEqual(['s39', 's37']);
+  it('gives the complete gear list after a sheet, then the next one and the previous one', () => {
+    expect(codes(sheetsAfterSheet(2, 'b'))).toEqual(['gear', 'c', 'a']);
+    expect(codes(sheetsAfterSheet(1, 'a'))).toEqual(['gear', 'b']);
+    expect(codes(sheetsAfterSheet(38, 's38'))).toEqual(['gear', 's39', 's37']);
   });
 
-  it('gives the complete gear list after a sheet, never under itself', () => {
-    expect(codes(sheetsAfterSheet('b'))).toEqual(['gear']);
-    expect(codes(sheetsAfterSheet('equipement-complet-road-trip'))).toEqual([]);
+  it('never gives the complete gear list under itself, nor twice', () => {
+    expect(codes(sheetsAfterSheet(36, 'equipement-complet-road-trip'))).toEqual(['s37', 's35']);
+    expect(codes(sheetsAfterSheet(37, 's37'))).toEqual(['gear', 's38']);
   });
 
   it('gives the sheet that a lesson deepens, then sheet 36, once', () => {

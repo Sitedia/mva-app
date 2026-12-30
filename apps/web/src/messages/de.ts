@@ -152,7 +152,9 @@ export const messages: Messages = {
     },
     sections: {
       title: 'Beginne das Abenteuer!',
-      sheetsTitle: (count: number) => `${count} praktische Ratgeber ohne Ausbauset`,
+      sheetsTitle: (count: number) => `${count} praktische Ratgeber, ohne Ausbauset`,
+      gearTitle: 'Meine Ausrüstungstests',
+      documentsTitle: 'Meine Wissensdatenbank',
       vehiclesTitle: (count: number) => `${count} ausbaufähige Autos`,
       roadtripsTitle: (count: number) => `${count} Fotoalben der Touren`,
       sheets: 'Schlafen, kochen, Licht haben, losfahren, in der Reihenfolge des Wegs.',
@@ -164,6 +166,7 @@ export const messages: Messages = {
   },
   articles: {
     metaTitle: 'Praktische Ratgeber zum Autoausbau',
+    heading: (count: number) => `Die ${count} unverzichtbaren Ratgeber für den Autoausbau`,
     description:
       'Alle Ratgeber von Mein Mini-Camper, aus echter Erfahrung: Freistehen, Schlafen, Kochen, Energie und Organisation, um im Auto zu schlafen und zu reisen.',
     intro: (count: number) =>
@@ -374,7 +377,6 @@ export const messages: Messages = {
     videoCaution: (subject: string) =>
       `⚠ Nicht nachmachen: Der Ratgeber zu ${subject} erklärt, warum`,
     gear: 'Sets zum Ausrüsten',
-    nextSheetTitle: 'Weiter zum nächsten Ratgeber',
     seeOuting: 'Zum Ausflug',
     nextTitle: 'Weiterlesen',
     back: 'Zurück zu den Ratgebern',
@@ -613,7 +615,7 @@ export const messages: Messages = {
     partner: 'Partnerlink, kann eine Provision einbringen',
   },
   gear: {
-    title: 'Die Showrooms',
+    title: 'Meine Ausrüstungstests für den Roadtrip',
     metaTitle: 'Ausrüstung für das ausgebaute Auto',
     description:
       'Ausrüstungssets, um im Auto zu schlafen und zu reisen, nach Verwendung bei jedem Händler zusammengestellt. Nur die Links zu Amazon sind Partnerlinks: Sie kosten dich nichts extra und unterstützen die Website.',

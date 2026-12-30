@@ -158,7 +158,9 @@ export const messages: Messages = {
     sections: {
       title: 'Rozpocznij przygodę!',
       sheetsTitle: (count: number) =>
-        `${count} ${plural(count, 'praktyczny poradnik', 'praktyczne poradniki', 'praktycznych poradników')} bez zestawu`,
+        `${count} ${plural(count, 'praktyczny poradnik', 'praktyczne poradniki', 'praktycznych poradników')}, bez zestawu`,
+      gearTitle: 'Moje testy sprzętu',
+      documentsTitle: 'Moja baza wiedzy',
       vehiclesTitle: (count: number) =>
         `${count} ${plural(count, 'samochód', 'samochody', 'samochodów')} do zabudowy`,
       roadtripsTitle: (count: number) =>
@@ -172,6 +174,7 @@ export const messages: Messages = {
   },
   articles: {
     metaTitle: 'Praktyczne przewodniki: jak urządzić samochód',
+    heading: (count: number) => `Niezbędne poradniki, jak urządzić samochód (${count})`,
     description:
       'Wszystkie przewodniki, oparte na doświadczeniach z drogi: nocleg na dziko, spanie, gotowanie, energia i organizacja, by spać i podróżować samochodem.',
     intro: (count: number) =>
@@ -381,7 +384,6 @@ export const messages: Messages = {
     videoCaution: (subject: string) =>
       `⚠ Nie powtarzaj tego: karta o temacie „${subject}” wyjaśnia dlaczego`,
     gear: 'Zestawy do wyposażenia się',
-    nextSheetTitle: 'Przejdź do następnego poradnika',
     seeOuting: 'Zobacz wyjazd',
     nextTitle: 'Czytaj dalej',
     back: 'Wróć do poradników',
@@ -617,7 +619,7 @@ export const messages: Messages = {
     partner: 'Link partnerski, może przynieść prowizję',
   },
   gear: {
-    title: 'Showroomy',
+    title: 'Moje testy sprzętu na road trip',
     metaTitle: 'Sprzęt do urządzonego samochodu',
     description:
       'Zestawy sprzętu do spania i podróżowania samochodem, zebrane według zastosowania w każdym sklepie. Tylko linki do Amazon są linkami partnerskimi: nic cię nie kosztują, a wspierają stronę.',

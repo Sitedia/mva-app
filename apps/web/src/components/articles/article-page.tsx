@@ -17,7 +17,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ContentLanguage, ForeignLanguage, GetArticleAnswer } from '@mva/shared';
 import { bedDrawingPaths, withBedSafety } from '@/articles/bed-layouts';
-import { SHEETS_AFTER_CAR, numberedTitle, sheetsAround, sheetsAfterSheet } from '@/articles/sheets';
+import { SHEETS_AFTER_CAR, numberedTitle, sheetsAfterSheet } from '@/articles/sheets';
 import { readShops } from '@/backend/shops';
 import { readSheetSlugs } from '@/backend/translations';
 import { getTestimonyTopic } from '@/backend/testimonies';
@@ -162,10 +162,11 @@ export async function ArticlePage({
         ),
       })}
       photo={<ArticleHeader article={article} />}
-      // DEC-439: under a photo of the author only; an illustration has none, on the sheet of a car too.
-      {...(article.photo && {
-        caption: <PhotoCaption photo={article.photo} caption={article.photo.caption} />,
-      })}
+      // DEC-439, DEC-440: under a photo of the author, on a practical sheet only: the sheet of a car has none.
+      {...(article.photo &&
+        article.contentType !== 'vehicle' && {
+          caption: <PhotoCaption photo={article.photo} caption={article.photo.caption} />,
+        })}
       structuredData={structuredData(article, messages, translation)}
     >
       <ArticleBody
@@ -246,8 +247,7 @@ export async function ArticlePage({
         {...(article.order === null
           ? { reads: SHEETS_AFTER_CAR, car: translation?.source ?? article.code }
           : {
-              around: sheetsAround(article.order),
-              reads: sheetsAfterSheet(translation?.source ?? article.code),
+              reads: sheetsAfterSheet(article.order, translation?.source ?? article.code),
               lessons: { sheet: translation?.source ?? article.code },
             })}
       />

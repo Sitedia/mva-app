@@ -152,7 +152,9 @@ export const messages: Messages = {
     },
     sections: {
       title: 'Begin het avontuur!',
-      sheetsTitle: (count: number) => `${count} praktische fiches zonder kit`,
+      sheetsTitle: (count: number) => `${count} praktische fiches, zonder kit`,
+      gearTitle: 'Mijn uitrustingstests',
+      documentsTitle: 'Mijn kennisbank',
       vehiclesTitle: (count: number) => `${count} auto's om in te richten`,
       roadtripsTitle: (count: number) => `${count} fotoalbums van de tochten`,
       sheets: 'Slapen, koken, licht hebben, vertrekken, in de volgorde van het traject.',
@@ -164,6 +166,7 @@ export const messages: Messages = {
   },
   articles: {
     metaTitle: 'Praktische gidsen om je auto om te bouwen',
+    heading: (count: number) => `De ${count} onmisbare praktische fiches om je auto om te bouwen`,
     description:
       'Alle gidsen van Mijn omgebouwde auto, gevoed door ervaringen: bivak, slapen, koken, energie en organisatie om in je auto te slapen en te reizen.',
     intro: (count: number) =>
@@ -375,7 +378,6 @@ export const messages: Messages = {
       `Video online op ${new Intl.DateTimeFormat('nl-NL', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Niet nadoen: de fiche over ${subject} legt uit waarom`,
     gear: 'Kits om je uit te rusten',
-    nextSheetTitle: 'Naar de volgende gids',
     seeOuting: 'Bekijk de trip',
     nextTitle: 'Verder lezen',
     back: 'Terug naar de fiches',
@@ -612,7 +614,7 @@ export const messages: Messages = {
     partner: 'Partnerlink, kan een commissie opleveren',
   },
   gear: {
-    title: 'De showrooms',
+    title: 'Mijn uitrustingstests voor een roadtrip',
     metaTitle: 'Uitrusting voor een omgebouwde auto',
     description:
       'Kits met uitrusting om in je auto te slapen en te reizen, per gebruik gebundeld bij elke winkel. Alleen de links naar Amazon zijn partnerlinks: ze kosten je niets extra en steunen de site.',

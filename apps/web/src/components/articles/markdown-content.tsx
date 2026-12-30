@@ -28,6 +28,7 @@ import { chapterBoxes } from '@/articles/markdown/boxes';
 import { headingLevels } from '@/articles/markdown/heading-levels';
 import {
   isTileOnlyLink,
+  isYouTubeLink,
   kitCodeOf,
   panoramaNameOf,
   photoNameOf,
@@ -39,6 +40,7 @@ import { panoramaNotes } from '@/articles/markdown/panorama-notes';
 import { chapterTables } from '@/articles/markdown/tables';
 import { relationOf } from '@/articles/shops';
 import { readShops } from '@/backend/shops';
+import { Icon } from '@/components/layout/icon';
 import { ProductMenu } from '@/components/selections/product-menu';
 import { contentLanguageOf } from '@/languages/languages';
 import { requestLanguage } from '@/messages/request';
@@ -179,6 +181,7 @@ function linkOf(
   return (
     <Link component="a" href={href} target="_blank" rel={relation}>
       {children}
+      {isYouTubeLink(href) && <Icon name="external" size={18} className="external" />}
     </Link>
   );
 }

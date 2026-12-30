@@ -151,7 +151,9 @@ export const messages: Messages = {
     },
     sections: {
       title: 'Start the adventure!',
-      sheetsTitle: (count: number) => `${count} practical guides without a kit`,
+      sheetsTitle: (count: number) => `${count} practical guides, without a kit`,
+      gearTitle: 'My gear tests',
+      documentsTitle: 'My knowledge base',
       vehiclesTitle: (count: number) => `${count} cars to convert`,
       roadtripsTitle: (count: number) => `${count} trip photo albums`,
       sheets: 'Sleeping, cooking, lighting, setting off, in the order of the journey.',
@@ -163,6 +165,7 @@ export const messages: Messages = {
   },
   articles: {
     metaTitle: 'Practical guides to converting your car',
+    heading: (count: number) => `The ${count} essential practical guides to converting your car`,
     description:
       'All the guides of My Car Camper, drawn from real experience: wild camping, bedding, cooking, power and organisation for sleeping and travelling by car.',
     intro: (count: number) =>
@@ -367,7 +370,6 @@ export const messages: Messages = {
       `Video online on ${new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(publishedAt))} UTC`,
     videoCaution: (subject: string) => `⚠ Do not copy: the guide on ${subject} explains why`,
     gear: 'Kits to get equipped',
-    nextSheetTitle: 'Go to the next guide',
     seeOuting: 'See the trip',
     nextTitle: 'Keep reading',
     back: 'Back to the practical guides',
@@ -600,7 +602,7 @@ export const messages: Messages = {
     partner: 'Partner link, may earn a commission',
   },
   gear: {
-    title: 'The showrooms',
+    title: 'My gear tests for a road trip',
     metaTitle: 'Gear for a converted car',
     description:
       'Kits of gear for sleeping and travelling by car, grouped by use at each retailer. Only the links to Amazon are affiliate links: they cost you nothing extra and support the site.',

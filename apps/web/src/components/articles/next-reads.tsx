@@ -1,6 +1,5 @@
 /**
- * DEC-439: « Passer à la fiche suivante », the next sheet and the previous one of the path; then DEC-334, DEC-399:
- * « Continuer la lecture », five pages at most to read after a page, always the same ones: the sheets
+ * DEC-334, DEC-399, DEC-440: « Continuer la lecture », five pages at most to read after a page, always the same ones: the sheets
  * asked for, the cars around a model of car, then the lessons of the subject (DOC-19). DEC-299: on a translated page,
  * the translated sheets.
  */
@@ -23,14 +22,11 @@ type Lessons = { sheet: string; except?: string };
 
 export async function NextReads({
   language,
-  around = [],
   reads: asked,
   lessons,
   car,
 }: {
   language: Language;
-  /** The next sheet and the previous one, in their own section over the others. */
-  around?: SheetToRead[];
   /** The sheets to read first, by their rank or their French code. */
   reads: SheetToRead[];
   lessons?: Lessons;
@@ -47,7 +43,7 @@ export async function NextReads({
     ...sheetsOfPath(sheets, asked),
     ...(car ? carsAround(sheets, car, frenchCodeOf) : []),
   ];
-  const neighbours = sheetsOfPath(sheets, around);
+  if (reads.length + sheetLessons.length === 0) return null;
   const photosByName = new Map(photos.items.map(photo => [photo.name, photo]));
   const messages = messagesOf(language).article;
   const cardOf = (sheet: ArticleItem | TranslationItem) => ({
@@ -58,26 +54,17 @@ export async function NextReads({
     measure: { 'data-mva-continue': 'wall' },
   });
   return (
-    <>
-      {neighbours.length > 0 && (
-        <Section id="fiche-suivante" title={messages.nextSheetTitle} measure="fiche-suivante">
-          <CardList items={neighbours.map(sheet => cardOf(sheet))} />
-        </Section>
-      )}
-      {reads.length + sheetLessons.length > 0 && (
-        <Section id="continuer" title={messages.nextTitle} measure="pour-continuer">
-          <CardList
-            items={[
-              ...reads.map(sheet => cardOf(sheet)),
-              ...sheetLessons.map(lesson => ({
-                ...lessonCard(lesson, content, photosByName),
-                measure: { 'data-mva-continue': 'lesson' },
-              })),
-            ]}
-          />
-        </Section>
-      )}
-    </>
+    <Section id="continuer" title={messages.nextTitle} measure="pour-continuer">
+      <CardList
+        items={[
+          ...reads.map(sheet => cardOf(sheet)),
+          ...sheetLessons.map(lesson => ({
+            ...lessonCard(lesson, content, photosByName),
+            measure: { 'data-mva-continue': 'lesson' },
+          })),
+        ]}
+      />
+    </Section>
   );
 }
 
