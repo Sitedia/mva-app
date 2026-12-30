@@ -4,7 +4,6 @@
  * and when it was taken, and the way to its outing. The same caption stands under the photo of the header (PHOTO-03).
  */
 import Box from '@mui/material/Box';
-import Link from '@mui/material/Link';
 import type { PhotoItem } from '@mva/shared';
 import NextLink from 'next/link';
 import { photoImage } from '@/components/cards/card-items';
@@ -67,13 +66,13 @@ export async function PhotoCaption({
         {photo.roadtrip && (
           <>
             {facts && ' · '}
-            <Link
-              component={NextLink}
+            <NextLink
               prefetch={false}
               href={roadtripPath(photo.roadtrip, language)}
+              style={{ color: 'inherit', textDecoration: 'underline' }}
             >
               {messages.article.seeOuting}
-            </Link>
+            </NextLink>
           </>
         )}
       </Box>
