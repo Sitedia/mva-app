@@ -4,6 +4,13 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## 1.7.1 - 2026-12-31
+
+### Changed
+
+- The drawer of a bed, in the sheet of a car, shows its three views one under the other, without any sideways scroll.
+- The photo of the author asks the search engines not to index it, and no structured data names it any more.
+
 ## 1.7.0 - 2026-12-30
 
 ### Added

@@ -6,7 +6,7 @@
 import Avatar from '@mui/material/Avatar';
 import Link from '@mui/material/Link';
 import Image from 'next/image';
-import author from '../../../brand/author.webp';
+import author from '../../../brand/author-portrait.webp';
 import { staticPathOf } from '@/languages/language-paths';
 import { requestLanguage, requestMessages } from '@/messages/request';
 

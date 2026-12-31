@@ -314,7 +314,7 @@ export const messages: Messages = {
         one: 'Jedna osoba, na całej długości, do samodzielnego wykonania',
         text: 'Zestaw z kilku elementów, na twój wymiar, który przed dalszą jazdą w całości chowa się w bagażniku, przy podniesionej tylnej kanapie.',
       },
-      allViews: 'Widoki, przesuń, aby zobaczyć',
+      allViews: 'Widoki łóżka',
       criteria: {
         length: 'Długość materaca',
         headWidth: 'Szerokość materaca przy ramionach',

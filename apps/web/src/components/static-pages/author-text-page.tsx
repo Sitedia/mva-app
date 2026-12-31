@@ -11,7 +11,6 @@ import Typography from '@mui/material/Typography';
 import type { ContactSubject, GetNavigationAnswer, Language } from '@mva/shared';
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
-import author from '../../../brand/author.webp';
 import { readNavigation } from '@/backend/navigation';
 import { localNumber, roundedDown } from '@/components/chat/french-number';
 import { AuthorHead } from '@/components/static-pages/author-navigation';
@@ -140,7 +139,6 @@ function profileData(language: Language): object {
       name: messagesOf(language).site.author,
       jobTitle: text.title,
       description: text.metaDescription,
-      image: `${siteUrl}${author.src}`,
       sameAs: SAME_AS,
     },
   };

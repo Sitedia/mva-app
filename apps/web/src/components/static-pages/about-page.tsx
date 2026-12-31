@@ -10,7 +10,7 @@ import Typography from '@mui/material/Typography';
 import type { Language } from '@mva/shared';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import author from '../../../brand/author.webp';
+import author from '../../../brand/author-portrait.webp';
 import { readNavigation } from '@/backend/navigation';
 import { localNumber, roundedDown } from '@/components/chat/french-number';
 import { SocialLinks } from '@/components/layout/social-links';
@@ -97,7 +97,6 @@ export async function AboutPage({ language }: { language: Language }) {
           mainEntity: {
             '@type': 'Person',
             name: messages.site.author,
-            image: `${siteUrl}${author.src}`,
             sameAs: SAME_AS,
           },
         }}

@@ -9,7 +9,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import type { Language } from '@mva/shared';
 import Image from 'next/image';
-import author from '../../../brand/author.webp';
+import author from '../../../brand/author-portrait.webp';
 import { useLeo } from '@/components/chat/leo-provider';
 import type { AuthorMessages } from '@/messages/author.fr';
 import { contactPath } from '@/navigation/contact-path';

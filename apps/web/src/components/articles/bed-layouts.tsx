@@ -216,20 +216,20 @@ const advantagesSx = {
   },
 } as const;
 
-/** One view at a time, the edge of the next one in sight; the keyboard scrolls them too. */
+/** DEC-441: one view under the other: nobody slid them sideways. */
 function Views(properties: LayoutProperties) {
   const text = properties.messages.vehicleSizes.layouts;
   return (
-    <Box role="region" aria-label={text.allViews} tabIndex={0} sx={viewsSx}>
+    <Stack role="group" aria-label={text.allViews} spacing={3}>
       {VIEWS.map(view => (
-        <Box key={view} component="figure" sx={figureSx}>
+        <Box key={view} component="figure" sx={{ m: 0 }}>
           <Drawing view={view} {...properties} />
           <Box component="figcaption" sx={{ mt: 0.5, fontSize: 13, color: 'text.secondary' }}>
             {text.views[view]}
           </Box>
         </Box>
       ))}
-    </Box>
+    </Stack>
   );
 }
 
@@ -274,29 +274,10 @@ const openSx = {
   fontSize: 15,
   fontWeight: 500,
 } as const;
-const viewsSx = {
-  display: 'flex',
-  gap: 1.5,
-  overflowX: 'auto',
-  overscrollBehaviorX: 'contain',
-  scrollSnapType: 'x mandatory',
-  // Under a finger, its bar flashed each time a fold of the drawer opened; the edge of the next view says it slides.
-  '@media (pointer: coarse)': { scrollbarWidth: 'none' },
-  pb: 1,
-} as const;
-const figureSx = {
-  m: 0,
-  flex: { xs: '0 0 88%', sm: '0 0 70%' },
-  scrollSnapAlign: 'start',
-  display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'space-between',
-} as const;
 const imageSx = {
   display: 'block',
   width: '100%',
   height: 'auto',
-  my: 'auto',
   borderRadius: '8px',
   bgcolor: '#ffffff',
 } as const;

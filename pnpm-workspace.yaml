@@ -14,3 +14,5 @@ minimumReleaseAge: 1440
 overrides:
   tmp: ^0.2.6
   nx>minimatch: ^11.0.10
+  # GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525: @google/genai and lighthouse still resolve an older ws.
+  ws@8: ^8.23.4

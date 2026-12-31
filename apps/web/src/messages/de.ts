@@ -307,7 +307,7 @@ export const messages: Messages = {
         one: 'Eine Person, über die ganze Länge, zum Selberbauen',
         text: 'Ein mehrteiliges Kit nach deinen Maßen, das vor der Weiterfahrt vollständig im Kofferraum verstaut wird, bei hochgeklappter Rückbank.',
       },
-      allViews: 'Die Ansichten, zum Wischen',
+      allViews: 'Die Ansichten des Bettes',
       criteria: {
         length: 'Länge der Matratze',
         headWidth: 'Breite der Matratze an den Schultern',
