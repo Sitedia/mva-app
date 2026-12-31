@@ -302,7 +302,7 @@ export const messages: Messages = {
         one: 'One person, along the whole length, to build yourself',
         text: 'A kit in several parts, made to your measurements, that stows entirely in the boot, with the rear bench up, before you drive off.',
       },
-      allViews: 'The views, swipe to see them',
+      allViews: 'The views of the bed',
       criteria: {
         length: 'Mattress length',
         headWidth: 'Mattress width at the shoulders',

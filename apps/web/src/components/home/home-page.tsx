@@ -11,7 +11,7 @@ import type { Language, PhotoItem } from '@mva/shared';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
-import author from '../../../brand/author.webp';
+import author from '../../../brand/author-portrait.webp';
 import share from '../../../brand/share.jpg';
 import { listPathSheets, type PathSheet } from '@/articles/path-sheets';
 import { listVehicleSheets } from '@/articles/vehicle-sheets';

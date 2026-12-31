@@ -342,7 +342,7 @@ export const messages = {
         one: 'Une place, sur toute la longueur, à créer vous-même',
         text: 'Un kit en plusieurs éléments, à vos mesures, qui se range entièrement dans le coffre, banquette relevée, avant de reprendre la route.',
       },
-      allViews: 'Les vues, à faire glisser',
+      allViews: 'Les vues du lit',
       criteria: {
         length: 'Longueur du matelas',
         headWidth: 'Largeur du matelas aux épaules',

@@ -309,7 +309,7 @@ export const messages: Messages = {
         one: 'Una plaza, a todo lo largo, para hacer tú mismo',
         text: 'Un kit en varias piezas, a tu medida, que se guarda por completo en el maletero, con el asiento trasero levantado, antes de volver a la carretera.',
       },
-      allViews: 'Las vistas, desliza para verlas',
+      allViews: 'Las vistas de la cama',
       criteria: {
         length: 'Longitud del colchón',
         headWidth: 'Anchura del colchón en los hombros',

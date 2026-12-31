@@ -307,7 +307,7 @@ export const messages: Messages = {
         one: 'Um lugar, a todo o comprimento, para construir por si',
         text: 'Um kit em vários elementos, à sua medida, que se arruma por completo na bagageira, com o banco traseiro levantado, antes de voltar à estrada.',
       },
-      allViews: 'As vistas, para deslizar',
+      allViews: 'As vistas da cama',
       criteria: {
         length: 'Comprimento do colchão',
         headWidth: 'Largura do colchão nos ombros',

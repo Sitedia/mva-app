@@ -308,7 +308,7 @@ export const messages: Messages = {
         one: 'Eén persoon, over de hele lengte, om zelf te maken',
         text: 'Een kit in meerdere delen, op jouw maat, die volledig in de kofferbak wordt opgeborgen, met de achterbank omhoog, voordat je weer gaat rijden.',
       },
-      allViews: 'De aanzichten, veeg om ze te zien',
+      allViews: 'De aanzichten van het bed',
       criteria: {
         length: 'Lengte van het matras',
         headWidth: 'Breedte van het matras bij de schouders',

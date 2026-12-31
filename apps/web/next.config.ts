@@ -82,6 +82,8 @@ const WITHDRAWN_PAGES = [
   },
 ];
 
+const PORTRAIT_HEADERS = [{ key: 'X-Robots-Tag', value: 'noindex' }];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   // The dev server, seen from a phone of the local network: its hot reload is allowed from there (development only).
@@ -161,6 +163,17 @@ const nextConfig: NextConfig = {
           { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
           { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
         ],
+      },
+      // IMG-09, DEC-442: the photo of the author stays out of Google Images, at its own address and at each of those of
+      // the optimizer. Never refused in robots.txt too: a crawler must fetch the file to read this header.
+      {
+        source: '/_next/static/media/:file(author-portrait\\..*)',
+        headers: PORTRAIT_HEADERS,
+      },
+      {
+        source: '/_next/image',
+        has: [{ type: 'query', key: 'url', value: '.*/author-portrait\\..*' }],
+        headers: PORTRAIT_HEADERS,
       },
     ];
   },

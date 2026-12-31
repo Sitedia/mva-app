@@ -307,7 +307,7 @@ export const messages: Messages = {
         one: 'Un posto, su tutta la lunghezza, da costruire da te',
         text: 'Un kit in più elementi, su misura per te, che si ripone interamente nel bagagliaio, con il divano posteriore rialzato, prima di rimettersi in viaggio.',
       },
-      allViews: 'Le viste, da scorrere',
+      allViews: 'Le viste del letto',
       criteria: {
         length: 'Lunghezza del materasso',
         headWidth: 'Larghezza del materasso alle spalle',
