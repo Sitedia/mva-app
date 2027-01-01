@@ -12,7 +12,7 @@ export function HeaderImage({ image, whole = false }: { image: CardImage; whole?
       src={image.src}
       alt={image.alt}
       {...(image.width && image.height ? { width: image.width, height: image.height } : {})}
-      sizes="(min-width: 660px) 620px, 100vw"
+      sizes="(min-width: 700px) 660px, 100vw"
       priority
       {...(whole && { style: { aspectRatio: 'auto' } })}
     />

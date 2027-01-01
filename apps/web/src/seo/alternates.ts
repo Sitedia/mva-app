@@ -66,7 +66,7 @@ export function sheetPaths(source: string, translations: TranslationItem[]): Lan
 }
 
 /**
- * DEC-303: a page of the whole site (a document, a road trip, a photo, a showroom, a list) in French and in each language
+ * DEC-303: a page of the whole site (a document, a road trip, a photo, a list) in French and in each language
  * where the whole site is translated, given the way to build its path.
  */
 export function contentPaths(

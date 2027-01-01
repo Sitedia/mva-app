@@ -36,8 +36,7 @@ export function SectionList({ items }: { items: CardItem[] }) {
               primary={item.title}
               secondary={item.description}
               slotProps={{
-                primary: { component: 'h3', sx: { fontWeight: 500, fontSize: 16.5, mb: 0.25 } },
-                secondary: { sx: { fontSize: 14.5, lineHeight: 1.5 } },
+                primary: { component: 'h3', sx: { fontWeight: 500, mb: 0.25 } },
               }}
               sx={{ my: 0 }}
             />

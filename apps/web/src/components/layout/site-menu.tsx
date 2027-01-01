@@ -1,7 +1,7 @@
 'use client';
 /**
  * The menu of the site (NAV-02, DEC-334): a round button that opens a dialog over the whole screen, with the entries of
- * `navigation/groups.ts` in serif letters, a MUI `List` per section, apart by a `Divider`, the account last; then the
+ * `navigation/groups.ts` in serif letters, in a MUI `List`, then the account under a `Divider`; then the
  * language, the scheme and the profiles of the site (DEC-356). A native `<dialog>`: it closes on Escape and keeps the focus inside. It stays in the page when closed, so that its links are in the HTML of
  * the server (SEO-04).
  */
@@ -19,12 +19,7 @@ import { Fragment, useEffect, useRef, type MouseEvent } from 'react';
 import { signInFrom } from '@/account/return-path';
 import { homePathOf } from '@/languages/languages';
 import { useLanguage, useMessages } from '@/messages/messages-provider';
-import {
-  isCurrentLink,
-  menuSections,
-  type NavigationEntry,
-  type NavigationLink,
-} from '@/navigation/groups';
+import { isCurrentLink, type NavigationLink } from '@/navigation/groups';
 import { PATHS } from '@/navigation/paths';
 import { BarLine, closeSx, roundSx } from './bar-line';
 import { Icon } from './icon';
@@ -33,7 +28,7 @@ import { SchemeButton } from './scheme-button';
 import { SocialIcons } from './social-links';
 import { SCREEN_WIDTH } from './screen-width';
 
-type Properties = { entries: NavigationEntry[]; signedIn: boolean; name: string };
+type Properties = { entries: NavigationLink[]; signedIn: boolean; name: string };
 
 export function SiteMenu({ entries, signedIn, name }: Properties) {
   const messages = useMessages();
@@ -76,7 +71,7 @@ export function SiteMenu({ entries, signedIn, name }: Properties) {
             aria-label={messages.navigation.label}
             sx={{ pt: { xs: 3, sm: 5.5 } }}
           >
-            {[...menuSections(entries), [account]].map((links, index) => (
+            {[entries, [account]].map((links, index) => (
               <Fragment key={links[0]?.path}>
                 {index > 0 && <Divider />}
                 <List>

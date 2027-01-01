@@ -153,7 +153,7 @@ export const messages: Messages = {
     sections: {
       title: "Inizia l'avventura!",
       sheetsTitle: (count: number) => `${count} schede pratiche, senza kit`,
-      gearTitle: 'I miei test di attrezzatura',
+      gearTitle: 'La mia attrezzatura',
       documentsTitle: 'La mia base di conoscenze',
       vehiclesTitle: (count: number) => `${count} auto da allestire`,
       roadtripsTitle: (count: number) => `${count} album di foto dei viaggi`,
@@ -629,19 +629,10 @@ export const messages: Messages = {
     partner: 'Link di affiliazione, può generare una commissione',
   },
   gear: {
-    title: 'I miei test di attrezzatura per partire in road trip',
+    title: 'La mia attrezzatura da road trip',
     metaTitle: 'Attrezzatura per auto camperizzata',
-    description:
-      'Kit di attrezzatura per dormire e viaggiare in auto, raccolti per uso presso ogni negozio. Solo i link verso Amazon sono link di affiliazione: non ti costano nulla in più e sostengono il sito.',
     metaDescription:
-      'Kit di attrezzatura per dormire e viaggiare in auto: letto, cucina, energia, igiene e organizzazione.',
-    // SHOW-12, DEC-339: the page of the test of a product of a showroom.
-    testTitle: 'Il test',
-    testInProgress: 'Il test di questo prodotto è in fase di stesura.',
-    back: 'Torna alla vetrina',
-    productTitle: (name: string) => `${name}, il test`,
-    productDescription: (name: string) =>
-      `Il test di ${name}, attrezzatura portata in road trip dall'autore del sito.`,
+      "L'attrezzatura che porto per dormire e viaggiare in auto, divisa per esigenza: letto, tende, ordine, elettricità, acqua calda, igiene e luce.",
   },
   account: {
     answersTitle: 'Le mie domande',

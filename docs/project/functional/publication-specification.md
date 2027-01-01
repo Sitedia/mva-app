@@ -254,6 +254,12 @@ The site reads the articles through the function `site`
 
 ## 6. Showrooms
 
+Since 2027-01-01 (DEC-448), the corpus sends one showroom, « Mon matériel »:
+its sections are the needs of the reader, each with an `intro`, and a last one
+without an `intro` holds the rest of the gear, for Léo (CHAT-07). The `title`,
+`description`, `presentation`, `reads` and `tests` of a product are no longer
+sent: no page shows them. Before:
+
 The showrooms of « Showrooms » are lists of product sheets (DEC-186): the
 corpus computes them from `shops.yaml` and sends them again, three today, in
 this order: `amazon` (`kind: shop`, `partnership: affiliate`), `decathlon`

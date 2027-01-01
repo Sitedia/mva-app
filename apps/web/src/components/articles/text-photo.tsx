@@ -34,7 +34,7 @@ export async function TextPhoto({ photo, caption }: { photo: PhotoItem; caption:
             alt={image.alt}
             width={photo.width}
             height={photo.height}
-            sizes="(min-width: 660px) 620px, 100vw"
+            sizes="(min-width: 700px) 660px, 100vw"
             {...(photo.caution && { style: { aspectRatio: 'auto' } })}
           />
           <ZoomBadge />

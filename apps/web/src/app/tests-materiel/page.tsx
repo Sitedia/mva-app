@@ -1,10 +1,10 @@
 /**
- * `/tests-materiel`: the page of the showrooms (SECT-02); see `showrooms-page.tsx`.
+ * `/tests-materiel`: « Mon matériel » (SECT-02, DEC-448); see `gear-page.tsx`.
  */
-import { ShowroomsPage, showroomsMetadata } from '@/components/showrooms/showrooms-page';
+import { GearPage, gearMetadata } from '@/components/showrooms/gear-page';
 
-export const metadata = showroomsMetadata('fr');
+export const metadata = gearMetadata('fr');
 
-export default function GearPage() {
-  return <ShowroomsPage language="fr" />;
+export default function FrenchGearPage() {
+  return <GearPage language="fr" />;
 }

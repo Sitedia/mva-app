@@ -9,7 +9,6 @@ import {
   photoPagePath,
   roadtripPath,
   sectionPath,
-  showroomPath,
   stagePath,
 } from './paths';
 
@@ -56,7 +55,6 @@ describe('the sections of the whole site (DEC-303)', () => {
     expect(sectionPath('fr', 'gear')).toBe('/tests-materiel');
     expect(roadtripPath('roadtrip-1-lourdes')).toBe('/road-trips/roadtrip-1-lourdes');
     expect(photoPagePath('duster-neige')).toBe('/photos/duster-neige');
-    expect(showroomPath('amazon')).toBe('/tests-materiel/amazon');
   });
 
   it('gives the English pages the words of the English messages, and keeps the French codes', () => {
@@ -67,7 +65,6 @@ describe('the sections of the whole site (DEC-303)', () => {
     expect(documentPath('toit-panoramique', 'en')).toBe('/en/knowledge/toit-panoramique');
     expect(roadtripPath('roadtrip-1-lourdes', 'en')).toBe('/en/road-trips/roadtrip-1-lourdes');
     expect(photoPagePath('duster-neige', 'en')).toBe('/en/photos/duster-neige');
-    expect(showroomPath('amazon', 'en')).toBe('/en/gear/amazon');
   });
 
   it('paginates the English list by path, with its kinds', () => {

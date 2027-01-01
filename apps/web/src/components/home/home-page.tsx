@@ -79,16 +79,12 @@ export async function HomePage({ language }: { language: Language }) {
             <PageHead title={home.heading}>{site.byline && <p>{site.byline}</p>}</PageHead>
           </Box>
           <Stack spacing={2} sx={panelSx}>
-            <Typography sx={{ fontSize: { xs: 16, sm: 16.5 }, lineHeight: 1.7 }}>
+            <Typography>
               {home.definition.start}
               <strong>{home.definition.term}</strong>
               {home.definition.end}
             </Typography>
-            <Typography
-              sx={{ fontSize: { xs: 16, sm: 16.5 }, lineHeight: 1.7, color: 'text.secondary' }}
-            >
-              {home.definition.more}
-            </Typography>
+            <Typography sx={{ color: 'text.secondary' }}>{home.definition.more}</Typography>
           </Stack>
           <SheetButton
             sheets={sheets}
@@ -117,26 +113,24 @@ export async function HomePage({ language }: { language: Language }) {
             />
           </Box>
           <Heading>{about.title}</Heading>
-          <Typography sx={editorialCopySx}>{about.intro}</Typography>
-          <Typography sx={editorialCopySx}>{home.author}</Typography>
+          <Typography>{about.intro}</Typography>
+          <Typography>{home.author}</Typography>
           <LinkButton href={staticPathOf(language, 'about')} label={home.authorLink} />
         </Block>
         <Block name="kits" divided>
           <Heading>{home.kits.title}</Heading>
-          <Typography sx={editorialCopySx}>{home.kits.intro}</Typography>
+          <Typography>{home.kits.intro}</Typography>
           <Box component="ul" sx={drawbackListSx}>
             {home.kits.drawbacks.map(({ name, text }) => (
               <Box component="li" key={name} sx={drawbackItemSx}>
                 <Typography component="strong" sx={{ fontWeight: 600, color: 'text.primary' }}>
                   {name}
                 </Typography>
-                <Typography sx={{ color: 'text.secondary', fontSize: 15.5, lineHeight: 1.6 }}>
-                  {text}
-                </Typography>
+                <Typography sx={{ color: 'text.secondary' }}>{text}</Typography>
               </Box>
             ))}
           </Box>
-          <Typography sx={editorialCopySx}>{home.kits.choice}</Typography>
+          <Typography>{home.kits.choice}</Typography>
           <SheetButton sheets={sheets} code={KITS_SHEET} label={home.kits.link} />
         </Block>
         <Block name="sections" divided>
@@ -184,7 +178,6 @@ function Heading({ children }: { children: string }) {
       variant="h2"
       sx={{
         textAlign: 'center',
-        fontSize: { xs: 26, sm: 32 },
         fontStyle: 'italic',
         textWrap: 'balance',
       }}
@@ -212,12 +205,6 @@ const portraitFrameSx = {
   borderColor: 'divider',
   boxShadow:
     '0 10px 26px -14px color-mix(in srgb, var(--mui-palette-primary-main) 22%, transparent)',
-} as const;
-
-const editorialCopySx = {
-  fontSize: { xs: 16, sm: 17 },
-  lineHeight: 1.72,
-  color: 'text.primary',
 } as const;
 
 const drawbackListSx = {

@@ -6,6 +6,7 @@
  */
 import type { NextConfig } from 'next';
 import { RETURNED_PRODUCTS, WITHDRAWN_ARTICLES } from './src/redirects-2026-11-24';
+import { gearDestination } from './src/product-sheets';
 import { FORMER_GUIDES } from './src/redirects-2026-12-14';
 import { RENAMED_GUIDES, RENAMED_TRANSLATIONS } from './src/redirects-renamed-guides';
 import { SEARCH_CONSOLE_REDIRECTS } from './src/redirects-2026-12-09';
@@ -44,7 +45,7 @@ const DIRECT_WITHDRAWN_ARTICLES = MOVED_ARTICLES.flatMap(rule => {
   return [];
 });
 
-// DEC-339: the former addresses of a product sheet whose product has its page of test again go to that page.
+// DEC-339, DEC-448: the former addresses of a product sheet; `gearDestination` leads them to the sheet of its need.
 const RETURNED_PRODUCT_ADDRESSES = RETURNED_PRODUCTS.flatMap(code =>
   [...FORMER_ARTICLE_PREFIXES, '/guides-pratiques/'].map(prefix => ({
     source: `${prefix}${code}`,
@@ -118,8 +119,13 @@ const nextConfig: NextConfig = {
       // DEC-242: the site centred on its guides, its vehicles, and its road trips. The list of the guides moved to
       // `/fiches-pratiques` (DEC-436; the guides keep their address); the news, the galleries and the photos, the testimonies, and the
       // page of the outdoor activities left the site; each article withdrawn leads to its new page. Every address is
-      // exact: no rule touches the showrooms /tests-materiel/amazon, /decathlon, and /dacia.
-      ...WITHDRAWN_PAGES.map(redirection => ({ ...redirection, statusCode: 301 as const })),
+      // exact: the former pages under /tests-materiel/ redirect themselves (DEC-448).
+      ...WITHDRAWN_PAGES.map(({ source, destination }) => ({
+        source,
+        // DEC-448: a rule to a former page of the gear goes to its final page in one hop.
+        destination: gearDestination(destination),
+        statusCode: 301 as const,
+      })),
       { source: '/articles', destination: '/fiches-pratiques', permanent: true },
       { source: '/articles/:code', destination: '/guides-pratiques/:code', permanent: true },
       { source: '/retours-experience', destination: '/fiches-pratiques', permanent: true },
@@ -128,11 +134,11 @@ const nextConfig: NextConfig = {
         destination: '/guides-pratiques/:code',
         permanent: true,
       },
-      // DEC-206: the Duster space, then the showroom of the Duster 3, became the showroom of Dacia.
-      { source: '/espace-duster', destination: '/tests-materiel/dacia', permanent: true },
+      // DEC-206, DEC-448: the Duster space and the showroom of the Duster 3 are in the page of the gear.
+      { source: '/espace-duster', destination: '/tests-materiel', permanent: true },
       {
         source: '/tests-materiel/dacia-duster-3',
-        destination: '/tests-materiel/dacia',
+        destination: '/tests-materiel',
         permanent: true,
       },
       // DEC-292: the page of an answer left the site; a saved address opens a conversation with Léo.

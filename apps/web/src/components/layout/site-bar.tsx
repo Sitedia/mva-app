@@ -5,9 +5,8 @@
  */
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
-import { readNavigation } from '@/backend/navigation';
 import { staticPathOf } from '@/languages/language-paths';
-import { contentLanguageOf, homePathOf } from '@/languages/languages';
+import { homePathOf } from '@/languages/languages';
 import { requestLanguage, requestMessages } from '@/messages/request';
 import { navigationEntries } from '@/navigation/groups';
 import { BarLine, roundSx } from './bar-line';
@@ -17,7 +16,6 @@ import { SiteMenu } from './site-menu';
 export async function SiteBar({ signedIn }: { signedIn: boolean }) {
   const messages = await requestMessages();
   const language = await requestLanguage();
-  const { showrooms } = await readNavigation(contentLanguageOf(language));
   return (
     <Box
       component="header"
@@ -41,7 +39,7 @@ export async function SiteBar({ signedIn }: { signedIn: boolean }) {
           <Icon name="checklist" />
         </IconButton>
         <SiteMenu
-          entries={navigationEntries(showrooms, language)}
+          entries={navigationEntries(language)}
           signedIn={signedIn}
           name={messages.site.name}
         />

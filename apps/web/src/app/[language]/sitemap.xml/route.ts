@@ -5,7 +5,6 @@
  */
 import { isForeignLanguage, isFullLanguage, type FullLanguage } from '@mva/shared';
 import { listDocumentDates } from '@/backend/documents';
-import { listProductPages, listShowrooms } from '@/backend/showrooms';
 import { readAllTranslatedPages } from '@/backend/translated-pages';
 import { listTranslations } from '@/backend/translations';
 import { crawlerFileResponse } from '@/seo/crawler-files';
@@ -19,12 +18,10 @@ export const dynamic = 'force-dynamic';
 type Context = { params: Promise<{ language: string }> };
 
 async function contentOf(language: FullLanguage): Promise<LanguageContent> {
-  const [documents, roadtrips, photos, showrooms, products, translated] = await Promise.all([
+  const [documents, roadtrips, photos, translated] = await Promise.all([
     listDocumentDates(language),
     listRoadtrips(language),
     listPhotos(true, language),
-    listShowrooms(language),
-    listProductPages(language),
     readAllTranslatedPages(),
   ]);
   return {
@@ -32,8 +29,6 @@ async function contentOf(language: FullLanguage): Promise<LanguageContent> {
     documents,
     roadtrips: roadtrips.items,
     photos: photos.items,
-    showrooms,
-    products: products.map(page => ({ code: page.product.code, showroom: page.showroom.code })),
     translated,
   };
 }

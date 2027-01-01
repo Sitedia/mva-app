@@ -1,19 +1,12 @@
 /**
- * `/tests-materiel/<code>`: the page of a showroom of « Showrooms » (SHOW-08), else the page of the test of one of their
- * products (SHOW-12, DEC-339). The former sheets of the products no showroom shows redirect to their showroom
- * (`next.config.ts`, DEC-242), and any other code answers 404.
+ * `/tests-materiel/<code>`: a former showroom, or the former page of a product (DEC-448), which redirects for good; any
+ * other code answers 404.
  */
-import type { Metadata } from 'next';
-import { ShowroomRoutePage, showroomRouteMetadata } from '@/components/showrooms/showroom-page';
+import { redirectFormerGear } from '@/components/showrooms/gear-page';
 
 type Properties = { params: Promise<{ code: string }> };
 
-export async function generateMetadata({ params }: Properties): Promise<Metadata> {
+export default async function FormerGearPage({ params }: Properties) {
   const { code } = await params;
-  return showroomRouteMetadata(code, 'fr');
-}
-
-export default async function ShowroomCodePage({ params }: Properties) {
-  const { code } = await params;
-  return <ShowroomRoutePage code={code} language="fr" />;
+  return redirectFormerGear(code, 'fr');
 }

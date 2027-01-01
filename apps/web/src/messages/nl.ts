@@ -154,7 +154,7 @@ export const messages: Messages = {
     sections: {
       title: 'Begin het avontuur!',
       sheetsTitle: (count: number) => `${count} praktische fiches, zonder kit`,
-      gearTitle: 'Mijn uitrustingstests',
+      gearTitle: 'Mijn uitrusting',
       documentsTitle: 'Mijn kennisbank',
       vehiclesTitle: (count: number) => `${count} auto's om in te richten`,
       roadtripsTitle: (count: number) => `${count} fotoalbums van de tochten`,
@@ -624,19 +624,10 @@ export const messages: Messages = {
     partner: 'Partnerlink, kan een commissie opleveren',
   },
   gear: {
-    title: 'Mijn uitrustingstests voor een roadtrip',
+    title: 'Mijn roadtripuitrusting',
     metaTitle: 'Uitrusting voor een omgebouwde auto',
-    description:
-      'Kits met uitrusting om in je auto te slapen en te reizen, per gebruik gebundeld bij elke winkel. Alleen de links naar Amazon zijn partnerlinks: ze kosten je niets extra en steunen de site.',
     metaDescription:
-      'Kits met uitrusting om in je auto te slapen en te reizen: slapen, koken, energie, hygiëne en opbergen.',
-    // SHOW-12, DEC-339: the page of the test of a product of a showroom.
-    testTitle: 'De test',
-    testInProgress: 'De test van dit product wordt nog geschreven.',
-    back: 'Terug naar de etalage',
-    productTitle: (name: string) => `${name}, de test`,
-    productDescription: (name: string) =>
-      `De test van ${name}, uitrusting die de auteur van de site meeneemt op roadtrips.`,
+      'De uitrusting die ik meeneem om in de auto te slapen en te reizen, per behoefte: slapen, gordijnen, opbergen, stroom, warm water, hygiëne en licht.',
   },
   account: {
     answersTitle: 'Mijn vragen',

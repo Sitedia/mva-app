@@ -69,15 +69,15 @@ export const theme = createTheme({
   typography: {
     fontFamily: sans,
     fontSize: 16,
-    body1: { fontSize: 16, lineHeight: 1.65 },
-    body2: { fontSize: 14, lineHeight: 1.5 },
+    body1: { fontSize: 16, lineHeight: 1.6 },
+    body2: { fontSize: 14, lineHeight: 1.45 },
     caption: { fontSize: 12.5, lineHeight: 1.5 },
-    h1: { ...title, fontSize: 40, lineHeight: 1.08, letterSpacing: '-0.025em' },
-    h2: { ...title, fontSize: 28, lineHeight: 1.18, letterSpacing: '-0.025em' },
-    h3: { ...title, fontSize: 20, lineHeight: 1.25, letterSpacing: '-0.02em' },
+    h1: { ...title, fontSize: 36, lineHeight: 1.05, letterSpacing: 'normal' },
+    h2: { ...title, fontSize: 27, lineHeight: 1.2, letterSpacing: '-0.025em' },
+    h3: { ...title, fontSize: 20, lineHeight: 1.2, letterSpacing: '-0.02em' },
     h4: { ...title, fontSize: 18, lineHeight: 1.3, letterSpacing: '-0.01em' },
     // DEC-334: the letters of a button are those of the text, a little smaller.
-    button: { fontSize: 14.5, fontWeight: 500, letterSpacing: '-0.005em', textTransform: 'none' },
+    button: { fontSize: 15, fontWeight: 500, letterSpacing: '-0.005em', textTransform: 'none' },
   },
   components: {
     MuiCssBaseline: {

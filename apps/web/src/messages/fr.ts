@@ -171,7 +171,7 @@ export const messages = {
       title: "Commencez l'aventure\u{A0}!",
       // The names of the sections with their size, always counted (HOME-03).
       sheetsTitle: (count: number) => `${count} fiches pratiques, sans kit`,
-      gearTitle: 'Mes tests matériel',
+      gearTitle: 'Mon matériel',
       documentsTitle: 'Ma base de connaissances',
       vehiclesTitle: (count: number) => `${count} voitures aménageables`,
       roadtripsTitle: (count: number) => `${count} albums photos de sorties`,
@@ -695,21 +695,11 @@ export const messages = {
     partner: 'Lien partenaire, peut générer une commission',
   },
   gear: {
-    // DEC-242: the page of the showrooms, each with its kits.
-    title: 'Mes tests matériel pour partir en road trip',
-    // DEC-282: search-oriented <title> for /tests-materiel while keeping the page heading concise.
+    // DEC-448: the one page of the gear; DEC-282: its search-oriented <title>.
+    title: 'Mon matériel de road trip',
     metaTitle: 'Matériel pour voiture aménagée',
-    description:
-      'Des kits de matériel pour dormir et voyager en voiture, réunis par usage chez chaque enseigne. Seuls les liens vers Amazon sont des liens partenaires : ils ne vous coûtent rien de plus et soutiennent le site.',
     metaDescription:
-      'Des kits de matériel pour dormir et voyager en voiture : couchage, cuisine, énergie, hygiène et rangement.',
-    // SHOW-12, DEC-339: the page of the test of a product of a showroom.
-    testTitle: 'Le test',
-    testInProgress: 'Le test de ce produit est en cours de rédaction.',
-    back: 'Revenir à la vitrine',
-    productTitle: (name: string) => `${name}, le test`,
-    productDescription: (name: string) =>
-      `Le test de ${name}, matériel emporté en road trip par l'auteur du site.`,
+      "Le matériel que j'emporte pour dormir et voyager en voiture, rangé par besoin : couchage, rideaux, rangement, électricité, eau chaude, hygiène et éclairage.",
   },
   account: {
     answersTitle: 'Mes questions',
