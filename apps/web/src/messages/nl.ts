@@ -790,7 +790,7 @@ Beoordelingen en opmerkingen bestaan niet meer sinds december 2026. Wat al is ge
 
 Het cookie \`theme\` onthoudt de lichte of donkere modus die je hebt gekozen, gedurende een jaar. Het dient alleen daarvoor. Het cookie \`language\` onthoudt een jaar lang de taal die je in de taalkeuze hebt gekozen; het dient alleen om de startpagina in die taal te openen. Het cookie \`annonces-fermees\` onthoudt de meldingen in de banner bovenaan de pagina's die je al hebt gezien, tot het einde van elke melding; het dient alleen om ze je niet meer te tonen. Het cookie \`ma-liste\` onthoudt een jaar lang wat je in ‘Mijn checklist’ hebt aangevinkt en gekozen, en de notities die je er hebt geschreven; het dient alleen om je lijst bij je volgende bezoek terug te geven, de site bewaart er geen kopie van, en ‘Wissen’ boven de lijst wist het.
 
-Je antwoorden bij [Mijn inrichting nakijken](/nl/inrichting-nakijken), en hun datum, blijven in je browser (\`mva.layout-check\`): ze dienen alleen om je je resultaat terug te geven, de site ontvangt ze nooit, en ‘Mijn antwoorden wissen’, onderaan de pagina, wist ze.
+Je antwoorden bij [Mijn inrichting nakijken](/nl/inrichting-nakijken), en hun datum, blijven in je browser (\`mva.layout-check\`): ze dienen alleen om je je resultaat terug te geven, de site ontvangt ze nooit, en ‘Opnieuw beginnen’, onderaan de pagina, wist ze.
 
 ## De trackers van de site
 

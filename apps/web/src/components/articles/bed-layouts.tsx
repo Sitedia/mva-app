@@ -175,7 +175,7 @@ function OpenLabel({ icon, children }: { icon?: ReactNode; children: string }) {
   return (
     <Button
       component="span"
-      variant="contained"
+      variant="outlined"
       role="presentation"
       tabIndex={-1}
       disableRipple

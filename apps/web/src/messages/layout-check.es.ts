@@ -33,7 +33,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   done: 'Ya bien hecho',
   review: 'Volver a la pregunta',
   gearList: 'Preparar mi lista',
-  erase: 'Borrar mis respuestas',
+  restart: 'Empezar de nuevo',
   questions: {
     sleepers: '¿Quién duerme en el coche?',
     'air-for-three': 'Si sois tres o más, ¿cómo entra el aire por la noche?',

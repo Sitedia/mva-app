@@ -793,7 +793,7 @@ As avaliações e os comentários já não existem desde dezembro de 2026. Os j�
 
 O cookie \`theme\` guarda o modo claro ou escuro que escolheu, durante um ano. Serve apenas para isso. O cookie \`language\` guarda durante um ano a língua que escolheu no seletor de línguas; serve apenas para abrir a página inicial nessa língua. O cookie \`annonces-fermees\` guarda os avisos da faixa no topo das páginas que já viu, até ao fim de cada um; serve apenas para não voltar a mostrá-los. O cookie \`ma-liste\` guarda durante um ano o que assinalou e escolheu em «A minha checklist» e as observações que lá escreveu; serve apenas para lhe devolver a sua lista na visita seguinte, o site não guarda qualquer cópia e «Repor», acima da lista, apaga-o.
 
-As suas respostas em [Verificar o meu carro equipado](/pt/verificar-o-meu-carro-equipado), e a sua data, ficam no seu navegador (\`mva.layout-check\`): servem apenas para lhe devolver o seu resultado, o site nunca as recebe, e «Apagar as minhas respostas», no fim da página, apaga-as.
+As suas respostas em [Verificar o meu carro equipado](/pt/verificar-o-meu-carro-equipado), e a sua data, ficam no seu navegador (\`mva.layout-check\`): servem apenas para lhe devolver o seu resultado, o site nunca as recebe, e «Recomeçar», no fim da página, apaga-as.
 
 ## Os rastreadores do site
 

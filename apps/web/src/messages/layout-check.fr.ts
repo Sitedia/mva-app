@@ -34,7 +34,8 @@ export type LayoutCheckMessages = {
   done: string;
   review: string;
   gearList: string;
-  erase: string;
+  /** Erases the answers, and shows the first screen again. */
+  restart: string;
   questions: Record<QuestionCode, string>;
   choices: Record<ChoiceCode, string>;
   /** `why`: what the problem is; `instead`: what replaces it. */
@@ -72,7 +73,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   done: 'Déjà bien fait',
   review: 'Revoir la question',
   gearList: 'Préparer ma checklist',
-  erase: 'Effacer mes réponses',
+  restart: 'Recommencer',
   questions: {
     sleepers: 'Qui dort dans la voiture ?',
     'air-for-three': "À trois ou plus, comment l'air entre-t-il la nuit ?",
