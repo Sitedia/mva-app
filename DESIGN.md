@@ -16,18 +16,20 @@ Permanent visual design reference for **Ma Voiture Aménagée**: a **warm, ultra
 ## 2. Color Palette
 
 ### Light Scheme (`data-theme="light"`)
-| Role | MUI Variable | Value |
-| --- | --- | --- |
-| Primary / Ink | `--mui-palette-primary-main` | `#141413` |
-| Secondary Text | `--mui-palette-text-secondary` | `#5a5853` |
-| Page Ground | `--mui-palette-background-default` | `#fafaf8` |
-| Surface | `--mui-palette-background-paper` | `#ffffff` |
-| Soft Fill / Hover | `--mui-palette-background-fill` | `#f1efe9` |
-| Hairline Divider | `--mui-palette-divider` | `#e6e4de` |
-| Action Accent | `--mui-palette-secondary-main` / `light` | `#234e9b` / `#edf2fb` |
-| Error / Caution | `--mui-palette-error-main` / `light` | `#b3261e` / `#fdf0ef` |
+
+| Role              | MUI Variable                             | Value                 |
+| ----------------- | ---------------------------------------- | --------------------- |
+| Primary / Ink     | `--mui-palette-primary-main`             | `#141413`             |
+| Secondary Text    | `--mui-palette-text-secondary`           | `#5a5853`             |
+| Page Ground       | `--mui-palette-background-default`       | `#fafaf8`             |
+| Surface           | `--mui-palette-background-paper`         | `#ffffff`             |
+| Soft Fill / Hover | `--mui-palette-background-fill`          | `#f1efe9`             |
+| Hairline Divider  | `--mui-palette-divider`                  | `#e6e4de`             |
+| Action Accent     | `--mui-palette-secondary-main` / `light` | `#234e9b` / `#edf2fb` |
+| Error / Caution   | `--mui-palette-error-main` / `light`     | `#b3261e` / `#fdf0ef` |
 
 ### Dark Scheme (`data-theme="dark"`)
+
 - Ink `#f4f3ef` · Text `#ecebe6` · Secondary `#a4a29b`
 - Ground `#0f0f0e` · Surface `#171715` · Soft fill `#22211e` · Hairline `#282723`
 - Accent `#9ec0f5` (`#1a2538`) · Error `#f2b8b5` (`#351d1c`)
