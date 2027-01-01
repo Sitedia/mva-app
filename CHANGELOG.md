@@ -4,6 +4,12 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## 1.8.1 - 2027-01-01
+
+### Fixed
+
+- The button of the card of a bed stays on one line.
+
 ## 1.8.0 - 2027-01-01
 
 ### Added
