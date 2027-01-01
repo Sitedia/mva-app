@@ -779,7 +779,7 @@ Ratings and comments no longer exist since December 2026. Those already given ar
 
 The \`theme\` cookie keeps the light or dark mode you have chosen, for one year. That is its only use. The \`language\` cookie keeps, for one year, the language you have chosen in the language selector; it only serves to open the home page in that language. The \`annonces-fermees\` cookie keeps the announcements of the banner at the top of the pages that you have already seen, until each one ends; it only serves to stop showing them to you. The \`ma-liste\` cookie keeps, for one year, what you have ticked and chosen in “My checklist”, and the notes you have written in it; it only serves to give you back your list on your next visit, the site keeps no copy of it, and “Reset”, above the list, deletes it.
 
-Your answers to [Check my conversion](/en/check-my-conversion), and their date, stay in your browser (\`mva.layout-check\`): they only serve to give you back your result, the site never receives them, and “Erase my answers”, at the bottom of the page, erases them.
+Your answers to [Check my conversion](/en/check-my-conversion), and their date, stay in your browser (\`mva.layout-check\`): they only serve to give you back your result, the site never receives them, and “Start again”, at the bottom of the page, erases them.
 
 ## The site's trackers
 

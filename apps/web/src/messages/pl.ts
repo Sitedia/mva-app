@@ -797,7 +797,7 @@ Ocen i komentarzy nie ma już od grudnia 2026 roku. Te już wystawione są usuwa
 
 Plik cookie \`theme\` zapamiętuje wybrany przez ciebie tryb jasny lub ciemny przez rok. Służy tylko do tego. Plik cookie \`language\` zapamiętuje przez rok język wybrany przez ciebie w wyborze języka; służy tylko do otwierania strony głównej w tym języku. Plik cookie \`annonces-fermees\` zapamiętuje już wyświetlone ci ogłoszenia z banera u góry stron, do końca każdego z nich; służy tylko do tego, by ich więcej nie pokazywać. Plik cookie \`ma-liste\` zapamiętuje przez rok to, co zaznaczasz i wybierasz na „Mojej liście”, oraz wpisane tam przez ciebie uwagi; służy tylko do tego, by przywrócić ci listę przy następnej wizycie, strona nie przechowuje jej kopii, a „Wyczyść” nad listą usuwa ten plik.
 
-Twoje odpowiedzi w [Sprawdź moją zabudowę](/pl/sprawdz-zabudowe) i ich data zostają w twojej przeglądarce (\`mva.layout-check\`): służą tylko do tego, by pokazać ci ponownie wynik, strona nigdy ich nie otrzymuje, a „Usuń moje odpowiedzi” na dole strony je usuwa.
+Twoje odpowiedzi w [Sprawdź moją zabudowę](/pl/sprawdz-zabudowe) i ich data zostają w twojej przeglądarce (\`mva.layout-check\`): służą tylko do tego, by pokazać ci ponownie wynik, strona nigdy ich nie otrzymuje, a „Zacznij od nowa” na dole strony je usuwa.
 
 ## Narzędzia śledzące strony
 

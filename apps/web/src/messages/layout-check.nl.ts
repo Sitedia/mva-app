@@ -35,7 +35,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   done: 'Al goed gedaan',
   review: 'Terug naar de vraag',
   gearList: 'Mijn checklist voorbereiden',
-  erase: 'Mijn antwoorden wissen',
+  restart: 'Opnieuw beginnen',
   questions: {
     sleepers: 'Wie slaapt er in de auto?',
     'air-for-three': "Met drie of meer: hoe komt er 's nachts lucht binnen?",

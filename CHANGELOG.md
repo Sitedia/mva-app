@@ -14,6 +14,7 @@ base breaks, the second for a feature, the third for a fix.
 ### Changed
 
 - The button of the card of a bed says « Voir les dimensions du matelas », in its middle, in the eight languages.
+- « Recommencer », a button of « Vérifier mon aménagement », erases the answers and goes back to the first screen.
 - `robots.txt` refuses the crawler of ElevenLabs, which read the site too fast.
 
 ### Fixed

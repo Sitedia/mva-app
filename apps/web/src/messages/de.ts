@@ -794,7 +794,7 @@ Bewertungen und Kommentare gibt es seit Dezember 2026 nicht mehr. Bereits abgege
 
 Das Cookie \`theme\` speichert den hellen oder dunklen Modus, den du gewählt hast, ein Jahr lang. Es dient nur dazu. Das Cookie \`language\` speichert ein Jahr lang die Sprache, die du in der Sprachauswahl gewählt hast; es dient nur dazu, die Startseite in dieser Sprache zu öffnen. Das Cookie \`annonces-fermees\` speichert die Hinweise im Banner oben auf den Seiten, die du schon gesehen hast, bis zum Ende jedes Hinweises; es dient nur dazu, sie dir nicht mehr zu zeigen. Das Cookie \`ma-liste\` speichert ein Jahr lang, was du in „Meine Checkliste“ abgehakt und ausgewählt hast, und die Notizen, die du dort geschrieben hast; es dient nur dazu, dir deine Liste beim nächsten Besuch wieder zu zeigen, die Website behält keine Kopie davon, und „Zurücksetzen“ über der Liste löscht es.
 
-Deine Antworten in [Meinen Ausbau prüfen](/de/ausbau-pruefen) und ihr Datum bleiben in deinem Browser (\`mva.layout-check\`): Sie dienen nur dazu, dir dein Ergebnis wieder zu zeigen, die Website erhält sie nie, und „Meine Antworten löschen“ unten auf der Seite löscht sie.
+Deine Antworten in [Meinen Ausbau prüfen](/de/ausbau-pruefen) und ihr Datum bleiben in deinem Browser (\`mva.layout-check\`): Sie dienen nur dazu, dir dein Ergebnis wieder zu zeigen, die Website erhält sie nie, und „Neu beginnen“ unten auf der Seite löscht sie.
 
 ## Die Tracker der Website
 

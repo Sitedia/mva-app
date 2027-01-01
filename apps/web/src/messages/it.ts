@@ -795,7 +795,7 @@ Le valutazioni e i commenti non esistono più da dicembre 2026. Quelli già lasc
 
 Il cookie \`theme\` conserva la modalità chiara o scura che hai scelto, per un anno. Serve solo a questo. Il cookie \`language\` conserva per un anno la lingua che hai scelto nel selettore delle lingue; serve solo ad aprire la home page in quella lingua. Il cookie \`annonces-fermees\` conserva gli avvisi del banner in cima alle pagine che hai già visto, fino alla fine di ciascuno; serve solo a non mostrarteli più. Il cookie \`ma-liste\` conserva per un anno ciò che hai spuntato e scelto in «La mia checklist» e le note che vi hai scritto; serve solo a ridarti la tua lista alla visita successiva, il sito non ne conserva alcuna copia e «Reimposta», sopra la lista, lo cancella.
 
-Le tue risposte a [Verificare il mio allestimento](/it/verificare-il-mio-allestimento), e la loro data, restano nel tuo browser (\`mva.layout-check\`): servono solo a restituirti il tuo risultato, il sito non le riceve mai, e «Cancella le mie risposte», in fondo alla pagina, le cancella.
+Le tue risposte a [Verificare il mio allestimento](/it/verificare-il-mio-allestimento), e la loro data, restano nel tuo browser (\`mva.layout-check\`): servono solo a restituirti il tuo risultato, il sito non le riceve mai, e «Ricominciare», in fondo alla pagina, le cancella.
 
 ## I traccianti del sito
 

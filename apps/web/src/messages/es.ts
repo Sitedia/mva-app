@@ -798,7 +798,7 @@ Las valoraciones y los comentarios ya no existen desde diciembre de 2026. Los ya
 
 La cookie \`theme\` guarda el modo claro u oscuro que has elegido durante un año. Solo sirve para eso. La cookie \`language\` guarda durante un año el idioma que has elegido en el selector de idiomas; solo sirve para abrir la página de inicio en ese idioma. La cookie \`annonces-fermees\` guarda los avisos de la franja superior de las páginas que ya has visto, hasta el final de cada uno; solo sirve para no volver a mostrártelos. La cookie \`ma-liste\` guarda durante un año lo que has marcado y elegido en «Mi lista» y las observaciones que has escrito en ella; solo sirve para devolverte tu lista en la siguiente visita, el sitio no guarda ninguna copia y «Restablecer», encima de la lista, la borra.
 
-Tus respuestas en [Revisar mi camperización](/es/revisar-mi-camperizacion), y su fecha, se quedan en tu navegador (\`mva.layout-check\`): solo sirven para devolverte tu resultado, el sitio no las recibe nunca, y «Borrar mis respuestas», al final de la página, las borra.
+Tus respuestas en [Revisar mi camperización](/es/revisar-mi-camperizacion), y su fecha, se quedan en tu navegador (\`mva.layout-check\`): solo sirven para devolverte tu resultado, el sitio no las recibe nunca, y «Empezar de nuevo», al final de la página, las borra.
 
 ## Los rastreadores del sitio
 

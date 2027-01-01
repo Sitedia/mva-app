@@ -4,6 +4,7 @@
  * answers are read from the browser when the page opens, so that a returning reader finds their place, and are written
  * back at each change; they are never sent, measured nor recorded (`ph-no-capture`).
  */
+import RestartAltIcon from '@mui/icons-material/RestartAlt';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -50,7 +51,7 @@ export function LayoutCheck({ lessonPaths }: { lessonPaths: LessonPaths }) {
     writeAnswers(localStorageOrNull(), { answers: next, date: today });
   }
 
-  function erase(): void {
+  function restart(): void {
     eraseAnswers(localStorageOrNull());
     setAnswers({});
     setReview(false);
@@ -106,13 +107,18 @@ export function LayoutCheck({ lessonPaths }: { lessonPaths: LessonPaths }) {
           }}
         />
       )}
+      {(screen !== 'start' || Object.keys(answers).length > 0) && (
+        <Button
+          variant="outlined"
+          startIcon={<RestartAltIcon aria-hidden />}
+          onClick={restart}
+          sx={{ alignSelf: 'flex-start' }}
+        >
+          {text.restart}
+        </Button>
+      )}
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {text.memory}
-        {screen !== 'start' && (
-          <Button size="small" color="inherit" onClick={erase} sx={{ ml: 1 }}>
-            {text.erase}
-          </Button>
-        )}
       </Typography>
     </Stack>
   );
