@@ -23,7 +23,7 @@ export function WriteLine({
 }) {
   const { openFromSheet } = useLeo();
   return (
-    <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+    <Stack direction="row" spacing={2} sx={{ alignItems: 'center', mb: 3 }}>
       <Avatar sx={{ width: 48, height: 48 }}>
         <Image src={author} alt="" width={48} height={48} sizes="48px" />
       </Avatar>

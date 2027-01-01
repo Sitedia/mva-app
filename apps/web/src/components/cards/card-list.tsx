@@ -11,7 +11,21 @@ export function CardList({
   heading?: 'h2' | 'h3';
 }) {
   return (
-    <Stack component="ul" spacing={2} sx={{ m: 0, p: 0, listStyle: 'none' }}>
+    <Stack
+      component="ul"
+      spacing={0}
+      sx={{
+        m: 0,
+        p: 0,
+        listStyle: 'none',
+        bgcolor: 'background.paper',
+        border: 1,
+        borderColor: 'divider',
+        borderRadius: '18px',
+        overflow: 'hidden',
+        '& > li + li': { borderTop: 1, borderColor: 'divider' },
+      }}
+    >
       {items.map(item => (
         <li key={item.key} {...item.measure}>
           <ContentCard item={item} heading={heading} />

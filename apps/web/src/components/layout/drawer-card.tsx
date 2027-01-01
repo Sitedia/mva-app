@@ -85,14 +85,18 @@ export function DrawerCard({
 const cardSx = {
   display: 'block',
   width: '100%',
-  p: 2,
+  p: 2.25,
   textAlign: 'left',
   font: 'inherit',
+  bgcolor: 'background.paper',
   border: 1,
   borderColor: 'divider',
-  borderRadius: '12px',
-  transition: 'border-color 150ms',
-  '&:hover, &:focus-visible': { borderColor: 'text.primary' },
+  borderRadius: '16px',
+  transition: 'border-color 180ms ease, background-color 180ms ease',
+  '@media (hover: hover) and (pointer: fine)': {
+    '&:hover': { bgcolor: 'background.fill', borderColor: 'text.secondary' },
+  },
+  '&:focus-visible': { borderColor: 'text.primary' },
 } as const;
 
 const dashedSx = { ...cardSx, borderStyle: 'dashed', borderColor: 'text.disabled' } as const;
@@ -101,7 +105,7 @@ const paperSx = {
   maxWidth: 700,
   maxHeight: '90dvh',
   mx: 'auto',
-  borderRadius: '16px 16px 0 0',
+  borderRadius: '20px 20px 0 0',
   bgcolor: 'background.default',
   backgroundImage: 'none',
 } as const;

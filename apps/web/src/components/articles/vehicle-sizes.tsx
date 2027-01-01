@@ -135,7 +135,7 @@ function SizesTable({ lines, messages }: { lines: SizeLine[]; messages: Messages
 }
 
 const boxSx = {
-  '&&': { p: 0, bgcolor: 'transparent', borderLeft: 0, borderRadius: 0, gap: 3 },
+  '&&': { p: 0, bgcolor: 'transparent', border: 0, borderRadius: 0, gap: 3 },
   '& p': { m: 0, fontSize: 15 },
   '& ol': { m: 0, pl: 3, fontSize: 15 },
 } as const;

@@ -52,7 +52,7 @@ export function DetailPage({
       data-mva-page={measure.page}
       {...(measure.slug && { 'data-mva-slug': measure.slug })}
     >
-      <Stack spacing={3} sx={{ width: '100%', maxWidth: 620, mx: 'auto', pt: 5 }}>
+      <Stack spacing={3.5} sx={{ width: '100%', maxWidth: 660, mx: 'auto', pt: { xs: 4, sm: 7 } }}>
         <Stack component="header" data-mva-section="en-tete" spacing={3}>
           <PageHead title={title} />
           {meta.length > 0 && (
@@ -104,11 +104,15 @@ const metaSx = {
   gridTemplateColumns: '32px auto',
   justifyContent: 'start',
   columnGap: 1.25,
-  rowGap: 1.5,
+  rowGap: 1.25,
   alignItems: 'center',
   color: 'text.secondary',
   fontSize: 14,
   lineHeight: 1.6,
+  pt: 2,
+  pb: 1,
+  borderTop: 1,
+  borderColor: 'divider',
   '& a': { textDecoration: 'none' },
 } as const;
 
@@ -117,5 +121,14 @@ const leadSx = { display: 'flex', justifyContent: 'center' } as const;
 
 const figureSx = {
   m: 0,
-  '& img': { width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 1 },
+  '& img': {
+    width: '100%',
+    aspectRatio: '16 / 9',
+    objectFit: 'cover',
+    borderRadius: '16px',
+    outline: '1px solid color-mix(in srgb, var(--mui-palette-primary-main) 8%, transparent)',
+    outlineOffset: '-1px',
+    boxShadow:
+      '0 14px 36px -18px color-mix(in srgb, var(--mui-palette-primary-main) 18%, transparent)',
+  },
 } as const;

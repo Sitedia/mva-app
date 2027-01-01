@@ -14,7 +14,12 @@ export function FilterTabs({ tabs, label }: { tabs: FilterTab[]; label: string }
       aria-label={label}
       direction="row"
       spacing={3}
-      sx={{ overflowX: 'auto', scrollbarWidth: 'none' }}
+      sx={{
+        overflowX: 'auto',
+        scrollbarWidth: 'none',
+        borderBottom: 1,
+        borderColor: 'divider',
+      }}
     >
       {tabs.map(tab => (
         <Link
@@ -23,10 +28,16 @@ export function FilterTabs({ tabs, label }: { tabs: FilterTab[]; label: string }
           underline="none"
           {...(tab.current && { 'aria-current': 'page' })}
           sx={{
-            py: 1,
+            py: 1.25,
+            mb: '-1px',
             whiteSpace: 'nowrap',
             color: 'text.secondary',
-            '&[aria-current]': { color: 'text.primary', fontWeight: 500 },
+            borderBottom: '2px solid transparent',
+            '&[aria-current]': {
+              color: 'text.primary',
+              fontWeight: 500,
+              borderBottomColor: 'primary.main',
+            },
           }}
         >
           {tab.label}

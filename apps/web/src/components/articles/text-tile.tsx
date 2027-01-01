@@ -59,7 +59,9 @@ export function ArticleTile({
   const card = articleCard(article, { photo, ...(href && { href }) });
   return (
     <Tile kind="article">
-      <ContentCard item={{ ...card, title: title ?? card.title }} heading="h3" />
+      <Box sx={inlineCardSx}>
+        <ContentCard item={{ ...card, title: title ?? card.title }} heading="h3" />
+      </Box>
     </Tile>
   );
 }
@@ -69,7 +71,9 @@ export async function RoadtripTile({ roadtrip }: { roadtrip: RoadtripItem }) {
   const language = contentLanguageOf(await requestLanguage());
   return (
     <Tile kind="roadtrip">
-      <ContentCard item={roadtripCard(roadtrip, language)} heading="h3" />
+      <Box sx={inlineCardSx}>
+        <ContentCard item={roadtripCard(roadtrip, language)} heading="h3" />
+      </Box>
     </Tile>
   );
 }
@@ -80,7 +84,7 @@ async function ShopTile({ item, kind, shop }: { item: CardItem; kind: string; sh
   const { image } = item;
   return (
     <Tile kind={kind}>
-      <Card variant="outlined" sx={{ mb: 3, bgcolor: 'background.default' }}>
+      <Card variant="outlined" sx={shopCardSx}>
         <Link href={item.href} underline="none" {...item.link} sx={shopTileSx}>
           {image && (
             <LoadingImage
@@ -90,12 +94,12 @@ async function ShopTile({ item, kind, shop }: { item: CardItem; kind: string; sh
               sizes="(min-width: 660px) 620px, 100vw"
             />
           )}
-          <Stack sx={{ alignItems: 'flex-start', p: 2.5 }}>
+          <Stack sx={{ alignItems: 'flex-start', p: { xs: 2.25, sm: 3 } }}>
             <Typography variant="h3" sx={{ '&&': { m: 0, fontSize: 20, lineHeight: 1.3 } }}>
               {item.title}
             </Typography>
             {item.description && (
-              <Typography sx={{ mt: 1, fontSize: 15, lineHeight: 1.45, color: 'text.secondary' }}>
+              <Typography sx={{ mt: 1, fontSize: 15, lineHeight: 1.5, color: 'text.secondary' }}>
                 {item.description}
               </Typography>
             )}
@@ -115,10 +119,37 @@ async function ShopTile({ item, kind, shop }: { item: CardItem; kind: string; sh
   );
 }
 
+const inlineCardSx = {
+  bgcolor: 'background.paper',
+  border: 1,
+  borderColor: 'divider',
+  borderRadius: '18px',
+  overflow: 'hidden',
+} as const;
+
+const shopCardSx = {
+  mb: 3,
+  bgcolor: 'background.paper',
+  borderColor: 'divider',
+  borderRadius: '18px',
+  overflow: 'hidden',
+  transition: 'border-color 180ms ease',
+  '@media (hover: hover) and (pointer: fine)': {
+    '&:hover': { borderColor: 'text.secondary' },
+  },
+} as const;
+
 const shopTileSx = {
   display: 'block',
   color: 'inherit',
-  '& img': { display: 'block', width: '100%', aspectRatio: '16 / 9', objectFit: 'cover' },
+  '& img': {
+    display: 'block',
+    width: '100%',
+    aspectRatio: '16 / 9',
+    objectFit: 'cover',
+    borderBottom: 1,
+    borderColor: 'divider',
+  },
   '& p': { m: 0 },
 } as const;
 

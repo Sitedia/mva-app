@@ -37,34 +37,47 @@ export const proseSx = {
 
 /** DEC-338, PANO-03: a pale box of the secondary color, ruled on its left, for what a page wants read first. */
 export const panelSx = {
-  px: 2.5,
-  py: 2,
+  px: { xs: 2.5, sm: 3.5 },
+  py: { xs: 2.25, sm: 2.75 },
   bgcolor: 'var(--mui-palette-secondary-light)',
-  borderLeft: '4px solid var(--mui-palette-secondary-main)',
-  borderRadius: 1,
+  border: '1px solid color-mix(in srgb, var(--mui-palette-secondary-main) 14%, transparent)',
+  borderLeft: '3px solid var(--mui-palette-secondary-main)',
+  borderRadius: '14px',
   color: 'text.primary',
 } as const;
 
 /** The short answer of a page, in this box: the goal of a lesson (DEC-338), the summary of a sheet (PAGE-13). */
-export const shortAnswerSx = { ...panelSx, m: 0, fontSize: 16, lineHeight: 1.65 } as const;
+export const shortAnswerSx = {
+  ...panelSx,
+  m: 0,
+  fontSize: { xs: 16, sm: 16.5 },
+  lineHeight: 1.7,
+} as const;
 
 /** PAGE-07: the same box in the color of an error: what the photo of the page shows, and nobody should copy. */
 export const cautionSx = {
   ...panelSx,
   bgcolor: 'var(--mui-palette-error-light)',
-  borderColor: 'var(--mui-palette-error-main)',
+  borderColor: 'color-mix(in srgb, var(--mui-palette-error-main) 20%, transparent)',
+  borderLeftColor: 'var(--mui-palette-error-main)',
   display: 'flex',
   flexDirection: 'column',
   gap: 1.5,
   '& strong': { fontWeight: 600 },
 } as const;
 
-/** The text of an article: 16 px, and its blocks further apart; DEC-268: without bold. */
+/** The text of an article: 17 px on desktop, and its blocks further apart; DEC-268: without bold. */
 export const articleSx = {
   ...proseSx,
   gap: 3,
-  fontSize: 16,
-  lineHeight: 1.65,
+  fontSize: { xs: 16.5, sm: 17 },
+  lineHeight: 1.75,
+  '& h2': {
+    typography: 'h2',
+    fontSize: { xs: 25, sm: 29 },
+    textWrap: 'pretty',
+    mt: 1.5,
+  },
   '& strong, & b': { fontWeight: 'inherit' },
   '& aside': {
     ...panelSx,
@@ -76,17 +89,19 @@ export const articleSx = {
   // PAGE-10, DEC-412: the warning of a chapter.
   '& aside[role="note"]': {
     bgcolor: 'var(--mui-palette-error-light)',
-    borderColor: 'var(--mui-palette-error-main)',
+    borderColor: 'color-mix(in srgb, var(--mui-palette-error-main) 20%, transparent)',
+    borderLeftColor: 'var(--mui-palette-error-main)',
   },
   // PAGE-12, DEC-420: the card of a video, its good points, and what isn't recommended.
   '& section': {
     display: 'flex',
     flexDirection: 'column',
     gap: 1.5,
-    p: 2,
+    p: 2.5,
+    bgcolor: 'background.paper',
     border: 1,
     borderColor: 'divider',
-    borderRadius: '12px',
+    borderRadius: '14px',
     '& strong': { fontWeight: 600 },
     '& .external': { ml: 0.75, verticalAlign: '-3px' },
     '& ul': { listStyle: 'none', pl: 0 },

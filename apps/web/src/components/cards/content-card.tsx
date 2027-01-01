@@ -50,6 +50,7 @@ export function ContentCard({ item, heading }: { item: CardItem; heading: 'h2' |
       <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
         <Typography
           component={heading}
+          className="card-title"
           {...(item.image ? { variant: 'h3' } : { sx: { fontWeight: 500, lineHeight: 1.4 } })}
         >
           {item.title}
@@ -86,7 +87,7 @@ export function ContentCard({ item, heading }: { item: CardItem; heading: 'h2' |
 
 function CardPhoto({ image }: { image: CardImage }) {
   return (
-    <Box sx={photoSx}>
+    <Box className="card-photo" sx={photoSx}>
       <LoadingImage
         src={image.src}
         alt={image.alt}
@@ -99,23 +100,32 @@ function CardPhoto({ image }: { image: CardImage }) {
   );
 }
 
+const HOVER = '@media (hover: hover) and (pointer: fine)';
+
 const photoItemSx = {
   display: 'flex',
-  gap: { xs: 2, sm: 2.5 },
-  pt: 3,
-  pb: 3,
-  borderTop: 1,
-  borderColor: 'divider',
+  gap: { xs: 2, sm: 3 },
+  px: { xs: 2.25, sm: 3 },
+  py: { xs: 2.25, sm: 2.75 },
+  transition: 'background-color 180ms ease',
+  [HOVER]: {
+    '&:hover': { bgcolor: 'background.fill' },
+    '&:hover .card-photo img': {
+      transform: 'scale(1.04)',
+    },
+  },
 } as const;
 
 const textItemSx = {
   display: 'flex',
   alignItems: 'center',
   gap: 2,
-  px: 0.5,
-  pb: 2,
-  borderBottom: 1,
-  borderColor: 'divider',
+  px: { xs: 2.25, sm: 3 },
+  py: 2,
+  transition: 'background-color 180ms ease',
+  [HOVER]: {
+    '&:hover': { bgcolor: 'background.fill' },
+  },
 } as const;
 
 const descriptionSx = {
@@ -129,10 +139,19 @@ const descriptionSx = {
 const photoSx = {
   position: 'relative',
   flex: 'none',
-  width: { xs: 90, sm: 150 },
-  minHeight: 100,
-  borderRadius: 1,
+  width: { xs: 96, sm: 160 },
+  minHeight: 104,
+  borderRadius: '12px',
   overflow: 'hidden',
   bgcolor: 'background.fill',
-  '& img': { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' },
+  outline: '1px solid color-mix(in srgb, var(--mui-palette-primary-main) 8%, transparent)',
+  outlineOffset: '-1px',
+  '& img': {
+    position: 'absolute',
+    inset: 0,
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    transition: 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
+  },
 } as const;

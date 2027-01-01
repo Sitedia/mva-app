@@ -42,23 +42,23 @@ export const theme = createTheme({
   colorSchemes: {
     light: {
       palette: {
-        primary: { main: '#0d0d0d', contrastText: '#ffffff' },
-        // DEC-337: the accent of what invites to act, a light blue as the bubble of a question in the apps of chat.
-        secondary: { main: '#2f5aa8', light: '#e3ecfa', dark: '#24467f', contrastText: '#ffffff' },
-        error: { main: '#b3261e', light: '#fbeae9', contrastText: '#ffffff' },
-        background: { default: '#fcfcfc', paper: '#ffffff', fill: '#efefef' },
-        text: { primary: '#0d0d0d', secondary: '#5d5d5d' },
-        divider: '#dcdcdc',
+        primary: { main: '#141413', contrastText: '#ffffff' },
+        // DEC-337: the accent of what invites to act, a crisp editorial blue.
+        secondary: { main: '#234e9b', light: '#edf2fb', dark: '#1a3b75', contrastText: '#ffffff' },
+        error: { main: '#b3261e', light: '#fdf0ef', contrastText: '#ffffff' },
+        background: { default: '#fafaf8', paper: '#ffffff', fill: '#f1efe9' },
+        text: { primary: '#141413', secondary: '#5a5853' },
+        divider: '#e6e4de',
       },
     },
     dark: {
       palette: {
-        primary: { main: '#f2f2f2', contrastText: '#111111' },
-        secondary: { main: '#a8c4f0', light: '#1f2b3e', dark: '#c9dbf7', contrastText: '#111111' },
-        error: { main: '#f2b8b5', light: '#3b2020', contrastText: '#111111' },
-        background: { default: '#111111', paper: '#1b1b1b', fill: '#242424' },
-        text: { primary: '#e4e4e4', secondary: '#a6a6a6' },
-        divider: '#333333',
+        primary: { main: '#f4f3ef', contrastText: '#111110' },
+        secondary: { main: '#9ec0f5', light: '#1a2538', dark: '#c4daf9', contrastText: '#111110' },
+        error: { main: '#f2b8b5', light: '#351d1c', contrastText: '#111110' },
+        background: { default: '#0f0f0e', paper: '#171715', fill: '#22211e' },
+        text: { primary: '#ecebe6', secondary: '#a4a29b' },
+        divider: '#282723',
       },
     },
   },
@@ -69,15 +69,15 @@ export const theme = createTheme({
   typography: {
     fontFamily: sans,
     fontSize: 16,
-    body1: { fontSize: 16, lineHeight: 1.6 },
-    body2: { fontSize: 14, lineHeight: 1.45 },
+    body1: { fontSize: 16, lineHeight: 1.65 },
+    body2: { fontSize: 14, lineHeight: 1.5 },
     caption: { fontSize: 12.5, lineHeight: 1.5 },
-    h1: { ...title, fontSize: 36, lineHeight: 1.05, letterSpacing: 'normal' },
-    h2: { ...title, fontSize: 27, lineHeight: 1.2, letterSpacing: '-0.025em' },
-    h3: { ...title, fontSize: 20, lineHeight: 1.2, letterSpacing: '-0.02em' },
+    h1: { ...title, fontSize: 40, lineHeight: 1.08, letterSpacing: '-0.025em' },
+    h2: { ...title, fontSize: 28, lineHeight: 1.18, letterSpacing: '-0.025em' },
+    h3: { ...title, fontSize: 20, lineHeight: 1.25, letterSpacing: '-0.02em' },
     h4: { ...title, fontSize: 18, lineHeight: 1.3, letterSpacing: '-0.01em' },
     // DEC-334: the letters of a button are those of the text, a little smaller.
-    button: { fontSize: 15, fontWeight: 400, letterSpacing: 0, textTransform: 'none' },
+    button: { fontSize: 14.5, fontWeight: 500, letterSpacing: '-0.005em', textTransform: 'none' },
   },
   components: {
     MuiCssBaseline: {
@@ -88,6 +88,12 @@ export const theme = createTheme({
           overflowY: 'scroll',
           scrollbarGutter: 'stable',
           WebkitTapHighlightColor: 'transparent',
+          WebkitFontSmoothing: 'antialiased',
+          textRendering: 'optimizeLegibility',
+        },
+        '::selection': {
+          backgroundColor: 'var(--mui-palette-secondary-light)',
+          color: 'var(--mui-palette-text-primary)',
         },
         a: { color: 'inherit', textUnderlineOffset: '3px', textDecorationThickness: '1px' },
         img: { display: 'block', maxWidth: '100%', height: 'auto' },

@@ -176,15 +176,15 @@ function Glyph({ id }: { id: RuleId }) {
 const signSx = {
   // Cancels PageActions's mb: 3 so the sign sits cleanly at the standard 24 px rhythm below it.
   mt: -3,
-  px: { xs: 1.5, sm: 2.5 },
-  py: { xs: 1.75, sm: 2 },
+  px: { xs: 2, sm: 3 },
+  py: { xs: 2, sm: 2.5 },
   display: 'flex',
   flexDirection: 'column',
   gap: 2.25,
   bgcolor: 'background.paper',
   border: 1,
   borderColor: 'divider',
-  borderRadius: 1,
+  borderRadius: '18px',
 } as const;
 
 /** The window inherits the centered text of the link that opens it: its paragraphs start on the left. */

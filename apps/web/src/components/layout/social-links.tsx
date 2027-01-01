@@ -22,7 +22,18 @@ export function SocialLinks({ label }: { label: string }) {
           variant="outlined"
           color="inherit"
           startIcon={<ProfileIcon profile={profile} />}
-          sx={{ minHeight: 48, px: 2, color: 'text.primary', fontSize: 15 }}
+          sx={{
+            minHeight: 46,
+            px: 2.25,
+            bgcolor: 'background.paper',
+            '&&': { borderColor: 'divider' },
+            color: 'text.primary',
+            fontSize: 15,
+            transition: 'background-color 180ms ease, border-color 180ms ease',
+            '@media (hover: hover) and (pointer: fine)': {
+              '&:hover': { bgcolor: 'background.fill', borderColor: 'text.secondary' },
+            },
+          }}
         >
           {profile.name}
         </Button>
