@@ -180,7 +180,7 @@ function OpenLabel({ icon, children }: { icon?: ReactNode; children: string }) {
       tabIndex={-1}
       disableRipple
       startIcon={icon}
-      sx={{ alignSelf: 'center' }}
+      sx={openLabelSx}
     >
       {children}
     </Button>
@@ -270,6 +270,14 @@ function Drawing({
   );
 }
 
+// On one line in the narrowest card, two to a row: « Voir les dimensions du matelas » is the longest of the labels.
+const openLabelSx = {
+  alignSelf: 'center',
+  fontSize: 14,
+  whiteSpace: 'nowrap',
+  paddingInline: '10px',
+  '& .MuiButton-startIcon': { marginInline: '0 4px' },
+} as const;
 const signSx = { position: 'absolute', top: 8, right: 8, width: 52, height: 52 } as const;
 const gridSx = {
   display: 'grid',
