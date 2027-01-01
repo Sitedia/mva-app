@@ -27,6 +27,7 @@ export function navigationEntries(
   return [
     { label: text.home, path: staticPathOf(language, 'sheets') },
     { label: text.chat, path: staticPathOf(language, 'chat') },
+    { label: text.layoutCheck, path: staticPathOf(language, 'layoutCheck') },
     { label: text.vehicles, path: sectionPath(content, 'vehicles') },
     { label: text.travels, path: sectionPath(content, 'roadtrips') },
     {

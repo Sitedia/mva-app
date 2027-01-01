@@ -6,9 +6,11 @@
 import ZoomOutMapIcon from '@mui/icons-material/ZoomOutMap';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import type { Language } from '@mva/shared';
+import type { ReactNode } from 'react';
 import {
   FRAMES,
   carDrawingPath,
@@ -100,9 +102,7 @@ function DiscouragedFace({ bed, hasOther, ...sheet }: Discouraged) {
       <Box component="span" sx={{ fontSize: 15, color: 'text.secondary' }}>
         {words.short}
       </Box>
-      <Box component="span" sx={{ ...openSx, alignSelf: 'flex-end' }}>
-        {sheet.messages.vehicleSizes.layouts.discouraged.open}
-      </Box>
+      <OpenLabel>{sheet.messages.vehicleSizes.layouts.discouraged.open}</OpenLabel>
     </Stack>
   );
 }
@@ -155,24 +155,35 @@ function CardFace(properties: LayoutProperties) {
           {budget}
         </Box>
       )}
-      <Stack
-        component="span"
-        direction="row"
-        useFlexGap
-        sx={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}
-      >
-        {isIdea(layout) && (
-          <Chip component="span" size="small" label={messages.vehicleSizes.layouts.idea.label} />
-        )}
-        <Box
+      {isIdea(layout) && (
+        <Chip
           component="span"
-          sx={{ ...openSx, ml: 'auto', display: 'inline-flex', alignItems: 'center', gap: 1 }}
-        >
-          <ZoomOutMapIcon aria-hidden sx={{ fontSize: 18 }} />
-          {messages.vehicleSizes.layouts.open}
-        </Box>
-      </Stack>
+          size="small"
+          label={messages.vehicleSizes.layouts.idea.label}
+          sx={{ alignSelf: 'flex-start' }}
+        />
+      )}
+      <OpenLabel icon={<ZoomOutMapIcon aria-hidden />}>
+        {messages.vehicleSizes.layouts.open}
+      </OpenLabel>
     </Stack>
+  );
+}
+
+/** The look of a button, for the eye alone: the whole card is the button (the author, 2027-01-01). */
+function OpenLabel({ icon, children }: { icon?: ReactNode; children: string }) {
+  return (
+    <Button
+      component="span"
+      variant="contained"
+      role="presentation"
+      tabIndex={-1}
+      disableRipple
+      startIcon={icon}
+      sx={{ alignSelf: 'center' }}
+    >
+      {children}
+    </Button>
   );
 }
 
@@ -264,15 +275,6 @@ const gridSx = {
   display: 'grid',
   gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
   gap: 2,
-} as const;
-const openSx = {
-  px: 2,
-  py: 0.75,
-  borderRadius: 999,
-  bgcolor: 'text.primary',
-  color: 'background.default',
-  fontSize: 15,
-  fontWeight: 500,
 } as const;
 const imageSx = {
   display: 'block',

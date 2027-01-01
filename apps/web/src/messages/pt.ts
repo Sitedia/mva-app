@@ -78,6 +78,7 @@ export const messages: Messages = {
     label: 'Navegação principal',
     home: 'Fichas práticas',
     guides: 'Guias práticos',
+    layoutCheck: 'Verificar o meu carro equipado',
     vehicles: 'Carros adaptáveis',
     travels: 'Fotos das saídas',
     chat: 'Criar a minha camperização',
@@ -159,6 +160,7 @@ export const messages: Messages = {
       roadtripsTitle: (count: number) => `${count} álbuns de fotos das saídas`,
       sheets: 'Dormir, cozinhar, ter luz, partir, pela ordem do percurso.',
       vehicles: 'O comprimento da cama e as dimensões, modelo a modelo.',
+      layoutCheck: 'Algumas perguntas, e o que há a corrigir.',
       roadtrips: 'Os meus road trips, em imagens.',
       gear: 'O que levo mesmo.',
       documents: 'As lições e os testemunhos de viajantes.',
@@ -291,6 +293,11 @@ export const messages: Messages = {
           why: (size: string, least: string) =>
             `São precisos pelo menos ${least} para se deitar, mesmo encolhido. Aqui, a cama mede ${size}.`,
         },
+        /** DEC-445: a mattress for one on a bench that only folds whole. */
+        bench: {
+          short: 'Banco traseiro de uma só peça',
+          why: 'O banco traseiro rebate-se de uma só vez. Um colchão de um lugar cobre apenas uma parte: o resto, sem proteção, pode estragar-se com o peso das suas coisas.',
+        },
         seeOthers: 'As configurações apresentadas mais acima são mais adequadas.',
         noOther:
           'Não recomendamos nenhuma cama neste carro. Deite-se lá dentro para formar a sua própria opinião.',
@@ -332,7 +339,7 @@ export const messages: Messages = {
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'em duas partes',
       flat: 'fica plano',
-      open: 'Ver as medidas',
+      open: 'Ver as medidas do colchão',
       close: 'Fechar',
       views: {
         volume: 'Em volume',
@@ -350,6 +357,9 @@ export const messages: Messages = {
       },
     },
     sourcesLabel: (count: number) => (count === 1 ? 'Fonte: ' : 'Fontes: '),
+    /** DEC-446: over the link toward « Vérifier mon aménagement ». */
+    checkText:
+      'O seu carro já está equipado? Bastam algumas perguntas para ver o que há a corrigir.',
     measureTitle: 'Medir o carro em 2 minutos',
     measureIntro: 'Dois carros do mesmo modelo podem ser diferentes. Antes de comprar um colchão:',
     measureSteps: [

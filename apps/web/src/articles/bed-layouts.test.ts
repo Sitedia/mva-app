@@ -180,12 +180,17 @@ describe('the words of a layout (DEC-415)', () => {
       layout({ status: 'impossible', checks: fails({ criterion: 'bench', note: 'monobloc' }) }),
       layout({ status: 'a-verifier', checks: [check({ status: 'a-verifier' })] }),
     ]);
-    expect(beds.map(({ index }) => index)).toEqual([1, 3]);
-    const [ceiling, seat] = beds.map(bed => discouragedWords(bed, { hasOther: true, messages }));
+    expect(beds.map(({ index }) => index)).toEqual([1, 3, 4]);
+    const [ceiling, seat, bench] = beds.map(bed =>
+      discouragedWords(bed, { hasOther: true, messages }),
+    );
     expect(ceiling?.name).toBe('À l’arrière, pour une ou deux personnes');
     expect(ceiling?.short).toBe('Plafond trop bas : environ 0,56 m au-dessus du matelas');
     expect(ceiling?.why).toContain('au moins 0,60 m');
     expect(seat?.short).toBe('Siège passager limité à 30 kg');
+    // DEC-445: a mattress for one leaves a part of the bench without protection.
+    expect(bench?.short).toBe('Banquette d’un seul bloc');
+    expect(bench?.why).toContain('sans protection');
     expect(textOf({ criterion: 'seat', load: 30 })).toBe('Siège passager : 30 kg au plus');
     const short = discouragedLayouts([
       layout({

@@ -25,4 +25,10 @@ describe('robotsText (SEO-01)', () => {
     // DEC-304: the index of the sitemaps alone, which lists the sitemap of each language.
     expect(lines).toContain('Sitemap: https://ma-voiture-amenagee.fr/sitemap.xml');
   });
+
+  it('refuses the crawler of ElevenLabs on production, and it alone (DEC-444)', () => {
+    const groups = robotsText('https://ma-voiture-amenagee.fr').split('\n\n');
+    expect(groups).toContain('User-Agent: ElevenlabsCrawler\nDisallow: /');
+    expect(groups.filter(group => group.endsWith('\nDisallow: /'))).toHaveLength(1);
+  });
 });

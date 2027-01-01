@@ -83,6 +83,7 @@ export const messages = {
     // DEC-242: « Guides pratiques » names the list of the sheets in the page 404 and the manifest.
     guides: 'Guides pratiques',
     // DEC-282: hub of all published vehicle model sheets, linked from the header and footer so none stay orphaned.
+    layoutCheck: 'Vérifier mon aménagement',
     vehicles: 'Voitures aménageables',
     travels: 'Photos des sorties',
     // DEC-278: the page of a conversation with Léo, in the side bar only.
@@ -176,6 +177,7 @@ export const messages = {
       roadtripsTitle: (count: number) => `${count} albums photos de sorties`,
       sheets: "Dormir, cuisiner, s'éclairer, partir, dans l'ordre du chemin.",
       vehicles: 'La longueur du lit et les dimensions, modèle par modèle.',
+      layoutCheck: 'Quelques questions, et les points à corriger.',
       roadtrips: 'Mes road trips, en images.',
       gear: "Ce que j'emporte vraiment.",
       documents: 'Les leçons et les témoignages de voyageurs.',
@@ -324,6 +326,11 @@ export const messages = {
           why: (size: string, least: string) =>
             `Il faut au moins ${least} pour s’allonger, même replié. Ici, le lit mesure ${size}.`,
         },
+        /** DEC-445: a mattress for one on a bench that only folds whole. */
+        bench: {
+          short: 'Banquette d’un seul bloc',
+          why: 'La banquette se rabat d’un seul tenant. Un matelas d’une place n’en couvre qu’une partie : le reste, sans protection, risque de s’abîmer sous le poids de vos affaires.',
+        },
         seeOthers: 'Les configurations présentées plus haut conviennent mieux.',
         noOther:
           'Aucun lit n’est recommandé dans cette voiture. Allongez-vous dedans pour vous faire votre propre avis.',
@@ -368,7 +375,7 @@ export const messages = {
       criterion: (name: string, text: string) => `${name} : ${text}`,
       split: 'en deux parties',
       flat: 'se met à plat',
-      open: 'Voir les dimensions',
+      open: 'Voir les dimensions du matelas',
       close: 'Fermer',
       views: {
         volume: 'En volume',
@@ -387,6 +394,9 @@ export const messages = {
     },
     /** The names of the sources of a size, in its tooltip. */
     sourcesLabel: (count: number): string => (count === 1 ? 'Source : ' : 'Sources : '),
+    /** DEC-446: over the link toward « Vérifier mon aménagement ». */
+    checkText:
+      'Votre voiture est déjà aménagée ? Quelques questions suffisent pour voir ce qui est à corriger.',
     measureTitle: 'Mesurez votre voiture en 2 minutes',
     measureIntro: 'Deux voitures du même modèle peuvent différer. Avant d’acheter un matelas :',
     measureSteps: [

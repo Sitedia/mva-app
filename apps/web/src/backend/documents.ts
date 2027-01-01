@@ -5,8 +5,8 @@
  */
 import 'server-only';
 import {
-  KEBAB_CASE,
   getDocumentAnswer,
+  isKebabCode,
   listDocumentDatesAnswer,
   listDocumentsAnswer,
   listSheetLessonsAnswer,
@@ -65,10 +65,9 @@ export async function getDocument(
   language: ContentLanguage = 'fr',
   requiresContext = false,
 ): Promise<GetDocumentAnswer | null> {
+  if (!isKebabCode(code)) return null;
   const input = { code, ...inLanguage(language), ...(requiresContext && { requiresContext }) };
-  return KEBAB_CASE.test(code)
-    ? readArticles('/queries/get-document', input, getDocumentAnswer)
-    : null;
+  return readArticles('/queries/get-document', input, getDocumentAnswer);
 }
 
 /** DOC-08: counted in the quota of the search of the reader. */

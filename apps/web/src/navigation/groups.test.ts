@@ -14,6 +14,7 @@ describe('navigationEntries (NAV-05, DEC-334)', () => {
     expect(navigationEntries(SHOWROOMS).map(({ label, path }) => [label, path])).toEqual([
       ['Fiches pratiques', '/fiches-pratiques'],
       ['Créer mon aménagement', '/creer-mon-amenagement'],
+      ['Vérifier mon aménagement', '/verifier-mon-amenagement'],
       ['Voitures aménageables', '/vehicules'],
       ['Photos des sorties', '/road-trips'],
       ['Mon matériel', '/tests-materiel'],
@@ -33,6 +34,7 @@ describe('navigationEntries (NAV-05, DEC-334)', () => {
     expect(navigationEntries([], 'en').map(entry => entry.path)).toEqual([
       '/en/guides',
       '/en/chat-with-leo',
+      '/en/check-my-conversion',
       '/en/vehicles',
       '/en/road-trips',
       '/en/gear',
@@ -48,7 +50,13 @@ describe('menuSections (NAV-02)', () => {
       links.map(link => link.path),
     );
     expect(sections).toEqual([
-      ['/fiches-pratiques', '/creer-mon-amenagement', '/vehicules', '/road-trips'],
+      [
+        '/fiches-pratiques',
+        '/creer-mon-amenagement',
+        '/verifier-mon-amenagement',
+        '/vehicules',
+        '/road-trips',
+      ],
       ['/tests-materiel/amazon', '/tests-materiel/decathlon'],
       ['/qui-suis-je', '/savoir'],
     ]);

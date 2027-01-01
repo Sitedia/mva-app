@@ -5,6 +5,7 @@
  */
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -22,6 +23,8 @@ import {
   sourcesText,
   type SizeLine,
 } from '@/articles/vehicle-sizes';
+import { Icon } from '@/components/layout/icon';
+import { staticPathOf } from '@/languages/language-paths';
 import type { Messages } from '@/messages/fr';
 import { BedLayouts, DiscouragedLayouts } from './bed-layouts';
 import { sizesTableSx } from './sizes-table-style';
@@ -62,7 +65,24 @@ export function VehicleSizes({ sizes, name, code, language, messages }: Properti
         </Stack>
       )}
       {layouts.every(({ layout }) => isIdea(layout)) && <MeasureGuide text={text} />}
+      <CheckLink language={language} messages={messages} />
     </Box>
+  );
+}
+
+/** DEC-446: toward « Vérifier mon aménagement », for a reader whose car is already converted. */
+function CheckLink({ language, messages }: { language: Language; messages: Messages }) {
+  return (
+    <Stack spacing={1.5} sx={{ alignItems: 'center', textAlign: 'center' }}>
+      <p>{messages.vehicleSizes.checkText}</p>
+      <Button
+        href={staticPathOf(language, 'layoutCheck')}
+        variant="outlined"
+        endIcon={<Icon name="next" size={17} />}
+      >
+        {messages.navigation.layoutCheck}
+      </Button>
+    </Stack>
   );
 }
 

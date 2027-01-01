@@ -4,7 +4,7 @@
  * their `noindex` (DEC-271: a page refused to the crawler can still be indexed by its address alone), and it gives the
  * index of the sitemaps alone (DEC-304: it lists the sitemap of each language; the sitemaps of the news left with the
  * news, DEC-242). Every other site (DEV, the workstation) refuses every crawler. DEC-361: written here, so that its
- * route sets its own headers (SEO-07).
+ * route sets its own headers (SEO-07). DEC-444: the crawler of ElevenLabs is refused.
  */
 import { FOREIGN_LANGUAGES } from '@mva/shared';
 import { staticPathOf } from '@/languages/language-paths';
@@ -26,6 +26,10 @@ export function robotsText(siteUrl: string): string {
     'User-Agent: *',
     'Allow: /',
     ...disallowed.map(path => `Disallow: ${path}`),
+    '',
+    // DEC-444: it read 2,000 pages in 26 minutes, more than the site bears; `ElevenlabsBot`, which fetches for a user, may.
+    'User-Agent: ElevenlabsCrawler',
+    'Disallow: /',
     '',
     // DEC-304: the index of the sitemaps, which lists the sitemap of each language.
     `Sitemap: ${siteUrl}/sitemap.xml`,

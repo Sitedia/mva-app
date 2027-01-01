@@ -4,6 +4,22 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## 1.8.0 - 2027-01-01
+
+### Added
+
+- « Vérifier mon aménagement » has its links: in the menu, on the home page, and under the beds of every car.
+- A bed for one is not recommended, with its reason, in a car whose rear bench folds in one piece.
+
+### Changed
+
+- The button of the card of a bed says « Voir les dimensions du matelas », in its middle, in the eight languages.
+- `robots.txt` refuses the crawler of ElevenLabs, which read the site too fast.
+
+### Fixed
+
+- An address that can't exist, such as `/photos/1`, answers « page not found » instead of an error.
+
 ## 1.7.1 - 2026-12-31
 
 ### Changed
