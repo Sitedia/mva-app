@@ -4,6 +4,22 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## 1.9.0 - 2027-01-01
+
+### Added
+
+- « Mes tests matériel », one short list of the gear by need, in the eight languages, in place of the three showrooms.
+- Each product of the list has its page, with what the author thinks of it; a page without a test stays out of Google.
+
+### Changed
+
+- The site takes a warm minimalist design, with the text sizes it had before.
+- The former page of a product that left the list leads to the practical sheet of its need.
+
+### Fixed
+
+- PostHog no longer runs on the development site.
+
 ## 1.8.1 - 2027-01-01
 
 ### Fixed
