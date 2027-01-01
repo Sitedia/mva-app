@@ -49,7 +49,7 @@ describe('readNavigation (DEC-237)', () => {
   });
 
   it('leaves the page standing when the backend fails', async () => {
-    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const error = vi.spyOn(console, 'error').mockReturnValue();
     readArticles.mockRejectedValueOnce(new Error('503'));
     expect(await readNavigation()).toEqual({ knowledge: null });
     expect(error).toHaveBeenCalled();
