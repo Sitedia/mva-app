@@ -91,7 +91,7 @@ async function ShopTile({ item, kind, shop }: { item: CardItem; kind: string; sh
               src={image.src}
               alt={image.alt}
               {...(image.width && image.height ? { width: image.width, height: image.height } : {})}
-              sizes="(min-width: 660px) 620px, 100vw"
+              sizes="(min-width: 700px) 660px, 100vw"
             />
           )}
           <Stack sx={{ alignItems: 'flex-start', p: { xs: 2.25, sm: 3 } }}>
@@ -202,8 +202,7 @@ export function ProductTile({
 }: {
   product: ProductLinkItem;
   shops: Shop[];
-  /** SHOW-12: `product-sheet`, the tile at the head of the page of a product. */
-  place?: 'in-text' | 'wall' | 'chat' | 'product-sheet';
+  place?: 'in-text' | 'wall' | 'chat';
 }) {
   return (
     <ShopTile item={productCard({ product, shops, place })} kind="product" shop={product.shop} />

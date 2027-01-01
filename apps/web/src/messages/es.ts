@@ -154,7 +154,7 @@ export const messages: Messages = {
     sections: {
       title: '¡Empieza la aventura!',
       sheetsTitle: (count: number) => `${count} fichas prácticas, sin kit`,
-      gearTitle: 'Mis pruebas de equipo',
+      gearTitle: 'Mi equipo',
       documentsTitle: 'Mi base de conocimientos',
       vehiclesTitle: (count: number) => `${count} coches acondicionables`,
       roadtripsTitle: (count: number) => `${count} álbumes de fotos de salidas`,
@@ -631,19 +631,10 @@ export const messages: Messages = {
     partner: 'Enlace de afiliado, puede generar una comisión',
   },
   gear: {
-    title: 'Mis pruebas de equipo para salir de road trip',
+    title: 'Mi equipo de road trip',
     metaTitle: 'Equipo para coche camperizado',
-    description:
-      'Kits de equipo para dormir y viajar en coche, reunidos por uso en cada tienda. Solo los enlaces a Amazon son enlaces de afiliado: no te cuestan nada más y apoyan el sitio.',
     metaDescription:
-      'Kits de equipo para dormir y viajar en coche: cama, cocina, energía, higiene y almacenaje.',
-    // SHOW-12, DEC-339: the page of the test of a product of a showroom.
-    testTitle: 'La prueba',
-    testInProgress: 'La prueba de este producto se está redactando.',
-    back: 'Volver al escaparate',
-    productTitle: (name: string) => `${name}, la prueba`,
-    productDescription: (name: string) =>
-      `La prueba de ${name}, material que el autor del sitio lleva en sus viajes por carretera.`,
+      'El equipo que llevo para dormir y viajar en coche, ordenado por necesidad: cama, cortinas, orden, electricidad, agua caliente, higiene y luz.',
   },
   account: {
     answersTitle: 'Mis preguntas',

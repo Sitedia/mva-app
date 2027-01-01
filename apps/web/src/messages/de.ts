@@ -154,7 +154,7 @@ export const messages: Messages = {
     sections: {
       title: 'Beginne das Abenteuer!',
       sheetsTitle: (count: number) => `${count} praktische Ratgeber, ohne Ausbauset`,
-      gearTitle: 'Meine Ausrüstungstests',
+      gearTitle: 'Meine Ausrüstung',
       documentsTitle: 'Meine Wissensdatenbank',
       vehiclesTitle: (count: number) => `${count} ausbaufähige Autos`,
       roadtripsTitle: (count: number) => `${count} Fotoalben der Touren`,
@@ -626,19 +626,10 @@ export const messages: Messages = {
     partner: 'Partnerlink, kann eine Provision einbringen',
   },
   gear: {
-    title: 'Meine Ausrüstungstests für den Roadtrip',
+    title: 'Meine Roadtrip-Ausrüstung',
     metaTitle: 'Ausrüstung für das ausgebaute Auto',
-    description:
-      'Ausrüstungssets, um im Auto zu schlafen und zu reisen, nach Verwendung bei jedem Händler zusammengestellt. Nur die Links zu Amazon sind Partnerlinks: Sie kosten dich nichts extra und unterstützen die Website.',
     metaDescription:
-      'Ausrüstungssets, um im Auto zu schlafen und zu reisen: Schlafen, Kochen, Energie, Hygiene und Stauraum.',
-    // SHOW-12, DEC-339: the page of the test of a product of a showroom.
-    testTitle: 'Der Test',
-    testInProgress: 'Der Test dieses Produkts wird gerade geschrieben.',
-    back: 'Zurück zum Schaufenster',
-    productTitle: (name: string) => `${name}, der Test`,
-    productDescription: (name: string) =>
-      `Der Test von ${name}, Ausrüstung, die der Autor der Website auf Roadtrips mitnimmt.`,
+      'Die Ausrüstung, mit der ich im Auto schlafe und reise, nach Bedarf sortiert: Schlafen, Vorhänge, Stauraum, Strom, heißes Wasser, Hygiene und Licht.',
   },
   account: {
     answersTitle: 'Meine Fragen',

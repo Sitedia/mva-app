@@ -160,7 +160,7 @@ export const messages: Messages = {
       title: 'Rozpocznij przygodę!',
       sheetsTitle: (count: number) =>
         `${count} ${plural(count, 'praktyczny poradnik', 'praktyczne poradniki', 'praktycznych poradników')}, bez zestawu`,
-      gearTitle: 'Moje testy sprzętu',
+      gearTitle: 'Mój sprzęt',
       documentsTitle: 'Moja baza wiedzy',
       vehiclesTitle: (count: number) =>
         `${count} ${plural(count, 'samochód', 'samochody', 'samochodów')} do zabudowy`,
@@ -630,19 +630,10 @@ export const messages: Messages = {
     partner: 'Link partnerski, może przynieść prowizję',
   },
   gear: {
-    title: 'Moje testy sprzętu na road trip',
+    title: 'Mój sprzęt na road trip',
     metaTitle: 'Sprzęt do urządzonego samochodu',
-    description:
-      'Zestawy sprzętu do spania i podróżowania samochodem, zebrane według zastosowania w każdym sklepie. Tylko linki do Amazon są linkami partnerskimi: nic cię nie kosztują, a wspierają stronę.',
     metaDescription:
-      'Zestawy sprzętu do spania i podróżowania samochodem: spanie, kuchnia, energia, higiena i przechowywanie.',
-    // SHOW-12, DEC-339: the page of the test of a product of a showroom.
-    testTitle: 'Test',
-    testInProgress: 'Test tego produktu jest w trakcie pisania.',
-    back: 'Wróć do witryny',
-    productTitle: (name: string) => `${name}, test`,
-    productDescription: (name: string) =>
-      `Test produktu ${name}, sprzętu, który autor strony zabiera w podróże samochodem.`,
+      'Sprzęt, który zabieram, by spać i podróżować autem, według potrzeb: spanie, zasłony, porządek, prąd, gorąca woda, higiena i światło.',
   },
   account: {
     answersTitle: 'Moje pytania',

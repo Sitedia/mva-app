@@ -112,7 +112,7 @@ export async function PhotoRoutePage({
           alt={photo.alt}
           width={photo.width}
           height={photo.height}
-          sizes="(min-width: 660px) 620px, 100vw"
+          sizes="(min-width: 700px) 660px, 100vw"
           priority
           // PHOTO-01: the photo whole, never cut (the label of a photo not to reproduce stays seen), never higher than
           // the screen.

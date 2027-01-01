@@ -26,7 +26,7 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: '/',
     display: 'standalone',
     // The light scheme: the splash screen shows before the page can read the scheme of the visitor.
-    background_color: '#fcfcfc',
+    background_color: '#fafaf8',
     categories: ['lifestyle', 'travel'],
     icons: Object.entries(APP_ICONS).map(([id, icon]) => ({
       src: `/icon/${id}`,

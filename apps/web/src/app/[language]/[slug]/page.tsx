@@ -20,7 +20,7 @@ import { ArticlePage, articleMetadata } from '@/components/articles/article-page
 import { SheetsPage, sheetsMetadata } from '@/components/articles/sheets-page';
 import { VehiclesPage, vehiclesMetadata } from '@/components/articles/vehicles-page';
 import { DocumentsRoutePage, documentsRouteMetadata } from '@/components/documents/documents-page';
-import { ShowroomsPage, showroomsMetadata } from '@/components/showrooms/showrooms-page';
+import { GearPage, gearMetadata } from '@/components/showrooms/gear-page';
 import { GearListPage, gearListMetadata } from '@/components/gear-list/gear-list-page';
 import { LayoutCheckPage, layoutCheckMetadata } from '@/components/layout-check/layout-check-page';
 import { AboutPage, aboutMetadata } from '@/components/static-pages/about-page';
@@ -102,7 +102,7 @@ function sectionMetadata(
       return vehiclesMetadata(language);
     }
     case 'gear': {
-      return showroomsMetadata(language);
+      return gearMetadata(language);
     }
     case 'photos': {
       return { robots: { index: false } };
@@ -164,7 +164,7 @@ function SectionPage({
       return <VehiclesPage language={language} parameters={parameters} />;
     }
     case 'gear': {
-      return <ShowroomsPage language={language} />;
+      return <GearPage language={language} />;
     }
     case 'photos': {
       return permanentRedirect(sectionPath(language, 'roadtrips'));

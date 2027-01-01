@@ -48,5 +48,6 @@ export function PointBox({ point, lessonPaths, question, children }: Properties)
 const noticeSx = {
   ...cautionSx,
   bgcolor: 'action.hover',
-  borderColor: 'text.primary',
+  borderColor: 'divider',
+  borderLeftColor: 'text.primary',
 } as const;

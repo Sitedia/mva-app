@@ -93,7 +93,7 @@ function CardPhoto({ image }: { image: CardImage }) {
         alt={image.alt}
         {...(image.width && image.height ? { width: image.width, height: image.height } : {})}
         // IMG-07: the width of its place.
-        sizes="(min-width: 760px) 150px, 90px"
+        sizes="(min-width: 600px) 160px, 96px"
         quality={THUMBNAIL_QUALITY}
       />
     </Box>

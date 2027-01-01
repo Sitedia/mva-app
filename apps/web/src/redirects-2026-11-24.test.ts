@@ -18,7 +18,7 @@ describe('redirects (LIST-06, DEC-282)', () => {
     expect(productFromArticles).toBeGreaterThanOrEqual(0);
     expect(productFromArticles).toBeLessThan(genericArticlesIndex);
     expect(redirects[productFromArticles]).toMatchObject({
-      destination: '/tests-materiel/amazon',
+      destination: '/tests-materiel',
       statusCode: 301,
     });
 
@@ -26,7 +26,7 @@ describe('redirects (LIST-06, DEC-282)', () => {
       rule => rule.source === '/guides-pratiques/booster-batterie-compresseur',
     );
     expect(productFromGuides).toMatchObject({
-      destination: '/tests-materiel/amazon',
+      destination: '/tests-materiel',
       statusCode: 301,
     });
 
@@ -64,10 +64,10 @@ describe('redirects (LIST-06, DEC-282)', () => {
     for (const [source, destination] of [
       ['/tests-materiel/tire-tiques', '/guides-pratiques/equipement-complet-road-trip'],
       ['/articles/tire-tiques', '/guides-pratiques/equipement-complet-road-trip'],
-      // DEC-339: a product shown again by a showroom has its page of test, where its former addresses lead.
-      ['/articles/matelas-pliable-dreamstar', '/tests-materiel/matelas-pliable-dreamstar'],
-      ['/guides-pratiques/matelas-pliable-dreamstar', '/tests-materiel/matelas-pliable-dreamstar'],
-      ['/guides-pratiques/booster-batterie-compresseur', '/tests-materiel/amazon'],
+      // DEC-448: a product leads to the sheet of its need, in one hop.
+      ['/articles/matelas-pliable-dreamstar', '/guides-pratiques/choisir-matelas'],
+      ['/guides-pratiques/matelas-pliable-dreamstar', '/guides-pratiques/choisir-matelas'],
+      ['/guides-pratiques/booster-batterie-compresseur', '/tests-materiel'],
       [
         '/actualites/allos-route-du-lac-fermee-le-soir',
         '/guides-pratiques/est-ce-interdit-de-dormir-dans-sa-voiture',

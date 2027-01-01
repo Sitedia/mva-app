@@ -19,9 +19,6 @@ export function PageHead({ title, component = 'h1', children }: Properties) {
         sx={{
           width: '100%',
           fontStyle: 'italic',
-          fontSize: { xs: 34, sm: 46 },
-          lineHeight: 1.08,
-          letterSpacing: '-0.025em',
           textWrap: 'balance',
         }}
       >
@@ -34,8 +31,6 @@ export function PageHead({ title, component = 'h1', children }: Properties) {
           sx={{
             maxWidth: 540,
             color: 'text.secondary',
-            fontSize: { xs: 16, sm: 17 },
-            lineHeight: 1.6,
             textWrap: { sm: 'balance' },
             '& p': { m: 0 },
           }}

@@ -38,11 +38,12 @@ Permanent visual design reference for **Ma Voiture Aménagée**: a **warm, ultra
 
 ## 3. Typography & Rhythm
 
+- **Sizes** (`theme.tsx`, DEC-447): the sizes of before the redesign, which the author prefers: small and quiet. A component never sets its own size for a title or a paragraph.
 - **Headings (`Source Serif 4`, weight `400`, optical size `opsz`)**:
-  - `h1` (`PageHead`): centered italic, `34px` mobile / `46px` desktop, `line-height: 1.08`, `letter-spacing: -0.025em`, `text-wrap: balance`.
-  - `h2`: `25–32px`, `line-height: 1.18`, `letter-spacing: -0.025em`, `text-wrap: pretty`.
+  - `h1` (`PageHead`): centered italic, `36px`, `line-height: 1.05`, `text-wrap: balance`.
+  - `h2`: `27px`, `line-height: 1.2`, `letter-spacing: -0.025em`, `text-wrap: pretty`; `h3`: `20px`.
 - **Body & UI (`Instrument Sans`)**:
-  - Articles: `16.5px` mobile / `17px` desktop, `line-height: 1.75`, `660px` reading column, no bold in practical sheets (`DEC-268`).
+  - Text: `16px`, `line-height: 1.6` (`1.65` in an article), `660px` reading column, no bold in practical sheets (`DEC-268`).
 - **Structured Surfaces (site-wide)**:
   - Bordered white paper containers (`#ffffff`, `1px` `#e6e4de`): `18px` radius for lists (`SectionList`, `CardList`, `Folds`, `SafetySign`, inline and shop tiles), `16px` for bed layout cards (`DrawerCard`), `14px` for control panels (`TableOfContents`, `PlainAccordion`, `ChoiceList`, `SummaryBox`).
   - Mouse-only hover (`@media (hover: hover) and (pointer: fine)`): warm `#f1efe9` fill (no title underline on tiles) and subtle `scale(1.04)` thumbnail zoom.

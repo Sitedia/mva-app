@@ -101,20 +101,18 @@ describe('languageSitemap of a full language (DEC-303)', () => {
     ],
     roadtrips: [{ code: 'roadtrip-1-lourdes' }] as RoadtripItem[],
     photos: [photo('duster-neige'), photo('rechaud', { subject: 'Stove', article: 'rechaud' })],
-    showrooms: [{ code: 'amazon' }],
     // DEC-310: every page here exists in English, none yet in Spanish.
     translated: {
       en: {
         roadtrips: new Set(['roadtrip-1-lourdes']),
         photos: new Set(['duster-neige', 'rechaud']),
-        showrooms: new Set(['amazon']),
       },
-      es: { roadtrips: new Set(), photos: new Set(), showrooms: new Set() },
-      de: { roadtrips: new Set(), photos: new Set(), showrooms: new Set() },
-      it: { roadtrips: new Set(), photos: new Set(), showrooms: new Set() },
-      nl: { roadtrips: new Set(), photos: new Set(), showrooms: new Set() },
-      pl: { roadtrips: new Set(), photos: new Set(), showrooms: new Set() },
-      pt: { roadtrips: new Set(), photos: new Set(), showrooms: new Set() },
+      es: { roadtrips: new Set(), photos: new Set() },
+      de: { roadtrips: new Set(), photos: new Set() },
+      it: { roadtrips: new Set(), photos: new Set() },
+      nl: { roadtrips: new Set(), photos: new Set() },
+      pl: { roadtrips: new Set(), photos: new Set() },
+      pt: { roadtrips: new Set(), photos: new Set() },
     },
   };
   const xml = languageSitemap(SITE, 'en', translations, content);
@@ -135,7 +133,6 @@ describe('languageSitemap of a full language (DEC-303)', () => {
       '/en/photos/duster-neige',
       '/en/photos/rechaud',
       '/en/gear',
-      '/en/gear/amazon',
     ]) {
       expect(xml).toContain(`<loc>${SITE}${path}</loc>`);
     }

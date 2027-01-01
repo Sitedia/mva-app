@@ -9,19 +9,11 @@ import type {
   RoadtripItem,
   SelectionItem,
   SheetLesson,
-  ShowroomItem,
 } from '@mva/shared';
 import fallback from '../../../brand/fallback.webp';
 import { numberedTitle } from '@/articles/sheets';
 import { roadtripFactList } from '@/components/travels/roadtrip-facts';
-import {
-  articlePath,
-  documentPath,
-  imagePath,
-  photoPath,
-  roadtripPath,
-  showroomPath,
-} from '@/navigation/paths';
+import { articlePath, documentPath, imagePath, photoPath, roadtripPath } from '@/navigation/paths';
 import type { CardImage, CardItem } from './content-card';
 
 const FALLBACK_ALT = 'Ma Voiture Aménagée';
@@ -110,17 +102,6 @@ export function lessonCard(
       ? { src: photoPath(lesson.photo.path), alt: lesson.photo.alt, width: 1280, height: 720 }
       : photoImage(pagePhoto, lesson.name),
     description: lesson.description,
-  };
-}
-
-/** SHOW-05, DEC-242: a showroom of « Showrooms », on the page `/tests-materiel`. */
-export function showroomCard(showroom: ShowroomItem, language: ContentLanguage = 'fr'): CardItem {
-  return {
-    key: showroom.code,
-    href: showroomPath(showroom.code, language),
-    title: showroom.name,
-    image: articleImage(showroom),
-    description: showroom.description,
   };
 }
 

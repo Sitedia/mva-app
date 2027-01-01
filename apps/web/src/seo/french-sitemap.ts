@@ -1,6 +1,6 @@
 /**
  * The French sitemap, `/fr/sitemap.xml` (SEO-01, DEC-304): the home page, the list of the sheets, every category, the
- * pages of the sections, the showrooms, the road trips with their photos (GAL-03), the base documentaire with its pages
+ * pages of the sections, the gear, the road trips with their photos (GAL-03), the base documentaire with its pages
  * and its indexable documents (DOC-13), and every guide (the guides of the kits included, DEC-213) with the date of its
  * last change and its images: its header and its photos (PHOTO-05). DEC-242: the site publishes guides only; the
  * product sheets the backend may still hold are left out. TRANS-10, DEC-299: the home
@@ -10,7 +10,6 @@
  */
 import { listAllArticles } from '@/backend/articles';
 import { listDocumentDates } from '@/backend/documents';
-import { listProductPages, listShowrooms } from '@/backend/showrooms';
 import { readAllTranslatedPages } from '@/backend/translated-pages';
 import { listTranslations } from '@/backend/translations';
 import { listPhotos, listRoadtrips } from '@/backend/travels';
@@ -18,7 +17,7 @@ import { PATHS, articlePath, stagePath } from '@/navigation/paths';
 import { AUTHOR_PAGES } from '@/languages/language-paths';
 import { homePaths, sheetPaths, stagePaths, staticPaths } from './alternates';
 import { documentPages } from './document-sitemap';
-import { gearPages, vehiclesPage } from './gear-sitemap';
+import { gearPage, vehiclesPage } from './gear-sitemap';
 import { articleImages } from './sitemap-images';
 import { latestDate, type SitemapPage } from './sitemap-page';
 import { travelPages } from './travel-sitemap';
@@ -27,17 +26,14 @@ import { travelPages } from './travel-sitemap';
 const STATIC_SECTIONS = ['chat', 'layoutCheck', ...AUTHOR_PAGES, 'privacy'] as const;
 
 export async function frenchSitemapPages(siteUrl: string): Promise<SitemapPage[]> {
-  const [all, photos, roadtrips, showrooms, products, documents, translations, translated] =
-    await Promise.all([
-      listAllArticles(),
-      listPhotos(true),
-      listRoadtrips(),
-      listShowrooms(),
-      listProductPages(),
-      listDocumentDates(),
-      listTranslations(),
-      readAllTranslatedPages(),
-    ]);
+  const [all, photos, roadtrips, documents, translations, translated] = await Promise.all([
+    listAllArticles(),
+    listPhotos(true),
+    listRoadtrips(),
+    listDocumentDates(),
+    listTranslations(),
+    readAllTranslatedPages(),
+  ]);
   const items = all.filter(item => item.type === 'guide');
   const pillars = items.filter(item => item.contentType !== 'vehicle');
   const vehicles = items.filter(item => item.contentType === 'vehicle');
@@ -59,13 +55,7 @@ export async function frenchSitemapPages(siteUrl: string): Promise<SitemapPage[]
       ...(sheetsDate && { lastModified: sheetsDate }),
     },
     vehiclesPage('fr', latestDate(vehicles)),
-    // SHOW-10: the showrooms of « Showrooms »; SHOW-12: the pages of the tests of their products.
-    ...gearPages(
-      showrooms,
-      'fr',
-      translated,
-      products.map(page => ({ code: page.product.code, showroom: page.showroom.code })),
-    ),
+    gearPage('fr'),
     { path: PATHS.legal },
     ...STATIC_SECTIONS.map(page => ({ path: PATHS[page], paths: staticPaths(page) })),
     ...[...stages].map(code => {

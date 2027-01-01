@@ -1,7 +1,7 @@
 /**
  * TRANS-10, DEC-299: the sitemap of a language, `/<language>/sitemap.xml`: its home page, its static pages, and
  * its stages (DEC-326), and its translated sheets, each with its `hreflang` links to its equivalents. DEC-303: in a language where the whole site is
- * translated, also its vehicles, its base de connaissances, its road trips and its photos, its showrooms, and the images
+ * translated, also its vehicles, its base de connaissances, its road trips and its photos, its gear, and the images
  * of its sheets, its road trips and its photos, as the French sitemap has them. DEC-304: the French sitemap,
  * `/fr/sitemap.xml`, is written the same way, and `/sitemap.xml` is the index of the eight.
  */
@@ -21,7 +21,7 @@ import { homePathOf } from '@/languages/languages';
 import { stagePath } from '@/navigation/paths';
 import { homePaths, hreflangsOf, sheetPaths, stagePaths, staticPaths } from './alternates';
 import { documentPages } from './document-sitemap';
-import { gearPages, type ProductSitemapItem, vehiclesPage } from './gear-sitemap';
+import { gearPage, vehiclesPage } from './gear-sitemap';
 import { latestDate, type SitemapPage } from './sitemap-page';
 import { articleImages } from './sitemap-images';
 import { travelPages } from './travel-sitemap';
@@ -33,9 +33,6 @@ export type LanguageContent = {
   roadtrips: RoadtripItem[];
   /** The photos, those not to reproduce included: they have their page. */
   photos: ListPhotosAnswer['items'];
-  showrooms: { code: string }[];
-  /** SHOW-12: the pages of the tests of the products of the showrooms; none when unknown. */
-  products?: ProductSitemapItem[];
   /** DEC-310: the pages of each full language, for the `hreflang` links. */
   translated?: TranslatedPagesByLanguage;
 };
@@ -119,7 +116,7 @@ function contentPages(
     vehiclesPage(language, latestDate(vehicles)),
     ...documentPages(content.documents, language),
     ...travelPages(siteUrl, content.roadtrips, content.photos, language, content.translated),
-    ...gearPages(content.showrooms, language, content.translated, content.products),
+    gearPage(language),
   ];
 }
 

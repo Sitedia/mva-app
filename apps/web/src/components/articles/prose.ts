@@ -47,12 +47,7 @@ export const panelSx = {
 } as const;
 
 /** The short answer of a page, in this box: the goal of a lesson (DEC-338), the summary of a sheet (PAGE-13). */
-export const shortAnswerSx = {
-  ...panelSx,
-  m: 0,
-  fontSize: { xs: 16, sm: 16.5 },
-  lineHeight: 1.7,
-} as const;
+export const shortAnswerSx = { ...panelSx, m: 0, fontSize: 16, lineHeight: 1.65 } as const;
 
 /** PAGE-07: the same box in the color of an error: what the photo of the page shows, and nobody should copy. */
 export const cautionSx = {
@@ -66,18 +61,13 @@ export const cautionSx = {
   '& strong': { fontWeight: 600 },
 } as const;
 
-/** The text of an article: 17 px on desktop, and its blocks further apart; DEC-268: without bold. */
+/** The text of an article: 16 px, and its blocks further apart; DEC-268: without bold. */
 export const articleSx = {
   ...proseSx,
   gap: 3,
-  fontSize: { xs: 16.5, sm: 17 },
-  lineHeight: 1.75,
-  '& h2': {
-    typography: 'h2',
-    fontSize: { xs: 25, sm: 29 },
-    textWrap: 'pretty',
-    mt: 1.5,
-  },
+  fontSize: 16,
+  lineHeight: 1.65,
+  '& h2': { typography: 'h2', textWrap: 'pretty', mt: 1.5 },
   '& strong, & b': { fontWeight: 'inherit' },
   '& aside': {
     ...panelSx,

@@ -83,11 +83,6 @@ export function documentsPagePath(
   return page <= 1 ? list : `${list}/page/${page}`;
 }
 
-/** SHOW-08: a showroom of « Showrooms »; the site has no product sheet any more (DEC-242). */
-export function showroomPath(code: string, language: ContentLanguage = 'fr'): string {
-  return `${sectionPath(language, 'gear')}/${code}`;
-}
-
 export function roadtripPath(code: string, language: ContentLanguage = 'fr'): string {
   return `${sectionPath(language, 'roadtrips')}/${code}`;
 }

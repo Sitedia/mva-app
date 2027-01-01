@@ -100,7 +100,7 @@ export function Panorama({ name, title }: { name: string; title: string }) {
         source={source}
         title={title}
         look={look}
-        sizes="(min-width: 660px) 620px, 100vw"
+        sizes="(min-width: 700px) 660px, 100vw"
         hint
         onState={setState}
         isPaused={isOpen}

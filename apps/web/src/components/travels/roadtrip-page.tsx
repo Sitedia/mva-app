@@ -23,13 +23,13 @@ import {
 } from '@mva/shared';
 import { listAllArticles } from '@/backend/articles';
 import { listTranslations } from '@/backend/translations';
-import { getRoadtrip } from '@/backend/travels';
+import { getRoadtrip, listPhotos } from '@/backend/travels';
 import { AuthorLine } from '@/components/articles/author-line';
 import { HeaderImage } from '@/components/articles/header-image';
 import { MarkdownContent } from '@/components/articles/markdown-content';
 import { PageActions } from '@/components/articles/page-actions';
 import { ArticleTile } from '@/components/articles/text-tile';
-import { photoImage } from '@/components/cards/card-items';
+import { photoImage, photoOf } from '@/components/cards/card-items';
 import { DetailPage } from '@/components/layout/detail-page';
 import { Section } from '@/components/layout/section';
 import { SelectionRow } from '@/components/selections/selection-row';
@@ -105,7 +105,7 @@ export async function RoadtripRoutePage({
   const roadtrip = await readRoadtrip(code, language);
   if (!roadtrip) notFound();
   const texts = travelMessagesOf(language).roadtrip;
-  const gear = await gearSheetOf(language);
+  const [gear, photos] = await Promise.all([gearSheetOf(language), listPhotos(true, language)]);
   const { siteUrl } = readSettings();
   return (
     <DetailPage
@@ -145,7 +145,14 @@ export async function RoadtripRoutePage({
         />
       </PhotoSlideshow>
       {/* DEC-278: the tile of the sheet 36 ends the album, once the reader has seen the photos. */}
-      {gear && <ArticleTile article={gear.article} {...(gear.href && { href: gear.href })} />}
+      {gear && (
+        <ArticleTile
+          article={gear.article}
+          // DEC-245: the photo of the author that opens the sheet, not its illustration.
+          photo={photoOf(gear.article, new Map(photos.items.map(item => [item.name, item])))}
+          {...(gear.href && { href: gear.href })}
+        />
+      )}
       <SelectionRow selections={roadtrip.selections} />
     </DetailPage>
   );
