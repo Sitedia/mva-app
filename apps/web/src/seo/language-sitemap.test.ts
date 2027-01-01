@@ -101,6 +101,7 @@ describe('languageSitemap of a full language (DEC-303)', () => {
     ],
     roadtrips: [{ code: 'roadtrip-1-lourdes' }] as RoadtripItem[],
     photos: [photo('duster-neige'), photo('rechaud', { subject: 'Stove', article: 'rechaud' })],
+    products: [],
     // DEC-310: every page here exists in English, none yet in Spanish.
     translated: {
       en: {

@@ -1,5 +1,5 @@
 /**
- * `/tests-materiel`: « Mon matériel » (SECT-02, DEC-448); see `gear-page.tsx`.
+ * `/tests-materiel`: « Mes tests matériel » (SECT-02, DEC-448); see `gear-page.tsx`.
  */
 import { GearPage, gearMetadata } from '@/components/showrooms/gear-page';
 

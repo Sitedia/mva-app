@@ -83,8 +83,7 @@ export const messages: Messages = {
     travels: 'Foto dei viaggi',
     chat: 'Crea la mia camperizzazione',
     roadtrips: 'Road trip',
-    gear: 'La mia attrezzatura',
-    showrooms: 'La mia attrezzatura',
+    gear: 'I miei test di attrezzatura',
     about: 'Chi sono?',
     documents: 'Base di conoscenze',
     account: 'Area utente',
@@ -153,7 +152,7 @@ export const messages: Messages = {
     sections: {
       title: "Inizia l'avventura!",
       sheetsTitle: (count: number) => `${count} schede pratiche, senza kit`,
-      gearTitle: 'La mia attrezzatura',
+      gearTitle: 'I miei test di attrezzatura',
       documentsTitle: 'La mia base di conoscenze',
       vehiclesTitle: (count: number) => `${count} auto da allestire`,
       roadtripsTitle: (count: number) => `${count} album di foto dei viaggi`,
@@ -629,10 +628,17 @@ export const messages: Messages = {
     partner: 'Link di affiliazione, può generare una commissione',
   },
   gear: {
-    title: 'La mia attrezzatura da road trip',
+    title: 'I miei test di attrezzatura per partire in road trip',
     metaTitle: 'Attrezzatura per auto camperizzata',
     metaDescription:
       "L'attrezzatura che porto per dormire e viaggiare in auto, divisa per esigenza: letto, tende, ordine, elettricità, acqua calda, igiene e luce.",
+    // SHOW-12, DEC-339: the page of the test of a product.
+    testTitle: 'Il test',
+    testInProgress: 'Il test di questo prodotto è in fase di stesura.',
+    back: 'Torna ai miei test',
+    productTitle: (name: string) => `${name}, il test`,
+    productDescription: (name: string) =>
+      `Il test di ${name}, attrezzatura portata in road trip dall'autore del sito.`,
   },
   account: {
     answersTitle: 'Le mie domande',

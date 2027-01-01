@@ -14,8 +14,7 @@ import { ListPagination } from '@/components/cards/list-pagination';
 import { JsonLd } from '@/seo/json-ld';
 import { PageHead } from './page-head';
 
-/** `intro`: DEC-448, the words of a section, over its items. */
-export type ListSection = { id: string; title: string; intro?: ReactNode; items: CardItem[] };
+export type ListSection = { id: string; title: string; items: CardItem[] };
 
 type Properties = {
   title: string;
@@ -76,7 +75,6 @@ export function ListPage({
             spacing={3}
           >
             <Typography variant="h2">{section.title}</Typography>
-            {section.intro}
             <CardList items={section.items} heading="h3" />
           </Stack>
         ))}

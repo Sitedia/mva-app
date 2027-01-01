@@ -10,7 +10,7 @@ import { sectionPath } from './paths';
 export type NavigationLink = { label: string; path: string };
 
 /**
- * DEC-448: « Mon matériel » is one page, so one link. DEC-299: the labels in the language of the
+ * DEC-448: « Mes tests matériel » is one page, so one link. DEC-299: the labels in the language of the
  * page; the sheets, Léo and « Qui suis-je ? » in that language, the rest in French, except in a language where the whole
  * site is translated (DEC-303). The checklist has its button in the bar (GLIST-09).
  */
@@ -23,7 +23,7 @@ export function navigationEntries(language: Language = 'fr'): NavigationLink[] {
     { label: text.layoutCheck, path: staticPathOf(language, 'layoutCheck') },
     { label: text.vehicles, path: sectionPath(content, 'vehicles') },
     { label: text.travels, path: sectionPath(content, 'roadtrips') },
-    { label: text.showrooms, path: sectionPath(content, 'gear') },
+    { label: text.gear, path: sectionPath(content, 'gear') },
     { label: text.about, path: staticPathOf(language, 'about') },
     { label: text.documents, path: sectionPath(content, 'knowledge') },
   ];

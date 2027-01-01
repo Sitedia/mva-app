@@ -78,7 +78,7 @@ export const messages = {
   navigation: {
     label: 'Navigation principale',
     // NAV-05: the entries of the navigation, the same on a computer, on a phone, and in the side bar. DEC-262:
-    // « Fiches pratiques » (DEC-285) is the list of the sheets, « Photos des sorties » the road trips, « Mon matériel » the showrooms.
+    // « Fiches pratiques » (DEC-285) is the list of the sheets, « Photos des sorties » the road trips, « Mes tests matériel » the gear (DEC-449).
     home: 'Fiches pratiques',
     // DEC-242: « Guides pratiques » names the list of the sheets in the page 404 and the manifest.
     guides: 'Guides pratiques',
@@ -90,9 +90,7 @@ export const messages = {
     chat: 'Créer mon aménagement',
     roadtrips: 'Road trips',
     // DEC-216: the shortcut of the manifest that leads to the showrooms.
-    gear: 'Mon matériel',
-    // DEC-262: the group of the showrooms.
-    showrooms: 'Mon matériel',
+    gear: 'Mes tests matériel',
     about: 'Qui suis-je ?',
     // DEC-269: the base de connaissances, in the side bar only (named « Base documentaire » until DEC-271).
     documents: 'Base de connaissances',
@@ -171,7 +169,7 @@ export const messages = {
       title: "Commencez l'aventure\u{A0}!",
       // The names of the sections with their size, always counted (HOME-03).
       sheetsTitle: (count: number) => `${count} fiches pratiques, sans kit`,
-      gearTitle: 'Mon matériel',
+      gearTitle: 'Mes tests matériel',
       documentsTitle: 'Ma base de connaissances',
       vehiclesTitle: (count: number) => `${count} voitures aménageables`,
       roadtripsTitle: (count: number) => `${count} albums photos de sorties`,
@@ -695,11 +693,18 @@ export const messages = {
     partner: 'Lien partenaire, peut générer une commission',
   },
   gear: {
-    // DEC-448: the one page of the gear; DEC-282: its search-oriented <title>.
-    title: 'Mon matériel de road trip',
+    // DEC-448, DEC-449: the list of the gear; DEC-282: its search-oriented <title>.
+    title: 'Mes tests matériel pour partir en road trip',
     metaTitle: 'Matériel pour voiture aménagée',
     metaDescription:
       "Le matériel que j'emporte pour dormir et voyager en voiture, rangé par besoin : couchage, rideaux, rangement, électricité, eau chaude, hygiène et éclairage.",
+    // SHOW-12, DEC-339: the page of the test of a product.
+    testTitle: 'Le test',
+    testInProgress: 'Le test de ce produit est en cours de rédaction.',
+    back: 'Revenir à mes tests',
+    productTitle: (name: string) => `${name}, le test`,
+    productDescription: (name: string) =>
+      `Le test de ${name}, matériel emporté en road trip par l'auteur du site.`,
   },
   account: {
     answersTitle: 'Mes questions',

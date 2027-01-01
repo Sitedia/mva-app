@@ -1,5 +1,4 @@
-/** DEC-448: the needs of « Mon matériel », and its former addresses. */
-import type { GetShowroomAnswer } from '@mva/shared';
+/** SECT-02: the cards of « Mes tests matériel », and its former addresses (DEC-448). */
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
@@ -15,27 +14,15 @@ vi.mock('@/backend/translations', () => ({
   readSheetSlugs: () => Promise.resolve(new Map([['choisir-matelas', 'choosing-a-mattress']])),
 }));
 
-import { needsOf, redirectFormerGear } from './gear-page';
+import { redirectFormerGear, testCard } from './gear-page';
 
-const section = (category: string, intro: string | null) => ({
-  category,
-  categoryName: category,
-  intro,
-  products: [],
-});
-const gearOf = (...sections: ReturnType<typeof section>[]) =>
-  ({ sections }) as unknown as GetShowroomAnswer;
-
-describe('needsOf (DEC-448)', () => {
-  it('leaves out the gear sent for Léo alone', () => {
-    const gear = gearOf(section('dormir', 'Un matelas.'), section('autres', null));
-    expect(needsOf(gear).map(need => need.category)).toEqual(['dormir']);
-  });
-
-  it('shows every section of an older corpus, and none without a backend', () => {
-    const older = gearOf(section('couchage', null));
-    expect(needsOf(older)).toHaveLength(1);
-    expect(needsOf(null)).toEqual([]);
+describe('testCard (SHOW-12)', () => {
+  it('leads to the page of the test, without the shop', () => {
+    const card = testCard(
+      { key: 'matelas', href: 'https://link.amazon/x', title: 'Matelas', link: {}, note: 'Lien' },
+      'en',
+    );
+    expect(card).toEqual({ key: 'matelas', href: '/en/gear/matelas', title: 'Matelas' });
   });
 });
 

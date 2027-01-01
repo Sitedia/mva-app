@@ -12,7 +12,7 @@ describe('navigationEntries (NAV-05, DEC-334)', () => {
       ['Vérifier mon aménagement', '/verifier-mon-amenagement'],
       ['Voitures aménageables', '/vehicules'],
       ['Photos des sorties', '/road-trips'],
-      ['Mon matériel', '/tests-materiel'],
+      ['Mes tests matériel', '/tests-materiel'],
       ['Qui suis-je ?', '/qui-suis-je'],
       ['Base de connaissances', '/savoir'],
     ]);

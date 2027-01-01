@@ -83,6 +83,11 @@ export function documentsPagePath(
   return page <= 1 ? list : `${list}/page/${page}`;
 }
 
+/** SHOW-12: the page of the test of a product. */
+export function productPath(code: string, language: ContentLanguage = 'fr'): string {
+  return `${sectionPath(language, 'gear')}/${code}`;
+}
+
 export function roadtripPath(code: string, language: ContentLanguage = 'fr'): string {
   return `${sectionPath(language, 'roadtrips')}/${code}`;
 }

@@ -83,8 +83,7 @@ export const messages: Messages = {
     travels: 'Fotos der Touren',
     chat: 'Meinen Ausbau planen',
     roadtrips: 'Roadtrips',
-    gear: 'Meine Ausrüstung',
-    showrooms: 'Meine Ausrüstung',
+    gear: 'Meine Ausrüstungstests',
     about: 'Über mich',
     documents: 'Wissensdatenbank',
     account: 'Benutzerbereich',
@@ -154,7 +153,7 @@ export const messages: Messages = {
     sections: {
       title: 'Beginne das Abenteuer!',
       sheetsTitle: (count: number) => `${count} praktische Ratgeber, ohne Ausbauset`,
-      gearTitle: 'Meine Ausrüstung',
+      gearTitle: 'Meine Ausrüstungstests',
       documentsTitle: 'Meine Wissensdatenbank',
       vehiclesTitle: (count: number) => `${count} ausbaufähige Autos`,
       roadtripsTitle: (count: number) => `${count} Fotoalben der Touren`,
@@ -626,10 +625,17 @@ export const messages: Messages = {
     partner: 'Partnerlink, kann eine Provision einbringen',
   },
   gear: {
-    title: 'Meine Roadtrip-Ausrüstung',
+    title: 'Meine Ausrüstungstests für den Roadtrip',
     metaTitle: 'Ausrüstung für das ausgebaute Auto',
     metaDescription:
       'Die Ausrüstung, mit der ich im Auto schlafe und reise, nach Bedarf sortiert: Schlafen, Vorhänge, Stauraum, Strom, heißes Wasser, Hygiene und Licht.',
+    // SHOW-12, DEC-339: the page of the test of a product.
+    testTitle: 'Der Test',
+    testInProgress: 'Der Test dieses Produkts wird gerade geschrieben.',
+    back: 'Zurück zu meinen Tests',
+    productTitle: (name: string) => `${name}, der Test`,
+    productDescription: (name: string) =>
+      `Der Test von ${name}, Ausrüstung, die der Autor der Website auf Roadtrips mitnimmt.`,
   },
   account: {
     answersTitle: 'Meine Fragen',
