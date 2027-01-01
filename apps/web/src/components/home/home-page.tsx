@@ -70,18 +70,25 @@ export async function HomePage({ language }: { language: Language }) {
   ]);
   return (
     <Container component="main">
-      <Stack spacing={8} sx={{ width: '100%', maxWidth: 676, mx: 'auto', pt: 5 }}>
+      <Stack
+        spacing={{ xs: 8, sm: 11 }}
+        sx={{ width: '100%', maxWidth: 720, mx: 'auto', pt: { xs: 5, sm: 8 } }}
+      >
         <Block name="definition">
-          <Box sx={{ pb: 2 }}>
+          <Box sx={{ pb: 1.5 }}>
             <PageHead title={home.heading}>{site.byline && <p>{site.byline}</p>}</PageHead>
           </Box>
           <Stack spacing={2} sx={panelSx}>
-            <Typography>
+            <Typography sx={{ fontSize: { xs: 16, sm: 16.5 }, lineHeight: 1.7 }}>
               {home.definition.start}
               <strong>{home.definition.term}</strong>
               {home.definition.end}
             </Typography>
-            <Typography>{home.definition.more}</Typography>
+            <Typography
+              sx={{ fontSize: { xs: 16, sm: 16.5 }, lineHeight: 1.7, color: 'text.secondary' }}
+            >
+              {home.definition.more}
+            </Typography>
           </Stack>
           <SheetButton
             sheets={sheets}
@@ -89,43 +96,50 @@ export async function HomePage({ language }: { language: Language }) {
             label={home.definitionLink}
             outlined
           />
-          <Image
-            src={share}
-            alt={site.shareImageAlt}
-            sizes="(min-width: 760px) 676px, 100vw"
-            priority
-            style={{ width: '100%', height: 'auto', borderRadius: 16 }}
-          />
+          <Box sx={heroFrameSx}>
+            <Image
+              src={share}
+              alt={site.shareImageAlt}
+              sizes="(min-width: 760px) 720px, 100vw"
+              priority
+              style={{ width: '100%', height: 'auto', display: 'block' }}
+            />
+          </Box>
         </Block>
-        <Block name="auteur">
-          <Image
-            src={author}
-            alt={about.photoAlt}
-            width={160}
-            height={160}
-            style={{ objectFit: 'cover', borderRadius: '50%', alignSelf: 'center' }}
-          />
+        <Block name="auteur" divided>
+          <Box sx={portraitFrameSx}>
+            <Image
+              src={author}
+              alt={about.photoAlt}
+              width={136}
+              height={136}
+              style={{ objectFit: 'cover', borderRadius: '50%', display: 'block' }}
+            />
+          </Box>
           <Heading>{about.title}</Heading>
-          <Typography>{about.intro}</Typography>
-          <Typography>{home.author}</Typography>
+          <Typography sx={editorialCopySx}>{about.intro}</Typography>
+          <Typography sx={editorialCopySx}>{home.author}</Typography>
           <LinkButton href={staticPathOf(language, 'about')} label={home.authorLink} />
         </Block>
-        <Block name="kits">
+        <Block name="kits" divided>
           <Heading>{home.kits.title}</Heading>
-          <Typography>{home.kits.intro}</Typography>
-          <Typography component="ul" sx={{ m: 0, pl: 3 }}>
+          <Typography sx={editorialCopySx}>{home.kits.intro}</Typography>
+          <Box component="ul" sx={drawbackListSx}>
             {home.kits.drawbacks.map(({ name, text }) => (
-              <li key={name}>
-                <strong>{name}</strong>
-                {language === 'fr' ? '\u{A0}: ' : ': '}
-                {text}
-              </li>
+              <Box component="li" key={name} sx={drawbackItemSx}>
+                <Typography component="strong" sx={{ fontWeight: 600, color: 'text.primary' }}>
+                  {name}
+                </Typography>
+                <Typography sx={{ color: 'text.secondary', fontSize: 15.5, lineHeight: 1.6 }}>
+                  {text}
+                </Typography>
+              </Box>
             ))}
-          </Typography>
-          <Typography>{home.kits.choice}</Typography>
+          </Box>
+          <Typography sx={editorialCopySx}>{home.kits.choice}</Typography>
           <SheetButton sheets={sheets} code={KITS_SHEET} label={home.kits.link} />
         </Block>
-        <Block name="sections">
+        <Block name="sections" divided>
           <Heading>{home.sections.title}</Heading>
           <SectionList
             items={sectionCards(
@@ -143,9 +157,22 @@ export async function HomePage({ language }: { language: Language }) {
 }
 
 /** HOME-04: a block of the page, named for the measure of what is read and of the links followed. */
-function Block({ name, children }: { name: string; children: ReactNode }) {
+function Block({
+  name,
+  divided = false,
+  children,
+}: {
+  name: string;
+  divided?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <Stack component="section" data-mva-section={`accueil-${name}`} spacing={3}>
+    <Stack
+      component="section"
+      data-mva-section={`accueil-${name}`}
+      spacing={3}
+      sx={divided ? { pt: { xs: 6, sm: 8 }, borderTop: 1, borderColor: 'divider' } : undefined}
+    >
       {children}
     </Stack>
   );
@@ -153,11 +180,65 @@ function Block({ name, children }: { name: string; children: ReactNode }) {
 
 function Heading({ children }: { children: string }) {
   return (
-    <Typography variant="h2" sx={{ textAlign: 'center' }}>
+    <Typography
+      variant="h2"
+      sx={{
+        textAlign: 'center',
+        fontSize: { xs: 26, sm: 32 },
+        fontStyle: 'italic',
+        textWrap: 'balance',
+      }}
+    >
       {children}
     </Typography>
   );
 }
+
+const heroFrameSx = {
+  borderRadius: '20px',
+  overflow: 'hidden',
+  outline: '1px solid color-mix(in srgb, var(--mui-palette-primary-main) 8%, transparent)',
+  outlineOffset: '-1px',
+  boxShadow:
+    '0 16px 40px -20px color-mix(in srgb, var(--mui-palette-primary-main) 18%, transparent)',
+} as const;
+
+const portraitFrameSx = {
+  alignSelf: 'center',
+  p: '4px',
+  borderRadius: '50%',
+  bgcolor: 'background.paper',
+  border: 1,
+  borderColor: 'divider',
+  boxShadow:
+    '0 10px 26px -14px color-mix(in srgb, var(--mui-palette-primary-main) 22%, transparent)',
+} as const;
+
+const editorialCopySx = {
+  fontSize: { xs: 16, sm: 17 },
+  lineHeight: 1.72,
+  color: 'text.primary',
+} as const;
+
+const drawbackListSx = {
+  m: 0,
+  p: 0,
+  listStyle: 'none',
+  bgcolor: 'background.paper',
+  border: 1,
+  borderColor: 'divider',
+  borderRadius: '16px',
+  overflow: 'hidden',
+} as const;
+
+const drawbackItemSx = {
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 0.5,
+  px: { xs: 2.25, sm: 3 },
+  py: 2,
+  '& + &': { borderTop: 1, borderColor: 'divider' },
+} as const;
 
 /** The link to a numbered sheet; none while the language doesn't have it. */
 function SheetButton({

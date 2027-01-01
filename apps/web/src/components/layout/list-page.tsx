@@ -53,7 +53,10 @@ export function ListPage({
       component="main"
       {...(measure && { 'data-mva-page': measure.page, 'data-mva-slug': measure.slug })}
     >
-      <Stack spacing={6} sx={{ width: '100%', maxWidth: hasPhotos ? 676 : 820, mx: 'auto', pt: 5 }}>
+      <Stack
+        spacing={{ xs: 5, sm: 6 }}
+        sx={{ width: '100%', maxWidth: hasPhotos ? 720 : 820, mx: 'auto', pt: { xs: 5, sm: 8 } }}
+      >
         <PageHead title={title}>{intro}</PageHead>
         {before}
         {filters && filters.tabs.length > 1 && <FilterTabs {...filters} />}

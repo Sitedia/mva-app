@@ -12,15 +12,33 @@ type Properties = {
 
 export function PageHead({ title, component = 'h1', children }: Properties) {
   return (
-    <Stack spacing={3} sx={{ alignItems: 'center', textAlign: 'center' }}>
-      <Typography variant="h1" component={component} sx={{ width: '100%', fontStyle: 'italic' }}>
+    <Stack spacing={2.5} sx={{ alignItems: 'center', textAlign: 'center' }}>
+      <Typography
+        variant="h1"
+        component={component}
+        sx={{
+          width: '100%',
+          fontStyle: 'italic',
+          fontSize: { xs: 34, sm: 46 },
+          lineHeight: 1.08,
+          letterSpacing: '-0.025em',
+          textWrap: 'balance',
+        }}
+      >
         {/* The space before a high mark of French never ends a line. */}
         {title.replaceAll(/ (?=[:?!;])/g, '\u{A0}')}
       </Typography>
       {children && (
         <Stack
-          spacing={3}
-          sx={{ color: 'text.secondary', textWrap: { sm: 'balance' }, '& p': { m: 0 } }}
+          spacing={2}
+          sx={{
+            maxWidth: 540,
+            color: 'text.secondary',
+            fontSize: { xs: 16, sm: 17 },
+            lineHeight: 1.6,
+            textWrap: { sm: 'balance' },
+            '& p': { m: 0 },
+          }}
         >
           {children}
         </Stack>

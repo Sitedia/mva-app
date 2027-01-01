@@ -59,15 +59,23 @@ export function ChoiceList({ labelledBy, choices, chosen, isSingle = false, onTo
   );
 }
 
-const listSx = { display: 'flex', flexDirection: 'column', flexWrap: 'nowrap', gap: 1 } as const;
+const listSx = { display: 'flex', flexDirection: 'column', flexWrap: 'nowrap', gap: 1.25 } as const;
 
 const lineSx = {
   m: 0,
-  px: 1,
-  py: 0.5,
-  minHeight: 48,
+  px: 1.5,
+  py: 0.75,
+  minHeight: 50,
+  bgcolor: 'background.paper',
   border: 1,
   borderColor: 'divider',
-  borderRadius: 2,
-  '&:has(input:checked)': { borderColor: 'text.primary' },
+  borderRadius: '14px',
+  transition: 'background-color 160ms ease, border-color 160ms ease',
+  '@media (hover: hover) and (pointer: fine)': {
+    '&:hover': { bgcolor: 'background.fill' },
+  },
+  '&:has(input:checked)': {
+    bgcolor: 'secondary.light',
+    borderColor: 'secondary.main',
+  },
 } as const;

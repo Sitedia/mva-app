@@ -22,7 +22,14 @@ export async function SiteBar({ signedIn }: { signedIn: boolean }) {
     <Box
       component="header"
       className="site-bar"
-      sx={{ position: 'sticky', top: 0, zIndex: 'appBar', bgcolor: 'background.default' }}
+      sx={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 'appBar',
+        bgcolor: 'background.default',
+        borderBottom: '1px solid',
+        borderColor: 'divider',
+      }}
     >
       <BarLine name={messages.site.name} home={homePathOf(language)}>
         <IconButton

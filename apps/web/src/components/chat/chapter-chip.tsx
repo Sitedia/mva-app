@@ -30,7 +30,15 @@ export function ChapterChip({ question, chapter }: { question: string; chapter: 
 
 const chipSx = {
   alignSelf: 'flex-end',
+  border: '1px solid color-mix(in srgb, var(--mui-palette-secondary-main) 20%, transparent)',
+  transition: 'transform 160ms ease, border-color 160ms ease',
   '&:active': { boxShadow: 'none' },
+  '@media (hover: hover) and (pointer: fine)': {
+    '&:hover': {
+      transform: 'translateY(-1px)',
+      borderColor: 'color-mix(in srgb, var(--mui-palette-secondary-main) 38%, transparent)',
+    },
+  },
   // The icon after the question.
   flexDirection: 'row-reverse',
   '& .MuiChip-icon': { ml: -0.75, mr: 1.25 },

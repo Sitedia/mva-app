@@ -96,25 +96,41 @@ export function FoldLine({ isHidden, children }: { isHidden?: boolean; children:
   );
 }
 
-/** The panels of a page, one under the other between two lines. */
+/** The panels of a page, one under the other inside a bordered paper card. */
 export function Folds({ children }: { children: ReactNode }) {
   return (
-    <Box sx={{ borderTop: 1, borderColor: 'divider', '&:empty': { display: 'none' } }}>
+    <Box
+      sx={{
+        bgcolor: 'background.paper',
+        border: 1,
+        borderColor: 'divider',
+        borderRadius: '18px',
+        overflow: 'hidden',
+        '&:empty': { display: 'none' },
+      }}
+    >
       {children}
     </Box>
   );
 }
 
+const HOVER = '@media (hover: hover) and (pointer: fine)';
+
 const accordionSx = {
   bgcolor: 'transparent',
   borderBottom: 1,
   borderColor: 'divider',
+  '&:last-of-type': { borderBottom: 0 },
   '&::before': { display: 'none' },
 } as const;
 
 const summarySx = {
   minHeight: 56,
-  px: 0,
+  px: { xs: 2.25, sm: 2.75 },
+  transition: 'background-color 180ms ease',
+  [HOVER]: {
+    '&:hover': { bgcolor: 'background.fill' },
+  },
   '& .MuiAccordionSummary-content': { my: 0 },
   '& .MuiAccordionSummary-expandIconWrapper': {
     color: 'text.primary',
@@ -144,8 +160,12 @@ const linesSx = {
   display: 'flex',
   flexDirection: 'column',
   gap: 1.5,
+  px: { xs: 2.25, sm: 2.75 },
+  pt: 1.75,
   pb: 2.5,
+  borderTop: 1,
+  borderColor: 'divider',
   fontSize: 15,
-  lineHeight: 1.5,
+  lineHeight: 1.55,
   overflowWrap: 'anywhere',
 } as const;
