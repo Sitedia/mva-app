@@ -85,6 +85,7 @@ export const messages: Messages = {
     label: 'Główna nawigacja',
     home: 'Praktyczne poradniki',
     guides: 'Praktyczne przewodniki',
+    layoutCheck: 'Sprawdź moją zabudowę',
     vehicles: 'Samochody do zabudowy',
     travels: 'Zdjęcia z wypraw',
     chat: 'Zaprojektuj moje wyposażenie',
@@ -167,6 +168,7 @@ export const messages: Messages = {
         `${count} ${plural(count, 'album', 'albumy', 'albumów')} ze zdjęciami z wypraw`,
       sheets: 'Spanie, gotowanie, światło, wyjazd, w kolejności ścieżki.',
       vehicles: 'Długość łóżka i wymiary, model po modelu.',
+      layoutCheck: 'Kilka pytań i lista rzeczy do poprawy.',
       roadtrips: 'Moje road tripy w obrazach.',
       gear: 'To, co naprawdę zabieram.',
       documents: 'Lekcje i relacje podróżników.',
@@ -298,6 +300,11 @@ export const messages: Messages = {
           why: (size: string, least: string) =>
             `Żeby się położyć, nawet z podkurczonymi nogami, potrzeba co najmniej ${least}. Tutaj łóżko ma ${size}.`,
         },
+        /** DEC-445: a mattress for one on a bench that only folds whole. */
+        bench: {
+          short: 'Kanapa jednoczęściowa',
+          why: 'Kanapa składa się tylko w całości. Materac dla jednej osoby przykrywa tylko jej część: reszta, bez ochrony, może się zniszczyć pod ciężarem twoich rzeczy.',
+        },
         seeOthers: 'Konfiguracje pokazane wyżej sprawdzą się lepiej.',
         noOther:
           'Nie polecamy żadnego łóżka w tym samochodzie. Połóż się w środku i oceń samodzielnie.',
@@ -340,7 +347,7 @@ export const messages: Messages = {
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'dzielona',
       flat: 'składa się na płasko',
-      open: 'Zobacz wymiary',
+      open: 'Zobacz wymiary materaca',
       close: 'Zamknij',
       views: {
         volume: 'Widok przestrzenny',
@@ -358,6 +365,9 @@ export const messages: Messages = {
       },
     },
     sourcesLabel: (count: number) => (count === 1 ? 'Źródło: ' : 'Źródła: '),
+    /** DEC-446: over the link toward « Vérifier mon aménagement ». */
+    checkText:
+      'Masz już zabudowane auto? Wystarczy kilka pytań, żeby zobaczyć, co trzeba poprawić.',
     measureTitle: 'Zmierz swój samochód w 2 minuty',
     measureIntro: 'Dwa samochody tego samego modelu mogą się różnić. Zanim kupisz materac:',
     measureSteps: [

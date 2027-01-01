@@ -25,16 +25,17 @@ export function shownLayouts(layouts: StandardLayout[]): ShownLayout[] {
     .toSorted((first, second) => Number(isForTwo(first)) - Number(isForTwo(second)));
 }
 
-/** Why a bed isn't recommended: always a size, or a limit of the manual; never a missing measure. */
-export type Reason = LayoutCheck & { criterion: 'length' | 'headroom' | 'seat' };
+/** Why a bed isn't recommended: a size, a limit of the manual, or a bench in one piece (DEC-445); never a missing measure. */
+export type Reason = LayoutCheck & { criterion: 'length' | 'headroom' | 'seat' | 'bench' };
 
 export function reasonOf({ status, checks }: StandardLayout): Reason | undefined {
   return status === 'impossible' ? checks.find(check => isReason(check)) : undefined;
 }
 
 function isReason(check: LayoutCheck): check is Reason {
-  const { status, criterion, value, load } = check;
+  const { status, criterion, value, load, note } = check;
   if (status !== 'impossible') return false;
+  if (criterion === 'bench') return note === 'monobloc';
   return criterion === 'seat'
     ? load !== null
     : (criterion === 'length' || criterion === 'headroom') && value !== null;

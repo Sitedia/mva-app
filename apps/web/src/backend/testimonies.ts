@@ -5,19 +5,22 @@
 import 'server-only';
 import {
   getTestimonyTopicAnswer,
+  isKebabCode,
   type ContentLanguage,
   type GetTestimonyTopicAnswer,
 } from '@mva/shared';
 import { inLanguage, readArticles } from './call-site';
 
-/** TESTI-08: null for an unknown code. */
+/** TESTI-08: null for an unknown code, or one that can't be a code (DEC-443). */
 export async function getTestimonyTopic(
   code: string,
   language: ContentLanguage = 'fr',
 ): Promise<GetTestimonyTopicAnswer | null> {
-  return readArticles(
-    '/queries/get-testimony-topic',
-    { code, ...inLanguage(language) },
-    getTestimonyTopicAnswer,
-  );
+  return isKebabCode(code)
+    ? readArticles(
+        '/queries/get-testimony-topic',
+        { code, ...inLanguage(language) },
+        getTestimonyTopicAnswer,
+      )
+    : null;
 }

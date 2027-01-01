@@ -4,6 +4,7 @@
 import 'server-only';
 import {
   getArticleAnswer,
+  isKebabCode,
   listArticlesAnswer,
   type ArticleItem,
   type ArticleType,
@@ -44,11 +45,12 @@ export async function listAllArticles(type?: ArticleType): Promise<ArticleItem[]
   return [first, ...rest].flatMap(answer => answer.items);
 }
 
-/** GART-02: null for an unknown code. PUB-29: `requiresContext`, for the Markdown version of the page only. */
+/** GART-02: null for an unknown code, or one that can't be a code (DEC-443). PUB-29: `requiresContext`, for the Markdown version of the page only. */
 export async function getArticle(
   code: string,
   requiresContext = false,
 ): Promise<GetArticleAnswer | null> {
+  if (!isKebabCode(code)) return null;
   const input = { code, ...(requiresContext && { requiresContext }) };
   return readArticles('/queries/get-article', input, getArticleAnswer);
 }

@@ -78,6 +78,7 @@ export const messages: Messages = {
     label: 'Hauptnavigation',
     home: 'Praktische Ratgeber',
     guides: 'Praktische Ratgeber',
+    layoutCheck: 'Meinen Ausbau prüfen',
     vehicles: 'Ausbaufähige Autos',
     travels: 'Fotos der Touren',
     chat: 'Meinen Ausbau planen',
@@ -159,6 +160,7 @@ export const messages: Messages = {
       roadtripsTitle: (count: number) => `${count} Fotoalben der Touren`,
       sheets: 'Schlafen, kochen, Licht haben, losfahren, in der Reihenfolge des Wegs.',
       vehicles: 'Die Länge des Betts und die Maße, Modell für Modell.',
+      layoutCheck: 'Ein paar Fragen, und was zu verbessern ist.',
       roadtrips: 'Meine Roadtrips in Bildern.',
       gear: 'Was ich wirklich mitnehme.',
       documents: 'Lektionen und Erfahrungsberichte von Reisenden.',
@@ -291,6 +293,11 @@ export const messages: Messages = {
           why: (size: string, least: string) =>
             `Zum Liegen braucht es mindestens ${least}, selbst mit angezogenen Beinen. Hier misst das Bett ${size}.`,
         },
+        /** DEC-445: a mattress for one on a bench that only folds whole. */
+        bench: {
+          short: 'Rückbank aus einem Stück',
+          why: 'Die Rückbank lässt sich nur im Ganzen umklappen. Eine Matratze für eine Person bedeckt nur einen Teil davon: Der ungeschützte Rest kann unter dem Gewicht deiner Sachen Schaden nehmen.',
+        },
         seeOthers: 'Die weiter oben gezeigten Konfigurationen passen besser.',
         noOther:
           'Wir empfehlen in diesem Auto kein Bett. Leg dich hinein und mach dir selbst ein Bild.',
@@ -332,7 +339,7 @@ export const messages: Messages = {
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'geteilt',
       flat: 'lässt sich flach legen',
-      open: 'Maße ansehen',
+      open: 'Matratzenmaße ansehen',
       close: 'Schließen',
       views: {
         volume: 'Räumlich',
@@ -350,6 +357,9 @@ export const messages: Messages = {
       },
     },
     sourcesLabel: (count: number) => (count === 1 ? 'Quelle: ' : 'Quellen: '),
+    /** DEC-446: over the link toward « Vérifier mon aménagement ». */
+    checkText:
+      'Ist dein Auto schon ausgebaut? Ein paar Fragen genügen, um zu sehen, was zu verbessern ist.',
     measureTitle: 'Miss dein Auto in 2 Minuten aus',
     measureIntro:
       'Zwei Autos desselben Modells können sich unterscheiden. Bevor du eine Matratze kaufst:',

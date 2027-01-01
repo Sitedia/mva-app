@@ -78,6 +78,7 @@ export const messages: Messages = {
     label: 'Main navigation',
     home: 'Practical guides',
     guides: 'Practical guides',
+    layoutCheck: 'Check my conversion',
     vehicles: 'Cars to convert',
     travels: 'Trip photos',
     chat: 'Plan my conversion',
@@ -158,6 +159,7 @@ export const messages: Messages = {
       roadtripsTitle: (count: number) => `${count} trip photo albums`,
       sheets: 'Sleeping, cooking, lighting, setting off, in the order of the journey.',
       vehicles: 'The length of the bed and the dimensions, model by model.',
+      layoutCheck: 'A few questions, and what to put right.',
       roadtrips: 'My road trips, in pictures.',
       gear: 'What I really take with me.',
       documents: "Lessons and travellers' stories.",
@@ -287,6 +289,11 @@ export const messages: Messages = {
           why: (size: string, least: string) =>
             `You need at least ${least} to lie down, even curled up. Here, the bed is ${size} long.`,
         },
+        /** DEC-445: a mattress for one on a bench that only folds whole. */
+        bench: {
+          short: 'Bench seat in one piece',
+          why: 'The bench seat folds as a single piece. A mattress for one covers only part of it: the rest, unprotected, may get damaged under the weight of your things.',
+        },
         seeOthers: 'The configurations shown above suit this car better.',
         noOther: 'We don’t recommend any bed in this car. Lie down in it to make up your own mind.',
       },
@@ -327,7 +334,7 @@ export const messages: Messages = {
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'split in two',
       flat: 'folds flat',
-      open: 'See the dimensions',
+      open: 'See the mattress dimensions',
       close: 'Close',
       views: {
         volume: 'In volume',
@@ -345,6 +352,9 @@ export const messages: Messages = {
       },
     },
     sourcesLabel: (count: number) => (count === 1 ? 'Source: ' : 'Sources: '),
+    /** DEC-446: over the link toward « Vérifier mon aménagement ». */
+    checkText:
+      'Is your car already converted? A few questions are enough to see what to put right.',
     measureTitle: 'Measure your car in 2 minutes',
     measureIntro: 'Two cars of the same model can differ. Before you buy a mattress:',
     measureSteps: [

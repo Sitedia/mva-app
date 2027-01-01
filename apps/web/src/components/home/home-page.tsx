@@ -39,6 +39,7 @@ const KITS_SHEET = 'caissons-amenagement';
 const SECTION_PHOTOS = {
   sheets: 'dormir-dans-sa-voiture',
   vehicles: 'choisir-voiture-pour-dormir',
+  layoutCheck: 'installation-matelas',
   roadtrips: 'vie-nomade-en-voiture',
   gear: 'equipement-complet-road-trip',
   documents: 'vivre-dans-sa-voiture',
@@ -230,6 +231,13 @@ function sectionCards(
         counts.vehicles > 0 ? home.sections.vehiclesTitle(counts.vehicles) : navigation.vehicles,
       description: home.sections.vehicles,
       image: imageOf(SECTION_PHOTOS.vehicles),
+    },
+    {
+      key: 'layoutCheck',
+      href: staticPathOf(language, 'layoutCheck'),
+      title: navigation.layoutCheck,
+      description: home.sections.layoutCheck,
+      image: imageOf(SECTION_PHOTOS.layoutCheck),
     },
     {
       key: 'roadtrips',

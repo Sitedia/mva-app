@@ -78,6 +78,7 @@ export const messages: Messages = {
     label: 'Navegación principal',
     home: 'Fichas prácticas',
     guides: 'Guías prácticas',
+    layoutCheck: 'Revisar mi camperización',
     vehicles: 'Coches acondicionables',
     travels: 'Fotos de las salidas',
     chat: 'Crear mi camperización',
@@ -159,6 +160,7 @@ export const messages: Messages = {
       roadtripsTitle: (count: number) => `${count} álbumes de fotos de salidas`,
       sheets: 'Dormir, cocinar, tener luz, salir, en el orden del recorrido.',
       vehicles: 'La longitud de la cama y las dimensiones, modelo a modelo.',
+      layoutCheck: 'Unas preguntas, y lo que hay que corregir.',
       roadtrips: 'Mis road trips, en imágenes.',
       gear: 'Lo que llevo de verdad.',
       documents: 'Las lecciones y los testimonios de viajeros.',
@@ -293,6 +295,11 @@ export const messages: Messages = {
           why: (size: string, least: string) =>
             `Hacen falta al menos ${least} para tumbarse, incluso encogido. Aquí, la cama mide ${size}.`,
         },
+        /** DEC-445: a mattress for one on a bench that only folds whole. */
+        bench: {
+          short: 'Banqueta de una sola pieza',
+          why: 'La banqueta se abate de una sola pieza. Un colchón de una plaza solo cubre una parte: el resto, sin protección, puede dañarse con el peso de tus cosas.',
+        },
         seeOthers: 'Las configuraciones mostradas más arriba van mejor.',
         noOther:
           'No recomendamos ninguna cama en este coche. Túmbate dentro para hacerte tu propia idea.',
@@ -335,7 +342,7 @@ export const messages: Messages = {
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'en dos partes',
       flat: 'queda plano',
-      open: 'Ver las medidas',
+      open: 'Ver las medidas del colchón',
       close: 'Cerrar',
       views: {
         volume: 'En volumen',
@@ -353,6 +360,9 @@ export const messages: Messages = {
       },
     },
     sourcesLabel: (count: number) => (count === 1 ? 'Fuente: ' : 'Fuentes: '),
+    /** DEC-446: over the link toward « Vérifier mon aménagement ». */
+    checkText:
+      '¿Tu coche ya está camperizado? Unas pocas preguntas bastan para ver lo que hay que corregir.',
     measureTitle: 'Mide tu coche en 2 minutos',
     measureIntro: 'Dos coches del mismo modelo pueden ser distintos. Antes de comprar un colchón:',
     measureSteps: [

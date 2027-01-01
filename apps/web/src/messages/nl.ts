@@ -78,6 +78,7 @@ export const messages: Messages = {
     label: 'Hoofdnavigatie',
     home: 'Praktische fiches',
     guides: 'Praktische gidsen',
+    layoutCheck: 'Mijn inrichting nakijken',
     vehicles: "Auto's om in te richten",
     travels: "Foto's van de tochten",
     chat: 'Mijn inrichting maken',
@@ -159,6 +160,7 @@ export const messages: Messages = {
       roadtripsTitle: (count: number) => `${count} fotoalbums van de tochten`,
       sheets: 'Slapen, koken, licht hebben, vertrekken, in de volgorde van het traject.',
       vehicles: 'De lengte van het bed en de afmetingen, model per model.',
+      layoutCheck: 'Een paar vragen, en wat beter kan.',
       roadtrips: 'Mijn roadtrips, in beeld.',
       gear: 'Wat ik echt meeneem.',
       documents: 'Lessen en ervaringen van reizigers.',
@@ -292,6 +294,11 @@ export const messages: Messages = {
           why: (size: string, least: string) =>
             `Er is minstens ${least} nodig om te liggen, zelfs opgerold. Hier meet het bed ${size}.`,
         },
+        /** DEC-445: a mattress for one on a bench that only folds whole. */
+        bench: {
+          short: 'Achterbank uit één stuk',
+          why: 'De achterbank klapt in één stuk neer. Een matras voor één persoon bedekt er maar een deel van: de rest is onbeschermd en kan beschadigen onder het gewicht van je spullen.',
+        },
         seeOthers: 'De configuraties hierboven zijn geschikter.',
         noOther:
           'Wij raden in deze auto geen enkel bed aan. Ga erin liggen om je eigen oordeel te vormen.',
@@ -334,7 +341,7 @@ export const messages: Messages = {
       criterion: (name: string, text: string) => `${name}: ${text}`,
       split: 'in twee delen',
       flat: 'klapt plat',
-      open: 'Bekijk de maten',
+      open: 'Bekijk de matrasmaten',
       close: 'Sluiten',
       views: {
         volume: 'Ruimtelijk',
@@ -352,6 +359,8 @@ export const messages: Messages = {
       },
     },
     sourcesLabel: (count: number) => (count === 1 ? 'Bron: ' : 'Bronnen: '),
+    /** DEC-446: over the link toward « Vérifier mon aménagement ». */
+    checkText: 'Is je auto al ingericht? Een paar vragen volstaan om te zien wat beter moet.',
     measureTitle: 'Meet je auto op in 2 minuten',
     measureIntro:
       'Twee auto’s van hetzelfde model kunnen verschillen. Voordat je een matras koopt:',

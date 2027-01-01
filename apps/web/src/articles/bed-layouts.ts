@@ -213,6 +213,7 @@ const LEAST_ABOVE_MATTRESS = 0.6;
 function reasonWords(reason: Reason, messages: Messages): { short: string; why: string } {
   const text = messages.vehicleSizes.layouts.discouraged;
   const { criterion, value, load, minimum } = reason;
+  if (criterion === 'bench') return text.bench;
   if (criterion === 'seat') {
     const weight = messages.vehicleSizes.layouts.weight(load ?? 0);
     return { short: text.seat.short(weight), why: text.seat.why(weight) };
