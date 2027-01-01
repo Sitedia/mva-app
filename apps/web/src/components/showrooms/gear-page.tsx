@@ -1,43 +1,29 @@
 /**
- * « Mon matériel », `/tests-materiel` (SECT-02, DEC-448): the one page of the gear of the author, by need. Under its
- * introduction, which says the partnership, each need has its title, the words of the corpus (what to choose, the words
- * of the author, the link to its sheet), then its products, each a card that leads to its shop. DEC-303: the same page in
- * a full language.
+ * « Mes tests matériel », `/tests-materiel` (SECT-02, DEC-448, DEC-449): the one list of the gear of the author. Under its
+ * introduction, which says the partnership, each section has its title and its products, each a card that leads to the
+ * page of its test (SHOW-12); what to choose is said by the practical sheets, never here. DEC-303: the same page in a full
+ * language.
  */
-import Box from '@mui/material/Box';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
-import type { ContentLanguage, GetShowroomAnswer } from '@mva/shared';
+import type { ContentLanguage } from '@mva/shared';
 import { readShops } from '@/backend/shops';
-import { readGear } from '@/backend/showrooms';
+import { readGear, shownSections } from '@/backend/showrooms';
 import { readSheetSlugs } from '@/backend/translations';
 import { MarkdownText } from '@/components/articles/markdown-content';
 import { productCard } from '@/components/articles/text-tile';
+import type { CardItem } from '@/components/cards/content-card';
 import { ListPage } from '@/components/layout/list-page';
 import { sheetPath } from '@/languages/language-paths';
 import { homePathOf } from '@/languages/languages';
 import { messagesOf } from '@/messages/all';
-import { sectionPath } from '@/navigation/paths';
+import { productPath, sectionPath } from '@/navigation/paths';
 import { PRODUCT_SHEETS } from '@/product-sheets';
 import { alternatesOf, contentPaths } from '@/seo/alternates';
 import { breadcrumbList } from '@/seo/breadcrumb-json-ld';
 import { openGraphOf, twitterOf } from '@/seo/open-graph';
 import { pageTitle } from '@/seo/page-title';
 import { readSettings } from '@/settings/settings';
-
-/** The words of a need, then the sentence of the author, set apart by a line. */
-const needSx = {
-  '& p': { m: 0 },
-  '& blockquote': {
-    m: 0,
-    mt: 1.5,
-    pl: 2,
-    borderLeft: '2px solid',
-    borderColor: 'divider',
-    color: 'text.secondary',
-    fontStyle: 'italic',
-  },
-} as const;
 
 const FORMER_SHOWROOMS = new Set(['amazon', 'decathlon', 'dacia']);
 
@@ -66,15 +52,12 @@ export async function GearPage({ language }: { language: ContentLanguage }) {
       title={messages.gear.title}
       intro={gear && <MarkdownText text={gear.intro} shiftHeadings={false} />}
       items={[]}
-      sections={needsOf(gear).map(need => ({
-        id: need.category,
-        title: need.categoryName,
-        intro: need.intro && (
-          <Box sx={needSx}>
-            <MarkdownText text={need.intro} shiftHeadings={false} />
-          </Box>
+      sections={shownSections(gear).map(section => ({
+        id: section.category,
+        title: section.categoryName,
+        items: section.products.map(product =>
+          testCard(productCard({ product, shops, place: 'showroom' }), language),
         ),
-        items: need.products.map(product => productCard({ product, shops, place: 'showroom' })),
       }))}
       empty={messages.articles.empty}
       structuredData={structuredData(language)}
@@ -82,17 +65,18 @@ export async function GearPage({ language }: { language: ContentLanguage }) {
   );
 }
 
-/**
- * DEC-448: the needs, the sections with an introduction. The corpus also sends the rest of the gear, in a section
- * without one, for Léo alone (CHAT-07); a corpus older than the needs introduces no section, and shows them all.
- */
-export function needsOf(gear: GetShowroomAnswer | null): GetShowroomAnswer['sections'] {
-  const sections = gear?.sections ?? [];
-  const needs = sections.filter(section => section.intro);
-  return needs.length > 0 ? needs : sections;
+/** SHOW-12: the card of a product without its link to the shop nor its mention: it leads to the page of its test. */
+export function testCard(
+  { link: _link, note: _note, ...card }: CardItem,
+  language: ContentLanguage,
+): CardItem {
+  return { ...card, href: productPath(card.key, language) };
 }
 
-/** DEC-448: a former page under `/tests-materiel/`: a product leads to the sheet of its need, a showroom to the page. */
+/**
+ * DEC-448, DEC-449: a former page under `/tests-materiel/`: a product out of the list leads to the sheet of its need, a
+ * showroom to the list.
+ */
 export async function redirectFormerGear(code: string, language: ContentLanguage): Promise<never> {
   const sheet = PRODUCT_SHEETS[code];
   if (sheet) permanentRedirect(sheetPath(language, sheet, await readSheetSlugs(language)));

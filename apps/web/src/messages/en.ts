@@ -83,8 +83,7 @@ export const messages: Messages = {
     travels: 'Trip photos',
     chat: 'Plan my conversion',
     roadtrips: 'Road trips',
-    gear: 'My gear',
-    showrooms: 'My gear',
+    gear: 'My gear tests',
     about: 'About me',
     documents: 'Knowledge base',
     account: 'User area',
@@ -153,7 +152,7 @@ export const messages: Messages = {
     sections: {
       title: 'Start the adventure!',
       sheetsTitle: (count: number) => `${count} practical guides, without a kit`,
-      gearTitle: 'My gear',
+      gearTitle: 'My gear tests',
       documentsTitle: 'My knowledge base',
       vehiclesTitle: (count: number) => `${count} cars to convert`,
       roadtripsTitle: (count: number) => `${count} trip photo albums`,
@@ -613,10 +612,17 @@ export const messages: Messages = {
     partner: 'Partner link, may earn a commission',
   },
   gear: {
-    title: 'My road trip gear',
+    title: 'My gear tests for a road trip',
     metaTitle: 'Gear for a converted car',
     metaDescription:
       'The gear I take to sleep and travel by car, sorted by need: bedding, curtains, storage, power, hot water, washing and lighting.',
+    // SHOW-12, DEC-339: the page of the test of a product.
+    testTitle: 'The test',
+    testInProgress: 'The test of this product is being written.',
+    back: 'Back to my tests',
+    productTitle: (name: string) => `${name}, the test`,
+    productDescription: (name: string) =>
+      `The test of ${name}, gear taken on road trips by the author of the site.`,
   },
   account: {
     answersTitle: 'My questions',

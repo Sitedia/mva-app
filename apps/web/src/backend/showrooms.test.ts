@@ -1,4 +1,4 @@
-/** DEC-448: the read of « Mon matériel »; NAV-06: a failing backend never breaks the bar of a page. */
+/** DEC-448: the read of « Mes tests matériel »; NAV-06: a failing backend never breaks the bar of a page. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const readArticles = vi.fn();
@@ -8,7 +8,7 @@ vi.mock('./call-site', () => ({
   inLanguage: (language: string) => (language === 'fr' ? {} : { language }),
 }));
 
-const { readGear } = await import('./showrooms');
+const { listProductPages, productPageOf, readGear, shownSections } = await import('./showrooms');
 const { readNavigation } = await import('./navigation');
 
 beforeEach(() => {
@@ -32,6 +32,38 @@ describe('readGear (DEC-448)', () => {
     readArticles.mockResolvedValueOnce({ items: [] });
     expect(await readGear('fr')).toBeNull();
     expect(readArticles).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('listProductPages (SHOW-12, DEC-449)', () => {
+  const gear = {
+    code: 'materiel',
+    languages: ['fr', 'en'],
+    sections: [
+      { category: 'dormir', products: [{ code: 'matelas' }, { code: 'pont' }] },
+      { category: 'eau', products: [{ code: 'bouilloire' }] },
+      { category: 'autres', products: [{ code: 'tasse' }] },
+    ],
+  };
+  beforeEach(() => {
+    readArticles.mockImplementation((path: string) =>
+      Promise.resolve(path.includes('list') ? { items: [gear] } : gear),
+    );
+  });
+
+  it('gives each product of the list its page and its neighbours, never the rest of the gear', async () => {
+    const pages = await listProductPages('fr');
+    expect(pages.map(page => page.product.code)).toEqual(['matelas', 'pont', 'bouilloire']);
+    expect(pages[1]?.previous?.code).toBe('matelas');
+    expect(pages[1]?.next?.code).toBe('bouilloire');
+    expect(pages[0]?.languages).toEqual(['fr', 'en']);
+  });
+
+  it('finds a page by its code, or null', async () => {
+    const page = await productPageOf('pont', 'en');
+    expect(page?.product.code).toBe('pont');
+    expect(await productPageOf('tasse', 'fr')).toBeNull();
+    expect(shownSections(null)).toEqual([]);
   });
 });
 

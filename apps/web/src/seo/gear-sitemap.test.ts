@@ -1,10 +1,21 @@
-/** SECT-02, DEC-448: the one page of the gear in the sitemaps. */
+/** SECT-02, SHOW-12: the gear in the sitemaps. */
 import { describe, expect, it } from 'vitest';
-import { gearPage } from './gear-sitemap';
+import type { ProductPage } from '@/backend/showrooms';
+import { gearPages } from './gear-sitemap';
 
-describe('gear sitemap (DEC-448)', () => {
-  it('lists the page of the gear alone, in the language', () => {
-    expect(gearPage('fr').path).toBe('/tests-materiel');
-    expect(gearPage('en').path).toBe('/en/gear');
+const page = (code: string, tests: object[]) =>
+  ({ product: { code, tests }, languages: ['fr', 'en'] }) as unknown as ProductPage;
+
+describe('gear sitemap (DEC-449)', () => {
+  it('lists the list, then the products that have their test, in the language', () => {
+    const pages = [page('matelas', [{}]), page('organisateur', [])];
+    expect(gearPages(pages, 'fr').map(item => item.path)).toEqual([
+      '/tests-materiel',
+      '/tests-materiel/matelas',
+    ]);
+    const english = gearPages(pages, 'en');
+    expect(english[1]?.path).toBe('/en/gear/matelas');
+    expect(english[1]?.paths).toMatchObject({ fr: '/tests-materiel/matelas' });
+    expect(english[1]?.paths).not.toHaveProperty('de');
   });
 });

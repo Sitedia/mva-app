@@ -6,7 +6,7 @@ import { frenchSitemapPages } from './french-sitemap';
 vi.mock('server-only', () => ({}));
 vi.mock('@/backend/articles', () => ({ listAllArticles: vi.fn() }));
 vi.mock('@/backend/documents', () => ({ listDocumentDates: () => Promise.resolve([]) }));
-vi.mock('@/backend/showrooms', () => ({}));
+vi.mock('@/backend/showrooms', () => ({ listProductPages: () => Promise.resolve([]) }));
 vi.mock('@/backend/translated-pages', () => ({
   readAllTranslatedPages: () => Promise.resolve({}),
 }));

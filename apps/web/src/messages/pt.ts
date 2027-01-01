@@ -83,8 +83,7 @@ export const messages: Messages = {
     travels: 'Fotos das saídas',
     chat: 'Criar a minha camperização',
     roadtrips: 'Road trips',
-    gear: 'O meu equipamento',
-    showrooms: 'O meu equipamento',
+    gear: 'Os meus testes de equipamento',
     about: 'Quem sou eu?',
     documents: 'Base de conhecimento',
     account: 'Área de utilizador',
@@ -154,7 +153,7 @@ export const messages: Messages = {
     sections: {
       title: 'Comece a aventura!',
       sheetsTitle: (count: number) => `${count} fichas práticas, sem kit`,
-      gearTitle: 'O meu equipamento',
+      gearTitle: 'Os meus testes de equipamento',
       documentsTitle: 'A minha base de conhecimento',
       vehiclesTitle: (count: number) => `${count} carros adaptáveis`,
       roadtripsTitle: (count: number) => `${count} álbuns de fotos das saídas`,
@@ -625,10 +624,17 @@ export const messages: Messages = {
     partner: 'Link de parceiro, pode gerar uma comissão',
   },
   gear: {
-    title: 'O meu equipamento de road trip',
+    title: 'Os meus testes de equipamento para partir em road trip',
     metaTitle: 'Equipamento para carro camperizado',
     metaDescription:
       'O equipamento que levo para dormir e viajar de carro, por necessidade: cama, cortinas, arrumação, eletricidade, água quente, higiene e luz.',
+    // SHOW-12, DEC-339: the page of the test of a product.
+    testTitle: 'O teste',
+    testInProgress: 'O teste deste produto está a ser redigido.',
+    back: 'Voltar aos meus testes',
+    productTitle: (name: string) => `${name}, o teste`,
+    productDescription: (name: string) =>
+      `O teste de ${name}, equipamento que o autor do site leva nas viagens de carro.`,
   },
   account: {
     answersTitle: 'As minhas perguntas',

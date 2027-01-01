@@ -46,3 +46,10 @@ env:
     availability:
       - BUILD
       - RUNTIME
+  # ANA-09, DEC-450: the project key of PostHog is public by design (it only sends events). PROD only: without it, DEV
+  # never loads PostHog.
+  - variable: NEXT_PUBLIC_POSTHOG_KEY
+    value: phc_vLdSSNnLnca2ZVtD4vSD8ifksmXDvFoab8kCbamJ4xWL
+    availability:
+      - BUILD
+      - RUNTIME

@@ -202,7 +202,8 @@ export function ProductTile({
 }: {
   product: ProductLinkItem;
   shops: Shop[];
-  place?: 'in-text' | 'wall' | 'chat';
+  /** SHOW-12: `product-sheet`, the tile at the head of the page of a product. */
+  place?: 'in-text' | 'wall' | 'chat' | 'product-sheet';
 }) {
   return (
     <ShopTile item={productCard({ product, shops, place })} kind="product" shop={product.shop} />

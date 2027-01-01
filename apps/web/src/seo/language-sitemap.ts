@@ -15,13 +15,14 @@ import {
   type TranslationItem,
 } from '@mva/shared';
 import { stagesOf } from '@/articles/stages';
+import type { ProductPage } from '@/backend/showrooms';
 import type { TranslatedPagesByLanguage } from '@/backend/translated-pages';
 import { STATIC_PAGES, staticPathOf, translationPath } from '@/languages/language-paths';
 import { homePathOf } from '@/languages/languages';
 import { stagePath } from '@/navigation/paths';
 import { homePaths, hreflangsOf, sheetPaths, stagePaths, staticPaths } from './alternates';
 import { documentPages } from './document-sitemap';
-import { gearPage, vehiclesPage } from './gear-sitemap';
+import { gearPages, vehiclesPage } from './gear-sitemap';
 import { latestDate, type SitemapPage } from './sitemap-page';
 import { articleImages } from './sitemap-images';
 import { travelPages } from './travel-sitemap';
@@ -33,6 +34,8 @@ export type LanguageContent = {
   roadtrips: RoadtripItem[];
   /** The photos, those not to reproduce included: they have their page. */
   photos: ListPhotosAnswer['items'];
+  /** SHOW-12: the products of the list of the gear. */
+  products: ProductPage[];
   /** DEC-310: the pages of each full language, for the `hreflang` links. */
   translated?: TranslatedPagesByLanguage;
 };
@@ -116,7 +119,7 @@ function contentPages(
     vehiclesPage(language, latestDate(vehicles)),
     ...documentPages(content.documents, language),
     ...travelPages(siteUrl, content.roadtrips, content.photos, language, content.translated),
-    gearPage(language),
+    ...gearPages(content.products, language),
   ];
 }
 

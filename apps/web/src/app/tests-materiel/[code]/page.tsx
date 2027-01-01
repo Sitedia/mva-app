@@ -1,12 +1,18 @@
 /**
- * `/tests-materiel/<code>`: a former showroom, or the former page of a product (DEC-448), which redirects for good; any
- * other code answers 404.
+ * `/tests-materiel/<code>`: the page of the test of a product (SHOW-12, DEC-449); a former page of another product or of a
+ * showroom redirects for good (DEC-448), and any other code answers 404.
  */
-import { redirectFormerGear } from '@/components/showrooms/gear-page';
+import type { Metadata } from 'next';
+import { ProductRoutePage, productRouteMetadata } from '@/components/showrooms/product-page';
 
 type Properties = { params: Promise<{ code: string }> };
 
-export default async function FormerGearPage({ params }: Properties) {
+export async function generateMetadata({ params }: Properties): Promise<Metadata> {
   const { code } = await params;
-  return redirectFormerGear(code, 'fr');
+  return productRouteMetadata(code, 'fr');
+}
+
+export default async function ProductCodePage({ params }: Properties) {
+  const { code } = await params;
+  return <ProductRoutePage code={code} language="fr" />;
 }

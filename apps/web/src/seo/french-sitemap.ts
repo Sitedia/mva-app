@@ -10,6 +10,7 @@
  */
 import { listAllArticles } from '@/backend/articles';
 import { listDocumentDates } from '@/backend/documents';
+import { listProductPages } from '@/backend/showrooms';
 import { readAllTranslatedPages } from '@/backend/translated-pages';
 import { listTranslations } from '@/backend/translations';
 import { listPhotos, listRoadtrips } from '@/backend/travels';
@@ -17,7 +18,7 @@ import { PATHS, articlePath, stagePath } from '@/navigation/paths';
 import { AUTHOR_PAGES } from '@/languages/language-paths';
 import { homePaths, sheetPaths, stagePaths, staticPaths } from './alternates';
 import { documentPages } from './document-sitemap';
-import { gearPage, vehiclesPage } from './gear-sitemap';
+import { gearPages, vehiclesPage } from './gear-sitemap';
 import { articleImages } from './sitemap-images';
 import { latestDate, type SitemapPage } from './sitemap-page';
 import { travelPages } from './travel-sitemap';
@@ -26,14 +27,17 @@ import { travelPages } from './travel-sitemap';
 const STATIC_SECTIONS = ['chat', 'layoutCheck', ...AUTHOR_PAGES, 'privacy'] as const;
 
 export async function frenchSitemapPages(siteUrl: string): Promise<SitemapPage[]> {
-  const [all, photos, roadtrips, documents, translations, translated] = await Promise.all([
-    listAllArticles(),
-    listPhotos(true),
-    listRoadtrips(),
-    listDocumentDates(),
-    listTranslations(),
-    readAllTranslatedPages(),
-  ]);
+  const [all, photos, roadtrips, documents, translations, translated, products] = await Promise.all(
+    [
+      listAllArticles(),
+      listPhotos(true),
+      listRoadtrips(),
+      listDocumentDates(),
+      listTranslations(),
+      readAllTranslatedPages(),
+      listProductPages('fr'),
+    ],
+  );
   const items = all.filter(item => item.type === 'guide');
   const pillars = items.filter(item => item.contentType !== 'vehicle');
   const vehicles = items.filter(item => item.contentType === 'vehicle');
@@ -55,7 +59,7 @@ export async function frenchSitemapPages(siteUrl: string): Promise<SitemapPage[]
       ...(sheetsDate && { lastModified: sheetsDate }),
     },
     vehiclesPage('fr', latestDate(vehicles)),
-    gearPage('fr'),
+    ...gearPages(products, 'fr'),
     { path: PATHS.legal },
     ...STATIC_SECTIONS.map(page => ({ path: PATHS[page], paths: staticPaths(page) })),
     ...[...stages].map(code => {

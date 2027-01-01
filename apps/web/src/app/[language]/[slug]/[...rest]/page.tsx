@@ -1,8 +1,8 @@
 /**
  * The pages under a section of the whole site in a full language, `/<language>/<section>/…` (DEC-303): a document and
  * the pages of the list of the base de connaissances (`/en/knowledge/<code>`, `/en/knowledge/page/2`,
- * `/en/knowledge/type/<kind>`), a road trip, a photo, a former page of the gear (DEC-448). They are the pages of the French routes, with the
- * messages and the texts of the language. A language outside the full languages, an unknown section, or an address that
+ * `/en/knowledge/type/<kind>`), a road trip, a photo, the test of a product (SHOW-12). They are the
+ * pages of the French routes, with the messages and the texts of the language. A language outside the full languages, an unknown section, or an address that
  * names nothing answers 404.
  */
 import { isFullLanguage, type FullLanguage } from '@mva/shared';
@@ -10,7 +10,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { DocumentRoutePage, documentRouteMetadata } from '@/components/documents/document-page';
 import { DocumentsRoutePage, documentsRouteMetadata } from '@/components/documents/documents-page';
-import { redirectFormerGear } from '@/components/showrooms/gear-page';
+import { ProductRoutePage, productRouteMetadata } from '@/components/showrooms/product-page';
 import { PhotoRoutePage, photoMetadata } from '@/components/travels/photo-page';
 import { RoadtripRoutePage, roadtripMetadata } from '@/components/travels/roadtrip-page';
 import { sectionOf } from '@/languages/language-paths';
@@ -54,6 +54,7 @@ export async function generateMetadata({ params, searchParams }: Properties): Pr
   if (!code) return none;
   if (section === 'roadtrips') return roadtripMetadata(code, language);
   if (section === 'photos') return photoMetadata(code, language);
+  if (section === 'gear') return productRouteMetadata(code, language);
   return none;
 }
 
@@ -82,6 +83,6 @@ export default async function SectionDetailPage({ params, searchParams }: Proper
   if (!code) notFound();
   if (section === 'roadtrips') return <RoadtripRoutePage code={code} language={language} />;
   if (section === 'photos') return <PhotoRoutePage name={code} language={language} />;
-  if (section === 'gear') return redirectFormerGear(code, language);
+  if (section === 'gear') return <ProductRoutePage code={code} language={language} />;
   notFound();
 }

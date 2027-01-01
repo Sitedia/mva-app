@@ -83,8 +83,7 @@ export const messages: Messages = {
     travels: "Foto's van de tochten",
     chat: 'Mijn inrichting maken',
     roadtrips: 'Roadtrips',
-    gear: 'Mijn uitrusting',
-    showrooms: 'Mijn uitrusting',
+    gear: 'Mijn uitrustingstests',
     about: 'Wie ben ik?',
     documents: 'Kennisbank',
     account: 'Gebruikersruimte',
@@ -154,7 +153,7 @@ export const messages: Messages = {
     sections: {
       title: 'Begin het avontuur!',
       sheetsTitle: (count: number) => `${count} praktische fiches, zonder kit`,
-      gearTitle: 'Mijn uitrusting',
+      gearTitle: 'Mijn uitrustingstests',
       documentsTitle: 'Mijn kennisbank',
       vehiclesTitle: (count: number) => `${count} auto's om in te richten`,
       roadtripsTitle: (count: number) => `${count} fotoalbums van de tochten`,
@@ -624,10 +623,17 @@ export const messages: Messages = {
     partner: 'Partnerlink, kan een commissie opleveren',
   },
   gear: {
-    title: 'Mijn roadtripuitrusting',
+    title: 'Mijn uitrustingstests voor een roadtrip',
     metaTitle: 'Uitrusting voor een omgebouwde auto',
     metaDescription:
       'De uitrusting die ik meeneem om in de auto te slapen en te reizen, per behoefte: slapen, gordijnen, opbergen, stroom, warm water, hygiëne en licht.',
+    // SHOW-12, DEC-339: the page of the test of a product.
+    testTitle: 'De test',
+    testInProgress: 'De test van dit product wordt nog geschreven.',
+    back: 'Terug naar mijn tests',
+    productTitle: (name: string) => `${name}, de test`,
+    productDescription: (name: string) =>
+      `De test van ${name}, uitrusting die de auteur van de site meeneemt op roadtrips.`,
   },
   account: {
     answersTitle: 'Mijn vragen',
