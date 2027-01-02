@@ -612,6 +612,7 @@ export const messages: Messages = {
       return page > 1 ? `Pagina ${page}. ${description}` : description;
     },
     fiche: 'Verdieping van de fiche:',
+    sheetTitle: 'De volledige gids',
     themeLink: (name: string, count: number) => `${name} (${count})`,
     experiencesTitle: 'De ervaringen van de auteur',
     // VIDEO-04, DEC-359: the title of the transcript of the page of a video.

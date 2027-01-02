@@ -2,11 +2,11 @@
 import { describe, expect, it } from 'vitest';
 import type { ArticleItem } from '@mva/shared';
 import {
+  SHEETS_AFTER_LESSON,
   type SheetToRead,
   carsAround,
   sheetsAfterSheet,
   numberedTitle,
-  sheetsAfterLesson,
   sheetsInOrder,
   sheetsOfPath,
 } from './sheets';
@@ -65,8 +65,7 @@ describe('sheetsOfPath (DEC-334)', () => {
   });
 
   it('gives the sheet that a lesson deepens, then sheet 36, once', () => {
-    expect(codes(sheetsAfterLesson(3))).toEqual(['c', 'gear']);
-    expect(codes(sheetsAfterLesson(36))).toEqual(['gear']);
+    expect(codes(SHEETS_AFTER_LESSON)).toEqual(['gear']);
   });
 
   it('finds a sheet by its French code, whatever its rank, and a translated one by its source', () => {

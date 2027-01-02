@@ -12,14 +12,14 @@ import { useEffect, useRef, useState } from 'react';
 import { localStorageOrNull } from '@/analytics/posthog';
 import { nextUnanswered, questionsFor, type Answers } from '@/layout-check/answers';
 import { eraseAnswers, readAnswers, writeAnswers } from '@/layout-check/kept-answers';
-import type { LessonPaths } from '@/layout-check/lesson-paths';
+import type { PagePaths } from '@/layout-check/page-paths';
 import type { ChoiceCode, QuestionCode } from '@/layout-check/questions';
 import { CheckQuestion } from './check-question';
 import { CheckResult } from './check-result';
 import { CheckStart } from './check-start';
 import { useLayoutCheckMessages } from './use-layout-check-messages';
 
-export function LayoutCheck({ lessonPaths }: { lessonPaths: LessonPaths }) {
+export function LayoutCheck({ pagePaths }: { pagePaths: PagePaths }) {
   type Screen = 'start' | 'result' | QuestionCode;
   const text = useLayoutCheckMessages();
   const [answers, setAnswers] = useState<Answers>({});
@@ -90,7 +90,7 @@ export function LayoutCheck({ lessonPaths }: { lessonPaths: LessonPaths }) {
           question={question}
           position={text.position(index + 1, questions.length)}
           chosen={answers[question.code] ?? []}
-          lessonPaths={lessonPaths}
+          pagePaths={pagePaths}
           onChange={choices => answer(question.code, choices)}
           onPrevious={() => show(questions[index - 1]?.code ?? 'start')}
           onNext={goOn}
@@ -100,7 +100,7 @@ export function LayoutCheck({ lessonPaths }: { lessonPaths: LessonPaths }) {
         <CheckResult
           answers={answers}
           date={date}
-          lessonPaths={lessonPaths}
+          pagePaths={pagePaths}
           onReview={code => {
             setReview(true);
             show(code);

@@ -12,7 +12,7 @@ import type { ReactNode } from 'react';
 import { panelSx } from '@/components/articles/prose';
 import { staticPathOf } from '@/languages/language-paths';
 import { resultOf, type Answers } from '@/layout-check/answers';
-import type { LessonPaths } from '@/layout-check/lesson-paths';
+import type { PagePaths } from '@/layout-check/page-paths';
 import type { QuestionCode } from '@/layout-check/questions';
 import { useLanguage, useMessages } from '@/messages/messages-provider';
 import { localDate } from '@/text/dates';
@@ -22,11 +22,11 @@ import { useLayoutCheckMessages } from './use-layout-check-messages';
 type Properties = {
   answers: Answers;
   date: string;
-  lessonPaths: LessonPaths;
+  pagePaths: PagePaths;
   onReview: (code: QuestionCode) => void;
 };
 
-export function CheckResult({ answers, date, lessonPaths, onReview }: Properties) {
+export function CheckResult({ answers, date, pagePaths, onReview }: Properties) {
   const text = useLayoutCheckMessages();
   const { locale } = useMessages().site;
   const gearListPath = staticPathOf(useLanguage(), 'gearList');
@@ -59,7 +59,7 @@ export function CheckResult({ answers, date, lessonPaths, onReview }: Properties
           <PointBox
             key={point}
             point={point}
-            lessonPaths={lessonPaths}
+            pagePaths={pagePaths}
             question={text.questions[question]}
           >
             {reviewButton(question)}

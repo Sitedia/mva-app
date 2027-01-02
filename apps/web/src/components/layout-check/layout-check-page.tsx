@@ -1,7 +1,7 @@
 /**
  * The page « Vérifier mon aménagement » (CHECK-01, DEC-418): a few questions on the car of the reader, one at a time,
  * then what is to correct, what is to check, and what is already well done. The server renders its first screen and
- * finds the lessons that are published; everything else happens in the browser, and no answer leaves it (CHECK-05).
+ * finds the pages of the points that are published; everything else happens in the browser, and no answer leaves it (CHECK-05).
  */
 import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
@@ -9,7 +9,7 @@ import type { Language } from '@mva/shared';
 import type { Metadata } from 'next';
 import { PageHead } from '@/components/layout/page-head';
 import { staticPathOf } from '@/languages/language-paths';
-import { lessonPathsOf } from '@/layout-check/lesson-paths';
+import { pagePathsOf } from '@/layout-check/page-paths';
 import { messagesOf } from '@/messages/all';
 import { layoutCheckMessagesOf } from '@/messages/layout-check';
 import { alternatesOf, staticPaths } from '@/seo/alternates';
@@ -34,7 +34,7 @@ export async function LayoutCheckPage({ language }: { language: Language }) {
     <Container component="main" sx={{ pt: 5 }}>
       <Stack spacing={5} sx={{ maxWidth: 620, mx: 'auto' }}>
         <PageHead title={layoutCheckMessagesOf(language).title} />
-        <LayoutCheck lessonPaths={await lessonPathsOf(language)} />
+        <LayoutCheck pagePaths={await pagePathsOf(language)} />
       </Stack>
     </Container>
   );

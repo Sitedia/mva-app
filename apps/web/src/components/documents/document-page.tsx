@@ -28,7 +28,7 @@ import {
   type GetDocumentAnswer,
   type Shop,
 } from '@mva/shared';
-import { sheetsAfterLesson } from '@/articles/sheets';
+import { SHEETS_AFTER_LESSON } from '@/articles/sheets';
 import { ArticleBody, QuoteLine } from '@/components/articles/article-body';
 import { HeaderImage } from '@/components/articles/header-image';
 import { KitTile } from '@/components/articles/text-tile';
@@ -61,6 +61,7 @@ import { homePathOf } from '@/languages/languages';
 import { documentPath, photoPath, sectionPath } from '@/navigation/paths';
 import { readSettings } from '@/settings/settings';
 import { localDate } from '@/text/dates';
+import { LessonSheet } from './lesson-sheet';
 import { documentChapters, hrefOf, linkedDocumentPath, testimonyBlocks } from './document-chapters';
 
 /** DOC-11, SEO-03: the canonical URL is the page itself; a document that isn't indexable carries noindex. */
@@ -205,6 +206,7 @@ export async function DocumentPage({
             {document.video && document.kind !== 'video' && (
               <VideoFacade video={document.video} title={document.title} />
             )}
+            <LessonSheet sheet={document.pillar.slug} language={language} />
             {/* DOC-17: the list of the gear of the author when the text shows no product. */}
             {document.fallbackKit && <KitTile kit={document.fallbackKit} shops={shops} />}
           </>
@@ -256,10 +258,10 @@ export async function DocumentPage({
         />
       </Folds>
       <LegalNotice />
-      {/* DEC-399: the sheet that the document deepens, the complete gear list, then the lessons that follow it. */}
+      {/* DEC-399: the complete gear list, then the lessons of the same sheet. */}
       <NextReads
         language={language}
-        reads={sheetsAfterLesson(document.pillar.order)}
+        reads={SHEETS_AFTER_LESSON}
         lessons={{ sheet: document.pillar.slug, except: document.code }}
       />
       {/* DEC-333, DOC-14: the document is the context of the window of Léo. */}

@@ -26,10 +26,8 @@ const FIRST_SHEET = 'voiture-amenagee-definition';
 /** DEC-399: the sheets to read after the one of a model of car: the gear, the mattress, what a camper car is. */
 export const SHEETS_AFTER_CAR = [COMPLETE_GEAR_SHEET, MATTRESS_SHEET, FIRST_SHEET];
 
-/** DEC-399: the sheets to read after a lesson: the one it deepens, then the complete gear list. */
-export function sheetsAfterLesson(order: number): SheetToRead[] {
-  return [order, COMPLETE_GEAR_SHEET];
-}
+/** DEC-399, DEC-451: the sheet to read after a lesson, the complete gear list: its own sheet has its tile in the text. */
+export const SHEETS_AFTER_LESSON: SheetToRead[] = [COMPLETE_GEAR_SHEET];
 
 /** The French code of a sheet, translated or not. */
 export function frenchCodeOf(sheet: ArticleItem | TranslationItem): string {

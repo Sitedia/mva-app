@@ -4,6 +4,17 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## 1.10.0 - 2027-01-02
+
+### Added
+
+- Each lesson leads to the practical sheet of its subject right after its first chapter, with « La fiche complète », in the
+  eight languages.
+
+### Changed
+
+- « Vérifier mon aménagement » explains each point with the page that now holds its answer, a lesson or a sheet.
+
 ## 1.9.0 - 2027-01-01
 
 ### Added
