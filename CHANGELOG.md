@@ -4,6 +4,12 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## 1.12.1 - 2027-01-02
+
+### Fixed
+
+- The tile of a product or of a kit no longer adds its own margin below it: the space around it is the one of the page.
+
 ## 1.12.0 - 2027-01-02
 
 ### Added

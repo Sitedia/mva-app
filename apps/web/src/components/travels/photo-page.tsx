@@ -8,7 +8,6 @@
  * full language, `/<language>/photos/<name>`; the terms of the photos stay French.
  */
 import Alert from '@mui/material/Alert';
-import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -187,13 +186,13 @@ export async function PhotoRoutePage({
       />
       {page.productLinks.length > 0 && (
         <Section id="photo-gear" title={texts.products} measure="materiel">
-          <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none' }}>
+          <Stack component="ul" spacing={3} sx={{ m: 0, p: 0, listStyle: 'none' }}>
             {page.productLinks.map(product => (
               <li key={product.code} data-code={product.code} data-kind="product">
                 <ProductTile product={product} shops={shops} place="wall" />
               </li>
             ))}
-          </Box>
+          </Stack>
         </Section>
       )}
       {page.siblings.length > 0 && (
