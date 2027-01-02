@@ -8,8 +8,7 @@ base breaks, the second for a feature, the third for a fix.
 
 ### Added
 
-- A product says with a green check that the author uses it on his road trips today, with a link to them, or what
-  replaced it.
+- The tile of a product says, in green, when it belongs to the gear that the author takes today.
 - The site is ready for the review of Google AdSense: its script in the `<head>` of every page, without any ad yet.
 
 ### Changed

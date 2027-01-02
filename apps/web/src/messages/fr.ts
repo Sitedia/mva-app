@@ -691,9 +691,8 @@ export const messages = {
     // DEC-224: the price stays at the shop, never copied; DEC-271: the button names the shop, « Voir sur Amazon ».
     see: (shop: string) => `Voir sur ${shop}`,
     partner: 'Lien partenaire, peut générer une commission',
-    // DEC-454: the gear that the author takes today, and the link to his road trips.
-    current: 'Actuellement utilisé dans mes road trips',
-    seeOutings: 'Voir mes sorties',
+    // DEC-457: the gear that the author takes today.
+    current: 'Fait partie de mon équipement actuel.',
   },
   gear: {
     // DEC-448, DEC-449: the list of the gear; DEC-282: its search-oriented <title>.
