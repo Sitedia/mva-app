@@ -82,6 +82,15 @@ export const articleSx = {
     borderColor: 'color-mix(in srgb, var(--mui-palette-error-main) 20%, transparent)',
     borderLeftColor: 'var(--mui-palette-error-main)',
   },
+  // PAGE-16, DEC-458: the photo of the author beside the title of his opinion, and the text under both.
+  '& aside.opinion': {
+    display: 'grid',
+    gridTemplateColumns: 'auto 1fr',
+    alignItems: 'center',
+    columnGap: 1.25,
+    '& > p': { gridColumn: '1 / -1' },
+    '& > .MuiAvatar-root + p': { gridColumn: 2 },
+  },
   // PAGE-12, DEC-420: the card of a video, its good points, and what isn't recommended.
   '& section': {
     display: 'flex',

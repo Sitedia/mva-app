@@ -7,11 +7,13 @@
  * one under the other (DEC-250); without its article or its kit, it stays a link, or its words. A link
  * `photo:<name>` alone is a photo of the author, its words as its caption (PHOTO-04); a link
  * `panorama:<name>` alone is a photo at 360 degrees (PANO-01), its words the name of the photo; the quotation after it
- * is the box of what it shows (PANO-03); a quotation that starts with `[!TIP]` or `[!CAUTION]` is a box too (PAGE-10); lines cut by bars are a table (PAGE-15). A link `video:<id>?t=<seconds>` alone is a YouTube video that plays from that
+ * is the box of what it shows (PANO-03); a quotation that starts with `[!TIP]` or `[!CAUTION]` is a box too (PAGE-10), and one that starts with `[!OPINION]` is the opinion of the author, beside his photo (PAGE-16); lines cut by bars are a table (PAGE-15). A link `video:<id>?t=<seconds>` alone is a YouTube video that plays from that
  * moment, its words as its caption (VIDEO-10); inside a sentence, a kit, a panorama, or a video keeps only its words.
  */
+import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
+import Image from 'next/image';
 import { Fragment, type ReactNode } from 'react';
 import Markdown, { type Components } from 'react-markdown';
 import type {
@@ -23,6 +25,7 @@ import type {
   SelectionItem,
   Shop,
 } from '@mva/shared';
+import author from '../../../brand/author-portrait.webp';
 import { slugOf } from '@/articles/markdown/chapters';
 import { chapterBoxes } from '@/articles/markdown/boxes';
 import { headingLevels } from '@/articles/markdown/heading-levels';
@@ -145,6 +148,16 @@ function componentsOf(
 ): Components {
   return {
     h2: ({ node, children }) => <h2 id={slugOf(textOf(node as HastNode))}>{children}</h2>,
+    aside: ({ node: _node, className, children, ...properties }) => (
+      <aside className={className} {...properties}>
+        {className === 'opinion' && (
+          <Avatar sx={{ width: 32, height: 32 }}>
+            <Image src={author} alt="" width={32} height={32} sizes="32px" />
+          </Avatar>
+        )}
+        {children}
+      </aside>
+    ),
     a: ({ href = '', children }) => linkOf(href, children, shops, productLinks),
     p: ({ node, children }) => {
       const links = loneLinksOf(node as HastNode) ?? [];

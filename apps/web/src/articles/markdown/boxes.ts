@@ -1,6 +1,7 @@
 /**
  * PAGE-10, DEC-412: a remark plugin that turns a quotation that starts with `[!TIP]` or `[!CAUTION]` into a box of the
  * chapter, an `<aside>`: what a conversion does well, or what nobody should copy (a note). The marker is never shown.
+ * PAGE-16, DEC-458: `[!OPINION]` makes the box of the opinion of the author, which shows his photo.
  * PAGE-12, DEC-420: `[!VIDEO]` makes the card of a video, a `<section>`: its link, what it shows, then its good points
  * (its first list) and what isn't recommended (its second list).
  */
@@ -11,7 +12,7 @@ type TextNode = {
   children?: TextNode[];
 };
 
-const MARKER = /^\[!(TIP|CAUTION|VIDEO)\](?:\r?\n|$)/;
+const MARKER = /^\[!(TIP|CAUTION|OPINION|VIDEO)\](?:\r?\n|$)/;
 
 const LIST_CLASSES = ['good-points', 'bad-points'];
 
@@ -42,6 +43,7 @@ function boxes(tree: TextNode): void {
     block.data = {
       hName: 'aside',
       ...(marker[1] === 'CAUTION' && { hProperties: { role: 'note' } }),
+      ...(marker[1] === 'OPINION' && { hProperties: { className: 'opinion' } }),
     };
   }
 }
