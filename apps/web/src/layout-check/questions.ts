@@ -10,12 +10,19 @@ export const CAR_CHOICES = ['van', 'rack'] as const;
 /** The choice that every question offers: the point goes to « À vérifier ». */
 export const UNSURE = 'unsure';
 
-/** `alone`: the choices that go with no other one. `onlyWith`: the choice, made earlier, that opens the question. */
+/** The choice that every step offers, the first screen included: none of the others fits (DEC-459). */
+export const NONE = 'none';
+
+/**
+ * `alone`: the choices that go with no other one. `onlyWith`: the choice, made earlier, that opens the question.
+ * `isFineWithout`: « Aucun de ces choix » leaves nothing to check; everywhere else, the point goes to « À vérifier ».
+ */
 const LIST = [
   {
     code: 'sleepers',
     choices: ['one-adult', 'two-adults', 'adults-and-child', 'three-or-more', 'I1'],
     alone: [],
+    isFineWithout: true,
   },
   {
     code: 'air-for-three',
@@ -63,8 +70,18 @@ const LIST = [
     alone: ['load-hides-nothing'],
     onlyWith: 'rack',
   },
-  { code: 'cooking', choices: ['outside', 'cold-meals', 'electric', 'E1', 'E2'], alone: [] },
-  { code: 'warmth', choices: ['bedding', 'fitted-heater', 'E3', 'E4', 'E5', 'F5'], alone: [] },
+  {
+    code: 'cooking',
+    choices: ['outside', 'cold-meals', 'electric', 'E1', 'E2'],
+    alone: [],
+    isFineWithout: true,
+  },
+  {
+    code: 'warmth',
+    choices: ['bedding', 'fitted-heater', 'E3', 'E4', 'E5', 'F5'],
+    alone: [],
+    isFineWithout: true,
+  },
   { code: 'air', choices: ['windows-ajar', 'roof-open', 'E8'], alone: ['E8'] },
   { code: 'carried', choices: ['none-carried', 'E6', 'E7', 'E10'], alone: ['none-carried'] },
   {
@@ -77,13 +94,17 @@ const LIST = [
 
 export type QuestionCode = (typeof LIST)[number]['code'];
 export type ChoiceCode =
-  (typeof LIST)[number]['choices'][number] | (typeof CAR_CHOICES)[number] | typeof UNSURE;
+  | (typeof LIST)[number]['choices'][number]
+  | (typeof CAR_CHOICES)[number]
+  | typeof NONE
+  | typeof UNSURE;
 
 export type Question = {
   code: QuestionCode;
   choices: readonly ChoiceCode[];
   alone: readonly ChoiceCode[];
   onlyWith?: ChoiceCode;
+  isFineWithout?: boolean;
 };
 
 export const QUESTIONS: readonly Question[] = LIST;

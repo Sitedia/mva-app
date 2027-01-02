@@ -174,7 +174,10 @@ export const WITHDRAWN_ARTICLES: { source: string; destination: string }[] = [
   { source: '/tests-materiel/glaciere-souple-decathlon-35l', destination: '/tests-materiel/decathlon' },
   { source: '/tests-materiel/gobelet-pliant-sea-to-summit-x-cup', destination: '/tests-materiel/decathlon' },
   { source: '/tests-materiel/gourde-inox', destination: '/guides-pratiques/equipement-complet-road-trip' },
-  { source: '/tests-materiel/guirlande-lumineuse-subosi', destination: '/tests-materiel/amazon' },
+  {
+    source: '/tests-materiel/guirlande-lumineuse-subosi',
+    destination: '/tests-materiel/guirlande-lumineuse-fomyheard',
+  },
   { source: '/tests-materiel/jumelles', destination: '/tests-materiel' },
   { source: '/tests-materiel/lampe-torche-klarus-xt21x-pro', destination: '/tests-materiel/amazon' },
   { source: '/tests-materiel/lampes-led-blanc-rouge-cirycase', destination: '/tests-materiel/amazon' },

@@ -14,7 +14,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   notice:
     "This result is a help, based on your answers. It replaces neither the manufacturer's manual nor the law, and it binds neither the police, nor the vehicle inspection centre, nor your insurer. If in doubt, ask them before you leave.",
   memory: 'Your answers stay in this browser: the site never receives them.',
-  car: 'Does your car have any of these? If not, start straight away.',
+  car: 'Does your car have any of these?',
   start: 'Start',
   position: (rank, count) => `Question ${rank} of ${count}`,
   severalChoices: 'You can choose several answers',
@@ -58,6 +58,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   choices: {
     van: 'An original partition behind the seats: it is a commercial van',
     rack: 'A bike rack or an outside box',
+    none: 'None of these',
     unsure: "I don't know",
     'one-adult': 'One adult',
     'two-adults': 'Two adults',

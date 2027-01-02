@@ -14,7 +14,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   notice:
     'Este resultado é uma ajuda, elaborada a partir das suas respostas. Não substitui nem o manual do construtor nem a lei, e não vincula nem as forças da ordem, nem o centro de inspeção, nem a sua seguradora. Em caso de dúvida, pergunte-lhes antes de partir.',
   memory: 'As suas respostas ficam neste navegador: o site nunca as recebe.',
-  car: 'O seu carro tem alguma destas coisas? Se não, comece já.',
+  car: 'O seu carro tem alguma destas coisas?',
   start: 'Começar',
   position: (rank, count) => `Pergunta ${rank} de ${count}`,
   severalChoices: 'Pode escolher várias respostas',
@@ -58,6 +58,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   choices: {
     van: 'Uma divisória de origem atrás dos bancos: é um furgão',
     rack: 'Um porta-bicicletas ou uma mala exterior',
+    none: 'Nenhuma destas opções',
     unsure: 'Não sei',
     'one-adult': 'Um adulto',
     'two-adults': 'Dois adultos',

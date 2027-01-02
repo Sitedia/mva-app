@@ -15,7 +15,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   notice:
     'Dit resultaat is een hulpmiddel, op basis van je antwoorden. Het vervangt de handleiding van de fabrikant en de wet niet, en de politie, het keuringsstation en je verzekeraar zijn er niet aan gebonden. Vraag het hun bij twijfel voordat je vertrekt.',
   memory: 'Je antwoorden blijven in deze browser: de site ontvangt ze nooit.',
-  car: 'Heeft je auto een van deze dingen? Zo niet, begin dan meteen.',
+  car: 'Heeft je auto een van deze dingen?',
   start: 'Beginnen',
   position: (rank, count) => `Vraag ${rank} van ${count}`,
   severalChoices: 'Je kunt meer antwoorden kiezen',
@@ -59,6 +59,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   choices: {
     van: 'Een origineel tussenschot achter de stoelen: het is een bestelauto',
     rack: 'Een fietsendrager of een bagagebox buiten',
+    none: 'Geen van deze',
     unsure: 'Ik weet het niet',
     'one-adult': 'Eén volwassene',
     'two-adults': 'Twee volwassenen',

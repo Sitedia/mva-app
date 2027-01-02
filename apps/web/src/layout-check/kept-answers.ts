@@ -3,7 +3,7 @@
  * the last one, and nowhere else. The site never receives them, and the reader erases them in one tap.
  */
 import type { Answers } from './answers';
-import { CAR_CHOICES, QUESTIONS, UNSURE, type ChoiceCode } from './questions';
+import { CAR_CHOICES, NONE, QUESTIONS, UNSURE, type ChoiceCode } from './questions';
 
 const KEY = 'mva.layout-check';
 
@@ -51,7 +51,7 @@ function knownAnswers(value: unknown): Answers {
   if (!isRecord(value)) return answers;
   const lists = [{ code: 'car' as const, choices: CAR_CHOICES }, ...QUESTIONS];
   for (const { code, choices } of lists) {
-    const known: ChoiceCode[] = [...choices, UNSURE];
+    const known: ChoiceCode[] = [...choices, NONE, UNSURE];
     const chosen = value[code];
     const kept = Array.isArray(chosen) ? known.filter(choice => chosen.includes(choice)) : [];
     if (kept.length > 0) answers[code] = kept;
