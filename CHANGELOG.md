@@ -14,6 +14,7 @@ base breaks, the second for a feature, the third for a fix.
 ### Changed
 
 - « Vérifier mon aménagement » explains each point with the page that now holds its answer, a lesson or a sheet.
+- The former address of a lesson leads to its sheet in the eight languages, translated addresses included.
 
 ## 1.9.0 - 2027-01-01
 

@@ -452,8 +452,8 @@ export const publishedArticle = z.strictObject({
   vehicle: vehicleFigures.nullable().default(null),
   /** PUB-26, DEC-373: the sizes of a vehicle sheet, for its table and its drawing; null for another article. */
   vehicleSizes: vehicleSizes.nullable().default(null),
-  /** PUB-27, DEC-374: the codes of the lessons that the article took over; their addresses lead to it. */
-  formerCodes: z.array(kebabCode).max(20).default([]),
+  /** PUB-27, DEC-374, DEC-451: the lessons that the article took over, by code and by translated address: all lead to it. */
+  formerCodes: z.array(kebabCode).max(50).default([]),
   /** PUB-28, DEC-375: how the article was made, and the day the author reviewed it. */
   ...methodFields,
   /** PUB-29, DEC-376: for the Markdown version of the page. */
