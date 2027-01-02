@@ -1,6 +1,6 @@
 'use client';
 /**
- * An image of the site (IMG-02) with a skeleton while it loads: a shimmer in its place, until the photo is drawn.
+ * An image of the site (IMG-02) with a still color in its place while it loads (DEC-456), until the photo is drawn.
  * Next.js calls `onLoad` even when the image loaded before React hydrated the page. An image of the media bucket is
  * read in the variant of its width (IMG-08).
  */

@@ -17,7 +17,13 @@ import {
 import { stagesOf } from '@/articles/stages';
 import type { ProductPage } from '@/backend/showrooms';
 import type { TranslatedPagesByLanguage } from '@/backend/translated-pages';
-import { STATIC_PAGES, staticPathOf, translationPath } from '@/languages/language-paths';
+import {
+  AUTHOR_PAGES,
+  STATIC_PAGES,
+  staticPathOf,
+  translationPath,
+  type StaticPage,
+} from '@/languages/language-paths';
 import { homePathOf } from '@/languages/languages';
 import { stagePath } from '@/navigation/paths';
 import { homePaths, hreflangsOf, sheetPaths, stagePaths, staticPaths } from './alternates';
@@ -40,6 +46,9 @@ export type LanguageContent = {
   translated?: TranslatedPagesByLanguage;
 };
 
+/** GLIST-02, DEC-452: « Ma liste » and the pages of the author are out of the index, so out of the sitemap. */
+const UNINDEXED_PAGES = new Set<StaticPage>(['gearList', ...AUTHOR_PAGES]);
+
 export function languageSitemap(
   siteUrl: string,
   language: ForeignLanguage,
@@ -49,8 +58,7 @@ export function languageSitemap(
   const sheets = translations.filter(item => item.language === language);
   const pages: SitemapPage[] = [
     { path: homePathOf(language), paths: homePaths() },
-    // « Ma liste » is out of the index (GLIST-02), so out of the sitemap.
-    ...STATIC_PAGES.filter(page => page !== 'gearList').map(page => ({
+    ...STATIC_PAGES.filter(page => !UNINDEXED_PAGES.has(page)).map(page => ({
       path: staticPathOf(language, page),
       paths: staticPaths(page),
     })),

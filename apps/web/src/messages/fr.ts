@@ -407,9 +407,8 @@ export const messages = {
   },
   article: {
     updated: (date: string) => `Mis à jour le ${date}`,
-    // PAGE-13, PAGE-14: the label of the summary of a sheet, and its table of contents.
+    // PAGE-13: the label of the summary of a sheet.
     summary: 'En bref',
-    contents: 'Sommaire',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Source',
     caution: (subject: string) => `⚠ À ne pas reproduire : ${subject}`,
@@ -692,6 +691,9 @@ export const messages = {
     // DEC-224: the price stays at the shop, never copied; DEC-271: the button names the shop, « Voir sur Amazon ».
     see: (shop: string) => `Voir sur ${shop}`,
     partner: 'Lien partenaire, peut générer une commission',
+    // DEC-454: the gear that the author takes today, and the link to his road trips.
+    current: 'Actuellement utilisé dans mes road trips',
+    seeOutings: 'Voir mes sorties',
   },
   gear: {
     // DEC-448, DEC-449: the list of the gear; DEC-282: its search-oriented <title>.

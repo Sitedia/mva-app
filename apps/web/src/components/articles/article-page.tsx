@@ -34,7 +34,6 @@ import { type NeighbourPage, PageActions } from '@/components/articles/page-acti
 import { SafetySign } from '@/components/articles/safety-sign';
 import { SummaryBox } from '@/components/articles/summary-box';
 import { PhotoCaption } from '@/components/articles/text-photo';
-import { TableOfContents } from '@/components/articles/table-of-contents';
 import { VideoFacade } from '@/components/articles/video-facade';
 import { videoObject } from '@/components/articles/video-object';
 import { articleImage, photoImage } from '@/components/cards/card-items';
@@ -187,7 +186,6 @@ export async function ArticlePage({
               })}
             />
             <SafetySign messages={messages.safetySign} reasons={messages.markdown.safetyReasons} />
-            <TableOfContents label={messages.article.contents} article={article} />
           </>
         }
         afterFirstChapter={

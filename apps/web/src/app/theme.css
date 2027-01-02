@@ -1,7 +1,6 @@
 /*
  * The base of every page that the theme of MUI doesn't give (DS-01, DEC-334): the block of the page between the bar and
- * the footer, the shimmer of an image that loads, the ripple of a partner link, the transitions between pages, the menu
- * and the window of Léo. The colors, the fonts, and the components are in `src/theme/theme.tsx`.
+ * the footer, the ripple of a partner link, the menu and the window of Léo. The colors, the fonts, and the components are in `src/theme/theme.tsx`.
  */
 
 /* NAV-07: the bar stays at the top of the screen (64 px); a scroll to an anchor stops under it. */
@@ -36,16 +35,9 @@ main {
   }
 }
 
-/* IMG-02: an image that loads shimmers in its place. */
+/* IMG-02, DEC-456: the place of an image that loads, a still color: fifty thumbnails that shimmered made a list flicker. */
 .image-loading {
-  background: linear-gradient(
-    90deg,
-    var(--mui-palette-background-fill) 0%,
-    var(--mui-palette-divider) 50%,
-    var(--mui-palette-background-fill) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.6s linear infinite;
+  background: var(--mui-palette-background-fill);
 }
 
 /* DEC-271: while Léo writes an answer, the fixed field shimmers, so that a reader who asked by a chip sees, wherever
@@ -74,40 +66,6 @@ main {
 
   .field-thinking {
     animation: none;
-  }
-}
-
-/* DS-06: the transitions between pages (React ViewTransition): the old page fades out, and the new one opens as a
-   window does, a fade with a short rise (window-open, below). */
-::view-transition-group(*) {
-  animation: none;
-}
-
-::view-transition-old(*) {
-  animation: page-leave 120ms ease-in forwards;
-}
-
-::view-transition-new(*) {
-  animation: window-open 260ms ease-out;
-}
-
-/* The bar and the footer, outside the content of the page, stay still. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-}
-
-@keyframes page-leave {
-  to {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
   }
 }
 

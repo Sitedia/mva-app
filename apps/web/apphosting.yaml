@@ -13,3 +13,9 @@ env:
     secret: ADMINISTRATOR_EMAILS
     availability:
       - RUNTIME
+  # ADS-04, DEC-453: the account of Google AdSense, public by design (it is in the script of every page).
+  - variable: NEXT_PUBLIC_ADSENSE_CLIENT
+    value: ca-pub-7456960906741773
+    availability:
+      - BUILD
+      - RUNTIME

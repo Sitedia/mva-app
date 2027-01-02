@@ -375,7 +375,6 @@ export const messages: Messages = {
   article: {
     updated: (date: string) => `Actualizado el ${date}`,
     summary: 'En resumen',
-    contents: 'Índice',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Fuente',
     caution: (subject: string) => `⚠ No reproducir: ${subject}`,
@@ -629,6 +628,9 @@ export const messages: Messages = {
   product: {
     see: (shop: string) => `Ver en ${shop}`,
     partner: 'Enlace de afiliado, puede generar una comisión',
+    // DEC-454: the gear that the author takes today, and the link to his road trips.
+    current: 'Lo uso actualmente en mis road trips',
+    seeOutings: 'Ver mis salidas',
   },
   gear: {
     title: 'Mis pruebas de equipo para salir de road trip',
@@ -762,7 +764,7 @@ export const messages: Messages = {
     page: {
       title: 'Privacidad',
       description: 'Lo que Mi coche camperizado conserva, por qué y durante cuánto tiempo.',
-      updated: 'Última actualización: 28 de diciembre de 2026',
+      updated: 'Última actualización: 2 de enero de 2027',
       body: `
 ## En resumen
 
@@ -832,6 +834,10 @@ Puedes rechazar la medición con el botón de abajo: tu navegador recuerda esta 
 Si aceptas «Estadísticas de visitas» (botón «Aceptar», o «Elegir»), el sitio activa PostHog, una herramienta de estadísticas alojada en la Unión Europea y llamada a través de la dirección del sitio. Registra las páginas vistas y el recorrido por el sitio, incluida una grabación de la navegación (desplazamiento, clics), para entender dónde te pierden las páginas. Todo lo que escribes queda oculto. Las mediciones del sitio descritas más arriba también se le transmiten, sin sus identificadores. Sin tu consentimiento, PostHog solo cuenta tu visita, de forma anónima: no coloca ninguna cookie, solo guarda tu elección en tu navegador, no graba tu navegación y no te reconoce de un día para otro (cuenta a los visitantes mediante un hash calculado en sus servidores y renovado cada día). Con o sin este consentimiento, PostHog también recibe los errores técnicos de las páginas (el mensaje del error, la página, el navegador), para corregirlos. Puedes retirar tu consentimiento con «Gestionar las cookies», al final de esta página, y la grabación se detiene de inmediato. El botón «No medir mis visitas», más arriba, también detiene este recuento anónimo, y la señal *Global Privacy Control* vale como rechazo de ambos.
 
 Con el mismo consentimiento, el sitio carga también Google Analytics, la herramienta de estadísticas de Google (Google Ireland Limited, Gordon House, Barrow Street, Dublín 4, Irlanda), a la que nunca llama sin ese consentimiento. Google Analytics recibe las páginas vistas, el desplazamiento, los clics hacia otros sitios, incluidos los enlaces de los productos, el sitio del que vienes, el tipo de dispositivo y una ubicación aproximada obtenida de la dirección IP, que no conserva. Deposita las cookies \`_ga\` y \`_ga_<identificador>\`, guardadas 13 meses como máximo, y sus datos se conservan 14 meses. El sitio no activa ni las señales de Google ni la publicidad personalizada: solo lo usa para contar sus visitas, saber de dónde vienen, con Search Console y Google Ads, y mejorar sus páginas. Google puede tratar estos datos en Estados Unidos, en el marco del Data Privacy Framework entre la Unión Europea y Estados Unidos. Si retiras tu consentimiento con «Gestionar las cookies», Google Analytics se detiene al instante y sus cookies se borran; la señal *Global Privacy Control* también impide que se cargue.
+
+## Google AdSense
+
+El sitio prepara la visualización de publicidad y carga para ello el script de Google AdSense (Google Ireland Limited, Gordon House, Barrow Street, Dublín 4, Irlanda). Google recibe entonces la dirección IP de tu dispositivo y la de la página, como con cualquier archivo que sirve. Por ahora no se solicita ni se muestra ningún anuncio, y el script no se carga si tu navegador envía la señal *Global Privacy Control*. Antes de cualquier publicidad, se te pedirá tu consentimiento.
 `,
     },
     translationNotice:

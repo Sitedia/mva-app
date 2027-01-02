@@ -372,7 +372,6 @@ export const messages: Messages = {
   article: {
     updated: (date: string) => `Atualizado a ${date}`,
     summary: 'Em resumo',
-    contents: 'Índice',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Fonte',
     caution: (subject: string) => `⚠ Não reproduzir: ${subject}`,
@@ -623,6 +622,9 @@ export const messages: Messages = {
   product: {
     see: (shop: string) => `Ver na ${shop}`,
     partner: 'Link de parceiro, pode gerar uma comissão',
+    // DEC-454: the gear that the author takes today, and the link to his road trips.
+    current: 'Atualmente em uso nos meus road trips',
+    seeOutings: 'Ver as minhas saídas',
   },
   gear: {
     title: 'Os meus testes de equipamento para partir em road trip',
@@ -757,7 +759,7 @@ export const messages: Messages = {
     page: {
       title: 'Privacidade',
       description: 'O que Ma Voiture Aménagée conserva, porquê e durante quanto tempo.',
-      updated: 'Última atualização: 28 de dezembro de 2026',
+      updated: 'Última atualização: 2 de janeiro de 2027',
       body: `
 ## Em resumo
 
@@ -827,6 +829,10 @@ Pode recusar a medição com o botão abaixo: o seu navegador memoriza esta esco
 Se aceitar «Estatísticas das visitas» (botão «Aceitar», ou «Configurar»), o site ativa o PostHog, uma ferramenta de estatísticas alojada na União Europeia e chamada através do endereço do site. Regista as páginas vistas e o percurso no site, incluindo uma gravação da navegação (deslocamento, cliques), para perceber onde as páginas perdem os leitores. Tudo o que escreve é ocultado. As medições do site descritas acima são-lhe também transmitidas, sem os respetivos identificadores. Sem o seu consentimento, o PostHog apenas conta a sua visita, de forma anónima: não deposita nenhum cookie, guarda no seu navegador apenas a sua escolha, não grava a navegação e não reconhece o visitante de um dia para o outro (conta os visitantes através de um hash calculado nos seus servidores e renovado todos os dias). Com ou sem este consentimento, o PostHog recebe também os erros técnicos das páginas (a mensagem do erro, a página, o navegador), para os corrigir. Pode retirar o seu consentimento com «Gerir os cookies», no fundo desta página, e a gravação para de imediato. O botão «Não medir as minhas visitas», acima, também para esta contagem anónima, e o sinal *Global Privacy Control* vale como recusa de ambos.
 
 Com o mesmo consentimento, o site carrega também o Google Analytics, a ferramenta de estatísticas da Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda), que nunca chama sem esse consentimento. O Google Analytics recebe as páginas vistas, o deslocamento, os cliques para outros sites, incluindo as ligações dos produtos, o site de onde vem, o tipo de dispositivo e uma localização aproximada obtida a partir do endereço IP, que não conserva. Deposita os cookies \`_ga\` e \`_ga_<identificador>\`, guardados no máximo 13 meses, e os seus dados são conservados durante 14 meses. O site não ativa nem os sinais Google nem a publicidade personalizada: usa-o apenas para contar as visitas, saber de onde vêm, com a Search Console e o Google Ads, e melhorar as suas páginas. A Google pode tratar estes dados nos Estados Unidos, no âmbito do Data Privacy Framework entre a União Europeia e os Estados Unidos. Se retirar o seu consentimento com «Gerir os cookies», o Google Analytics para de imediato e os seus cookies são apagados; o sinal *Global Privacy Control* também impede que seja carregado.
+
+## Google AdSense
+
+O site prepara a apresentação de publicidade e carrega para isso o script do Google AdSense (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda). A Google recebe então o endereço IP do seu dispositivo e o da página, como acontece com qualquer ficheiro que fornece. Por agora, nenhum anúncio é pedido nem mostrado, e o script não é carregado se o seu navegador enviar o sinal *Global Privacy Control*. Antes de qualquer publicidade, ser-lhe-á pedido o consentimento.
 `,
     },
     translationNotice: 'Tradução a título informativo; a versão francesa é a que faz fé.',

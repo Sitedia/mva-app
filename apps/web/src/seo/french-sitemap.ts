@@ -15,7 +15,6 @@ import { readAllTranslatedPages } from '@/backend/translated-pages';
 import { listTranslations } from '@/backend/translations';
 import { listPhotos, listRoadtrips } from '@/backend/travels';
 import { PATHS, articlePath, stagePath } from '@/navigation/paths';
-import { AUTHOR_PAGES } from '@/languages/language-paths';
 import { homePaths, sheetPaths, stagePaths, staticPaths } from './alternates';
 import { documentPages } from './document-sitemap';
 import { gearPages, vehiclesPage } from './gear-sitemap';
@@ -23,8 +22,9 @@ import { articleImages } from './sitemap-images';
 import { latestDate, type SitemapPage } from './sitemap-page';
 import { travelPages } from './travel-sitemap';
 
-// DEC-292, DEC-299: the page of Léo, « Vérifier mon aménagement », « Qui suis-je ? », and the privacy notice, which have their translations.
-const STATIC_SECTIONS = ['chat', 'layoutCheck', ...AUTHOR_PAGES, 'privacy'] as const;
+// DEC-292, DEC-299: the page of Léo, « Vérifier mon aménagement », and the privacy notice, which have their translations.
+// DEC-452: never the pages of the author, out of the index.
+const STATIC_SECTIONS = ['chat', 'layoutCheck', 'privacy'] as const;
 
 export async function frenchSitemapPages(siteUrl: string): Promise<SitemapPage[]> {
   const [all, photos, roadtrips, documents, translations, translated, products] = await Promise.all(

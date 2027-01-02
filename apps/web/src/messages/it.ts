@@ -373,7 +373,6 @@ export const messages: Messages = {
   article: {
     updated: (date: string) => `Aggiornato il ${date}`,
     summary: 'In breve',
-    contents: 'Indice',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Fonte',
     caution: (subject: string) => `⚠ Da non imitare: ${subject}`,
@@ -627,6 +626,9 @@ export const messages: Messages = {
   product: {
     see: (shop: string) => `Vedi su ${shop}`,
     partner: 'Link di affiliazione, può generare una commissione',
+    // DEC-454: the gear that the author takes today, and the link to his road trips.
+    current: 'Attualmente in uso nei miei road trip',
+    seeOutings: 'Vedi le mie uscite',
   },
   gear: {
     title: 'I miei test di attrezzatura per partire in road trip',
@@ -759,7 +761,7 @@ export const messages: Messages = {
     page: {
       title: 'Privacy',
       description: 'Cosa conserva La mia auto camperizzata, perché e per quanto tempo.',
-      updated: 'Ultimo aggiornamento: 28 dicembre 2026',
+      updated: 'Ultimo aggiornamento: 2 gennaio 2027',
       body: `
 ## In breve
 
@@ -829,6 +831,10 @@ Puoi rifiutare la misurazione con il pulsante qui sotto: il tuo browser memorizz
 Se accetti « Statistiche delle visite » (pulsante « Accetta », oppure « Scegli »), il sito attiva PostHog, uno strumento di statistiche ospitato nell'Unione europea e chiamato tramite l'indirizzo del sito. Registra le pagine viste e il percorso sul sito, compresa una registrazione della navigazione (scorrimento, clic), per capire dove le pagine ti perdono. Tutto ciò che scrivi vi è mascherato. Anche le misurazioni del sito descritte sopra gli vengono trasmesse, senza i loro identificativi. Senza il tuo consenso, PostHog conta soltanto la tua visita, in modo anonimo: non deposita alcun cookie, conserva nel tuo browser solo la tua scelta, non registra la navigazione e non ti riconosce da un giorno all'altro (conta i visitatori con un hash calcolato sui suoi server e rinnovato ogni giorno). Con o senza questo consenso, PostHog riceve anche gli errori tecnici delle pagine (il messaggio di errore, la pagina, il browser), per correggerli. Puoi ritirare il tuo consenso con « Gestisci i cookie », in fondo a questa pagina, e la registrazione si ferma subito. Il pulsante « Non misurare le mie visite », qui sopra, ferma anche questo conteggio anonimo, e il segnale *Global Privacy Control* vale come rifiuto di entrambi.
 
 Con lo stesso consenso, il sito carica anche Google Analytics, lo strumento di statistiche di Google (Google Ireland Limited, Gordon House, Barrow Street, Dublino 4, Irlanda), che non richiama mai senza questo consenso. Google Analytics riceve le pagine viste, lo scorrimento, i clic verso altri siti, compresi i link dei prodotti, il sito da cui provieni, il tipo di dispositivo e una posizione approssimativa ricavata dall'indirizzo IP, che non conserva. Deposita i cookie \`_ga\` e \`_ga_<identificativo>\`, conservati al massimo 13 mesi, e i suoi dati sono conservati 14 mesi. Il sito non vi attiva né gli indicatori di Google né la pubblicità personalizzata: lo usa solo per contare le visite, sapere da dove arrivano, con Search Console e Google Ads, e migliorare le sue pagine. Google può trattare questi dati negli Stati Uniti, nel quadro del Data Privacy Framework tra l'Unione europea e gli Stati Uniti. Se ritiri il tuo consenso con « Gestisci i cookie », Google Analytics si ferma subito e i suoi cookie vengono cancellati; anche il segnale *Global Privacy Control* ne impedisce il caricamento.
+
+## Google AdSense
+
+Il sito prepara la visualizzazione di annunci pubblicitari e carica a questo scopo lo script di Google AdSense (Google Ireland Limited, Gordon House, Barrow Street, Dublino 4, Irlanda). Google riceve quindi l'indirizzo IP del tuo dispositivo e quello della pagina, come per ogni file che fornisce. Per ora nessun annuncio viene richiesto né mostrato, e lo script non viene caricato se il tuo browser invia il segnale *Global Privacy Control*. Prima di qualsiasi pubblicità ti verrà chiesto il consenso.
 `,
     },
     translationNotice: 'Traduzione a titolo informativo; fa fede la versione francese.',

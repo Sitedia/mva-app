@@ -263,6 +263,7 @@ describe('list-showrooms and get-showroom', () => {
             presentation: 'Un sac de couchage pour les nuits fraîches.',
             reads: [36, 19],
             tests: [{ code: 'temoignage-auteur-sac', content: 'Je dors au chaud.' }],
+            replacement: 'Remplacé par un sac plus chaud.',
           },
         ],
       },
@@ -279,6 +280,7 @@ describe('list-showrooms and get-showroom', () => {
         presentation: 'Un sac de couchage pour les nuits fraîches.',
         reads: [36, 19],
         tests: [{ code: 'temoignage-auteur-sac', content: 'Je dors au chaud.' }],
+        replacement: 'Remplacé par un sac plus chaud.',
       },
     ]);
     const withArticles = await getShowroom.execute({ language: 'fr', code: 'amazon' });

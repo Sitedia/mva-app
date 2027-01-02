@@ -4,6 +4,7 @@ import SvgIcon from '@mui/material/SvgIcon';
 const SHAPES = {
   menu: 'M4 8.5h16M4 15.5h16',
   close: 'M6 6l12 12M18 6L6 18',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
   checklist: 'M3.5 7l1.8 1.8L8.5 5.5M3.5 16l1.8 1.8 3.2-3.3M12.5 7.5h8M12.5 16.5h8',
   send: 'M12 19V5M6 11l6-6 6 6',
   chat: 'M12 4a8 8 0 1 1-3.8 15L4 20l1-4.1A8 8 0 0 1 12 4zM8.5 12h.01M12 12h.01M15.5 12h.01',

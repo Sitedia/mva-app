@@ -7,6 +7,7 @@ declare namespace NodeJS {
     readonly NEXT_PUBLIC_FIREBASE_CONFIG?: string;
     readonly NEXT_PUBLIC_POSTHOG_KEY?: string;
     readonly NEXT_PUBLIC_GA_MEASUREMENT_ID?: string;
+    readonly NEXT_PUBLIC_ADSENSE_CLIENT?: string;
     readonly NEXT_PUBLIC_GOOGLE_CLIENT_ID?: string;
   }
 }

@@ -12,6 +12,7 @@ import { readGear, shownSections } from '@/backend/showrooms';
 import { readSheetSlugs } from '@/backend/translations';
 import { MarkdownText } from '@/components/articles/markdown-content';
 import { productCard } from '@/components/articles/text-tile';
+import { UsageLine } from '@/components/showrooms/usage-line';
 import type { CardItem } from '@/components/cards/content-card';
 import { ListPage } from '@/components/layout/list-page';
 import { sheetPath } from '@/languages/language-paths';
@@ -56,7 +57,13 @@ export async function GearPage({ language }: { language: ContentLanguage }) {
         id: section.category,
         title: section.categoryName,
         items: section.products.map(product =>
-          testCard(productCard({ product, shops, place: 'showroom' }), language),
+          testCard(
+            {
+              ...productCard({ product, shops, place: 'showroom' }),
+              status: <UsageLine isCurrent={product.isCurrent} replacement={product.replacement} />,
+            },
+            language,
+          ),
         ),
       }))}
       empty={messages.articles.empty}

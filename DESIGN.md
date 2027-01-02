@@ -45,5 +45,5 @@ Permanent visual design reference for **Ma Voiture Aménagée**: a **warm, ultra
 - **Body & UI (`Instrument Sans`)**:
   - Text: `16px`, `line-height: 1.6` (`1.65` in an article), `660px` reading column, no bold in practical sheets (`DEC-268`).
 - **Structured Surfaces (site-wide)**:
-  - Bordered white paper containers (`#ffffff`, `1px` `#e6e4de`): `18px` radius for lists (`SectionList`, `CardList`, `Folds`, `SafetySign`, inline and shop tiles), `16px` for bed layout cards (`DrawerCard`), `14px` for control panels (`TableOfContents`, `PlainAccordion`, `ChoiceList`, `SummaryBox`).
+  - Bordered white paper containers (`#ffffff`, `1px` `#e6e4de`): `18px` radius for lists (`SectionList`, `CardList`, `Folds`, `SafetySign`, inline and shop tiles), `16px` for bed layout cards (`DrawerCard`), `14px` for control panels (`PlainAccordion`, `ChoiceList`, `SummaryBox`).
   - Mouse-only hover (`@media (hover: hover) and (pointer: fine)`): warm `#f1efe9` fill (no title underline on tiles) and subtle `scale(1.04)` thumbnail zoom.

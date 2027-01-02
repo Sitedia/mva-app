@@ -43,6 +43,7 @@ function productLink() {
     shop: 'Decathlon',
     sheet: 'gestion-eau',
     photo: null,
+    isCurrent: true,
     selections: ['selection-toilettes-decathlon', 'selection-absente'],
   };
 }

@@ -367,7 +367,6 @@ export const messages: Messages = {
   article: {
     updated: (date: string) => `Updated on ${date}`,
     summary: 'In short',
-    contents: 'Contents',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Source',
     caution: (subject: string) => `⚠ Do not copy: ${subject}`,
@@ -611,6 +610,9 @@ export const messages: Messages = {
   product: {
     see: (shop: string) => `See on ${shop}`,
     partner: 'Partner link, may earn a commission',
+    // DEC-454: the gear that the author takes today, and the link to his road trips.
+    current: 'Currently used on my road trips',
+    seeOutings: 'See my trips',
   },
   gear: {
     title: 'My gear tests for a road trip',
@@ -743,7 +745,7 @@ export const messages: Messages = {
     page: {
       title: 'Privacy',
       description: 'What My Car Camper keeps, why and for how long.',
-      updated: 'Last updated: 28 December 2026',
+      updated: 'Last updated: 2 January 2027',
       body: `
 ## In short
 
@@ -813,6 +815,10 @@ You can refuse the measurement with the button below: your browser remembers thi
 If you accept “Visit statistics” (“Accept” button, or “Choose”), the site turns on PostHog, a statistics tool hosted in the European Union and called through the site's address. It records the pages viewed and the path through the site, including a recording of the browsing (scrolling, clicks), to understand where the pages lose you. Everything you write is masked. The site's measurements described above are also passed on to it, without their identifiers. Without your consent, PostHog only counts your visit, anonymously: it sets no cookie, keeps only your choice in your browser, does not record your browsing and does not recognise you from one day to the next (it counts visitors with a hash computed on its servers and renewed every day). With or without this consent, PostHog also receives the technical errors of the pages (the error message, the page, the browser), so that they can be fixed. You can withdraw your consent with “Manage cookies”, at the bottom of this page, and the recording stops immediately. The “Don't measure my visits” button above also stops this anonymous count, and the *Global Privacy Control* signal counts as a refusal of both.
 
 With the same consent, the site also loads Google Analytics, Google's statistics tool (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland), which it never calls without that consent. Google Analytics receives the pages viewed, scrolling, clicks to other sites, including product links, the site you came from, the type of device and an approximate location derived from the IP address, which it does not keep. It sets the cookies \`_ga\` and \`_ga_<identifier>\`, kept for 13 months at most, and its data is kept for 14 months. The site turns on neither Google signals nor personalised advertising: it uses it only to count its visits, know where they come from, with Search Console and Google Ads, and improve its pages. Google may process this data in the United States, under the EU-US Data Privacy Framework. If you withdraw your consent with “Manage cookies”, Google Analytics stops at once and its cookies are erased; the *Global Privacy Control* signal also prevents it from loading.
+
+## Google AdSense
+
+The site is preparing to show advertising and loads the Google AdSense script for this purpose (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland). Google then receives the IP address of your device and the address of the page, as for any file it serves. No advertisement is requested or shown for now, and the script is not loaded if your browser sends the *Global Privacy Control* signal. You will be asked for your consent before any advertising.
 `,
     },
     translationNotice: 'Translation for information; the French version is authoritative.',

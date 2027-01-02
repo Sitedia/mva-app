@@ -374,7 +374,6 @@ export const messages: Messages = {
   article: {
     updated: (date: string) => `Bijgewerkt op ${date}`,
     summary: 'In het kort',
-    contents: 'Inhoud',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Bron',
     caution: (subject: string) => `⚠ Niet nadoen: ${subject}`,
@@ -622,6 +621,9 @@ export const messages: Messages = {
   product: {
     see: (shop: string) => `Bekijken op ${shop}`,
     partner: 'Partnerlink, kan een commissie opleveren',
+    // DEC-454: the gear that the author takes today, and the link to his road trips.
+    current: 'Op dit moment in gebruik op mijn roadtrips',
+    seeOutings: 'Mijn uitstapjes bekijken',
   },
   gear: {
     title: 'Mijn uitrustingstests voor een roadtrip',
@@ -754,7 +756,7 @@ export const messages: Messages = {
     page: {
       title: 'Privacy',
       description: 'Wat Mijn omgebouwde auto bewaart, waarom en hoe lang.',
-      updated: 'Laatst bijgewerkt: 28 december 2026',
+      updated: 'Laatst bijgewerkt: 2 januari 2027',
       body: `
 ## In het kort
 
@@ -824,6 +826,10 @@ Je kunt de meting weigeren met de knop hieronder: je browser onthoudt die keuze 
 Als je ‘Bezoekstatistieken’ accepteert (knop ‘Accepteren’, of ‘Kiezen’), activeert de site PostHog, een statistiekentool die in de Europese Unie wordt gehost en via het adres van de site wordt aangeroepen. Het legt de bekeken pagina's en het traject op de site vast, waaronder een opname van de navigatie (scrollen, klikken), om te begrijpen waar de pagina's je verliezen. Alles wat je schrijft wordt erin gemaskeerd. De hierboven beschreven metingen van de site worden er ook aan doorgegeven, zonder hun identificaties. Zonder je toestemming telt PostHog je bezoek alleen anoniem: het plaatst geen cookie, bewaart in je browser alleen je keuze, legt je surfgedrag niet vast en herkent je niet van de ene dag op de andere (het telt bezoekers met een hash die op zijn servers wordt berekend en elke dag wordt vernieuwd). Met of zonder deze toestemming ontvangt PostHog ook de technische fouten van de pagina's (de foutmelding, de pagina, de browser), om ze te verhelpen. Je kunt je toestemming intrekken met ‘Cookies beheren’, onderaan deze pagina, en de opname stopt meteen. De knop ‘Mijn bezoeken niet meten’ hierboven stopt ook deze anonieme telling, en het signaal *Global Privacy Control* geldt als weigering van beide.
 
 Met dezelfde toestemming laadt de site ook Google Analytics, de statistiekentool van Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ierland), die hij zonder die toestemming nooit aanroept. Google Analytics ontvangt de bekeken pagina's, het scrollen, de klikken naar andere sites, waaronder de productlinks, de site waar je vandaan komt, het type apparaat en een geschatte locatie op basis van het IP-adres, dat het niet bewaart. Het plaatst de cookies \`_ga\` en \`_ga_<id>\`, die hoogstens 13 maanden blijven, en zijn gegevens worden 14 maanden bewaard. De site zet er geen Google-signalen en geen gepersonaliseerde advertenties aan: hij gebruikt het alleen om zijn bezoeken te tellen, met Search Console en Google Ads te weten waar ze vandaan komen, en zijn pagina's te verbeteren. Google kan deze gegevens in de Verenigde Staten verwerken, in het kader van het Data Privacy Framework tussen de Europese Unie en de Verenigde Staten. Trek je je toestemming in met ‘Cookies beheren’, dan stopt Google Analytics meteen en worden zijn cookies gewist; ook het signaal *Global Privacy Control* voorkomt dat het wordt geladen.
+
+## Google AdSense
+
+De site bereidt het tonen van advertenties voor en laadt daarvoor het script van Google AdSense (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ierland). Google ontvangt dan het IP-adres van je apparaat en het adres van de pagina, zoals bij elk bestand dat het levert. Voorlopig wordt er geen advertentie opgevraagd of getoond, en het script wordt niet geladen als je browser het signaal *Global Privacy Control* verstuurt. Vóór elke advertentie wordt je toestemming gevraagd.
 `,
     },
     translationNotice: 'Vertaling ter informatie; de Franse versie is rechtsgeldig.',

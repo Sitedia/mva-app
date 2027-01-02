@@ -28,7 +28,8 @@ import { articleCard, kitImage, roadtripCard } from '@/components/cards/card-ite
 import { ContentCard, type CardImage, type CardItem } from '@/components/cards/content-card';
 import { contentLanguageOf } from '@/languages/languages';
 import { requestLanguage, requestMessages } from '@/messages/request';
-import { photoPath } from '@/navigation/paths';
+import { UsageLine } from '@/components/showrooms/usage-line';
+import { photoPath, sectionPath } from '@/navigation/paths';
 import { LoadingImage } from './loading-image';
 
 function Tile({ kind, children }: { kind: string; children: ReactNode }) {
@@ -114,6 +115,7 @@ async function ShopTile({ item, kind, shop }: { item: CardItem; kind: string; sh
             )}
           </Stack>
         </Link>
+        {item.status && <Box sx={statusSx}>{item.status}</Box>}
       </Card>
     </Tile>
   );
@@ -152,6 +154,9 @@ const shopTileSx = {
   },
   '& p': { m: 0 },
 } as const;
+
+/** DEC-454: under the link of the tile, since it holds a link of its own. */
+const statusSx = { px: { xs: 2.25, sm: 3 }, pb: { xs: 2.25, sm: 3 } } as const;
 
 /** A smaller button than the ones of the page, inside the card. */
 const buttonSx = { mt: 2, minHeight: 34, px: 2, fontSize: 14 } as const;
@@ -195,18 +200,33 @@ export function productCard({
   };
 }
 
-export function ProductTile({
+export async function ProductTile({
   product,
   shops,
   place = 'in-text',
+  replacement = null,
 }: {
   product: ProductLinkItem;
   shops: Shop[];
   /** SHOW-12: `product-sheet`, the tile at the head of the page of a product. */
   place?: 'in-text' | 'wall' | 'chat' | 'product-sheet';
+  /** DEC-454: what the author takes now in its place, on the page of the product alone. */
+  replacement?: string | null;
 }) {
+  const language = contentLanguageOf(await requestLanguage());
+  const status = (product.isCurrent || replacement) && (
+    <UsageLine
+      isCurrent={product.isCurrent}
+      replacement={replacement}
+      outingsHref={sectionPath(language, 'roadtrips')}
+    />
+  );
   return (
-    <ShopTile item={productCard({ product, shops, place })} kind="product" shop={product.shop} />
+    <ShopTile
+      item={{ ...productCard({ product, shops, place }), status }}
+      kind="product"
+      shop={product.shop}
+    />
   );
 }
 
