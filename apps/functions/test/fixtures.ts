@@ -62,6 +62,7 @@ export function selection(shop: 'Amazon' | 'Decathlon'): PublishedSelection {
         shop,
         sheet: null,
         photo: null,
+        isCurrent: false,
       },
     ],
   };

@@ -31,6 +31,8 @@ export function aboutMetadata(language: Language): Metadata {
     title: text.title,
     description: text.metaDescription,
     alternates: alternatesOf(path, staticPaths('about')),
+    // DEC-452: the pages of the author stay out of the search engines; their links are still followed.
+    robots: { index: false, follow: true },
     openGraph: openGraphOf(
       path,
       { title: text.title, description: text.metaDescription },

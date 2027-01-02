@@ -18,6 +18,8 @@ export function contactMetadata(language: Language): Metadata {
     title,
     description,
     alternates: alternatesOf(path, staticPaths('contact')),
+    // DEC-452: the pages of the author stay out of the search engines; their links are still followed.
+    robots: { index: false, follow: true },
     openGraph: openGraphOf(path, { title, description }, undefined, messagesOf(language).site),
   };
 }

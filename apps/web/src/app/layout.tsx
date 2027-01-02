@@ -8,7 +8,7 @@ import './theme.css';
 import type { Metadata, Viewport } from 'next';
 import { Instrument_Sans, Source_Serif_4 } from 'next/font/google';
 import { cookies, headers } from 'next/headers';
-import { Suspense, ViewTransition, type ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
 import { readNavigation } from '@/backend/navigation';
 // DEC-280: the client components of the answers of Léo, which his window shows on every page (DEC-333).
 import '@/components/chat/answer-client-components';
@@ -17,6 +17,7 @@ import { GearListWindow } from '@/components/gear-list/gear-list-window';
 import { LeoProvider } from '@/components/chat/leo-provider';
 import { KnowledgeSizeProvider } from '@/components/chat/knowledge-size';
 import { Announcements } from '@/components/layout/announcements';
+import { AdsenseScript } from '@/components/layout/adsense-script';
 import { SiteBar } from '@/components/layout/site-bar';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { NavigationProgress } from '@/components/layout/navigation-progress';
@@ -97,6 +98,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       data-theme={scheme}
       suppressHydrationWarning
     >
+      <head>
+        {!hasPrivacySignal && <AdsenseScript nonce={requestHeaders.get('x-nonce') ?? undefined} />}
+      </head>
       <body>
         <ThemeRoot scheme={scheme}>
           <MessagesProvider language={language}>
@@ -111,13 +115,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 closedCookie={store.get(ANNOUNCEMENTS_COOKIE)?.value}
               />
               <LanguageBoundary language={language} />
-              {/* DS-06: the content of the page fades and rises at each navigation. It is held in a block of the full width, so
-            that a page of the full width and a page in the column have snapshots of the same
-            width, and the old one never zooms into the new one. */}
+              {/* DS-06, DEC-456: a page replaces the other at once, without any transition, which flashed. */}
               <LeoProvider>
-                <ViewTransition>
-                  <div className="page-frame">{children}</div>
-                </ViewTransition>
+                <div className="page-frame">{children}</div>
               </LeoProvider>
               <GearListWindow />
               <SiteFooter />

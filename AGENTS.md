@@ -188,7 +188,8 @@ states them in full:
   before that, or after a refusal, PostHog counts the visitor in its cookieless
   mode, without storage nor recording (DEC-306), and stays off wherever the
   measure of the site is off; a copy of a measure for PostHog never carries
-  the identifiers of the measure of the site. No Google tag, no other script of another site. The measure of the
+  the identifiers of the measure of the site. No Google tag before the consent (ANA-14), and no other script of another
+  site than the one of AdSense, its ads paused (ADS-04). The measure of the
   site stays exempt from consent only within its limits: a visitor identifier
   of 13 months never extended, no IP address, user agent, full referrer,
   query parameter other than UTM and the code of a campaign `cf`, or text of the visitor, no link to the

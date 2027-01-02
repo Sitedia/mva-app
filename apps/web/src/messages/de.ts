@@ -373,7 +373,6 @@ export const messages: Messages = {
   article: {
     updated: (date: string) => `Aktualisiert am ${date}`,
     summary: 'Kurz gesagt',
-    contents: 'Inhalt',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Quelle',
     caution: (subject: string) => `⚠ Nicht nachmachen: ${subject}`,
@@ -624,6 +623,9 @@ export const messages: Messages = {
   product: {
     see: (shop: string) => `Auf ${shop} ansehen`,
     partner: 'Partnerlink, kann eine Provision einbringen',
+    // DEC-454: the gear that the author takes today, and the link to his road trips.
+    current: 'Derzeit auf meinen Roadtrips im Einsatz',
+    seeOutings: 'Meine Touren ansehen',
   },
   gear: {
     title: 'Meine Ausrüstungstests für den Roadtrip',
@@ -758,7 +760,7 @@ export const messages: Messages = {
     page: {
       title: 'Datenschutz',
       description: 'Was Mein Mini-Camper speichert, warum und wie lange.',
-      updated: 'Zuletzt aktualisiert: 28. Dezember 2026',
+      updated: 'Zuletzt aktualisiert: 2. Januar 2027',
       body: `
 ## In Kürze
 
@@ -828,6 +830,10 @@ Du kannst die Messung mit der Schaltfläche unten ablehnen: Dein Browser merkt s
 Wenn du „Besuchsstatistiken“ akzeptierst (Schaltfläche „Akzeptieren“ oder „Auswählen“), aktiviert die Website PostHog, ein in der Europäischen Union gehostetes Statistikwerkzeug, das über die Adresse der Website aufgerufen wird. Es erfasst die aufgerufenen Seiten und den Weg durch die Website, einschließlich einer Aufzeichnung der Navigation (Scrollen, Klicks), um zu verstehen, wo die Seiten dich verlieren. Alles, was du schreibst, wird dabei verdeckt. Auch die oben beschriebenen Messungen der Website werden ihm übermittelt, ohne ihre Kennungen. Ohne deine Einwilligung zählt PostHog deinen Besuch nur anonym: Es setzt kein Cookie, speichert in deinem Browser nur deine Wahl, zeichnet dein Surfen nicht auf und erkennt dich von einem Tag zum nächsten nicht wieder (es zählt die Besucher über einen auf seinen Servern berechneten Hashwert, der jeden Tag erneuert wird). Mit oder ohne diese Einwilligung erhält PostHog auch die technischen Fehler der Seiten (Fehlermeldung, Seite, Browser), damit sie behoben werden können. Du kannst deine Einwilligung über „Cookies verwalten“ unten auf dieser Seite widerrufen, und die Aufzeichnung stoppt sofort. Die Schaltfläche „Meine Besuche nicht messen“ oben beendet auch diese anonyme Zählung, und das Signal *Global Privacy Control* gilt als Ablehnung von beidem.
 
 Mit derselben Einwilligung lädt die Website auch Google Analytics, das Statistikwerkzeug von Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), das sie ohne diese Einwilligung nie aufruft. Google Analytics erhält die aufgerufenen Seiten, das Scrollen, die Klicks auf andere Websites, darunter die Produktlinks, die Website, von der du kommst, die Art des Geräts und einen ungefähren Standort, der aus der IP-Adresse abgeleitet und nicht gespeichert wird. Es setzt die Cookies \`_ga\` und \`_ga_<Kennung>\`, die höchstens 13 Monate bestehen, und seine Daten werden 14 Monate aufbewahrt. Die Website aktiviert dort weder Google-Signale noch personalisierte Werbung: Sie nutzt es nur, um ihre Besuche zu zählen, mit der Search Console und Google Ads zu erfahren, woher sie kommen, und ihre Seiten zu verbessern. Google kann diese Daten in den Vereinigten Staaten verarbeiten, im Rahmen des Data Privacy Framework zwischen der Europäischen Union und den Vereinigten Staaten. Wenn du deine Einwilligung mit „Cookies verwalten“ widerrufst, hält Google Analytics sofort an und seine Cookies werden gelöscht; auch das Signal *Global Privacy Control* verhindert, dass es geladen wird.
+
+## Google AdSense
+
+Die Website bereitet die Anzeige von Werbung vor und lädt dafür das Skript von Google AdSense (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Google erhält dabei die IP-Adresse deines Geräts und die Adresse der Seite, wie bei jeder Datei, die es ausliefert. Derzeit wird keine Werbung angefordert oder angezeigt, und das Skript wird nicht geladen, wenn dein Browser das Signal *Global Privacy Control* sendet. Vor jeder Werbung wirst du um deine Einwilligung gebeten.
 `,
     },
     translationNotice: 'Übersetzung zur Information; maßgeblich ist die französische Fassung.',

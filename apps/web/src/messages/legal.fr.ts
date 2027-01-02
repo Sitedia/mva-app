@@ -4,7 +4,7 @@
 
 export type LegalPage = { title: string; description: string; updated: string; body: string };
 
-const UPDATED = 'Dernière mise à jour : 28 décembre 2026';
+const UPDATED = 'Dernière mise à jour : 2 janvier 2027';
 
 export const LEGAL_NOTICE: LegalPage = {
   title: 'Mentions légales',
@@ -112,6 +112,10 @@ Vous pouvez refuser la mesure avec le bouton ci-dessous : votre navigateur retie
 Si vous acceptez « Statistiques des visites » (bouton « Accepter », ou « Choisir »), le site active PostHog, un outil de statistiques hébergé dans l'Union européenne et appelé par l'adresse du site. Il enregistre les pages vues et le parcours sur le site, dont un enregistrement de la navigation (défilement, clics), pour comprendre où les pages vous perdent. Tout ce que vous écrivez y est masqué. Les mesures du site décrites ci-dessus lui sont aussi transmises, sans leurs identifiants. Sans votre accord, PostHog compte seulement votre visite, de façon anonyme : il ne dépose aucun cookie, ne garde dans votre navigateur que votre choix, n'enregistre pas la navigation et ne vous reconnaît pas d'un jour à l'autre (il compte les visiteurs par une empreinte calculée sur ses serveurs, renouvelée chaque jour). Avec ou sans cet accord, PostHog reçoit aussi les erreurs techniques des pages (le message de l'erreur, la page, le navigateur), pour les corriger. Vous pouvez retirer votre accord avec « Gérer les cookies », en bas de cette page, et l'enregistrement s'arrête aussitôt. Le bouton « Ne pas mesurer mes visites », ci-dessus, arrête aussi ce comptage anonyme, et le signal *Global Privacy Control* vaut refus de l'un et de l'autre.
 
 Avec le même accord, le site charge aussi Google Analytics, l'outil de statistiques de Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande), qu'il n'appelle jamais sans cet accord. Google Analytics reçoit les pages vues, le défilement, les clics vers d'autres sites, dont les liens des produits, le site d'où vous venez, le type d'appareil et une localisation approximative tirée de l'adresse IP, qu'il ne conserve pas. Il dépose les cookies \`_ga\` et \`_ga_<identifiant>\`, gardés 13 mois au plus, et ses données sont conservées 14 mois. Le site n'y active ni les signaux Google ni la publicité personnalisée : il s'en sert seulement pour compter ses visites, savoir d'où elles viennent, avec la Search Console et Google Ads, et améliorer ses pages. Google peut traiter ces données aux États-Unis, dans le cadre du Data Privacy Framework entre l'Union européenne et les États-Unis. Si vous retirez votre accord avec « Gérer les cookies », Google Analytics s'arrête aussitôt et ses cookies sont effacés ; le signal *Global Privacy Control* l'empêche aussi de se charger.
+
+## Google AdSense
+
+Le site prépare l'affichage de publicités et charge pour cela le script de Google AdSense (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande). Google reçoit alors l'adresse IP de votre appareil et celle de la page, comme pour tout fichier qu'il sert. Aucune publicité n'est demandée ni affichée pour l'instant, et le script n'est pas chargé si votre navigateur envoie le signal *Global Privacy Control*. Avant toute publicité, votre accord vous sera demandé.
 `,
 };
 

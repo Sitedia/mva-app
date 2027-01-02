@@ -71,6 +71,8 @@ export const showroomProduct = selectionProduct.extend({
   /** DEC-340: the numbers of the sheets of « Continuer la lecture » under its page, in their order. */
   reads: z.array(z.number().int().min(1).max(1000)).max(3).default([]),
   tests: z.array(productTest).max(20).default([]),
+  /** DEC-454: what the author takes now in its place, one sentence; null for a product not replaced. */
+  replacement: z.string().min(1).max(200).nullable().default(null),
 });
 
 /** A test as the site reads it: not strict, like `selectionProductItem`. */
@@ -83,6 +85,7 @@ export const showroomProductItem = selectionProductItem.extend({
   presentation: z.string().nullable().default(null),
   reads: z.array(z.number()).default([]),
   tests: z.array(productTestItem).default([]),
+  replacement: z.string().nullable().default(null),
 });
 export type ShowroomProductItem = z.infer<typeof showroomProductItem>;
 

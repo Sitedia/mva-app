@@ -380,7 +380,6 @@ export const messages: Messages = {
   article: {
     updated: (date: string) => `Zaktualizowano ${date}`,
     summary: 'W skrócie',
-    contents: 'Spis treści',
     signedBy: (author: string) => `— ${author}`,
     testimonySource: 'Źródło',
     caution: (subject: string) => `⚠ Nie powtarzaj tego: ${subject}`,
@@ -628,6 +627,9 @@ export const messages: Messages = {
   product: {
     see: (shop: string) => `Zobacz w ${shop}`,
     partner: 'Link partnerski, może przynieść prowizję',
+    // DEC-454: the gear that the author takes today, and the link to his road trips.
+    current: 'Obecnie używam na moich road tripach',
+    seeOutings: 'Zobacz moje wyjazdy',
   },
   gear: {
     title: 'Moje testy sprzętu na road trip',
@@ -761,7 +763,7 @@ export const messages: Messages = {
     page: {
       title: 'Prywatność',
       description: 'Co przechowuje Ma Voiture Aménagée, dlaczego i jak długo.',
-      updated: 'Ostatnia aktualizacja: 28 grudnia 2026',
+      updated: 'Ostatnia aktualizacja: 2 stycznia 2027',
       body: `
 ## W skrócie
 
@@ -831,6 +833,10 @@ Możesz odmówić pomiaru za pomocą przycisku poniżej: twoja przeglądarka zap
 Jeśli zaakceptujesz „Statystyki odwiedzin” (przycisk „Akceptuj” lub „Ustawienia”), strona włącza PostHog, narzędzie statystyczne hostowane w Unii Europejskiej i wywoływane przez adres strony. Rejestruje ono wyświetlone strony i ścieżkę na stronie, w tym zapis nawigacji (przewijanie, kliknięcia), by zrozumieć, gdzie strony cię gubią. Wszystko, co wpisujesz, jest w nim maskowane. Opisane powyżej pomiary strony są mu również przekazywane, bez ich identyfikatorów. Bez twojej zgody PostHog jedynie anonimowo liczy twoją wizytę: nie zapisuje żadnego pliku cookie, przechowuje w przeglądarce tylko twój wybór, nie nagrywa przeglądania i nie rozpoznaje cię z dnia na dzień (liczy odwiedzających za pomocą skrótu obliczanego na jego serwerach i odnawianego codziennie). Niezależnie od tej zgody PostHog otrzymuje też błędy techniczne stron (komunikat błędu, stronę, przeglądarkę), aby można je było naprawić. Możesz wycofać zgodę za pomocą „Zarządzaj plikami cookie”, na dole tej strony, a nagrywanie natychmiast się zatrzymuje. Przycisk „Nie mierz moich odwiedzin” powyżej zatrzymuje też to anonimowe liczenie, a sygnał *Global Privacy Control* oznacza odmowę obu.
 
 Za tą samą zgodą strona wczytuje też Google Analytics, narzędzie statystyczne Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlandia), którego nigdy nie wywołuje bez tej zgody. Google Analytics otrzymuje wyświetlone strony, przewijanie, kliknięcia prowadzące do innych stron, w tym linki do produktów, stronę, z której przychodzisz, typ urządzenia i przybliżoną lokalizację ustaloną na podstawie adresu IP, którego nie przechowuje. Zapisuje pliki cookie \`_ga\` i \`_ga_<identyfikator>\`, przechowywane najwyżej 13 miesięcy, a jego dane są przechowywane 14 miesięcy. Strona nie włącza w nim ani sygnałów Google, ani reklam spersonalizowanych: używa go tylko do liczenia odwiedzin, ustalania, skąd pochodzą, razem z Search Console i Google Ads, oraz do ulepszania swoich stron. Google może przetwarzać te dane w Stanach Zjednoczonych, w ramach Data Privacy Framework między Unią Europejską a Stanami Zjednoczonymi. Jeśli wycofasz zgodę przyciskiem „Zarządzaj plikami cookie”, Google Analytics od razu się zatrzymuje, a jego pliki cookie są usuwane; sygnał *Global Privacy Control* również nie pozwala go wczytać.
+
+## Google AdSense
+
+Strona przygotowuje się do wyświetlania reklam i w tym celu wczytuje skrypt Google AdSense (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlandia). Google otrzymuje wtedy adres IP twojego urządzenia i adres strony, jak w przypadku każdego pliku, który udostępnia. Na razie żadna reklama nie jest pobierana ani wyświetlana, a skrypt nie jest wczytywany, jeśli twoja przeglądarka wysyła sygnał *Global Privacy Control*. Przed wyświetleniem jakiejkolwiek reklamy poprosimy cię o zgodę.
 `,
     },
     translationNotice: 'Tłumaczenie ma charakter informacyjny; wiążąca jest wersja francuska.',

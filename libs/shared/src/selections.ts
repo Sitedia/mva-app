@@ -43,6 +43,8 @@ const selectionProductShape = {
    * and absent from a corpus or a stored state before it.
    */
   photo: authorPhoto.nullable().default(null),
+  /** DEC-454: the author takes it on his road trips today; false from a corpus or a stored state before it. */
+  isCurrent: z.boolean().default(false),
 };
 
 /** SEL-01: a product of a list, in the order of the list. */

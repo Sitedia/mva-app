@@ -130,6 +130,8 @@ const GOOGLE_IDENTITY = 'https://accounts.google.com/gsi/';
 // after the consent by a script of the site ('strict-dynamic'), sends its hits to its own domains.
 const GOOGLE_ANALYTICS =
   'https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com';
+// ADS-04: the script of AdSense, its ads paused, reads the settings of the account there.
+const ADSENSE = 'https://pagead2.googlesyndication.com';
 function contentSecurityPolicy(nonce: string): string {
   const isDevelopment = process.env.NODE_ENV === 'development';
   return [
@@ -138,7 +140,7 @@ function contentSecurityPolicy(nonce: string): string {
     `style-src 'self' 'unsafe-inline' ${GOOGLE_IDENTITY}`,
     `img-src 'self' data: blob: ${GOOGLE_ANALYTICS}`,
     "font-src 'self'",
-    `connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com ${GOOGLE_IDENTITY} ${GOOGLE_ANALYTICS}`,
+    `connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com ${GOOGLE_IDENTITY} ${GOOGLE_ANALYTICS} ${ADSENSE}`,
     "worker-src 'self' blob:",
     // The sign-in of the workstation runs the handler of Firebase on its own domain (ACC-06).
     `frame-src 'self' ${GOOGLE_IDENTITY} https://www.youtube-nocookie.com${isDevelopment ? ' https://*.firebaseapp.com' : ''}`,

@@ -4,6 +4,26 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## 1.11.0 - 2027-01-02
+
+### Added
+
+- A product says with a green check that the author uses it on his road trips today, with a link to them, or what
+  replaced it.
+- The site is ready for the review of Google AdSense: its script in the `<head>` of every page, without any ad yet.
+
+### Changed
+
+- The pages of « Qui suis-je ? » stay out of the search engines and of the sitemaps.
+
+### Removed
+
+- The « Sommaire » box of the practical sheets.
+
+### Fixed
+
+- The page no longer flashes from a list to a sheet, nor while the thumbnails of a list load.
+
 ## 1.10.0 - 2027-01-02
 
 ### Added
