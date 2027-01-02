@@ -19,7 +19,7 @@
     "@mva/shared": "workspace:*",
     "firebase": "^13.5.1",
     "google-auth-library": "^11.4.1",
-    "next": "16.5.2",
+    "next": "16.5.3",
     "posthog-js": "^1.467.13",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -28,7 +28,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@lhci/cli": "0.17.0",
+    "@lhci/cli": "0.18.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
