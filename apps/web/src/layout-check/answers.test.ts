@@ -10,7 +10,7 @@ import {
   type Answers,
 } from './answers';
 import { FIX_POINTS, isPoint } from './fix-points';
-import { QUESTIONS, UNSURE, type Question, type QuestionCode } from './questions';
+import { NONE, QUESTIONS, UNSURE, type Question, type QuestionCode } from './questions';
 
 function question(code: QuestionCode): Question {
   const found = QUESTIONS.find(item => item.code === code);
@@ -68,6 +68,13 @@ describe('the choices of a question', () => {
     expect(toggled(question('weight'), [UNSURE], 'C1')).toEqual(['C1']);
   });
 
+  it('clear the others with « Aucun de ces choix », on the first screen too (DEC-459)', () => {
+    expect(toggled(question('weight'), ['C1', 'C2'], NONE)).toEqual([NONE]);
+    expect(toggled(question('weight'), [NONE], UNSURE)).toEqual([UNSURE]);
+    expect(toggled({ alone: [] }, ['van', 'rack'], NONE)).toEqual([NONE]);
+    expect(toggled({ alone: [] }, [NONE], 'rack')).toEqual(['rack']);
+  });
+
   it('CHECK-02: open the box of each point to correct, never of a good choice', () => {
     expect(pointsOf(question('bed-on-the-road'), ['A2', 'mattress-stowed', 'A1'])).toEqual([
       'A1',
@@ -95,6 +102,11 @@ describe('the result (CHECK-03)', () => {
     expect(toFix.map(({ point }) => point)).toEqual(['E4', 'C1', 'G1']);
     expect(toCheck).toEqual(['power']);
     expect(done).toHaveLength(11);
+  });
+
+  it('leaves to check a question with none of its choices, except where nothing is missing (DEC-459)', () => {
+    const { toFix, toCheck } = resultOf({ ...GOOD, air: [NONE], cooking: [NONE], car: [NONE] });
+    expect([toFix, toCheck]).toEqual([[], ['air']]);
   });
 
   it('ignores the answer to a question that no longer concerns the reader', () => {

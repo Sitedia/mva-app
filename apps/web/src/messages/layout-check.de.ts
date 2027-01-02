@@ -15,7 +15,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   notice:
     'Dieses Ergebnis ist eine Hilfe auf Grundlage deiner Antworten. Es ersetzt weder die Betriebsanleitung des Herstellers noch das Gesetz und bindet weder die Polizei noch die Prüfstelle für die Hauptuntersuchung noch deine Versicherung. Frag im Zweifel dort nach, bevor du losfährst.',
   memory: 'Deine Antworten bleiben in diesem Browser: Die Website erhält sie nie.',
-  car: 'Hat dein Auto etwas davon? Wenn nicht, fang direkt an.',
+  car: 'Hat dein Auto etwas davon?',
   start: 'Anfangen',
   position: (rank, count) => `Frage ${rank} von ${count}`,
   severalChoices: 'Mehrere Antworten möglich',
@@ -59,6 +59,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   choices: {
     van: 'Eine originale Trennwand hinter den Sitzen: Es ist ein Transporter',
     rack: 'Einen Fahrradträger oder eine Außenbox',
+    none: 'Nichts davon',
     unsure: 'Ich weiß es nicht',
     'one-adult': 'Ein Erwachsener',
     'two-adults': 'Zwei Erwachsene',

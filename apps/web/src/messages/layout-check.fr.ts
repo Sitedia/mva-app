@@ -53,7 +53,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   notice:
     "Ce résultat est une aide, établie d'après vos réponses. Il ne remplace ni la notice du constructeur, ni la loi, et n'engage ni les forces de l'ordre, ni le centre de contrôle technique, ni votre assureur. En cas de doute, demandez-leur avant de partir.",
   memory: 'Vos réponses restent dans ce navigateur : le site ne les reçoit jamais.',
-  car: 'Votre voiture a-t-elle ceci ? Sinon, commencez directement.',
+  car: 'Votre voiture a-t-elle ceci ?',
   start: 'Commencer',
   position: (rank, count) => `Question ${rank} sur ${count}`,
   severalChoices: 'Plusieurs choix possibles',
@@ -97,6 +97,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   choices: {
     van: "Une cloison d'origine derrière les sièges : c'est un utilitaire",
     rack: 'Un porte-vélo ou un coffre extérieur',
+    none: 'Aucun de ces choix',
     unsure: 'Je ne sais pas',
     'one-adult': 'Un adulte',
     'two-adults': 'Deux adultes',

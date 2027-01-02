@@ -3,7 +3,14 @@
  * a question once one is touched, and the result. Written rules only: the same answers always give the same result.
  */
 import { FIX_POINTS, isPoint, SEVERITIES, type PointCode } from './fix-points';
-import { QUESTIONS, UNSURE, type ChoiceCode, type Question, type QuestionCode } from './questions';
+import {
+  NONE,
+  QUESTIONS,
+  UNSURE,
+  type ChoiceCode,
+  type Question,
+  type QuestionCode,
+} from './questions';
 
 /** The choices of each answered question; `car`, what the reader said of their car before the first one. */
 export type Answers = Partial<Record<QuestionCode | 'car', ChoiceCode[]>>;
@@ -33,12 +40,12 @@ export function hasOneAnswer({ choices, alone }: Question): boolean {
 
 /** The choices of a question once the reader touches one: a choice that goes alone clears the others. */
 export function toggled(
-  { alone }: Question,
+  { alone }: Pick<Question, 'alone'>,
   chosen: ChoiceCode[],
   choice: ChoiceCode,
 ): ChoiceCode[] {
   if (chosen.includes(choice)) return chosen.filter(other => other !== choice);
-  const isAlone = (code: ChoiceCode) => code === UNSURE || alone.includes(code);
+  const isAlone = (code: ChoiceCode) => code === UNSURE || code === NONE || alone.includes(code);
   return isAlone(choice) ? [choice] : [...chosen.filter(other => !isAlone(other)), choice];
 }
 
@@ -50,11 +57,12 @@ export function pointsOf({ choices }: Question, chosen: ChoiceCode[]): PointCode
 export function resultOf(answers: Answers): Result {
   const result: Result = { toFix: [], toCheck: [], done: [] };
   for (const question of questionsFor(answers)) {
-    const { code } = question;
+    const { code, isFineWithout = false } = question;
     const choices = answers[code] ?? [];
     const points = pointsOf(question, choices);
     result.toFix.push(...points.map(point => ({ question: code, point })));
-    if (choices.includes(UNSURE)) result.toCheck.push(code);
+    const isToCheck = choices.includes(UNSURE) || (choices.includes(NONE) && !isFineWithout);
+    if (isToCheck) result.toCheck.push(code);
     else if (choices.length > 0 && points.length === 0)
       result.done.push({ question: code, choices });
   }

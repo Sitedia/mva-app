@@ -4,6 +4,17 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## 1.13.0 - 2027-01-02
+
+### Added
+
+- « Vérifier mon aménagement » : « Aucun de ces choix » at every step, the first screen included; each step waits for one choice at least (DEC-459).
+
+### Changed
+
+- The dependencies: Next.js 16.5.3, Nx 24.2.1, the SDKs of Google and of MCP, Lighthouse CI, and the sign-in action of Google Cloud in the workflows.
+- The former address of the string light leads to the page of the new one.
+
 ## 1.12.1 - 2027-01-02
 
 ### Fixed

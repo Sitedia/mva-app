@@ -14,7 +14,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   notice:
     'Ten wynik to pomoc przygotowana na podstawie twoich odpowiedzi. Nie zastępuje instrukcji producenta ani prawa i nie wiąże policji, stacji kontroli pojazdów ani twojego ubezpieczyciela. W razie wątpliwości zapytaj ich przed wyjazdem.',
   memory: 'Twoje odpowiedzi zostają w tej przeglądarce: strona nigdy ich nie otrzymuje.',
-  car: 'Czy twoje auto ma coś z tej listy? Jeśli nie, od razu zacznij.',
+  car: 'Czy twoje auto ma coś z tej listy?',
   start: 'Zacznij',
   position: (rank, count) => `Pytanie ${rank} z ${count}`,
   severalChoices: 'Możesz wybrać kilka odpowiedzi',
@@ -58,6 +58,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   choices: {
     van: 'Fabryczna przegroda za fotelami: to auto dostawcze',
     rack: 'Bagażnik rowerowy lub zewnętrzny box',
+    none: 'Żadna z tych odpowiedzi',
     unsure: 'Nie wiem',
     'one-adult': 'Jedna osoba dorosła',
     'two-adults': 'Dwie osoby dorosłe',
