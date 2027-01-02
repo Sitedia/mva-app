@@ -13,7 +13,7 @@ base breaks, the second for a feature, the third for a fix.
 ### Changed
 
 - The dependencies: Next.js 16.5.3, Nx 24.2.1, the SDKs of Google and of MCP, Lighthouse CI, and the sign-in action of Google Cloud in the workflows.
-- The former address of the string light leads to the page of the new one.
+- The former address of the string light leads to the sheet about the light.
 
 ## 1.12.1 - 2027-01-02
 

@@ -176,7 +176,7 @@ export const WITHDRAWN_ARTICLES: { source: string; destination: string }[] = [
   { source: '/tests-materiel/gourde-inox', destination: '/guides-pratiques/equipement-complet-road-trip' },
   {
     source: '/tests-materiel/guirlande-lumineuse-subosi',
-    destination: '/tests-materiel/guirlande-lumineuse-fomyheard',
+    destination: '/guides-pratiques/eclairage-camping-voiture',
   },
   { source: '/tests-materiel/jumelles', destination: '/tests-materiel' },
   { source: '/tests-materiel/lampe-torche-klarus-xt21x-pro', destination: '/tests-materiel/amazon' },
