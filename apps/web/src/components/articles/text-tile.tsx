@@ -130,7 +130,6 @@ const inlineCardSx = {
 } as const;
 
 const shopCardSx = {
-  mb: 3,
   bgcolor: 'background.paper',
   borderColor: 'divider',
   borderRadius: '18px',
