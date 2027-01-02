@@ -91,10 +91,6 @@ export const theme = createTheme({
           WebkitFontSmoothing: 'antialiased',
           textRendering: 'optimizeLegibility',
         },
-        '::selection': {
-          backgroundColor: 'var(--mui-palette-secondary-light)',
-          color: 'var(--mui-palette-text-primary)',
-        },
         a: { color: 'inherit', textUnderlineOffset: '3px', textDecorationThickness: '1px' },
         img: { display: 'block', maxWidth: '100%', height: 'auto' },
         ':focus-visible': { outline: `2px solid ${INK}`, outlineOffset: 3 },

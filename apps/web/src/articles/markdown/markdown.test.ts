@@ -147,6 +147,17 @@ describe('chapterBoxes (PAGE-10)', () => {
     ]);
   });
 
+  it('names the box of the opinion of the author (PAGE-16)', () => {
+    const tree = { type: 'root', children: [quotation(text('[!OPINION]\n'), text('Mon avis'))] };
+    chapterBoxes()(tree);
+    expect(tree.children).toEqual([
+      {
+        ...quotation(text(''), text('Mon avis')),
+        data: { hName: 'aside', hProperties: { className: 'opinion' } },
+      },
+    ]);
+  });
+
   it('makes the card of a video, with its good points and its bad ones (PAGE-12)', () => {
     const list = { type: 'list', children: [] };
     const tree = {

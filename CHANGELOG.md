@@ -4,6 +4,16 @@ What each version put in production brings. The format follows [Keep a Changelog
 numbers follow [Semantic Versioning](https://semver.org): the first number changes when the interface with the knowledge
 base breaks, the second for a feature, the third for a fix.
 
+## 1.12.0 - 2027-01-02
+
+### Added
+
+- A sheet may show the opinion of the author in a box of its text, beside his photo.
+
+### Fixed
+
+- The selected text shows everywhere: in the pale blue boxes, its color was the one of the box.
+
 ## 1.11.0 - 2027-01-02
 
 ### Added
