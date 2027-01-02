@@ -82,6 +82,6 @@ export async function NextReads({
 }
 
 /** The guides in French; the translated sheets of the language otherwise. */
-async function sheetsOf(language: Language): Promise<(ArticleItem | TranslationItem)[]> {
+export async function sheetsOf(language: Language): Promise<(ArticleItem | TranslationItem)[]> {
   return language === 'fr' ? listAllArticles('guide') : listTranslations(language);
 }

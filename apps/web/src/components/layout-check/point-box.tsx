@@ -1,7 +1,7 @@
 'use client';
 /**
  * The box of a point to correct (CHECK-02): how serious it is, the choice of the reader, why it is a problem, what
- * replaces it, and its lesson when it is published. Red for a danger or an important point, the ink of the page for one
+ * replaces it, and the page that explains it when it is published. Red for a danger or an important point, the ink of the page for one
  * that is only good to know, so that the red keeps its meaning.
  */
 import Box from '@mui/material/Box';
@@ -10,22 +10,22 @@ import Typography from '@mui/material/Typography';
 import type { ReactNode } from 'react';
 import { cautionSx } from '@/components/articles/prose';
 import { FIX_POINTS, type PointCode } from '@/layout-check/fix-points';
-import type { LessonPaths } from '@/layout-check/lesson-paths';
+import type { PagePaths } from '@/layout-check/page-paths';
 import { useLayoutCheckMessages } from './use-layout-check-messages';
 
 type Properties = {
   point: PointCode;
-  lessonPaths: LessonPaths;
+  pagePaths: PagePaths;
   /** In the result: the question of the point, over it, and the button that opens it again, under it. */
   question?: string;
   children?: ReactNode;
 };
 
-export function PointBox({ point, lessonPaths, question, children }: Properties) {
+export function PointBox({ point, pagePaths, question, children }: Properties) {
   const text = useLayoutCheckMessages();
-  const { severity, lesson } = FIX_POINTS[point];
+  const { severity, page } = FIX_POINTS[point];
   const { why, instead } = text.points[point];
-  const lessonPath = lessonPaths[lesson];
+  const pagePath = pagePaths[page];
   return (
     <Box sx={severity === 'notice' ? noticeSx : cautionSx}>
       <Typography variant="body2">
@@ -39,7 +39,7 @@ export function PointBox({ point, lessonPaths, question, children }: Properties)
       <Typography>
         <strong>{text.insteadLabel}</strong> {instead}
       </Typography>
-      {lessonPath && <Link href={lessonPath}>{text.lesson}</Link>}
+      {pagePath && <Link href={pagePath}>{text.readMore}</Link>}
       {children}
     </Box>
   );

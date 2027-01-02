@@ -22,7 +22,7 @@ export type LayoutCheckMessages = {
   previous: string;
   next: string;
   later: string;
-  lesson: string;
+  readMore: string;
   severities: Record<Severity, string>;
   insteadLabel: string;
   resultTitle: string;
@@ -60,7 +60,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   previous: 'Précédent',
   next: 'Suivant',
   later: 'Continuer, je corrigerai plus tard',
-  lesson: 'Lire la leçon',
+  readMore: 'En savoir plus',
   severities: { danger: 'Danger', important: 'Important', notice: 'À savoir' },
   insteadLabel: 'À la place :',
   resultTitle: 'Votre résultat',

@@ -9,7 +9,7 @@ import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { pointsOf, hasOneAnswer, toggled } from '@/layout-check/answers';
-import type { LessonPaths } from '@/layout-check/lesson-paths';
+import type { PagePaths } from '@/layout-check/page-paths';
 import { UNSURE, type ChoiceCode, type Question } from '@/layout-check/questions';
 import { ChoiceList } from './choice-list';
 import { PointBox } from './point-box';
@@ -19,14 +19,14 @@ type Properties = {
   question: Question;
   position: string;
   chosen: ChoiceCode[];
-  lessonPaths: LessonPaths;
+  pagePaths: PagePaths;
   onChange: (choices: ChoiceCode[]) => void;
   onPrevious: () => void;
   onNext: () => void;
 };
 
 export function CheckQuestion(properties: Properties) {
-  const { question, position, chosen, lessonPaths, onChange, onPrevious, onNext } = properties;
+  const { question, position, chosen, pagePaths, onChange, onPrevious, onNext } = properties;
   const text = useLayoutCheckMessages();
   const points = pointsOf(question, chosen);
   const isSingle = hasOneAnswer(question);
@@ -55,7 +55,7 @@ export function CheckQuestion(properties: Properties) {
       {/* Always in the page, so that a screen reader reads a box as soon as it comes. */}
       <Box aria-live="polite" sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         {points.map(point => (
-          <PointBox key={point} point={point} lessonPaths={lessonPaths} />
+          <PointBox key={point} point={point} pagePaths={pagePaths} />
         ))}
       </Box>
       <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>

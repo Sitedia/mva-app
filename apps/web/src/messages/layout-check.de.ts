@@ -22,7 +22,7 @@ export const layoutCheckMessages: LayoutCheckMessages = {
   previous: 'Zurück',
   next: 'Weiter',
   later: 'Weiter, ich ändere es später',
-  lesson: 'Die Lektion lesen',
+  readMore: 'Mehr dazu',
   severities: { danger: 'Gefahr', important: 'Wichtig', notice: 'Gut zu wissen' },
   insteadLabel: 'Stattdessen:',
   resultTitle: 'Dein Ergebnis',
