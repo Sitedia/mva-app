@@ -113,7 +113,6 @@ async function ProductTestPage({
         product={{ ...page.product, selections: [] }}
         shops={shops}
         place="product-sheet"
-        replacement={page.product.replacement}
       />
       <PageActions
         back={{ href: sectionPath(language, 'gear'), text: gear.back }}

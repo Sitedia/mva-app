@@ -31,7 +31,7 @@ export type CardItem = {
    */
   facts?: string[] | undefined;
   image?: CardImage | undefined;
-  /** DEC-454: a line of its own under the description: whether the author takes this product today. */
+  /** DEC-457: the alert of the tile of a product, under its description; never in a list. */
   status?: ReactNode;
   /** A small grey line under the description: a count, the mention of a partner link. */
   note?: ReactNode;
@@ -70,7 +70,6 @@ export function ContentCard({ item, heading }: { item: CardItem; heading: 'h2' |
             {item.description}
           </Typography>
         )}
-        {item.status}
         {item.note && (
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {item.note}

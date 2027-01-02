@@ -28,8 +28,8 @@ import { articleCard, kitImage, roadtripCard } from '@/components/cards/card-ite
 import { ContentCard, type CardImage, type CardItem } from '@/components/cards/content-card';
 import { contentLanguageOf } from '@/languages/languages';
 import { requestLanguage, requestMessages } from '@/messages/request';
-import { UsageLine } from '@/components/showrooms/usage-line';
-import { photoPath, sectionPath } from '@/navigation/paths';
+import { UsageAlert } from '@/components/showrooms/usage-alert';
+import { photoPath } from '@/navigation/paths';
 import { LoadingImage } from './loading-image';
 
 function Tile({ kind, children }: { kind: string; children: ReactNode }) {
@@ -104,6 +104,7 @@ async function ShopTile({ item, kind, shop }: { item: CardItem; kind: string; sh
                 {item.description}
               </Typography>
             )}
+            {item.status && <Box sx={statusSx}>{item.status}</Box>}
             {/* The whole tile is the link: its button never ripples alone (decision of the author of 2026-12-15). */}
             <Button component="span" variant="contained" size="small" disableRipple sx={buttonSx}>
               {messages.product.see(shop)}
@@ -115,7 +116,6 @@ async function ShopTile({ item, kind, shop }: { item: CardItem; kind: string; sh
             )}
           </Stack>
         </Link>
-        {item.status && <Box sx={statusSx}>{item.status}</Box>}
       </Card>
     </Tile>
   );
@@ -155,8 +155,8 @@ const shopTileSx = {
   '& p': { m: 0 },
 } as const;
 
-/** DEC-454: under the link of the tile, since it holds a link of its own. */
-const statusSx = { px: { xs: 2.25, sm: 3 }, pb: { xs: 2.25, sm: 3 } } as const;
+/** DEC-457: between the sentence and the button. */
+const statusSx = { mt: 2, width: '100%' } as const;
 
 /** A smaller button than the ones of the page, inside the card. */
 const buttonSx = { mt: 2, minHeight: 34, px: 2, fontSize: 14 } as const;
@@ -200,27 +200,18 @@ export function productCard({
   };
 }
 
-export async function ProductTile({
+export function ProductTile({
   product,
   shops,
   place = 'in-text',
-  replacement = null,
 }: {
   product: ProductLinkItem;
   shops: Shop[];
   /** SHOW-12: `product-sheet`, the tile at the head of the page of a product. */
   place?: 'in-text' | 'wall' | 'chat' | 'product-sheet';
-  /** DEC-454: what the author takes now in its place, on the page of the product alone. */
-  replacement?: string | null;
 }) {
-  const language = contentLanguageOf(await requestLanguage());
-  const status = (product.isCurrent || replacement) && (
-    <UsageLine
-      isCurrent={product.isCurrent}
-      replacement={replacement}
-      outingsHref={sectionPath(language, 'roadtrips')}
-    />
-  );
+  // DEC-457: nothing for a product that the author no longer takes.
+  const status = product.isCurrent && <UsageAlert />;
   return (
     <ShopTile
       item={{ ...productCard({ product, shops, place }), status }}

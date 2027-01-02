@@ -622,9 +622,8 @@ export const messages: Messages = {
   product: {
     see: (shop: string) => `Ver na ${shop}`,
     partner: 'Link de parceiro, pode gerar uma comissão',
-    // DEC-454: the gear that the author takes today, and the link to his road trips.
-    current: 'Atualmente em uso nos meus road trips',
-    seeOutings: 'Ver as minhas saídas',
+    // DEC-457: the gear that the author takes today.
+    current: 'Faz parte do meu equipamento atual.',
   },
   gear: {
     title: 'Os meus testes de equipamento para partir em road trip',
